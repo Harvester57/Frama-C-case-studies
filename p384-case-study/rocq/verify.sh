@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Offline verification of p384-case-study/rocq (Rocq 9.2, Track B):
+#   - 6x64-bit limb arithmetic, CIOS Montgomery multiplication, Bezout witnesses, fe_div2
 #   - Constructive Pocklington primality certificates for P384 and N384
 #   - Constructive Fermat's Little Theorem, FP_Inv/FN_Inv, no 2-torsion, 16-step FP_ModSqrt
 #   - Generic a = -3 short Weierstrass affine group law (closure, commutativity, associativity, homomorphism)
@@ -15,6 +16,7 @@ OUT_JSON="${1:-${SCRIPT_DIR}/../reports/rocq_report.json}"
 mkdir -p "$(dirname "${OUT_JSON}")"
 
 ROCQ_FILES=(
+  P384Field.v
   P384Prime.v
   EcGroupLaw.v
   EcJacobian.v
@@ -24,6 +26,30 @@ ROCQ_FILES=(
 )
 
 EXPECTED_THEOREMS=(
+  r384_eq_pow
+  p384_limbs_val_eq
+  n384_limbs_val_eq
+  p384_r2_limbs_val_eq
+  n384_r2_limbs_val_eq
+  p384_m0inv_spec
+  n384_m0inv_spec
+  p384_bezout_r2
+  p384_bezout_rinv
+  n384_bezout_r2
+  n384_bezout_rinv
+  limbs_add_carry_sound
+  limbs_sub_borrow_sound
+  mod_add_limbs_sound
+  mod_sub_limbs_sound
+  limbs_mul_add_sound
+  cios_prod_fits_uint64
+  cios_step_sound
+  cios_mont_mul_generic_sound
+  p384_cios_mont_mul_sound
+  n384_cios_mont_mul_sound
+  p384_fe_mul_mont_sound
+  n384_sc_mul_mont_sound
+  fe_div2_limbs_sound
   fermat_little_theorem
   p384_prime
   n384_prime
@@ -141,7 +167,7 @@ for fname in files:
 print(f"Source hygiene OK across {len(files)} Rocq files.")
 PY
 
-echo "[2/3] Clean Rocq 9.2 dune build (bounded 480s)..."
+echo "[2/3] Clean Rocq 9.2 dune build (bounded 540s)..."
 mkdir -p "${WORK_DIR}/src"
 cp "${SCRIPT_DIR}/dune-project" "${SCRIPT_DIR}/dune" "${WORK_DIR}/src/"
 for f in "${ROCQ_FILES[@]}"; do
@@ -151,7 +177,7 @@ done
 START_TS="$(python3 -c 'import time; print(time.monotonic())')"
 (
   cd "${WORK_DIR}/src"
-  if ! timeout -k 10 480 opam exec -- dune build > "${BUILD_LOG}" 2>&1; then
+  if ! timeout -k 10 540 opam exec -- dune build > "${BUILD_LOG}" 2>&1; then
     tail -n 60 "${BUILD_LOG}" >&2
     exit 1
   fi

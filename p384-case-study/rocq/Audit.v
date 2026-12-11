@@ -5,7 +5,33 @@
  *)
 
 From P384Verified Require Import
-  P384Prime EcGroupLaw EcJacobian P384EcdsaProof P384NegativeWitnesses.
+  P384Field P384Prime EcGroupLaw EcJacobian P384EcdsaProof P384NegativeWitnesses.
+
+(* P384Field: 6x64-bit limb arithmetic, CIOS Montgomery multiplication, Bezout, div2 *)
+Print Assumptions r384_eq_pow.
+Print Assumptions p384_limbs_val_eq.
+Print Assumptions n384_limbs_val_eq.
+Print Assumptions p384_r2_limbs_val_eq.
+Print Assumptions n384_r2_limbs_val_eq.
+Print Assumptions p384_m0inv_spec.
+Print Assumptions n384_m0inv_spec.
+Print Assumptions p384_bezout_r2.
+Print Assumptions p384_bezout_rinv.
+Print Assumptions n384_bezout_r2.
+Print Assumptions n384_bezout_rinv.
+Print Assumptions limbs_add_carry_sound.
+Print Assumptions limbs_sub_borrow_sound.
+Print Assumptions mod_add_limbs_sound.
+Print Assumptions mod_sub_limbs_sound.
+Print Assumptions limbs_mul_add_sound.
+Print Assumptions cios_prod_fits_uint64.
+Print Assumptions cios_step_sound.
+Print Assumptions cios_mont_mul_generic_sound.
+Print Assumptions p384_cios_mont_mul_sound.
+Print Assumptions n384_cios_mont_mul_sound.
+Print Assumptions p384_fe_mul_mont_sound.
+Print Assumptions n384_sc_mul_mont_sound.
+Print Assumptions fe_div2_limbs_sound.
 
 (* P384Prime: Constructive Pocklington primality, Fermat, inverse, no 2-torsion, sqrt *)
 Print Assumptions fermat_little_theorem.
