@@ -24,10 +24,10 @@ All P-384 curve parameters, modular square-root addition chain steps, Jacobian r
 | **Closed Zero-Axiom ACSL** | Zero `axiom`/`axiomatic` blocks across [p384_field_spec.h](./c/p384_field_spec.h), [p384_curve_spec.h](./c/p384_curve_spec.h), and [p384_ecdsa_spec.h](./c/p384_ecdsa_spec.h); concrete Bezout witness identities eliminate axioms in Montgomery reduction |
 | **Rocq 9.2 Mathematical Proofs** | 7 Track B modules (`Stdlib` + `Flocq` + `coq-compcert.3.18`, strict `-w +deprecated,-deprecated-transitive-library-file`), **75 / 75** headline theorems `Closed under the global context` (`0 Admitted`, `0` custom axioms, `0` deprecation warnings) |
 | **Deductive Verifier TCB** | Open-source **Rocq-verified Frama-C 35.0 fork** (`frama-c-verified`) + **12 / 12 canonical Rocq-proved `.mlw` WP theories** overlaid from [canonical_mlw](../wp-why3-proofcheck/mlw_sync/canonical_mlw) + cross-replayed on upstream `frama-c` |
-| **WP + RTE Proof Obligations** | **[PHASE3_METRIC] / [PHASE3_METRIC] JSON goals (`[PHASE3_METRIC] / [PHASE3_METRIC]` log goals) 100% `Valid`** across all 4 core C translation units in `[PHASE3_METRIC]s` on `frama-c-verified` and identically on upstream `frama-c` |
-| **Compiler Gap (C to ELF)** | **CompCert 3.18** (`ccomp`, `ccomp-aarch64`, `ccomp-riscv64`) + `gcc`/`clang` 7-build parity matrix across `x86_64`, `aarch64`, and `riscv64` with 7/7 identical KAT digest `[PHASE3_METRIC]` + **3/3 `fc-certc` Assurance Certificates** (digest `[PHASE3_METRIC]`) |
+| **WP + RTE Proof Obligations** | **4,627 / 4,627 JSON goals (`4,671 / 4,671` log goals) 100% `Valid`** across all 4 core C translation units in `231.5s` on `frama-c-verified` and identically (`4,627 / 4,627` JSON, `4,671 / 4,671` log, `233.3s`) on upstream `frama-c` |
+| **Compiler Gap (C to ELF)** | **CompCert 3.18** (`ccomp`, `ccomp-aarch64`, `ccomp-riscv64`) + `gcc`/`clang` 7-build parity matrix across `x86_64`, `aarch64`, and `riscv64` with 7/7 identical KAT digest `5e457424` + **3/3 `fc-certc` Assurance Certificates** (digest `8e0e354e`) |
 | **Adversarial Controls** | **7/7 single-defect C mutants** rejected by both Frama-C WP (`7/7`) and KAT harness (`7/7`) + **6 Rocq negative-witness theorems** ([P384NegativeWitnesses.v](./rocq/P384NegativeWitnesses.v)) |
-| **Full Offline Certification Time** | **[PHASE3_METRIC] seconds** fully unattended, strictly offline (`--network=none`) across all 6 pillars |
+| **Full Offline Certification Time** | **732.7 seconds** fully unattended, strictly offline (`--network=none`) across all 6 pillars |
 
 ---
 
@@ -50,7 +50,7 @@ Executed via [check_spec_sync.py](./scripts/check_spec_sync.py) (report: [spec_s
 
 Verified via [rocq/verify.sh](./rocq/verify.sh) (`rocq-core.9.2.0`, `rocq-stdlib.9.2.0`, `coq-compcert.3.18`, Track B, strict `-w +deprecated,-deprecated-transitive-library-file` in [rocq/dune](./rocq/dune); report: [rocq_report.json](./reports/rocq_report.json)):
 
-- **Build time**: `[PHASE3_METRIC]s`
+- **Build time**: `350.03s`
 - **Holes / Axioms**: `0 Admitted`, `0` custom axioms, **75 / 75** audited theorems report `Closed under the global context` in [Audit.v](./rocq/Audit.v).
 - **Modules and audited theorems**:
   - [P384Field.v](./rocq/P384Field.v) (24 theorems): 12 x 32-bit CompCert `Int.int` limb value projections, carry/borrow propagation, uniform CIOS Montgomery reduction soundness for both `P384` and `N384`, concrete Bezout witness identities, and `fe_div2_limbs_sound`.
@@ -66,17 +66,17 @@ Executed via [run_wp_replay.sh](./scripts/run_wp_replay.sh) across all 4 core C 
 
 | Environment | Binary | Canonical `.mlw` | JSON Goals Valid | Total Log Goals | Breakdown | Time | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Verified Fork (`framac-certc:local`) | `frama-c-verified` | 12 / 12 | **[PHASE3_METRIC] / [PHASE3_METRIC]** (`0` non-valid) | **[PHASE3_METRIC] / [PHASE3_METRIC]** | [PHASE3_METRIC] | [PHASE3_METRIC]s | [wp_replay_report.json](./reports/wp_replay_report.json) |
-| Upstream (`framac-dropin-src:local`) | `frama-c` | 12 / 12 | **[PHASE3_METRIC] / [PHASE3_METRIC]** (`0` non-valid) | **[PHASE3_METRIC] / [PHASE3_METRIC]** | [PHASE3_METRIC] | [PHASE3_METRIC]s | [wp_upstream_cross_replay_report.json](./reports/wp_upstream_cross_replay_report.json) |
+| Verified Fork (`framac-certc:local`) | `frama-c-verified` | 12 / 12 | **4,627 / 4,627** (`0` non-valid) | **4,671 / 4,671** | Terminating: 22, Unreachable: 22, Qed: 2913, Alt-Ergo: 1041, CVC5: 524, Z3: 149 | 231.5s | [wp_replay_report.json](./reports/wp_replay_report.json) |
+| Upstream (`framac-dropin-src:local`) | `frama-c` | 12 / 12 | **4,627 / 4,627** (`0` non-valid) | **4,671 / 4,671** | Terminating: 22, Unreachable: 22, Qed: 2913, Alt-Ergo: 1043, CVC5: 523, Z3: 148 | 233.3s | [wp_upstream_cross_replay_report.json](./reports/wp_upstream_cross_replay_report.json) |
 
 Per-translation-unit breakdown (`frama-c-verified`):
 
 | Translation Unit | JSON Goals Valid | Total Log Goals | Time |
 | --- | --- | --- | --- |
-| [p384_field.c](./c/p384_field.c) | [PHASE3_METRIC] | [PHASE3_METRIC] | [PHASE3_METRIC]s |
-| [p384_scalar.c](./c/p384_scalar.c) | [PHASE3_METRIC] | [PHASE3_METRIC] | [PHASE3_METRIC]s |
-| [p384_curve.c](./c/p384_curve.c) | [PHASE3_METRIC] | [PHASE3_METRIC] | [PHASE3_METRIC]s |
-| [p384_ecdsa.c](./c/p384_ecdsa.c) | [PHASE3_METRIC] | [PHASE3_METRIC] | [PHASE3_METRIC]s |
+| [p384_field.c](./c/p384_field.c) | 1,816 / 1,816 | 1,836 / 1,836 | 103.4s |
+| [p384_scalar.c](./c/p384_scalar.c) | 1,454 / 1,454 | 1,470 / 1,470 | 75.6s |
+| [p384_curve.c](./c/p384_curve.c) | 1,095 / 1,095 | 1,101 / 1,101 | 42.5s |
+| [p384_ecdsa.c](./c/p384_ecdsa.c) | 262 / 262 | 264 / 264 | 9.9s |
 
 ### Pillar 4: Adversarial 7-Mutant Fail-Closed Rejection Suite
 
@@ -84,26 +84,26 @@ Executed via [run_mutants.py](./scripts/run_mutants.py) in isolated temporary di
 
 | Mutant ID | Injected Single Defect | Target File & Function | WP Rejected | KAT Rejected |
 | --- | --- | --- | --- | --- |
-| `mut_carry_drop` | Dropped carry update (`carry = 0ULL`) | [p384_field.c](./c/p384_field.c):`p384_fe_add` | [PHASE3_METRIC] | [PHASE3_METRIC] |
-| `mut_mont_m0inv` | Corrupted `P384_P_M0INV` -> `P384_P_M0INV + 1U` | [p384_field.c](./c/p384_field.c):`p384_fe_mont_mul` | [PHASE3_METRIC] | [PHASE3_METRIC] |
-| `mut_sqrt_step` | Final squaring count `30U` -> `29U` | [p384_field.c](./c/p384_field.c):`p384_fe_mod_sqrt` | [PHASE3_METRIC] | [PHASE3_METRIC] |
-| `mut_wrong_b_or_G` | Curve parameter `p384_fe_b()` -> `p384_fe_one()` | [p384_curve.c](./c/p384_curve.c):`p384_ec_is_point_affine` | [PHASE3_METRIC] | [PHASE3_METRIC] |
-| `mut_double_const` | Slope coefficient `3*r10` -> `2*r10` | [p384_curve.c](./c/p384_curve.c):`p384_ec_double` | [PHASE3_METRIC] | [PHASE3_METRIC] |
-| `mut_mult_off_by_one` | 3k-NAF loop bound `385U` -> `384U` | [p384_curve.c](./c/p384_curve.c):`p384_ec_mult` | [PHASE3_METRIC] | [PHASE3_METRIC] |
-| `mut_verify_skip_rs_zero` | Fail-open `r == 0 || s == 0` guard (`return 0U` -> `return 1U`) | [p384_ecdsa.c](./c/p384_ecdsa.c):`p384_ecdsa_verify_digest` | [PHASE3_METRIC] | [PHASE3_METRIC] |
+| `mut_carry_drop` | Dropped carry update (`carry = 0ULL`) | [p384_field.c](./c/p384_field.c):`p384_fe_add` | Rejected (`1/114` non-valid) | Rejected (`rc=10`) |
+| `mut_mont_m0inv` | Corrupted `P384_P_M0INV` -> `P384_P_M0INV + 1U` | [p384_field.c](./c/p384_field.c):`p384_fe_mont_mul` | Rejected (`1/159` non-valid) | Rejected (`rc=10`) |
+| `mut_sqrt_step` | Final squaring count `30U` -> `29U` | [p384_field.c](./c/p384_field.c):`p384_fe_mod_sqrt` | Rejected (`1/99` non-valid) | Rejected (`rc=20`) |
+| `mut_wrong_b_or_G` | Curve parameter `p384_fe_b()` -> `p384_fe_one()` | [p384_curve.c](./c/p384_curve.c):`p384_ec_is_point_affine` | Rejected (`1/38` non-valid) | Rejected (`rc=10`) |
+| `mut_double_const` | Slope coefficient `3*r10` -> `2*r10` | [p384_curve.c](./c/p384_curve.c):`p384_ec_double` | Rejected (`1/104` non-valid) | Rejected (`rc=13`) |
+| `mut_mult_off_by_one` | 3k-NAF loop bound `385U` -> `384U` | [p384_curve.c](./c/p384_curve.c):`p384_ec_mult` | Rejected (`3/68` non-valid) | Rejected (`rc=13`) |
+| `mut_verify_skip_rs_zero` | Fail-open `r == 0 || s == 0` guard (`return 0U` -> `return 1U`) | [p384_ecdsa.c](./c/p384_ecdsa.c):`p384_ecdsa_verify_digest` | Rejected (`1/55` non-valid) | Rejected (`rc=37`) |
 
 ### Pillar 5: CompCert 3.18 3-Architecture Certification & `fc-certc` Assurance Certificates
 
 Executed via [run_compcert_cert.py](./scripts/run_compcert_cert.py) ([compcert_cert_report.json](./reports/compcert_cert_report.json)):
 
 - **Direct CompCert 3.18 + Oracle 7-Build Matrix** ([p384_field.c](./c/p384_field.c), [p384_scalar.c](./c/p384_scalar.c), [p384_curve.c](./c/p384_curve.c), [p384_ecdsa.c](./c/p384_ecdsa.c), [p384_kat_harness.c](./c/p384_kat_harness.c)):
-  - `x86_64-linux`: `ccomp -fstruct-passing -O2`, `gcc -O2`, `clang -O2` -> ELF `EM_X86_64`, exit `0`, digest `[PHASE3_METRIC]`
-  - `aarch64-linux`: `ccomp-aarch64 -fstruct-passing -O2`, `aarch64-linux-gnu-gcc -O2` (via `qemu-aarch64`) -> ELF `EM_AARCH64`, exit `0`, digest `[PHASE3_METRIC]`
-  - `riscv64-linux`: `ccomp-riscv64 -fstruct-passing -O2`, `riscv64-linux-gnu-gcc -O2` (via `qemu-riscv64`) -> ELF `EM_RISCV`, exit `0`, digest `[PHASE3_METRIC]`
+  - `x86_64-linux`: `ccomp -fstruct-passing -O2`, `gcc -O2`, `clang -O2` -> ELF `EM_X86_64`, exit `0`, digest `5e457424`
+  - `aarch64-linux`: `ccomp-aarch64 -fstruct-passing -O2`, `aarch64-linux-gnu-gcc -O2` (via `qemu-aarch64`) -> ELF `EM_AARCH64`, exit `0`, digest `5e457424`
+  - `riscv64-linux`: `ccomp-riscv64 -fstruct-passing -O2`, `riscv64-linux-gnu-gcc -O2` (via `qemu-riscv64`) -> ELF `EM_RISCV`, exit `0`, digest `5e457424`
 - **`fc-certc` Translation Validation & Assurance Certificates** ([p384_certc_harness.c](./c/p384_certc_harness.c)):
-  - `x86_64-linux`: `status=certified`, `bridge=ok`, `CertifiedEvaChecker` `[PHASE3_METRIC]` functions, digest `[PHASE3_METRIC]` ([JSON](./reports/certs/p384_certc_x86_64_linux.cert.json), [HTML](./reports/certs/p384_certc_x86_64_linux.cert.html))
-  - `aarch64-linux`: `status=certified`, `bridge=ok`, `CertifiedEvaChecker` `[PHASE3_METRIC]` functions, digest `[PHASE3_METRIC]` ([JSON](./reports/certs/p384_certc_aarch64_linux.cert.json), [HTML](./reports/certs/p384_certc_aarch64_linux.cert.html))
-  - `riscv64-linux`: `status=certified`, `bridge=ok`, `CertifiedEvaChecker` `[PHASE3_METRIC]` functions, digest `[PHASE3_METRIC]` ([JSON](./reports/certs/p384_certc_riscv64_linux.cert.json), [HTML](./reports/certs/p384_certc_riscv64_linux.cert.html))
+  - `x86_64-linux`: `status=certified`, `bridge=ok`, `CertifiedEvaChecker` `44/44` functions, digest `8e0e354e` ([JSON](./reports/certs/p384_certc_x86_64_linux.cert.json), [HTML](./reports/certs/p384_certc_x86_64_linux.cert.html))
+  - `aarch64-linux`: `status=certified`, `bridge=ok`, `CertifiedEvaChecker` `44/44` functions, digest `8e0e354e` ([JSON](./reports/certs/p384_certc_aarch64_linux.cert.json), [HTML](./reports/certs/p384_certc_aarch64_linux.cert.html))
+  - `riscv64-linux`: `status=certified`, `bridge=ok`, `CertifiedEvaChecker` `44/44` functions, digest `8e0e354e` ([JSON](./reports/certs/p384_certc_riscv64_linux.cert.json), [HTML](./reports/certs/p384_certc_riscv64_linux.cert.html))
 
 ---
 

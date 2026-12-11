@@ -1,0 +1,617 @@
+{
+  "schema_version": "1.0",
+  "case_study": "p384-case-study",
+  "timestamp_utc": "2026-12-11T19:39:21Z",
+  "status": "passed",
+  "total_elapsed_seconds": 732.671,
+  "reference_provenance": {
+    "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+    "branch": "main",
+    "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+    "commit_date": "2026-11-19",
+    "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+    "retained_files_count": 8,
+    "retained_files_verified": 8
+  },
+  "pillars": {
+    "spec_sync": {
+      "status": "passed",
+      "foundation_manifest": {
+        "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+        "branch": "main",
+        "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+        "commit_date": "2026-11-19",
+        "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+        "retained_files_count": 8,
+        "retained_files_verified": 8
+      },
+      "four_way_sync": {
+        "domain_constants_matched": [
+          "P384",
+          "N384",
+          "B384",
+          "B3",
+          "GX384",
+          "GY384",
+          "SQRT_EXP"
+        ],
+        "montgomery_constants_matched": {
+          "p_m0inv": 1,
+          "n_m0inv": "0xe88fdc45",
+          "r2_mod_p_verified": true,
+          "r2_mod_n_verified": true,
+          "bezout_witnesses_verified": 4
+        },
+        "sqrt_chain_steps_matched": 16,
+        "sqrt_sqrn_sequence": [
+          2,
+          5,
+          5,
+          15,
+          2,
+          28,
+          60,
+          120,
+          15,
+          33,
+          64,
+          30
+        ],
+        "twin_f_entries_matched": 32,
+        "foundation_kat_sha384": "31a452d6164d904bb5724c878280231eae705c29ce9d4bc7d58e020e1085f17eebcc1a38f0ed0bf2b344d81fbd896825",
+        "foundation_kat_rocq_synced": true,
+        "foundation_kat_c_harness_synced": true,
+        "sources_synced": [
+          "reference/foundation_cryptol/algorithms/ECDSA/p384.cry",
+          "reference/foundation_cryptol/algorithms/ECDSA/Routines.cry",
+          "reference/foundation_cryptol/algorithms/ECDSA/ECDSA.cry",
+          "reference/foundation_cryptol/algorithms/ECDSA/tests/p384.cry",
+          "c/p384_types.h",
+          "c/p384_field_spec.h",
+          "c/p384_curve_spec.h",
+          "c/p384_ecdsa_spec.h",
+          "c/p384_field.c",
+          "c/p384_scalar.c",
+          "c/p384_curve.c",
+          "rocq/P384Prime.v",
+          "rocq/P384Field.v",
+          "rocq/EcJacobian.v",
+          "rocq/P384EcdsaProof.v",
+          "c/p384_kat_harness.c"
+        ]
+      },
+      "python_acsl_evaluator": {
+        "generator_on_curve": true,
+        "generator_order_n_verified": true,
+        "foundation_p384_kat_passed": true,
+        "negative_verify_vectors_rejected": 8,
+        "edge_scalar_ct_twin_parity_passed": 10,
+        "compress_decompress_roundtrips_passed": 12,
+        "sign_verify_roundtrips_passed": 12
+      },
+      "sha256sums_verified": null
+    },
+    "rocq": {
+      "track": "B",
+      "tool": "rocq",
+      "rocq_version": "The Rocq Prover, version 9.2",
+      "theory": "P384Verified",
+      "status": "passed",
+      "admitted_count": 0,
+      "custom_axiom_count": 0,
+      "all_closed_under_global_context": true,
+      "theorems_audited": 75,
+      "theorems": [
+        "r384_eq_pow",
+        "p384_limbs_val_eq",
+        "n384_limbs_val_eq",
+        "p384_r2_limbs_val_eq",
+        "n384_r2_limbs_val_eq",
+        "p384_m0inv_spec",
+        "n384_m0inv_spec",
+        "p384_bezout_r2",
+        "p384_bezout_rinv",
+        "n384_bezout_r2",
+        "n384_bezout_rinv",
+        "limbs_add_carry_sound",
+        "limbs_sub_borrow_sound",
+        "mod_add_limbs_sound",
+        "mod_sub_limbs_sound",
+        "limbs_mul_add_sound",
+        "cios_prod_fits_uint64",
+        "cios_step_sound",
+        "cios_mont_mul_generic_sound",
+        "p384_cios_mont_mul_sound",
+        "n384_cios_mont_mul_sound",
+        "p384_fe_mul_mont_sound",
+        "n384_sc_mul_mont_sound",
+        "fe_div2_limbs_sound",
+        "fermat_little_theorem",
+        "p384_prime",
+        "n384_prime",
+        "fp_inv_correct",
+        "fn_inv_correct",
+        "p384_mod_4",
+        "p384_non_singular",
+        "p384_no_2_torsion",
+        "G_on_curve_eq",
+        "mp_mod_sqrt_chain_eq_pow",
+        "mp_mod_sqrt_correct",
+        "aff_add_on_curve",
+        "aff_add_id_l",
+        "aff_add_id_r",
+        "aff_add_inv_l",
+        "aff_add_inv_r",
+        "aff_add_comm",
+        "aff_add_assoc",
+        "aff_mul_add",
+        "aff_mul_hom",
+        "aff_mul_mod_order",
+        "ec_projectify_sound",
+        "ec_affinify_sound",
+        "ec_double_sound",
+        "ec_add_sound",
+        "ec_full_add_sound",
+        "ec_full_sub_sound",
+        "ec_mult_sound",
+        "ec_twin_mult_sound",
+        "ec_jac_to_hom_sound",
+        "ec_hom_to_jac_sound",
+        "ec_rcb_add_sound",
+        "ec_mult_ct_sound",
+        "G_on_curve",
+        "G_order_n",
+        "decompress_correct",
+        "ecdsa_public_key_ct_equiv",
+        "ecdsa_sign_ct_equiv",
+        "ecdsa_sign_verify_sound",
+        "ecdsa_sign_ct_verify_sound",
+        "foundation_p384_pubkey",
+        "foundation_p384_pubkey_ct",
+        "foundation_p384_sign",
+        "foundation_p384_sign_ct",
+        "foundation_p384_verify",
+        "negative_witness_skipped_rs_bounds",
+        "negative_witness_wrong_b",
+        "negative_witness_bad_ec_double_const",
+        "negative_witness_broken_mod_sqrt_step",
+        "negative_witness_off_by_one_ec_mult",
+        "negative_witness_dropped_limb_carry"
+      ],
+      "build_seconds": 350.03
+    },
+    "wp_replay": {
+      "tool": "frama-c-verified",
+      "frama_c_version": "35.0~~dev (Bromine)",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "translation_units_total": 4,
+      "translation_units_passed": 4,
+      "goals_total_json": 4627,
+      "goals_valid_json": 4627,
+      "goals_non_valid_json": 0,
+      "log_proved": 4671,
+      "log_total": 4671,
+      "verdict_counts": {
+        "valid": 4627
+      },
+      "prover_counts": {
+        "Terminating": 22,
+        "Unreachable": 22,
+        "Qed": 2913,
+        "Alt-Ergo 2.6.4": 1041,
+        "CVC5 1.1.2": 524,
+        "Z3 4.13.3": 149
+      },
+      "non_valid_goals": [],
+      "elapsed_seconds": 231.467,
+      "translation_units": [
+        {
+          "file": "c/p384_field.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 1816,
+          "goals_valid_json": 1816,
+          "goals_non_valid_json": 0,
+          "log_proved": 1836,
+          "log_total": 1836,
+          "verdict_counts": {
+            "valid": 1816
+          },
+          "prover_counts": {
+            "Terminating": 10,
+            "Unreachable": 10,
+            "Qed": 1000,
+            "Alt-Ergo 2.6.4": 452,
+            "CVC5 1.1.2": 281,
+            "Z3 4.13.3": 83
+          },
+          "non_valid_goals": [],
+          "elapsed_seconds": 103.411
+        },
+        {
+          "file": "c/p384_scalar.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 1454,
+          "goals_valid_json": 1454,
+          "goals_non_valid_json": 0,
+          "log_proved": 1470,
+          "log_total": 1470,
+          "verdict_counts": {
+            "valid": 1454
+          },
+          "prover_counts": {
+            "Terminating": 8,
+            "Unreachable": 8,
+            "Qed": 786,
+            "Alt-Ergo 2.6.4": 363,
+            "CVC5 1.1.2": 239,
+            "Z3 4.13.3": 66
+          },
+          "non_valid_goals": [],
+          "elapsed_seconds": 75.583
+        },
+        {
+          "file": "c/p384_curve.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 1095,
+          "goals_valid_json": 1095,
+          "goals_non_valid_json": 0,
+          "log_proved": 1101,
+          "log_total": 1101,
+          "verdict_counts": {
+            "valid": 1095
+          },
+          "prover_counts": {
+            "Terminating": 3,
+            "Unreachable": 3,
+            "Qed": 923,
+            "Alt-Ergo 2.6.4": 172
+          },
+          "non_valid_goals": [],
+          "elapsed_seconds": 42.507
+        },
+        {
+          "file": "c/p384_ecdsa.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 262,
+          "goals_valid_json": 262,
+          "goals_non_valid_json": 0,
+          "log_proved": 264,
+          "log_total": 264,
+          "verdict_counts": {
+            "valid": 262
+          },
+          "prover_counts": {
+            "Terminating": 1,
+            "Unreachable": 1,
+            "Qed": 204,
+            "Alt-Ergo 2.6.4": 54,
+            "CVC5 1.1.2": 4
+          },
+          "non_valid_goals": [],
+          "elapsed_seconds": 9.917
+        }
+      ]
+    },
+    "mutants": {
+      "tool": "frama-c-verified",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "mutants_total": 7,
+      "wp_rejected_count": 7,
+      "kat_rejected_count": 7,
+      "elapsed_seconds": 67.101,
+      "mutants": [
+        {
+          "mutant_id": "mut_carry_drop",
+          "description": "Dropped limb carry propagation in p384_fe_add (carry = sum / 2^32 -> 0)",
+          "target_file": "c/p384_field.c",
+          "target_function": "p384_fe_add",
+          "wp_goals_total": 114,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_fe_add_assert_12",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 10,
+          "kat_rejected": true,
+          "elapsed_seconds": 9.689
+        },
+        {
+          "mutant_id": "mut_mont_m0inv",
+          "description": "Corrupted Montgomery quotient constant in p384_fe_mont_mul (P384_P_M0INV -> P384_P_M0INV + 1U)",
+          "target_file": "c/p384_field.c",
+          "target_function": "p384_fe_mont_mul",
+          "wp_goals_total": 159,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_fe_mont_mul_assert_2",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 10,
+          "kat_rejected": true,
+          "elapsed_seconds": 16.408
+        },
+        {
+          "mutant_id": "mut_sqrt_step",
+          "description": "Off-by-one final squaring count in p384_fe_mod_sqrt (30U -> 29U)",
+          "target_file": "c/p384_field.c",
+          "target_function": "p384_fe_mod_sqrt",
+          "wp_goals_total": 99,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_fe_mod_sqrt_ensures_2",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 20,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.763
+        },
+        {
+          "mutant_id": "mut_wrong_b_or_G",
+          "description": "Replaced curve parameter b with 1 in p384_ec_is_point_affine",
+          "target_file": "c/p384_curve.c",
+          "target_function": "p384_ec_is_point_affine",
+          "wp_goals_total": 38,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_ec_is_point_affine_assert_2",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 10,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.309
+        },
+        {
+          "mutant_id": "mut_double_const",
+          "description": "Replaced slope coefficient 3*r10 with 2*r10 in p384_ec_double",
+          "target_file": "c/p384_curve.c",
+          "target_function": "p384_ec_double",
+          "wp_goals_total": 104,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_ec_double_assert",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 13,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.132
+        },
+        {
+          "mutant_id": "mut_mult_off_by_one",
+          "description": "Off-by-one 3k-NAF loop bound in p384_ec_mult (385U -> 384U)",
+          "target_file": "c/p384_curve.c",
+          "target_function": "p384_ec_mult",
+          "wp_goals_total": 68,
+          "wp_non_valid_count": 3,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_ec_mult_ensures_2",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_p384_ec_mult_ensures_3",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_p384_ec_mult_ensures_4",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 13,
+          "kat_rejected": true,
+          "elapsed_seconds": 9.105
+        },
+        {
+          "mutant_id": "mut_verify_skip_rs_zero",
+          "description": "Fail-open zero-signature guard bypass in p384_ecdsa_verify_digest (return 0U -> return 1U)",
+          "target_file": "c/p384_ecdsa.c",
+          "target_function": "p384_ecdsa_verify_digest",
+          "wp_goals_total": 55,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_ecdsa_verify_digest_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 37,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.642
+        }
+      ]
+    },
+    "compcert_cert": {
+      "status": "passed",
+      "kat_matrix_total": 7,
+      "kat_matrix_passed": 7,
+      "kat_digest_parity": true,
+      "kat_reference_digest": "5e457424",
+      "kat_builds": [
+        {
+          "id": "x86_64_ccomp",
+          "target": "x86_64-linux",
+          "compiler": "ccomp",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "5e457424",
+          "binary_sha256": "307db379773b5d82a0081a5a95c3e401c867943442f4099d7fd848bd59e41fb2",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.425
+        },
+        {
+          "id": "x86_64_gcc",
+          "target": "x86_64-linux",
+          "compiler": "gcc",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "5e457424",
+          "binary_sha256": "762394350381c4311fe77bdb23f69053be87a477f20b759bf5d641dfa8879f75",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.756
+        },
+        {
+          "id": "x86_64_clang",
+          "target": "x86_64-linux",
+          "compiler": "clang",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "5e457424",
+          "binary_sha256": "5c7c2a0fce78589d1a273612fe2f9d3a5c96b407ac1e16021e9e00c4dc5c1d4e",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.57
+        },
+        {
+          "id": "aarch64_ccomp",
+          "target": "aarch64-linux",
+          "compiler": "ccomp-aarch64",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "5e457424",
+          "binary_sha256": "64e92425278d91d258cff0f67b0d79c3c9abd663e7bb6716ab3893725f0a7259",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 2.111
+        },
+        {
+          "id": "aarch64_gcc",
+          "target": "aarch64-linux",
+          "compiler": "aarch64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "5e457424",
+          "binary_sha256": "cceb19aa49db6b3475b1b3dccd3fbafa658be88b9420ca0c48a207b2d97872f6",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 2.07
+        },
+        {
+          "id": "riscv64_ccomp",
+          "target": "riscv64-linux",
+          "compiler": "ccomp-riscv64",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "5e457424",
+          "binary_sha256": "75f0bb91a1f95c0e8cbb5ebfc8b6e33658e88556c8ac6a326c78b12ad4c11924",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 4.266
+        },
+        {
+          "id": "riscv64_gcc",
+          "target": "riscv64-linux",
+          "compiler": "riscv64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "5e457424",
+          "binary_sha256": "f40393fc2c2d0d617f65ee1a414041caf94db69c1b7902dd49cb0f38b8ff9326",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.995
+        }
+      ],
+      "fc_certc_total": 3,
+      "fc_certc_passed": 3,
+      "fc_certc_parity": true,
+      "fc_certc_runs": [
+        {
+          "target": "x86_64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/p384_certc_x86_64_linux.cert.json",
+          "cert_html": "reports/certs/p384_certc_x86_64_linux.cert.html",
+          "elf_machine": "EM_X86_64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 44,
+          "functions_checked": 44,
+          "digest": "8e0e354e",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 18.002
+        },
+        {
+          "target": "aarch64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/p384_certc_aarch64_linux.cert.json",
+          "cert_html": "reports/certs/p384_certc_aarch64_linux.cert.html",
+          "elf_machine": "EM_AARCH64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 44,
+          "functions_checked": 44,
+          "digest": "8e0e354e",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 17.394
+        },
+        {
+          "target": "riscv64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/p384_certc_riscv64_linux.cert.json",
+          "cert_html": "reports/certs/p384_certc_riscv64_linux.cert.html",
+          "elf_machine": "EM_RISCV",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 44,
+          "functions_checked": 44,
+          "digest": "8e0e354e",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 17.602
+        }
+      ],
+      "elapsed_seconds": 69.93
+    }
+  }
+}

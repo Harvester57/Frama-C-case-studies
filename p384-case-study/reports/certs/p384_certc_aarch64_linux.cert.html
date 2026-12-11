@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fc-certc v3 Assurance Certificate - p384_certc_harness.c</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 1020px; margin: 24px auto; padding: 0 20px; color: #1b2430; background: #f7f9fc; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  h2 { font-size: 1.15rem; margin-top: 24px; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; }
+  .card { background: #ffffff; border: 1px solid #d0d7de; border-radius: 6px; padding: 16px 20px; margin: 14px 0; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 12px; font-weight: 600; font-size: 0.85rem; }
+  .ok { background: #dafbe1; color: #116329; }
+  .err { background: #ffebe9; color: #cf222e; }
+  .warn { background: #fff8c5; color: #9a6700; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #e6ebf1; vertical-align: top; }
+  th { background: #f3f6fa; font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; word-break: break-all; }
+  .meta { color: #57606a; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>fc-certc v2 Full-Stack C99 Assurance Certificate</h1>
+    <div class="meta">
+      Status: <span class='pill ok'>CERTIFIED</span>
+      &nbsp;|&nbsp; Driver: <code>v3.0</code>
+      &nbsp;|&nbsp; Target: <code>aarch64-linux</code>
+      &nbsp;|&nbsp; Machdep: <code>aarch64</code>
+      &nbsp;|&nbsp; TUs: <code>1</code>
+      &nbsp;|&nbsp; Generated: <code>2026-12-11T19:38:46Z</code>
+    </div>
+  </div>
+  <div class="card">
+    <h2>1. Traceability Chain (Source to Binary)</h2>
+    <table><tbody>
+      <tr><th>Source Entry</th><td><code>p384_certc_harness.c</code></td></tr>
+      <tr><th>Combined Source SHA-256</th><td><code>a375bfa4c561bf8d27635d274ddf716969cd786306cf54bd8a1d5792259d45d6</code></td></tr>
+      <tr><th>Preprocessed SHA-256</th><td><code>47e3615cf6f61e87fcb00943d6326e33d1cca51b6cec5c4446df50a362918c7b</code></td></tr>
+      <tr><th>Failed Gate (if any)</th><td><code>none</code></td></tr>
+      <tr><th>Output Binary</th><td><code>p384_certc_aarch64_linux</code></td></tr>
+      <tr><th>Binary SHA-256</th><td><code>f3f87c789a68a49ce31d2ddbc1af0c6245f4ccb14dfa96ef174da45c107a251c</code></td></tr>
+      <tr><th>Target ELF Machine</th><td><code>AArch64</code> (expected <code>EM_AARCH64</code>; verified: <code>True</code>)</td></tr>
+      <tr><th>QEMU Cross-Arch Execution</th><td><code>qemu-aarch64</code> (exit=0, digest=<code>8e0e354e</code>)</td></tr>
+    </tbody></table>
+    
+  </div>
+  <div class="card">
+    <h2>2. Verified Frama-C Gate (38-Core Verified Frama-C Stack)</h2>
+    <table><tbody>
+      <tr><th>Analyzer</th><td><code>frama-c-verified</code> (35.0~~dev (Bromine); 38 Rocq-verified cores)</td></tr>
+      <tr><th>WP Enabled</th><td><code>False</code></td></tr>
+      <tr><th>UB &amp; Spec Gate</th><td><span class='pill ok'>PASSED</span></td></tr>
+      <tr><th>RTE / Eva Alarms</th><td>0 / 0 Valid</td></tr>
+      <tr><th>ACSL Contracts &amp; Assertions</th><td>2 / 2 Valid</td></tr>
+    </tbody></table>
+    
+  </div>
+  <div class="card">
+    <h2>3. Machine-Checked CIL &lt;-&gt; CompCert Clight &amp; Multi-TU Bridge (Rocq 9.2)</h2>
+    <table><tbody>
+      <tr><th>Rocq Core Module</th><td><code>CilClightBridge_core</code> (The Rocq Prover, version 9.2)</td></tr>
+      <tr><th>Proved Statements</th><td>202 Theorems + 460 Lemmas = 662 (Admitted: 0 | Custom axioms: 0)</td></tr>
+      <tr><th>Print Assumptions Audit</th><td>112 Closed, 61 Stdlib.Reals-only, 29 Stdlib.Reals + CompCert Events</td></tr>
+      <tr><th>Machdep Lockstep</th><td><span class='pill ok'>ok</span></td></tr>
+      <tr><th>Composite Layout Check</th><td><span class='pill ok'>ok</span> (0 composites)</td></tr>
+      <tr><th>Program Translation Validation</th><td><span class='pill ok'>ok</span> </td></tr>
+      
+    </tbody></table>
+    <h3>Per-Function Validation Verdicts</h3>
+    <table><thead><tr><th>Function</th><th>Verdict</th><th>Diagnostic</th></tr></thead><tbody><tr><td><code>p384_limb_budget</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_p</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_pm2</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_p_r</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_p_r2</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_n</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_nm2</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_n_r</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_n_r2</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_b</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_gx</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_gy</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_one</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_kat_d</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_kat_k</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_kat_r</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_kat_s</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_kat_qx</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>load_kat_qy</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>limbs_zero</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>limbs_copy</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>limbs_eq</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>limbs_is_zero</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>limbs_cmov</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>limbs_get_bit</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>mod_add</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>mod_sub</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>mod_mont_mul</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>mod_reduce_once</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>bytes48_to_sc</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>fe_mul_mont</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>fe_to_mont</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>fe_from_mont</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>fe_mul</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>fe_inv</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>sc_mul</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>sc_inv</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>ec_rcb_add_mont</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>ec_mult_ct_aff</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>ec_hom_to_aff</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>ec_is_point_affine</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>fnv1a_limbs</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>emit_hex32</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr><tr><td><code>main</code></td><td><span class='pill ok'>ok</span></td><td><code>-</code></td></tr></tbody></table>
+    <h3>CertifiedEvaChecker Post-Fixpoint Verification (TCB Reduction)</h3>
+    <table><thead><tr><th>Function</th><th>Status</th><th>CFG Nodes / Note</th></tr></thead><tbody><tr><td><code>p384_limb_budget</code></td><td><span class='pill ok'>certified</span></td><td>3</td></tr><tr><td><code>load_p</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_pm2</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_p_r</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_p_r2</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_n</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_nm2</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_n_r</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_n_r2</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_b</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_gx</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_gy</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_one</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_kat_d</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_kat_k</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_kat_r</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_kat_s</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_kat_qx</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>load_kat_qy</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>limbs_zero</code></td><td><span class='pill ok'>certified</span></td><td>8</td></tr><tr><td><code>limbs_copy</code></td><td><span class='pill ok'>certified</span></td><td>9</td></tr><tr><td><code>limbs_eq</code></td><td><span class='pill ok'>certified</span></td><td>14</td></tr><tr><td><code>limbs_is_zero</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>limbs_cmov</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>limbs_get_bit</code></td><td><span class='pill ok'>certified</span></td><td>7</td></tr><tr><td><code>mod_add</code></td><td><span class='pill ok'>certified</span></td><td>50</td></tr><tr><td><code>mod_sub</code></td><td><span class='pill ok'>certified</span></td><td>43</td></tr><tr><td><code>mod_mont_mul</code></td><td><span class='pill ok'>certified</span></td><td>91</td></tr><tr><td><code>mod_reduce_once</code></td><td><span class='pill ok'>certified</span></td><td>29</td></tr><tr><td><code>bytes48_to_sc</code></td><td><span class='pill ok'>certified</span></td><td>17</td></tr><tr><td><code>fe_mul_mont</code></td><td><span class='pill ok'>certified</span></td><td>2</td></tr><tr><td><code>fe_to_mont</code></td><td><span class='pill ok'>certified</span></td><td>2</td></tr><tr><td><code>fe_from_mont</code></td><td><span class='pill ok'>certified</span></td><td>2</td></tr><tr><td><code>fe_mul</code></td><td><span class='pill ok'>certified</span></td><td>5</td></tr><tr><td><code>fe_inv</code></td><td><span class='pill ok'>certified</span></td><td>24</td></tr><tr><td><code>sc_mul</code></td><td><span class='pill ok'>certified</span></td><td>5</td></tr><tr><td><code>sc_inv</code></td><td><span class='pill ok'>certified</span></td><td>24</td></tr><tr><td><code>ec_rcb_add_mont</code></td><td><span class='pill ok'>certified</span></td><td>64</td></tr><tr><td><code>ec_mult_ct_aff</code></td><td><span class='pill ok'>certified</span></td><td>48</td></tr><tr><td><code>ec_hom_to_aff</code></td><td><span class='pill ok'>certified</span></td><td>12</td></tr><tr><td><code>ec_is_point_affine</code></td><td><span class='pill ok'>certified</span></td><td>21</td></tr><tr><td><code>fnv1a_limbs</code></td><td><span class='pill ok'>certified</span></td><td>13</td></tr><tr><td><code>emit_hex32</code></td><td><span class='pill ok'>certified</span></td><td>14</td></tr><tr><td><code>main</code></td><td><span class='pill ok'>certified</span></td><td>197</td></tr></tbody></table>
+    <h3>Machine-Checked Bridge Theorems</h3>
+    <ul><li><code>MachdepLockstep.check_machdep_x86_64_ok</code></li><li><code>MachdepLockstep.check_machdep_aarch64_ok</code></li><li><code>MachdepLockstep.check_machdep_riscv64_ok</code></li><li><code>MachdepLockstep.check_machdep_char_signed_agree</code></li><li><code>MachdepLockstep.check_machdep_aarch64_char_unsigned_agree</code></li><li><code>MachdepLockstep.check_machdep_riscv64_char_unsigned_agree</code></li><li><code>MachdepLockstep.check_composite_env_sizeof_agree</code></li><li><code>MachdepLockstep.check_composite_env_alignof_agree</code></li><li><code>MachdepLockstep.check_composite_env_field_offset_agree</code></li><li><code>ValidatorSoundness.validate_expr_eval_sound</code></li><li><code>ValidatorSoundness.validate_stmt_core_sound</code></li><li><code>ValidatorSoundness.validate_function_body_sound</code></li><li><code>ValidatorSoundness.full_stack_ub_freedom_handoff</code></li><li><code>MultiTuLink.validate_multi_tu_checks_each_tu</code></li><li><code>MultiTuLink.validate_multi_tu_no_dup_exports</code></li><li><code>MultiTuLink.validate_multi_tu_resolves_imports</code></li><li><code>MultiTuLink.validate_multi_tu_compcert_link_list_sound</code></li><li><code>MultiTuLink.validate_multi_tu_whole_program_ub_freedom</code></li><li><code>CertifiedEvaChecker.check_cfg_fixpoint_inductive</code></li><li><code>CertifiedEvaChecker.check_cfg_fixpoint_no_bounds_alarm</code></li></ul>
+  </div>
+  <div class="card">
+    <h2>4. Stock CompCert 3.18 Compilation</h2>
+    <table><tbody>
+      <tr><th>Compiler</th><td><code>ccomp-aarch64</code> (coq-compcert.3.18; banner: The CompCert C verified compiler, version 3.17)</td></tr>
+      <tr><th>Flags</th><td><code>-O2</code></td></tr>
+      <tr><th>Compilation Status</th><td><span class='pill ok'>COMPILED</span></td></tr>
+      <tr><th>ELF Description</th><td><code>ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=08cf77e6757b7b294af08cf6f5c69c99bd45f637, for GNU/Linux 3.7.0, not stripped</code></td></tr>
+    </tbody></table>
+  </div>
+</body>
+</html>

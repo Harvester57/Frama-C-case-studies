@@ -1,0 +1,145 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 7,
+  "wp_rejected_count": 7,
+  "kat_rejected_count": 7,
+  "elapsed_seconds": 67.101,
+  "mutants": [
+    {
+      "mutant_id": "mut_carry_drop",
+      "description": "Dropped limb carry propagation in p384_fe_add (carry = sum / 2^32 -> 0)",
+      "target_file": "c/p384_field.c",
+      "target_function": "p384_fe_add",
+      "wp_goals_total": 114,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_fe_add_assert_12",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 9.689
+    },
+    {
+      "mutant_id": "mut_mont_m0inv",
+      "description": "Corrupted Montgomery quotient constant in p384_fe_mont_mul (P384_P_M0INV -> P384_P_M0INV + 1U)",
+      "target_file": "c/p384_field.c",
+      "target_function": "p384_fe_mont_mul",
+      "wp_goals_total": 159,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_fe_mont_mul_assert_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 16.408
+    },
+    {
+      "mutant_id": "mut_sqrt_step",
+      "description": "Off-by-one final squaring count in p384_fe_mod_sqrt (30U -> 29U)",
+      "target_file": "c/p384_field.c",
+      "target_function": "p384_fe_mod_sqrt",
+      "wp_goals_total": 99,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_fe_mod_sqrt_ensures_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.763
+    },
+    {
+      "mutant_id": "mut_wrong_b_or_G",
+      "description": "Replaced curve parameter b with 1 in p384_ec_is_point_affine",
+      "target_file": "c/p384_curve.c",
+      "target_function": "p384_ec_is_point_affine",
+      "wp_goals_total": 38,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_ec_is_point_affine_assert_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.309
+    },
+    {
+      "mutant_id": "mut_double_const",
+      "description": "Replaced slope coefficient 3*r10 with 2*r10 in p384_ec_double",
+      "target_file": "c/p384_curve.c",
+      "target_function": "p384_ec_double",
+      "wp_goals_total": 104,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_ec_double_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 13,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.132
+    },
+    {
+      "mutant_id": "mut_mult_off_by_one",
+      "description": "Off-by-one 3k-NAF loop bound in p384_ec_mult (385U -> 384U)",
+      "target_file": "c/p384_curve.c",
+      "target_function": "p384_ec_mult",
+      "wp_goals_total": 68,
+      "wp_non_valid_count": 3,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_ec_mult_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_p384_ec_mult_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_p384_ec_mult_ensures_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 13,
+      "kat_rejected": true,
+      "elapsed_seconds": 9.105
+    },
+    {
+      "mutant_id": "mut_verify_skip_rs_zero",
+      "description": "Fail-open zero-signature guard bypass in p384_ecdsa_verify_digest (return 0U -> return 1U)",
+      "target_file": "c/p384_ecdsa.c",
+      "target_function": "p384_ecdsa_verify_digest",
+      "wp_goals_total": 55,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_ecdsa_verify_digest_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 37,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.642
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "foundation_manifest": {
+    "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+    "branch": "main",
+    "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+    "commit_date": "2026-11-19",
+    "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+    "retained_files_count": 8,
+    "retained_files_verified": 8
+  },
+  "four_way_sync": {
+    "domain_constants_matched": [
+      "P384",
+      "N384",
+      "B384",
+      "B3",
+      "GX384",
+      "GY384",
+      "SQRT_EXP"
+    ],
+    "montgomery_constants_matched": {
+      "p_m0inv": 1,
+      "n_m0inv": "0xe88fdc45",
+      "r2_mod_p_verified": true,
+      "r2_mod_n_verified": true,
+      "bezout_witnesses_verified": 4
+    },
+    "sqrt_chain_steps_matched": 16,
+    "sqrt_sqrn_sequence": [
+      2,
+      5,
+      5,
+      15,
+      2,
+      28,
+      60,
+      120,
+      15,
+      33,
+      64,
+      30
+    ],
+    "twin_f_entries_matched": 32,
+    "foundation_kat_sha384": "31a452d6164d904bb5724c878280231eae705c29ce9d4bc7d58e020e1085f17eebcc1a38f0ed0bf2b344d81fbd896825",
+    "foundation_kat_rocq_synced": true,
+    "foundation_kat_c_harness_synced": true,
+    "sources_synced": [
+      "reference/foundation_cryptol/algorithms/ECDSA/p384.cry",
+      "reference/foundation_cryptol/algorithms/ECDSA/Routines.cry",
+      "reference/foundation_cryptol/algorithms/ECDSA/ECDSA.cry",
+      "reference/foundation_cryptol/algorithms/ECDSA/tests/p384.cry",
+      "c/p384_types.h",
+      "c/p384_field_spec.h",
+      "c/p384_curve_spec.h",
+      "c/p384_ecdsa_spec.h",
+      "c/p384_field.c",
+      "c/p384_scalar.c",
+      "c/p384_curve.c",
+      "rocq/P384Prime.v",
+      "rocq/P384Field.v",
+      "rocq/EcJacobian.v",
+      "rocq/P384EcdsaProof.v",
+      "c/p384_kat_harness.c"
+    ]
+  },
+  "python_acsl_evaluator": {
+    "generator_on_curve": true,
+    "generator_order_n_verified": true,
+    "foundation_p384_kat_passed": true,
+    "negative_verify_vectors_rejected": 8,
+    "edge_scalar_ct_twin_parity_passed": 10,
+    "compress_decompress_roundtrips_passed": 12,
+    "sign_verify_roundtrips_passed": 12
+  },
+  "sha256sums_verified": null
+}
