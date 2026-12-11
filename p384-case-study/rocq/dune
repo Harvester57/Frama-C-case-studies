@@ -1,3 +1,4 @@
 (rocq.theory
  (name P384Verified)
- (theories Stdlib Flocq compcert))
+ (theories Stdlib Flocq compcert)
+ (flags :standard -w +deprecated,-deprecated-transitive-library-file))
