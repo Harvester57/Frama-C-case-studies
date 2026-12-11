@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+  "branch": "main",
+  "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+  "commit_date": "2026-11-19",
+  "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+  "retained_files_count": 8,
+  "retained_files": {
+    "DISCLAIMER.md": {
+      "local_path": "reference/foundation_cryptol/DISCLAIMER.md",
+      "sha256": "2282f125fe195df5dcb57fc6cc500fc35d19e0f3f7832c00be9326826efc98f3",
+      "bytes": 1792
+    },
+    "LICENSE": {
+      "local_path": "reference/foundation_cryptol/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "NOTICE.md": {
+      "local_path": "reference/foundation_cryptol/NOTICE.md",
+      "sha256": "12ae8b41dd150fc41fa4a8f62a5498567b0e6c590630c674ff57c23105a38bd6",
+      "bytes": 1646
+    },
+    "algorithms/ECDSA/Bibliography.md": {
+      "local_path": "reference/foundation_cryptol/algorithms/ECDSA/Bibliography.md",
+      "sha256": "f53b5622160157cd95e13575f807113b38b40a41efc352ab31d137b194de7363",
+      "bytes": 479
+    },
+    "algorithms/ECDSA/ECDSA.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/ECDSA/ECDSA.cry",
+      "sha256": "06615ff7defc333443b739571cb6ad2d9991dc3f82d1f27c0b40b3aaed30b99e",
+      "bytes": 6524
+    },
+    "algorithms/ECDSA/Routines.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/ECDSA/Routines.cry",
+      "sha256": "834fc08e74cb7d22d64aad83db4649c74cf046f7bb09a5b14ed358ae2957bc2f",
+      "bytes": 9971
+    },
+    "algorithms/ECDSA/p384.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/ECDSA/p384.cry",
+      "sha256": "ff09cfa94a88f60980301ce1f4001beed333c6345c8cd5e85311167854a6dbc3",
+      "bytes": 1380
+    },
+    "algorithms/ECDSA/tests/p384.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/ECDSA/tests/p384.cry",
+      "sha256": "14d1e696334cf592e73b32bca54d4e19e909375bc47899d335a302b065ffb3b1",
+      "bytes": 1671
+    }
+  }
+}
