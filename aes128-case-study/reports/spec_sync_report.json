@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "foundation_manifest": {
+    "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+    "fork_url": "https://github.com/manthonyaiello/Foundation",
+    "tag": "spark-v1.0",
+    "commit_sha": "502c5b393ad70b2116eefef75a6d201e5c4b0fcb",
+    "total_snapshot_files": 502,
+    "aes_domain_files_count": 52,
+    "retained_files_verified": 13
+  },
+  "four_way_sync": {
+    "sbox_entries_matched": 256,
+    "inv_sbox_entries_matched": 256,
+    "rcon_entries_matched": 10,
+    "gfinv_entries_parsed": 256,
+    "sources_synced": [
+      "reference/foundation_cryptol/algorithms/AES/SBox.cry",
+      "reference/foundation_cryptol/algorithms/AES/KeyExpansion.cry",
+      "reference/foundation_cryptol/algorithms/AES/rust/Cipher/src/lib.rs",
+      "c/aes128_spec.h",
+      "c/aes128.c",
+      "c/aes128_certc_harness.c",
+      "rocq/AesSboxProof.v",
+      "rocq/Aes128Spec.v"
+    ]
+  },
+  "python_acsl_evaluator": {
+    "algebraic_sbox_checked": 256,
+    "algebraic_inv_sbox_checked": 256,
+    "key_expansion_rk10_verified": true,
+    "official_kats_passed": 8,
+    "prng_roundtrips_passed": 64
+  },
+  "sha256sums_verified": null
+}

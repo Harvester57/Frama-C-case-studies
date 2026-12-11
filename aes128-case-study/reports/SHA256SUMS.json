@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "file_count": 46,
+  "files": {
+    "c/aes128.c": {
+      "sha256": "cf56f5b5a3cdab3c5a404bc0d042c45fbe5fbdddacb274935e4b8c0144143a4d",
+      "bytes": 24189
+    },
+    "c/aes128.h": {
+      "sha256": "51873489e6e9d9e438085c4240866b1d4e7e61c4f99bde86dc4e3c9551a38cfd",
+      "bytes": 705
+    },
+    "c/aes128_certc_harness.c": {
+      "sha256": "2e55a83d7beadbec314bfab150418cd95991ae5bee5ee27082a8889c62f85e96",
+      "bytes": 13246
+    },
+    "c/aes128_kat_harness.c": {
+      "sha256": "57f982f56bde0cddc400873dc12fe52ba54beadcbd2819ccac417b0621022f26",
+      "bytes": 7637
+    },
+    "c/aes128_spec.h": {
+      "sha256": "9c05a636bab185c9c5aaaf3aa33b39e64596745ad3a573a63fa0c7de57441ea2",
+      "bytes": 25211
+    },
+    "reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "6834871decee320ca3cc1ee417024467ef8b0338ab0e7ef912b7ad2e86be16f4",
+      "bytes": 83330
+    },
+    "reference/foundation_cryptol/DISCLAIMER.md": {
+      "sha256": "2282f125fe195df5dcb57fc6cc500fc35d19e0f3f7832c00be9326826efc98f3",
+      "bytes": 1792
+    },
+    "reference/foundation_cryptol/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "reference/foundation_cryptol/NOTICE.md": {
+      "sha256": "12ae8b41dd150fc41fa4a8f62a5498567b0e6c590630c674ff57c23105a38bd6",
+      "bytes": 1646
+    },
+    "reference/foundation_cryptol/algorithms/AES/Bibliography.md": {
+      "sha256": "4b71a3745139db8ad459382bb85a40e042db7f3e19f467aee5228cac42f7f9f7",
+      "bytes": 437
+    },
+    "reference/foundation_cryptol/algorithms/AES/Cipher.cry": {
+      "sha256": "230be98f59f225712bae2e31fb81d8a2054ed5befb6e7cd99ced4080e9e676ff",
+      "bytes": 6730
+    },
+    "reference/foundation_cryptol/algorithms/AES/GF28.cry": {
+      "sha256": "89f0446b8d30f47ce0fa7e324fe70da58bce50de64801717d97b6f3f20ebc782",
+      "bytes": 1026
+    },
+    "reference/foundation_cryptol/algorithms/AES/KeyExpansion.cry": {
+      "sha256": "3981c3c444969ba09adda5c520a169e8071d231b605f7139ac13810cc30c6e19",
+      "bytes": 1947
+    },
+    "reference/foundation_cryptol/algorithms/AES/Main.cry": {
+      "sha256": "663f3502a04fcd677ce8f28af820350c64d1c4d32619b6a0c9ae087291e58906",
+      "bytes": 1343
+    },
+    "reference/foundation_cryptol/algorithms/AES/SBox.cry": {
+      "sha256": "f7cc6310c9985104306976c8f5ac89316c044d2dbf27b23d111e492f5b5dca73",
+      "bytes": 5022
+    },
+    "reference/foundation_cryptol/algorithms/AES/Tests.cry": {
+      "sha256": "4e0a1e70066d20e5b3ffc0bac2d3df22b631056343605d080cd41711498679cd",
+      "bytes": 8547
+    },
+    "reference/foundation_cryptol/algorithms/AES/Types.cry": {
+      "sha256": "20ed6d7a14f2f28d75e5df1a6d8706b769735fd5005fb3e4828eeeea72de333c",
+      "bytes": 1141
+    },
+    "reference/foundation_cryptol/algorithms/AES/rust/Cipher/src/lib.rs": {
+      "sha256": "c2abbc0483806b3ae117339c7d5db961e470cf66289e018e869158ee28cbcd54",
+      "bytes": 10359
+    },
+    "reference/foundation_cryptol/algorithms/AES/rust/KeyExpansion/src/lib.rs": {
+      "sha256": "cd4e0712099f173581bd5713ccbda6b9e4c536a3f111fa64e1aedb81e5a06932",
+      "bytes": 2726
+    },
+    "reports/aes128_case_study_report.json": {
+      "sha256": "d955aa86496e8133b51352e1cb7a5c35586e45194e3ed08f0ada54a90153fbbb",
+      "bytes": 13881
+    },
+    "reports/certs/aes128_certc_aarch64_linux.cert.html": {
+      "sha256": "f2e2493864f3c5d3ed2244711e51d5331869619ddafc1ecc517e230b68fbf69f",
+      "bytes": 9958
+    },
+    "reports/certs/aes128_certc_aarch64_linux.cert.json": {
+      "sha256": "536a0b630e3b35d4c8a20f76f8ce1199fd0a1e092adcae59cdbc73cdc6bf1612",
+      "bytes": 10407
+    },
+    "reports/certs/aes128_certc_riscv64_linux.cert.html": {
+      "sha256": "edbde018fa7265016fa7741c03c9ce7e965ea7bc320b054094ec462c44dabda9",
+      "bytes": 9984
+    },
+    "reports/certs/aes128_certc_riscv64_linux.cert.json": {
+      "sha256": "6fb308f02aa748956f9f5b490ed9a4d0382fad208eaf09381fac930a23c536bc",
+      "bytes": 10433
+    },
+    "reports/certs/aes128_certc_x86_64_linux.cert.html": {
+      "sha256": "459295f237319d6a8f95dc55eb2420862e14ca427d005c93e0a8c6bf3cc7f804",
+      "bytes": 9852
+    },
+    "reports/certs/aes128_certc_x86_64_linux.cert.json": {
+      "sha256": "9239ad2639abfbcd4494e0d48690844c7c32af87149db469c7610dc3ae17b6b7",
+      "bytes": 10306
+    },
+    "reports/compcert_cert_report.json": {
+      "sha256": "60d0b09e8bece6d99ccaf78af41d8496154ce5573142e915152bee55ab1f6e66",
+      "bytes": 5080
+    },
+    "reports/mutants_report.json": {
+      "sha256": "1b87f6a2bb595946fba29531b6863b0ac1dfcead0a0f1a1db4f81a6f4c5df040",
+      "bytes": 3569
+    },
+    "reports/rocq_report.json": {
+      "sha256": "7e82b87f39903e19285312f413753ac419515fd0e06e44417355bd6b00ae9222",
+      "bytes": 1252
+    },
+    "reports/spec_sync_report.json": {
+      "sha256": "da100ba98ec9c272990a08f707bb5d58c31ac53f4291c7e1d2cada08402bfd42",
+      "bytes": 1162
+    },
+    "reports/wp_replay_report.json": {
+      "sha256": "de2b3870b2e1dfec8167ddd6c07fefe19bee0c1c05985167310e97dcb27de1d8",
+      "bytes": 559
+    },
+    "reports/wp_upstream_cross_replay_report.json": {
+      "sha256": "d75e86eb605a15a16fd32eb936248ea4c889bba4d071502b0071799ca9ed5fc5",
+      "bytes": 550
+    },
+    "rocq/Aes128Spec.v": {
+      "sha256": "167c3a464f5b618292ed4c417c6a130191529c6c551a4d630f8c40095871ef8d",
+      "bytes": 23465
+    },
+    "rocq/AesNegativeWitnesses.v": {
+      "sha256": "fda98ebeaff1873b3bc8acbe93814c29758fce3b6f3e55c88bbf57c0ccf7bea8",
+      "bytes": 3295
+    },
+    "rocq/AesSboxProof.v": {
+      "sha256": "59a1e28c251b92f1aa3f6a1bf3a981ae7fe98b93d9e2c18a066dd42e42696475",
+      "bytes": 7624
+    },
+    "rocq/Audit.v": {
+      "sha256": "2551bd26164e27ab7a07dda5380f5dfc3637f781975ec85e864c7d3acdd87509",
+      "bytes": 1658
+    },
+    "rocq/Gf256.v": {
+      "sha256": "dbdeb89c331f65c2b30046109a4c68d77078d31201a6b950c12fc7038c3b46aa",
+      "bytes": 41488
+    },
+    "rocq/dune": {
+      "sha256": "ac7bc7bbef9b924be11e1e3d7bf8e75e9c183ac8f9420230fabe7789266bb7f1",
+      "bytes": 56
+    },
+    "rocq/dune-project": {
+      "sha256": "e7aaecaee57119d6aca893ab4344190971e3d8be00553a41bf0a56c720b04723",
+      "bytes": 35
+    },
+    "rocq/verify.sh": {
+      "sha256": "24feca33eaee40c1eff2dc2a37061a21e6f69d1a817639043503fe2248503f93",
+      "bytes": 5240
+    },
+    "scripts/check_spec_sync.py": {
+      "sha256": "dc59b9f0fd942d7b8413a1a15b9bdcfb424271a93f927594d9f8eb9b4d6b50fe",
+      "bytes": 24101
+    },
+    "scripts/run_all_offline.sh": {
+      "sha256": "b35c1a93c6a12aca7c4c338f40bf17d4335aa634e550b66dfdec8467f430c57a",
+      "bytes": 3350
+    },
+    "scripts/run_compcert_cert.py": {
+      "sha256": "35f08c5a2c9d9e91af70e3a61b237922f829b13997584dbb17da527e2e443ba5",
+      "bytes": 13878
+    },
+    "scripts/run_mutants.py": {
+      "sha256": "534296170cffecf8996a871352a346a9d090b9b022af36ca66e47161edebe609",
+      "bytes": 10946
+    },
+    "scripts/run_wp_replay.sh": {
+      "sha256": "851a11a44a48ec4933cd13273b3de0e9722791866fa7f8203c7188c0f44946ec",
+      "bytes": 8436
+    },
+    "wp_scripts/README.md": {
+      "sha256": "c5342c324c683230828cd09dfbe4947c9e566bd4a42287ea6bad4d49c0df3f70",
+      "bytes": 1390
+    }
+  }
+}

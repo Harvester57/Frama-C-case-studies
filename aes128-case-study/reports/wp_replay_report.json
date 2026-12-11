@@ -1,0 +1,26 @@
+{
+  "tool": "frama-c-verified",
+  "frama_c_version": "35.0~~dev (Bromine)",
+  "canonical_mlw_overlaid": 12,
+  "script_mode": "batch_generated",
+  "status": "passed",
+  "goals_total_json": 726,
+  "goals_valid_json": 726,
+  "goals_non_valid_json": 0,
+  "log_proved": 744,
+  "log_total": 744,
+  "verdict_counts": {
+    "valid": 726
+  },
+  "prover_counts": {
+    "Terminating": 9,
+    "Unreachable": 9,
+    "Qed": 683,
+    "Alt-Ergo 2.6.4": 20,
+    "CVC5 1.1.2": 6,
+    "Z3 4.13.3": 14,
+    "Script": 3
+  },
+  "non_valid_goals": [],
+  "elapsed_seconds": 75.186
+}

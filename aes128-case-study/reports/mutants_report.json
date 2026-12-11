@@ -1,0 +1,130 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 7,
+  "wp_rejected_count": 7,
+  "kat_rejected_count": 7,
+  "elapsed_seconds": 34.587,
+  "mutants": [
+    {
+      "mutant_id": "mut_rcon",
+      "description": "Round 9 constant 0x1b -> 0x1c in aes128_encrypt_block",
+      "target_function": "aes128_encrypt_block",
+      "wp_goals_total": 46,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes128_encrypt_block_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.419
+    },
+    {
+      "mutant_id": "mut_shiftrows",
+      "description": "Swapped byte position in aes_shift_rows (c1.b1 -> c2.b1)",
+      "target_function": "aes_shift_rows",
+      "wp_goals_total": 17,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes_shift_rows_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 4.994
+    },
+    {
+      "mutant_id": "mut_xtime",
+      "description": "Missing 0x1b modular reduction mask in aes_xtime",
+      "target_function": "aes_xtime",
+      "wp_goals_total": 4,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes_xtime_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.017
+    },
+    {
+      "mutant_id": "mut_sbox_1bit",
+      "description": "Single bit flipped in AES_SBOX[0x53] (0xed -> 0xec)",
+      "target_function": "aes_sbox",
+      "wp_goals_total": 3,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes_sbox_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.056
+    },
+    {
+      "mutant_id": "mut_missing_round",
+      "description": "Skipped round 9 in aes128_encrypt_block",
+      "target_function": "aes128_encrypt_block",
+      "wp_goals_total": 44,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes128_encrypt_block_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.381
+    },
+    {
+      "mutant_id": "mut_inv_mixcol",
+      "description": "Altered 0x0e multiplier (mul14 -> mul13) in aes_inv_mix_word",
+      "target_function": "aes_inv_mix_word",
+      "wp_goals_total": 43,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes_inv_mix_word_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.283
+    },
+    {
+      "mutant_id": "mut_sbox_ct_affine",
+      "description": "Wrong affine constant (0x63 -> 0x62) in aes_sbox_ct",
+      "target_function": "aes_sbox_ct",
+      "wp_goals_total": 7,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes_sbox_ct_ensures",
+          "verdict": "unknown"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 3.386
+    }
+  ]
+}
