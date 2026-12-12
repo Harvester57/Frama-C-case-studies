@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import pathlib
 import re
 import sys
+from types import ModuleType
 
 import pytest
 
@@ -13,11 +15,25 @@ CASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = CASE_DIR / "scripts"
 REPORTS_DIR = CASE_DIR / "reports"
 
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
 
-import check_spec_sync  # noqa: E402
-import run_mutants  # noqa: E402
+def _load_script(name: str) -> ModuleType:
+    """Load a script of this case study under a name of its own.
+
+    Another case study ships scripts with the same file names. Imported by bare name from `sys.path`,
+    whichever is imported first in a test process would be used by both test files.
+    """
+    spec = importlib.util.spec_from_file_location(
+        f"{CASE_DIR.name.replace('-', '_')}_{name}", SCRIPTS_DIR / f"{name}.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+check_spec_sync = _load_script("check_spec_sync")
+run_mutants = _load_script("run_mutants")
 
 EMOJI_RE = re.compile(
     "[\U0001f300-\U0001f9ff\U0001fa00-\U0001faff\U00002600-\U000027bf]",
