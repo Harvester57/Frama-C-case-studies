@@ -33,6 +33,8 @@
 /*@ ghost
 
 /@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2_32(0) == 1;
   ensures pow2_32(1) == 4294967296;
@@ -55,6 +57,8 @@ static void lemma_sc_pow2_32_consts(void) {
 }
 
 /@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(32) == 4294967296;
 @/
@@ -72,6 +76,8 @@ static void lemma_sc_pow2_32bit(void) {
 
 /@
   requires 0 <= k <= 384;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(k + 8) == 256 * pow2(k);
 @/
@@ -88,6 +94,8 @@ static void lemma_sc_pow2_add8(int k) {
 
 /@
   requires 0 <= k <= 352;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(k + 32) == 4294967296 * pow2(k);
 @/
@@ -99,6 +107,8 @@ static void lemma_sc_pow2_add32(int k) {
 }
 
 /@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(384) == P384_R_VAL;
 @/
@@ -138,6 +148,8 @@ static void lemma_sc_pow2_384(void) {
            a.w[6] == 0xffffffffU && a.w[7] == 0xffffffffU &&
            a.w[8] == 0xffffffffU && a.w[9] == 0xffffffffU &&
            a.w[10] == 0xffffffffU && a.w[11] == 0xffffffffU;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_val(a) == N384_MOD;
 @/
@@ -164,6 +176,8 @@ static void lemma_n_val(p384_sc_t a) {
            a.w[6] == 0x4aab1cc5U && a.w[7] == 0xd40d4917U &&
            a.w[8] == 0x28266895U && a.w[9] == 0x3fb05b7aU &&
            a.w[10] == 0x2b39bf21U && a.w[11] == 0x0c84ee01U;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_val(a) == P384_N_R2_VAL;
 @/
@@ -189,6 +203,8 @@ static void lemma_n_r2_val(p384_sc_t a) {
 
 /*@
   requires cond == 0 || cond == 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \forall integer i; 0 <= i < 12 ==> \result.w[i] == (cond == 0 ? a.w[i] : b.w[i]);
   ensures sc_val(\result) == (cond == 0 ? sc_val(a) : sc_val(b));
@@ -235,6 +251,8 @@ static p384_sc_t sc_select_raw(p384_sc_t a, p384_sc_t b, uint32_t cond) {
 
 /*@
   requires bit_idx < 384;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2_32(bit_idx / 32) >= 1;
   ensures pow2(bit_idx % 32) >= 1;
@@ -358,6 +376,8 @@ typedef struct {
 
 /*@
   requires 0 <= t.w[12] <= 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result.top <= 1;
   ensures u416_val(\result.t) + \result.top * 4294967296 * P384_R_VAL ==
@@ -447,6 +467,8 @@ static p384_sc_u448_t sc_cios_pass1(p384_u416_t t, uint32_t ai, p384_sc_t b) {
   requires t13 <= 1;
   requires sc_val(n) == N384_MOD;
   requires (q * n.w[0] + t_mid.w[0]) % 4294967296 == 0;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures 0 <= u416_val_prefix(\result, 12) < P384_R_VAL;
   ensures 4294967296 * u416_val(\result) ==
@@ -548,6 +570,8 @@ static p384_u416_t sc_cios_pass2(p384_u416_t t_mid, uint32_t t13, uint32_t q, p3
 /*@
   requires sc_valid(a);
   requires bit_idx < 384;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == bit_at(sc_val(a), bit_idx);
 */
@@ -1046,6 +1070,8 @@ p384_sc_t p384_sc_sub(p384_sc_t a, p384_sc_t b) {
 
 /*@
   requires n0 == 0xccc52973U;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures ((integer)\result * (integer)n0 + (integer)t0) % 4294967296 == 0;
 */

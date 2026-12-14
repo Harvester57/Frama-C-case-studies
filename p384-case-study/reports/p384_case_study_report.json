@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "case_study": "p384-case-study",
-  "timestamp_utc": "2026-12-11T19:39:21Z",
+  "timestamp_utc": "2026-12-14T00:23:42Z",
   "status": "passed",
-  "total_elapsed_seconds": 732.671,
+  "total_elapsed_seconds": 1063.923,
   "reference_provenance": {
     "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
     "branch": "main",
@@ -178,7 +178,7 @@
         "negative_witness_off_by_one_ec_mult",
         "negative_witness_dropped_limb_carry"
       ],
-      "build_seconds": 350.03
+      "build_seconds": 416.588
     },
     "wp_replay": {
       "tool": "frama-c-verified",
@@ -187,24 +187,40 @@
       "status": "passed",
       "translation_units_total": 4,
       "translation_units_passed": 4,
-      "goals_total_json": 4627,
-      "goals_valid_json": 4627,
+      "goals_total_json": 4624,
+      "goals_valid_json": 4624,
       "goals_non_valid_json": 0,
-      "log_proved": 4671,
-      "log_total": 4671,
+      "log_proved": 4668,
+      "log_total": 4668,
       "verdict_counts": {
-        "valid": 4627
+        "valid": 4624
       },
       "prover_counts": {
         "Terminating": 22,
         "Unreachable": 22,
-        "Qed": 2913,
-        "Alt-Ergo 2.6.4": 1041,
-        "CVC5 1.1.2": 524,
+        "Qed": 2910,
+        "Alt-Ergo 2.6.4": 1043,
+        "CVC5 1.1.2": 522,
         "Z3 4.13.3": 149
       },
       "non_valid_goals": [],
-      "elapsed_seconds": 231.467,
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 922,
+        "smoke_goals_passed": 922,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 177.334
+      },
+      "hardening_audit": {
+        "strict_mode": true,
+        "diagnostics_clean": true,
+        "smoke_clean": true
+      },
+      "elapsed_seconds": 471.804,
       "translation_units": [
         {
           "file": "c/p384_field.c",
@@ -222,12 +238,23 @@
             "Terminating": 10,
             "Unreachable": 10,
             "Qed": 1000,
-            "Alt-Ergo 2.6.4": 452,
-            "CVC5 1.1.2": 281,
-            "Z3 4.13.3": 83
+            "Alt-Ergo 2.6.4": 457,
+            "CVC5 1.1.2": 279,
+            "Z3 4.13.3": 80
           },
           "non_valid_goals": [],
-          "elapsed_seconds": 103.411
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 296,
+            "smoke_goals_passed": 296,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 73.047
+          },
+          "elapsed_seconds": 142.33
         },
         {
           "file": "c/p384_scalar.c",
@@ -245,33 +272,55 @@
             "Terminating": 8,
             "Unreachable": 8,
             "Qed": 786,
-            "Alt-Ergo 2.6.4": 363,
+            "Alt-Ergo 2.6.4": 360,
             "CVC5 1.1.2": 239,
-            "Z3 4.13.3": 66
+            "Z3 4.13.3": 69
           },
           "non_valid_goals": [],
-          "elapsed_seconds": 75.583
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 194,
+            "smoke_goals_passed": 194,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 32.027
+          },
+          "elapsed_seconds": 95.391
         },
         {
           "file": "c/p384_curve.c",
           "script_mode": "smt_direct",
           "status": "passed",
-          "goals_total_json": 1095,
-          "goals_valid_json": 1095,
+          "goals_total_json": 1092,
+          "goals_valid_json": 1092,
           "goals_non_valid_json": 0,
-          "log_proved": 1101,
-          "log_total": 1101,
+          "log_proved": 1098,
+          "log_total": 1098,
           "verdict_counts": {
-            "valid": 1095
+            "valid": 1092
           },
           "prover_counts": {
             "Terminating": 3,
             "Unreachable": 3,
-            "Qed": 923,
+            "Qed": 920,
             "Alt-Ergo 2.6.4": 172
           },
           "non_valid_goals": [],
-          "elapsed_seconds": 42.507
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 340,
+            "smoke_goals_passed": 340,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 57.42
+          },
+          "elapsed_seconds": 47.108
         },
         {
           "file": "c/p384_ecdsa.c",
@@ -293,7 +342,18 @@
             "CVC5 1.1.2": 4
           },
           "non_valid_goals": [],
-          "elapsed_seconds": 9.917
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 92,
+            "smoke_goals_passed": 92,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 14.84
+          },
+          "elapsed_seconds": 9.524
         }
       ]
     },
@@ -304,7 +364,7 @@
       "mutants_total": 7,
       "wp_rejected_count": 7,
       "kat_rejected_count": 7,
-      "elapsed_seconds": 67.101,
+      "elapsed_seconds": 79.793,
       "mutants": [
         {
           "mutant_id": "mut_carry_drop",
@@ -322,7 +382,7 @@
           "wp_rejected": true,
           "kat_exit_code": 10,
           "kat_rejected": true,
-          "elapsed_seconds": 9.689
+          "elapsed_seconds": 10.177
         },
         {
           "mutant_id": "mut_mont_m0inv",
@@ -340,7 +400,7 @@
           "wp_rejected": true,
           "kat_exit_code": 10,
           "kat_rejected": true,
-          "elapsed_seconds": 16.408
+          "elapsed_seconds": 25.182
         },
         {
           "mutant_id": "mut_sqrt_step",
@@ -358,7 +418,7 @@
           "wp_rejected": true,
           "kat_exit_code": 20,
           "kat_rejected": true,
-          "elapsed_seconds": 8.763
+          "elapsed_seconds": 9.845
         },
         {
           "mutant_id": "mut_wrong_b_or_G",
@@ -376,7 +436,7 @@
           "wp_rejected": true,
           "kat_exit_code": 10,
           "kat_rejected": true,
-          "elapsed_seconds": 7.309
+          "elapsed_seconds": 7.99
         },
         {
           "mutant_id": "mut_double_const",
@@ -394,7 +454,7 @@
           "wp_rejected": true,
           "kat_exit_code": 13,
           "kat_rejected": true,
-          "elapsed_seconds": 8.132
+          "elapsed_seconds": 9.108
         },
         {
           "mutant_id": "mut_mult_off_by_one",
@@ -420,7 +480,7 @@
           "wp_rejected": true,
           "kat_exit_code": 13,
           "kat_rejected": true,
-          "elapsed_seconds": 9.105
+          "elapsed_seconds": 9.644
         },
         {
           "mutant_id": "mut_verify_skip_rs_zero",
@@ -438,7 +498,7 @@
           "wp_rejected": true,
           "kat_exit_code": 37,
           "kat_rejected": true,
-          "elapsed_seconds": 7.642
+          "elapsed_seconds": 7.78
         }
       ]
     },
@@ -459,10 +519,10 @@
           "elf_verified": true,
           "exit_code": 0,
           "kat_digest": "5e457424",
-          "binary_sha256": "307db379773b5d82a0081a5a95c3e401c867943442f4099d7fd848bd59e41fb2",
+          "binary_sha256": "bf57da149a8e14e8b5e7b339307879d2836af4c88663b63ffb0143e480f4d2fe",
           "passed": true,
           "error": null,
-          "elapsed_seconds": 1.425
+          "elapsed_seconds": 1.62
         },
         {
           "id": "x86_64_gcc",
@@ -474,10 +534,10 @@
           "elf_verified": true,
           "exit_code": 0,
           "kat_digest": "5e457424",
-          "binary_sha256": "762394350381c4311fe77bdb23f69053be87a477f20b759bf5d641dfa8879f75",
+          "binary_sha256": "d60a84f6f60b4b134b216db9f43407b8511d2dd7d7ac5429562fcf441e391770",
           "passed": true,
           "error": null,
-          "elapsed_seconds": 0.756
+          "elapsed_seconds": 0.823
         },
         {
           "id": "x86_64_clang",
@@ -489,10 +549,10 @@
           "elf_verified": true,
           "exit_code": 0,
           "kat_digest": "5e457424",
-          "binary_sha256": "5c7c2a0fce78589d1a273612fe2f9d3a5c96b407ac1e16021e9e00c4dc5c1d4e",
+          "binary_sha256": "b46dce66a892abe83db4111f640359c6484485401588cf07b4fe43c4f817536d",
           "passed": true,
           "error": null,
-          "elapsed_seconds": 0.57
+          "elapsed_seconds": 0.636
         },
         {
           "id": "aarch64_ccomp",
@@ -504,10 +564,10 @@
           "elf_verified": true,
           "exit_code": 0,
           "kat_digest": "5e457424",
-          "binary_sha256": "64e92425278d91d258cff0f67b0d79c3c9abd663e7bb6716ab3893725f0a7259",
+          "binary_sha256": "e223ab3f067432195588daabf8919703bfd31f533336585f8d65ac966d61201f",
           "passed": true,
           "error": null,
-          "elapsed_seconds": 2.111
+          "elapsed_seconds": 2.284
         },
         {
           "id": "aarch64_gcc",
@@ -519,10 +579,10 @@
           "elf_verified": true,
           "exit_code": 0,
           "kat_digest": "5e457424",
-          "binary_sha256": "cceb19aa49db6b3475b1b3dccd3fbafa658be88b9420ca0c48a207b2d97872f6",
+          "binary_sha256": "34affc999af4d9af8661ad671233d6f9e83ef0304115a8c461812897da55f49b",
           "passed": true,
           "error": null,
-          "elapsed_seconds": 2.07
+          "elapsed_seconds": 2.191
         },
         {
           "id": "riscv64_ccomp",
@@ -534,10 +594,10 @@
           "elf_verified": true,
           "exit_code": 0,
           "kat_digest": "5e457424",
-          "binary_sha256": "75f0bb91a1f95c0e8cbb5ebfc8b6e33658e88556c8ac6a326c78b12ad4c11924",
+          "binary_sha256": "a3e0b5051f65729225687d918e9e7c9a2aaf308d4cc3c5cfbc3dfed77bee982c",
           "passed": true,
           "error": null,
-          "elapsed_seconds": 4.266
+          "elapsed_seconds": 4.634
         },
         {
           "id": "riscv64_gcc",
@@ -549,10 +609,10 @@
           "elf_verified": true,
           "exit_code": 0,
           "kat_digest": "5e457424",
-          "binary_sha256": "f40393fc2c2d0d617f65ee1a414041caf94db69c1b7902dd49cb0f38b8ff9326",
+          "binary_sha256": "9514ebe7a61582ae16db31969b58026722b1ec00cc093978ca614c14949d37e0",
           "passed": true,
           "error": null,
-          "elapsed_seconds": 1.995
+          "elapsed_seconds": 2.079
         }
       ],
       "fc_certc_total": 3,
@@ -574,7 +634,7 @@
           "digest": "8e0e354e",
           "passed": true,
           "stderr_tail": null,
-          "elapsed_seconds": 18.002
+          "elapsed_seconds": 19.188
         },
         {
           "target": "aarch64-linux",
@@ -591,7 +651,7 @@
           "digest": "8e0e354e",
           "passed": true,
           "stderr_tail": null,
-          "elapsed_seconds": 17.394
+          "elapsed_seconds": 18.768
         },
         {
           "target": "riscv64-linux",
@@ -608,10 +668,10 @@
           "digest": "8e0e354e",
           "passed": true,
           "stderr_tail": null,
-          "elapsed_seconds": 17.602
+          "elapsed_seconds": 18.957
         }
       ],
-      "elapsed_seconds": 69.93
+      "elapsed_seconds": 76.077
     }
   }
 }

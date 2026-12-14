@@ -5,7 +5,7 @@
   "parser_strict_fail_closed": true,
   "status": "certified",
   "failed_gate": null,
-  "timestamp_utc": "2026-12-11T19:38:28Z",
+  "timestamp_utc": "2026-12-14T00:22:45Z",
   "target": "x86_64-linux",
   "machdep": "gcc_x86_64",
   "source": {
@@ -45,10 +45,10 @@
   "rocq_bridge_core": {
     "module": "CilClightBridge_core",
     "rocq_report_present": true,
-    "rocq_report_sha256": "46bcba401644d9b7ec661bbdc719505c2caefcd515d2c6055c5d442c1436dc39",
+    "rocq_report_sha256": "fc908650e639e38c366f5efa404cc5ffe85ba3b3418eb1ee9a09cdbba2a35fd4",
     "extracted_sha256": {
-      "extracted/cil_clight_bridge_core_rocq.ml": "18e70073ea38748f6c63c64ed8509202efe2a91bf0246ef38c8c58f34de1c83d",
-      "extracted/cil_clight_bridge_core_rocq.mli": "3df4e5c3afaa6483007a918fb8d525c13482835af9e949a9e565b35c8617034c"
+      "extracted/cil_clight_bridge_core_rocq.ml": "b0bca814fc21e1f3397f59c72736d1f0afa90413063e4c2d4937f4908b3b5fa3",
+      "extracted/cil_clight_bridge_core_rocq.mli": "9eed42b18a89a31b90cd45b155161b027116a25c9875f76a10814dda3ec7627d"
     },
     "key_theorems": [
       "MachdepLockstep.check_machdep_x86_64_ok",
@@ -77,13 +77,13 @@
     "status": "passed",
     "admitted_count": 0,
     "zero_custom_axioms": true,
-    "theorem_count": 202,
-    "lemma_count": 460,
-    "total_proved_statements": 662,
-    "assumptions_checked": 202,
-    "closed_under_global_context_count": 112,
-    "stdlib_reals_only_count": 61,
-    "stdlib_reals_and_compcert_count": 29
+    "theorem_count": 255,
+    "lemma_count": 579,
+    "total_proved_statements": 834,
+    "assumptions_checked": 255,
+    "closed_under_global_context_count": 155,
+    "stdlib_reals_only_count": 64,
+    "stdlib_reals_and_compcert_count": 36
   },
   "bridge_validation": {
     "status": "ok",
@@ -727,7 +727,7 @@
     ],
     "compiled": true,
     "output_path": "p384_certc_x86_64_linux",
-    "binary_sha256": "2ca7036af244091a161b07753bb52f7b30b72021a929db3a3a3e53c97341ca8c",
+    "binary_sha256": "2f557dd097fa6f56dd38569ffac75e6c8c0107283abe9d9250ce8646495311d3",
     "binary_size_bytes": 24912,
     "elf_machine_expected": "EM_X86_64",
     "elf_machine_observed": "Advanced Micro Devices X86-64",

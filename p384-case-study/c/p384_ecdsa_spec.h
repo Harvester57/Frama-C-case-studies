@@ -81,6 +81,8 @@
 
 /*@
   requires sc_valid(d);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == ECDSA_PublicKey(sc_val(d), 0);
@@ -91,6 +93,8 @@ p384_point_t p384_private_to_public(p384_sc_t d);
 
 /*@
   requires sc_valid(d);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == ECDSA_PublicKeyCT(sc_val(d), 0);
@@ -102,6 +106,8 @@ p384_point_t p384_private_to_public_ct(p384_sc_t d);
 /*@
   requires sc_valid(d);
   requires sc_valid(k);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result.sig.r);
   ensures sc_valid(\result.sig.s);
@@ -115,6 +121,8 @@ p384_sig_opt_t p384_ecdsa_sign_digest(p384_bytes48_t digest, p384_sc_t d, p384_s
 /*@
   requires sc_valid(d);
   requires sc_valid(k);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result.sig.r);
   ensures sc_valid(\result.sig.s);
@@ -127,6 +135,8 @@ p384_sig_opt_t p384_ecdsa_sign_digest_ct(p384_bytes48_t digest, p384_sc_t d, p38
 
 /*@
   requires pt_valid(Q);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (ECDSA_Verify(bytes48_val(digest), sc_val(sig.r), sc_val(sig.s), fe_val(Q.x), fe_val(Q.y), fe_val(Q.z)) ? 1 : 0);
 */

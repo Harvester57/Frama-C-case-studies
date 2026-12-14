@@ -5,24 +5,40 @@
   "status": "passed",
   "translation_units_total": 4,
   "translation_units_passed": 4,
-  "goals_total_json": 4627,
-  "goals_valid_json": 4627,
+  "goals_total_json": 4624,
+  "goals_valid_json": 4624,
   "goals_non_valid_json": 0,
-  "log_proved": 4671,
-  "log_total": 4671,
+  "log_proved": 4668,
+  "log_total": 4668,
   "verdict_counts": {
-    "valid": 4627
+    "valid": 4624
   },
   "prover_counts": {
     "Terminating": 22,
     "Unreachable": 22,
-    "Qed": 2913,
-    "Alt-Ergo 2.6.4": 1043,
-    "CVC5 1.1.2": 523,
-    "Z3 4.13.3": 148
+    "Qed": 2910,
+    "Alt-Ergo 2.6.4": 1046,
+    "CVC5 1.1.2": 521,
+    "Z3 4.13.3": 147
   },
   "non_valid_goals": [],
-  "elapsed_seconds": 233.327,
+  "unsound_diagnostic_count": 0,
+  "unsound_diagnostics": [],
+  "smoke_tests": {
+    "enabled": true,
+    "status": "passed",
+    "smoke_goals_total": 922,
+    "smoke_goals_passed": 922,
+    "smoke_goals_failed": 0,
+    "failed_goals": [],
+    "elapsed_seconds": 150.133
+  },
+  "hardening_audit": {
+    "strict_mode": true,
+    "diagnostics_clean": true,
+    "smoke_clean": true
+  },
+  "elapsed_seconds": 390.016,
   "translation_units": [
     {
       "file": "c/p384_field.c",
@@ -40,12 +56,23 @@
         "Terminating": 10,
         "Unreachable": 10,
         "Qed": 1000,
-        "Alt-Ergo 2.6.4": 453,
-        "CVC5 1.1.2": 281,
+        "Alt-Ergo 2.6.4": 456,
+        "CVC5 1.1.2": 278,
         "Z3 4.13.3": 82
       },
       "non_valid_goals": [],
-      "elapsed_seconds": 105.165
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 296,
+        "smoke_goals_passed": 296,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 48.177
+      },
+      "elapsed_seconds": 110.675
     },
     {
       "file": "c/p384_scalar.c",
@@ -64,32 +91,54 @@
         "Unreachable": 8,
         "Qed": 786,
         "Alt-Ergo 2.6.4": 364,
-        "CVC5 1.1.2": 238,
-        "Z3 4.13.3": 66
+        "CVC5 1.1.2": 239,
+        "Z3 4.13.3": 65
       },
       "non_valid_goals": [],
-      "elapsed_seconds": 76.45
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 194,
+        "smoke_goals_passed": 194,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 30.449
+      },
+      "elapsed_seconds": 76.245
     },
     {
       "file": "c/p384_curve.c",
       "script_mode": "smt_direct",
       "status": "passed",
-      "goals_total_json": 1095,
-      "goals_valid_json": 1095,
+      "goals_total_json": 1092,
+      "goals_valid_json": 1092,
       "goals_non_valid_json": 0,
-      "log_proved": 1101,
-      "log_total": 1101,
+      "log_proved": 1098,
+      "log_total": 1098,
       "verdict_counts": {
-        "valid": 1095
+        "valid": 1092
       },
       "prover_counts": {
         "Terminating": 3,
         "Unreachable": 3,
-        "Qed": 923,
+        "Qed": 920,
         "Alt-Ergo 2.6.4": 172
       },
       "non_valid_goals": [],
-      "elapsed_seconds": 42.386
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 340,
+        "smoke_goals_passed": 340,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 56.883
+      },
+      "elapsed_seconds": 43.596
     },
     {
       "file": "c/p384_ecdsa.c",
@@ -111,7 +160,18 @@
         "CVC5 1.1.2": 4
       },
       "non_valid_goals": [],
-      "elapsed_seconds": 9.275
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 92,
+        "smoke_goals_passed": 92,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 14.624
+      },
+      "elapsed_seconds": 9.274
     }
   ]
 }

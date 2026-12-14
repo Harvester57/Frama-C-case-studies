@@ -228,6 +228,21 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert wp["goals_valid_json"] == wp["goals_total_json"]
     assert wp["goals_non_valid_json"] == 0
     assert wp["log_proved"] == wp["log_total"]
+    assert wp["unsound_diagnostic_count"] == 0
+    assert wp["unsound_diagnostics"] == []
+    assert wp["smoke_tests"]["enabled"] is True
+    assert wp["smoke_tests"]["status"] == "passed"
+    assert wp["smoke_tests"]["smoke_goals_total"] > 0
+    assert wp["smoke_tests"]["smoke_goals_failed"] == 0
+    assert wp["smoke_tests"]["smoke_goals_passed"] == wp["smoke_tests"]["smoke_goals_total"]
+    assert wp["hardening_audit"]["strict_mode"] is True
+    assert wp["hardening_audit"]["diagnostics_clean"] is True
+    assert wp["hardening_audit"]["smoke_clean"] is True
+    for tu in wp["translation_units"]:
+        assert tu["unsound_diagnostic_count"] == 0
+        assert tu["smoke_tests"]["enabled"] is True
+        assert tu["smoke_tests"]["status"] == "passed"
+        assert tu["smoke_tests"]["smoke_goals_failed"] == 0
 
     wp_up = json.loads((REPORTS_DIR / "wp_upstream_cross_replay_report.json").read_text(encoding="utf-8"))
     assert wp_up["status"] == "passed"
@@ -236,6 +251,16 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert wp_up["goals_total_json"] == wp["goals_total_json"]
     assert wp_up["goals_valid_json"] == wp["goals_valid_json"]
     assert wp_up["log_total"] == wp["log_total"]
+    assert wp_up["unsound_diagnostic_count"] == 0
+    assert wp_up["unsound_diagnostics"] == []
+    assert wp_up["smoke_tests"]["enabled"] is True
+    assert wp_up["smoke_tests"]["status"] == "passed"
+    assert wp_up["smoke_tests"]["smoke_goals_total"] == wp["smoke_tests"]["smoke_goals_total"]
+    assert wp_up["smoke_tests"]["smoke_goals_passed"] == wp["smoke_tests"]["smoke_goals_passed"]
+    assert wp_up["smoke_tests"]["smoke_goals_failed"] == 0
+    assert wp_up["hardening_audit"]["strict_mode"] is True
+    assert wp_up["hardening_audit"]["diagnostics_clean"] is True
+    assert wp_up["hardening_audit"]["smoke_clean"] is True
 
     mut = json.loads((REPORTS_DIR / "mutants_report.json").read_text(encoding="utf-8"))
     assert mut["status"] == "passed"
@@ -263,3 +288,17 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     sums = check_spec_sync.verify_sha256sums(CASE_DIR)
     assert sums["status"] == "passed"
     assert sums["verified_files"] >= 30
+
+
+@pytest.mark.unit
+def test_wp_replay_script_hardening_gates() -> None:
+    script = (SCRIPTS_DIR / "run_wp_replay.sh").read_text(encoding="utf-8")
+    for token in (
+        "WP_UNSOUND_RE",
+        "might be unsound",
+        "Missing RTE guards",
+        "Memory model hypotheses for function",
+        "-wp-smoke-tests",
+        "Failed smoke-test",
+    ):
+        assert token in script, f"Missing WP hardening token {token!r} in run_wp_replay.sh"

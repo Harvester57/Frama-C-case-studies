@@ -14,6 +14,8 @@
 /*@ ghost
 
 /@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures 0 <= sc_val(a);
 @/

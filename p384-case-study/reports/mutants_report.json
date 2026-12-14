@@ -5,7 +5,7 @@
   "mutants_total": 7,
   "wp_rejected_count": 7,
   "kat_rejected_count": 7,
-  "elapsed_seconds": 67.101,
+  "elapsed_seconds": 79.793,
   "mutants": [
     {
       "mutant_id": "mut_carry_drop",
@@ -23,7 +23,7 @@
       "wp_rejected": true,
       "kat_exit_code": 10,
       "kat_rejected": true,
-      "elapsed_seconds": 9.689
+      "elapsed_seconds": 10.177
     },
     {
       "mutant_id": "mut_mont_m0inv",
@@ -41,7 +41,7 @@
       "wp_rejected": true,
       "kat_exit_code": 10,
       "kat_rejected": true,
-      "elapsed_seconds": 16.408
+      "elapsed_seconds": 25.182
     },
     {
       "mutant_id": "mut_sqrt_step",
@@ -59,7 +59,7 @@
       "wp_rejected": true,
       "kat_exit_code": 20,
       "kat_rejected": true,
-      "elapsed_seconds": 8.763
+      "elapsed_seconds": 9.845
     },
     {
       "mutant_id": "mut_wrong_b_or_G",
@@ -77,7 +77,7 @@
       "wp_rejected": true,
       "kat_exit_code": 10,
       "kat_rejected": true,
-      "elapsed_seconds": 7.309
+      "elapsed_seconds": 7.99
     },
     {
       "mutant_id": "mut_double_const",
@@ -95,7 +95,7 @@
       "wp_rejected": true,
       "kat_exit_code": 13,
       "kat_rejected": true,
-      "elapsed_seconds": 8.132
+      "elapsed_seconds": 9.108
     },
     {
       "mutant_id": "mut_mult_off_by_one",
@@ -121,7 +121,7 @@
       "wp_rejected": true,
       "kat_exit_code": 13,
       "kat_rejected": true,
-      "elapsed_seconds": 9.105
+      "elapsed_seconds": 9.644
     },
     {
       "mutant_id": "mut_verify_skip_rs_zero",
@@ -139,7 +139,7 @@
       "wp_rejected": true,
       "kat_exit_code": 37,
       "kat_rejected": true,
-      "elapsed_seconds": 7.642
+      "elapsed_seconds": 7.78
     }
   ]
 }

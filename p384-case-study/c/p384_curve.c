@@ -15,6 +15,8 @@
   requires pt_valid(a);
   requires pt_valid(b);
   requires cond == 0 || cond == 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == (cond == 0 ? fe_val(a.x) : fe_val(b.x));
@@ -31,6 +33,8 @@ static p384_point_t p384_pt_cmov(p384_point_t a, p384_point_t b, uint32_t cond) 
 
 /*@
   requires c < 64;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == EC_TwinH(c);
   ensures \result < 32;
@@ -46,6 +50,8 @@ static uint32_t p384_twin_H(uint32_t c) {
   requires c < 64;
   requires h_self < 32;
   requires h_other < 32;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == EC_TwinU(c, h_self, h_other);
   ensures -1 <= \result <= 1;
@@ -64,6 +70,8 @@ static int32_t p384_twin_U(uint32_t c, uint32_t h_self, uint32_t h_other) {
   requires c < 64;
   requires -1 <= u <= 1;
   requires ek <= 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == EC_TwinNextC(c, u, ek);
   ensures \result < 64;
@@ -83,6 +91,8 @@ static uint32_t p384_twin_next_c(uint32_t c, int32_t u, uint32_t ek) {
   requires pt_valid(SmT);
   requires -1 <= u0 <= 1;
   requires -1 <= u1 <= 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_TwinMult_Step(fe_val(R.x), fe_val(R.y), fe_val(R.z), u0, u1, fe_val(S.x), fe_val(S.y), fe_val(S.z), fe_val(T.x), fe_val(T.y), fe_val(T.z), fe_val(SpT.x), fe_val(SpT.y), fe_val(SpT.z), fe_val(SmT.x), fe_val(SmT.y), fe_val(SmT.z), 0);
@@ -96,41 +106,34 @@ static p384_point_t p384_twin_step(p384_point_t R, int32_t u0, int32_t u1,
   if (u0 == -1) {
     if (u1 == -1) {
       return p384_ec_full_sub(Rd, SpT);
-    }
-    if (u1 == 0) {
+    } else if (u1 == 0) {
       return p384_ec_full_sub(Rd, S);
-    }
-    if (u1 == 1) {
+    } else {
       return p384_ec_full_sub(Rd, SmT);
     }
-    return Rd;
-  }
-  if (u0 == 0) {
+  } else if (u0 == 0) {
     if (u1 == -1) {
       return p384_ec_full_sub(Rd, T);
-    }
-    if (u1 == 1) {
+    } else if (u1 == 1) {
       return p384_ec_full_add(Rd, T);
+    } else {
+      return Rd;
     }
-    return Rd;
-  }
-  if (u0 == 1) {
+  } else {
     if (u1 == -1) {
       return p384_ec_full_add(Rd, SmT);
-    }
-    if (u1 == 0) {
+    } else if (u1 == 0) {
       return p384_ec_full_add(Rd, S);
-    }
-    if (u1 == 1) {
+    } else {
       return p384_ec_full_add(Rd, SpT);
     }
-    return Rd;
   }
-  return Rd;
 }
 
 /*@
   requires pt_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_JacToHom(fe_val(S.x), fe_val(S.y), fe_val(S.z), 0);
@@ -154,6 +157,8 @@ static p384_point_t p384_ec_jac_to_hom(p384_point_t S) {
 
 /*@
   requires pt_valid(H);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_HomToJac(fe_val(H.x), fe_val(H.y), fe_val(H.z), 0);
@@ -493,14 +498,12 @@ p384_point_t p384_ec_mult(p384_fe_t d, p384_point_t S) {
       } else {
         R = Rd;
       }
-    } else if (hi == 0U) {
+    } else {
       if (ki == 1U) {
         R = p384_ec_full_sub(Rd, Sp);
       } else {
         R = Rd;
       }
-    } else {
-      R = Rd;
     }
   }
   return R;

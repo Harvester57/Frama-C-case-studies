@@ -373,6 +373,8 @@
 /* ---- Layer 2: Elliptic Curve Routines (p384_curve.c) ---- */
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == 1 && fe_val(\result.y) == 1 && fe_val(\result.z) == 0;
@@ -380,6 +382,8 @@
 p384_point_t p384_point_O(void);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == P384_GX_VAL && fe_val(\result.y) == P384_GY_VAL && fe_val(\result.z) == 1;
@@ -388,6 +392,8 @@ p384_point_t p384_point_G(void);
 
 /*@
   requires aff_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == fe_val(S.x);
@@ -398,6 +404,8 @@ p384_point_t p384_ec_projectify(p384_affine_t S);
 
 /*@
   requires pt_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result.ok == (fe_val(S.z) == 0 ? 0 : 1);
   ensures aff_valid(\result.pt);
@@ -409,6 +417,8 @@ p384_affine_opt_t p384_ec_affinify(p384_point_t S);
 
 /*@
   requires aff_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result.b[0] == 2 + (fe_val(S.y) % 2);
   ensures comp49_x_val(\result) == fe_val(S.x);
@@ -416,6 +426,8 @@ p384_affine_opt_t p384_ec_affinify(p384_point_t S);
 p384_compressed_t p384_ec_compress(p384_affine_t S);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result.ok == (EC_Decompress_ok(S.b[0], comp49_x_val(S)) ? 1 : 0);
   ensures aff_valid(\result.pt);
@@ -427,6 +439,8 @@ p384_affine_opt_t p384_ec_decompress(p384_compressed_t S);
 
 /*@
   requires aff_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (EC_IsPointAffine(fe_val(S.x), fe_val(S.y)) ? 1 : 0);
 */
@@ -434,6 +448,8 @@ uint32_t p384_ec_is_point_affine(p384_affine_t S);
 
 /*@
   requires pt_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_Double(fe_val(S.x), fe_val(S.y), fe_val(S.z), 0);
@@ -445,6 +461,8 @@ p384_point_t p384_ec_double(p384_point_t S);
 /*@
   requires pt_valid(S);
   requires pt_valid(T);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_Add(fe_val(S.x), fe_val(S.y), fe_val(S.z), fe_val(T.x), fe_val(T.y), fe_val(T.z), 0);
@@ -456,6 +474,8 @@ p384_point_t p384_ec_add(p384_point_t S, p384_point_t T);
 /*@
   requires pt_valid(S);
   requires pt_valid(T);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_FullAdd(fe_val(S.x), fe_val(S.y), fe_val(S.z), fe_val(T.x), fe_val(T.y), fe_val(T.z), 0);
@@ -467,6 +487,8 @@ p384_point_t p384_ec_full_add(p384_point_t S, p384_point_t T);
 /*@
   requires pt_valid(S);
   requires pt_valid(T);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_FullSub(fe_val(S.x), fe_val(S.y), fe_val(S.z), fe_val(T.x), fe_val(T.y), fe_val(T.z), 0);
@@ -478,6 +500,8 @@ p384_point_t p384_ec_full_sub(p384_point_t S, p384_point_t T);
 /*@
   requires fe_valid(d);
   requires pt_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_Mult(fe_val(d), fe_val(S.x), fe_val(S.y), fe_val(S.z), 0);
@@ -488,6 +512,8 @@ p384_point_t p384_ec_mult(p384_fe_t d, p384_point_t S);
 
 /*@
   requires t < 32;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == EC_TwinF(t);
 */
@@ -498,6 +524,8 @@ uint32_t p384_twin_F(uint32_t t);
   requires pt_valid(S);
   requires fe_valid(d1);
   requires pt_valid(T);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_TwinMult(fe_val(d0), fe_val(S.x), fe_val(S.y), fe_val(S.z), fe_val(d1), fe_val(T.x), fe_val(T.y), fe_val(T.z), 0);
@@ -509,6 +537,8 @@ p384_point_t p384_ec_twin_mult(p384_fe_t d0, p384_point_t S, p384_fe_t d1, p384_
 /*@
   requires pt_valid(P);
   requires pt_valid(Q);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_RCB_Add(fe_val(P.x), fe_val(P.y), fe_val(P.z), fe_val(Q.x), fe_val(Q.y), fe_val(Q.z), 0);
@@ -520,6 +550,8 @@ p384_point_t p384_ec_rcb_add(p384_point_t P, p384_point_t Q);
 /*@
   requires fe_valid(d);
   requires pt_valid(S);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pt_valid(\result);
   ensures fe_val(\result.x) == EC_MultCT(fe_val(d), fe_val(S.x), fe_val(S.y), fe_val(S.z), 0);

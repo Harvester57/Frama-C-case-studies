@@ -24,10 +24,10 @@ All P-384 curve parameters, modular square-root addition chain steps, Jacobian r
 | **Closed Zero-Axiom ACSL** | Zero `axiom`/`axiomatic` blocks across [p384_field_spec.h](./c/p384_field_spec.h), [p384_curve_spec.h](./c/p384_curve_spec.h), and [p384_ecdsa_spec.h](./c/p384_ecdsa_spec.h); concrete Bezout witness identities eliminate axioms in Montgomery reduction |
 | **Rocq 9.2 Mathematical Proofs** | 7 Track B modules (`Stdlib` + `Flocq` + `coq-compcert.3.18`, strict `-w +deprecated,-deprecated-transitive-library-file`), **75 / 75** headline theorems `Closed under the global context` (`0 Admitted`, `0` custom axioms, `0` deprecation warnings) |
 | **Deductive Verifier TCB** | Open-source **Rocq-verified Frama-C 35.0 fork** (`frama-c-verified`) + **12 / 12 canonical Rocq-proved `.mlw` WP theories** overlaid from [canonical_mlw](../wp-why3-proofcheck/mlw_sync/canonical_mlw) + cross-replayed on upstream `frama-c` |
-| **WP + RTE Proof Obligations** | **4,627 / 4,627 JSON goals (`4,671 / 4,671` log goals) 100% `Valid`** across all 4 core C translation units in `231.5s` on `frama-c-verified` and identically (`4,627 / 4,627` JSON, `4,671 / 4,671` log, `233.3s`) on upstream `frama-c` |
+| **WP + RTE Proof Obligations** | **4,624 / 4,624 JSON goals (`4,668 / 4,668` log goals) 100% `Valid`**, `0` unsound diagnostics, and **922 / 922 `-wp-smoke-tests` passed** (`WP_STRICT_HARDENING=1`) across all 4 core C translation units in `471.8s` on `frama-c-verified` and identically (`4,624 / 4,624` JSON, `4,668 / 4,668` log, `0` unsound, `922 / 922` smoke, `390.0s`) on upstream `frama-c` |
 | **Compiler Gap (C to ELF)** | **CompCert 3.18** (`ccomp`, `ccomp-aarch64`, `ccomp-riscv64`) + `gcc`/`clang` 7-build parity matrix across `x86_64`, `aarch64`, and `riscv64` with 7/7 identical KAT digest `5e457424` + **3/3 `fc-certc` Assurance Certificates** (digest `8e0e354e`) |
 | **Adversarial Controls** | **7/7 single-defect C mutants** rejected by both Frama-C WP (`7/7`) and KAT harness (`7/7`) + **6 Rocq negative-witness theorems** ([P384NegativeWitnesses.v](./rocq/P384NegativeWitnesses.v)) |
-| **Full Offline Certification Time** | **732.7 seconds** fully unattended, strictly offline (`--network=none`) across all 6 pillars |
+| **Full Offline Certification Time** | **1,063.9 seconds** fully unattended, strictly offline (`--network=none`) across all 6 pillars (including `-wp-smoke-tests` vacuity pass) |
 
 ---
 
@@ -50,7 +50,7 @@ Executed via [check_spec_sync.py](./scripts/check_spec_sync.py) (report: [spec_s
 
 Verified via [rocq/verify.sh](./rocq/verify.sh) (`rocq-core.9.2.0`, `rocq-stdlib.9.2.0`, `coq-compcert.3.18`, Track B, strict `-w +deprecated,-deprecated-transitive-library-file` in [rocq/dune](./rocq/dune); report: [rocq_report.json](./reports/rocq_report.json)):
 
-- **Build time**: `350.03s`
+- **Build time**: `416.59s`
 - **Holes / Axioms**: `0 Admitted`, `0` custom axioms, **75 / 75** audited theorems report `Closed under the global context` in [Audit.v](./rocq/Audit.v).
 - **Modules and audited theorems**:
   - [P384Field.v](./rocq/P384Field.v) (24 theorems): 12 x 32-bit CompCert `Int.int` limb value projections, carry/borrow propagation, uniform CIOS Montgomery reduction soundness for both `P384` and `N384`, concrete Bezout witness identities, and `fe_div2_limbs_sound`.
@@ -64,19 +64,19 @@ Verified via [rocq/verify.sh](./rocq/verify.sh) (`rocq-core.9.2.0`, `rocq-stdlib
 
 Executed via [run_wp_replay.sh](./scripts/run_wp_replay.sh) across all 4 core C translation units with 12/12 canonical Rocq-proved `.mlw` theories overlaid into `-wp-share` ([wp_scripts/README.md](./wp_scripts/README.md)):
 
-| Environment | Binary | Canonical `.mlw` | JSON Goals Valid | Total Log Goals | Breakdown | Time | Report |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Verified Fork (`framac-certc:local`) | `frama-c-verified` | 12 / 12 | **4,627 / 4,627** (`0` non-valid) | **4,671 / 4,671** | Terminating: 22, Unreachable: 22, Qed: 2913, Alt-Ergo: 1041, CVC5: 524, Z3: 149 | 231.5s | [wp_replay_report.json](./reports/wp_replay_report.json) |
-| Upstream (`framac-dropin-src:local`) | `frama-c` | 12 / 12 | **4,627 / 4,627** (`0` non-valid) | **4,671 / 4,671** | Terminating: 22, Unreachable: 22, Qed: 2913, Alt-Ergo: 1043, CVC5: 523, Z3: 148 | 233.3s | [wp_upstream_cross_replay_report.json](./reports/wp_upstream_cross_replay_report.json) |
+| Environment | Binary | Canonical `.mlw` | JSON Goals Valid | Total Log Goals | Unsound / Smoke | Breakdown | Time | Report |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Verified Fork (`framac-certc:local`) | `frama-c-verified` | 12 / 12 | **4,624 / 4,624** (`0` non-valid) | **4,668 / 4,668** | `0` unsound, **922 / 922** smoke | Terminating: 22, Unreachable: 22, Qed: 2910, Alt-Ergo: 1043, CVC5: 522, Z3: 149 | 471.8s | [wp_replay_report.json](./reports/wp_replay_report.json) |
+| Upstream (`framac-dropin-src:local`) | `frama-c` | 12 / 12 | **4,624 / 4,624** (`0` non-valid) | **4,668 / 4,668** | `0` unsound, **922 / 922** smoke | Terminating: 22, Unreachable: 22, Qed: 2910, Alt-Ergo: 1046, CVC5: 521, Z3: 147 | 390.0s | [wp_upstream_cross_replay_report.json](./reports/wp_upstream_cross_replay_report.json) |
 
 Per-translation-unit breakdown (`frama-c-verified`):
 
-| Translation Unit | JSON Goals Valid | Total Log Goals | Time |
-| --- | --- | --- | --- |
-| [p384_field.c](./c/p384_field.c) | 1,816 / 1,816 | 1,836 / 1,836 | 103.4s |
-| [p384_scalar.c](./c/p384_scalar.c) | 1,454 / 1,454 | 1,470 / 1,470 | 75.6s |
-| [p384_curve.c](./c/p384_curve.c) | 1,095 / 1,095 | 1,101 / 1,101 | 42.5s |
-| [p384_ecdsa.c](./c/p384_ecdsa.c) | 262 / 262 | 264 / 264 | 9.9s |
+| Translation Unit | JSON Goals Valid | Total Log Goals | Unsound / Smoke | Time |
+| --- | --- | --- | --- | --- |
+| [p384_field.c](./c/p384_field.c) | 1,816 / 1,816 | 1,836 / 1,836 | `0` / 296 / 296 | 142.3s |
+| [p384_scalar.c](./c/p384_scalar.c) | 1,454 / 1,454 | 1,470 / 1,470 | `0` / 194 / 194 | 95.4s |
+| [p384_curve.c](./c/p384_curve.c) | 1,092 / 1,092 | 1,098 / 1,098 | `0` / 340 / 340 | 47.1s |
+| [p384_ecdsa.c](./c/p384_ecdsa.c) | 262 / 262 | 264 / 264 | `0` / 92 / 92 | 9.5s |
 
 ### Pillar 4: Adversarial 7-Mutant Fail-Closed Rejection Suite
 

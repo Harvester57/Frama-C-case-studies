@@ -158,6 +158,8 @@
 /* ---- Layer 1: F_p field operations (p384_field.c) ---- */
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == 0;
@@ -165,6 +167,8 @@
 p384_fe_t p384_fe_zero(void);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == 1;
@@ -172,6 +176,8 @@ p384_fe_t p384_fe_zero(void);
 p384_fe_t p384_fe_one(void);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == P384_B_VAL;
@@ -179,6 +185,8 @@ p384_fe_t p384_fe_one(void);
 p384_fe_t p384_fe_b(void);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == P384_GX_VAL;
@@ -186,6 +194,8 @@ p384_fe_t p384_fe_b(void);
 p384_fe_t p384_fe_gx(void);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == P384_GY_VAL;
@@ -194,6 +204,8 @@ p384_fe_t p384_fe_gy(void);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (fe_val(a) == 0 ? 1 : 0);
 */
@@ -201,6 +213,8 @@ uint32_t p384_fe_is_zero(p384_fe_t a);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (fe_val(a) == 1 ? 1 : 0);
 */
@@ -209,6 +223,8 @@ uint32_t p384_fe_is_one(p384_fe_t a);
 /*@
   requires fe_valid(a);
   requires fe_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (fe_val(a) == fe_val(b) ? 1 : 0);
 */
@@ -216,6 +232,8 @@ uint32_t p384_fe_eq(p384_fe_t a, p384_fe_t b);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (fe_val(a) % 2);
 */
@@ -224,6 +242,8 @@ uint32_t p384_fe_is_odd(p384_fe_t a);
 /*@
   requires fe_valid(a);
   requires bit_idx < 386;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == bit_at(fe_val(a), bit_idx);
 */
@@ -231,6 +251,8 @@ uint32_t p384_fe_get_bit(p384_fe_t a, uint32_t bit_idx);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (fe_val(a) / P384_POW2_380) % 16;
   ensures 0 <= \result < 16;
@@ -239,6 +261,8 @@ uint32_t p384_fe_top4_bits(p384_fe_t a);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures u416_val(\result) == 3 * fe_val(a);
 */
@@ -246,6 +270,8 @@ p384_u416_t p384_fe_mul3(p384_fe_t a);
 
 /*@
   requires bit_idx < 386;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == bit_at(u416_val(a), bit_idx);
 */
@@ -254,6 +280,8 @@ uint32_t p384_u416_get_bit(p384_u416_t a, uint32_t bit_idx);
 /*@
   requires fe_valid(a);
   requires fe_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_Add(fe_val(a), fe_val(b));
@@ -263,6 +291,8 @@ p384_fe_t p384_fe_add(p384_fe_t a, p384_fe_t b);
 /*@
   requires fe_valid(a);
   requires fe_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_Sub(fe_val(a), fe_val(b));
@@ -271,6 +301,8 @@ p384_fe_t p384_fe_sub(p384_fe_t a, p384_fe_t b);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_Neg(fe_val(a));
@@ -280,6 +312,8 @@ p384_fe_t p384_fe_neg(p384_fe_t a);
 /*@
   requires fe_valid(a);
   requires fe_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == (fe_val(a) * fe_val(b) * P384_P_RINV_VAL) % P384_MOD;
@@ -289,6 +323,8 @@ p384_fe_t p384_fe_mont_mul(p384_fe_t a, p384_fe_t b);
 /*@
   requires fe_valid(a);
   requires fe_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_Mul(fe_val(a), fe_val(b));
@@ -297,6 +333,8 @@ p384_fe_t p384_fe_mul(p384_fe_t a, p384_fe_t b);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_Sqr(fe_val(a));
@@ -305,6 +343,8 @@ p384_fe_t p384_fe_sqr(p384_fe_t a);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_Div2(fe_val(a));
@@ -314,6 +354,8 @@ p384_fe_t p384_fe_div2(p384_fe_t a);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_Inv(fe_val(a));
@@ -322,6 +364,8 @@ p384_fe_t p384_fe_inv(p384_fe_t a);
 
 /*@
   requires fe_valid(c);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_ModSqrt(fe_val(c));
@@ -332,6 +376,8 @@ p384_fe_t p384_fe_mod_sqrt(p384_fe_t c);
   requires fe_valid(a);
   requires fe_valid(b);
   requires cond == 0 || cond == 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == (cond == 0 ? fe_val(a) : fe_val(b));
@@ -339,6 +385,8 @@ p384_fe_t p384_fe_mod_sqrt(p384_fe_t c);
 p384_fe_t p384_fe_cmov(p384_fe_t a, p384_fe_t b, uint32_t cond);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == bytes48_val(in) % P384_MOD;
@@ -347,6 +395,8 @@ p384_fe_t p384_fe_from_bytes(p384_bytes48_t in);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures bytes48_val(\result) == fe_val(a);
 */
@@ -355,6 +405,8 @@ p384_bytes48_t p384_fe_to_bytes(p384_fe_t a);
 /* ---- Layer 1: F_n scalar operations (p384_scalar.c) ---- */
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == 0;
@@ -362,6 +414,8 @@ p384_bytes48_t p384_fe_to_bytes(p384_fe_t a);
 p384_sc_t p384_sc_zero(void);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == 1;
@@ -369,6 +423,8 @@ p384_sc_t p384_sc_zero(void);
 p384_sc_t p384_sc_one(void);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (sc_val(a) < N384_MOD ? 1 : 0);
 */
@@ -376,6 +432,8 @@ uint32_t p384_sc_is_canonical(p384_sc_t a);
 
 /*@
   requires sc_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (sc_val(a) == 0 ? 1 : 0);
 */
@@ -384,6 +442,8 @@ uint32_t p384_sc_is_zero(p384_sc_t a);
 /*@
   requires sc_valid(a);
   requires sc_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result == (sc_val(a) == sc_val(b) ? 1 : 0);
 */
@@ -392,6 +452,8 @@ uint32_t p384_sc_eq(p384_sc_t a, p384_sc_t b);
 /*@
   requires sc_valid(a);
   requires sc_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == FN_Add(sc_val(a), sc_val(b));
@@ -401,6 +463,8 @@ p384_sc_t p384_sc_add(p384_sc_t a, p384_sc_t b);
 /*@
   requires sc_valid(a);
   requires sc_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == FN_Sub(sc_val(a), sc_val(b));
@@ -410,6 +474,8 @@ p384_sc_t p384_sc_sub(p384_sc_t a, p384_sc_t b);
 /*@
   requires sc_valid(a);
   requires sc_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == (sc_val(a) * sc_val(b) * P384_N_RINV_VAL) % N384_MOD;
@@ -419,6 +485,8 @@ p384_sc_t p384_sc_mont_mul(p384_sc_t a, p384_sc_t b);
 /*@
   requires sc_valid(a);
   requires sc_valid(b);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == FN_Mul(sc_val(a), sc_val(b));
@@ -427,6 +495,8 @@ p384_sc_t p384_sc_mul(p384_sc_t a, p384_sc_t b);
 
 /*@
   requires sc_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == FN_Sqr(sc_val(a));
@@ -435,6 +505,8 @@ p384_sc_t p384_sc_sqr(p384_sc_t a);
 
 /*@
   requires sc_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == FN_Inv(sc_val(a));
@@ -442,6 +514,8 @@ p384_sc_t p384_sc_sqr(p384_sc_t a);
 p384_sc_t p384_sc_inv(p384_sc_t a);
 
 /*@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == bytes48_val(in) % N384_MOD;
@@ -450,6 +524,8 @@ p384_sc_t p384_sc_from_bytes_mod_n(p384_bytes48_t in);
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures sc_valid(\result);
   ensures sc_val(\result) == fe_val(a) % N384_MOD;
@@ -458,6 +534,8 @@ p384_sc_t p384_sc_from_fe_mod_n(p384_fe_t a);
 
 /*@
   requires sc_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == sc_val(a);
@@ -466,6 +544,8 @@ p384_fe_t p384_sc_to_fe(p384_sc_t a);
 
 /*@
   requires sc_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures bytes48_val(\result) == sc_val(a);
 */

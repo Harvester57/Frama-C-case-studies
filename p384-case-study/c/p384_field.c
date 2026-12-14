@@ -33,6 +33,8 @@
 /*@ ghost
 
 /@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2_32(0) == 1;
   ensures pow2_32(1) == 4294967296;
@@ -56,6 +58,8 @@ static void lemma_pow2_32_consts(void) {
 }
 
 /@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(32) == 4294967296;
 @/
@@ -73,6 +77,8 @@ static void lemma_pow2_32bit(void) {
 
 /@
   requires 0 <= k <= 384;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(k + 8) == 256 * pow2(k);
 @/
@@ -89,6 +95,8 @@ static void lemma_pow2_add8(int k) {
 
 /@
   requires 0 <= k <= 352;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(k + 32) == 4294967296 * pow2(k);
 @/
@@ -100,6 +108,8 @@ static void lemma_pow2_add32(int k) {
 }
 
 /@
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2(384) == P384_R_VAL;
 @/
@@ -139,6 +149,8 @@ static void lemma_pow2_384(void) {
            a.w[6] == 0xffffffffU && a.w[7] == 0xffffffffU &&
            a.w[8] == 0xffffffffU && a.w[9] == 0xffffffffU &&
            a.w[10] == 0xffffffffU && a.w[11] == 0xffffffffU;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_val(a) == P384_MOD;
 @/
@@ -165,6 +177,8 @@ static void lemma_p_val(p384_fe_t a) {
            a.w[6] == 0x00000000U && a.w[7] == 0x00000002U &&
            a.w[8] == 0x00000001U && a.w[9] == 0x00000000U &&
            a.w[10] == 0x00000000U && a.w[11] == 0x00000000U;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_val(a) == P384_P_R2_VAL;
 @/
@@ -190,6 +204,8 @@ static void lemma_p_r2_val(p384_fe_t a) {
 
 /*@
   requires cond == 0 || cond == 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \forall integer i; 0 <= i < 12 ==> \result.w[i] == (cond == 0 ? a.w[i] : b.w[i]);
   ensures fe_val(\result) == (cond == 0 ? fe_val(a) : fe_val(b));
@@ -237,6 +253,8 @@ static p384_fe_t fe_select_raw(p384_fe_t a, p384_fe_t b, uint32_t cond) {
 
 /*@
   requires bit_idx < 416;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures pow2_32(bit_idx / 32) >= 1;
   ensures pow2(bit_idx % 32) >= 1;
@@ -360,6 +378,8 @@ typedef struct {
 
 /*@
   requires 0 <= t.w[12] <= 1;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures \result.top <= 1;
   ensures u416_val(\result.t) + \result.top * 4294967296 * P384_R_VAL ==
@@ -448,6 +468,8 @@ static p384_u448_t fe_cios_pass1(p384_u416_t t, uint32_t ai, p384_fe_t b) {
   requires t13 <= 1;
   requires fe_val(p) == P384_MOD;
   requires (q * p.w[0] + t_mid.w[0]) % 4294967296 == 0;
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures 0 <= u416_val_prefix(\result, 12) < P384_R_VAL;
   ensures 4294967296 * u416_val(\result) ==
@@ -1718,6 +1740,8 @@ p384_fe_t p384_fe_inv(p384_fe_t a) {
 
 /*@
   requires fe_valid(a);
+  terminates \true;
+  exits \false;
   assigns \nothing;
   ensures fe_valid(\result);
   ensures fe_val(\result) == FP_SqrN(fe_val(a), n);
