@@ -16,11 +16,22 @@
     "Terminating": 9,
     "Unreachable": 9,
     "Qed": 683,
-    "Alt-Ergo 2.6.4": 21,
-    "CVC5 1.1.2": 6,
-    "Z3 4.13.3": 13,
+    "Alt-Ergo 2.6.4": 20,
+    "CVC5 1.1.2": 4,
+    "Z3 4.13.3": 16,
     "Script": 3
   },
   "non_valid_goals": [],
-  "elapsed_seconds": 77.256
+  "unsound_diagnostic_count": 0,
+  "unsound_diagnostics": [],
+  "smoke_tests": {
+    "enabled": true,
+    "status": "passed",
+    "smoke_goals_total": 4,
+    "smoke_goals_passed": 4,
+    "smoke_goals_failed": 0,
+    "failed_goals": [],
+    "elapsed_seconds": 2.879
+  },
+  "elapsed_seconds": 83.62
 }

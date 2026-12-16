@@ -56,6 +56,9 @@ CT_STRAT_FCTS="aes_gf_inv_ct,aes_sbox_ct,aes_inv_sbox_ct"
 WP_LOG="${WORK_DIR}/wp.log"
 WP_STRAT_LOG="${WORK_DIR}/wp_strat.log"
 WP_RAW_JSON="${WORK_DIR}/wp_raw.json"
+WP_SMOKE_LOG="${WORK_DIR}/wp_smoke.log"
+WP_SMOKE_JSON="${WORK_DIR}/wp_smoke.json"
+SMOKE_ONLY_PROP="-@lemma,-@requires,-@assigns,-@ensures,-@exits,-@assert,-@invariant,-@variant,-@breaks,-@continues,-@returns,-@complete_behaviors,-@disjoint_behaviors,-@terminates,-@decreases,-@check"
 
 START_TS="$(python3 -c 'import time; print(time.monotonic())')"
 
@@ -124,16 +127,72 @@ if [ "${WP_SAVE_SCRIPTS:-0}" = "1" ] && [ -d "${SESSION_DIR}/script" ]; then
   echo "[wp-replay] Saved deterministic scripts to ${WP_SCRIPTS_SRC}/script."
 fi
 
-python3 - "${OUT_JSON}" "${WP_RAW_JSON}" "${WP_LOG}" "${FC_BIN}" "${WP_SCRIPT_MODE}" "${CANONICAL_MLW_COUNT}" "${START_TS}" "${END_TS}" <<'PY'
+SMOKE_ENABLED=1
+SMOKE_START_TS="$(python3 -c 'import time; print(time.monotonic())')"
+if [ "${WP_SKIP_SMOKE:-0}" = "1" ]; then
+  SMOKE_ENABLED=0
+  printf '[]\n' > "${WP_SMOKE_JSON}"
+  : > "${WP_SMOKE_LOG}"
+else
+  echo "[wp-replay] Stage 3: Isolated -wp-smoke-tests vacuity check on aes128.c..."
+  SMOKE_RC=0
+  (
+    cd "${C_DIR}"
+    timeout -k 10 180 opam exec -- "${FC_BIN}" \
+      -wp \
+      -wp-rte \
+      -wp-share "${WP_SHARE}" \
+      -wp-smoke-tests \
+      -wp-smoke-timeout 2 \
+      -wp-prop="${SMOKE_ONLY_PROP}" \
+      -wp-prover alt-ergo,z3,cvc5 \
+      -wp-cache none \
+      -wp-report-json "${WP_SMOKE_JSON}" \
+      aes128.c > "${WP_SMOKE_LOG}" 2>&1
+  ) || SMOKE_RC=$?
+  if [ "${SMOKE_RC}" -ne 0 ]; then
+    echo "[wp-replay] Stage 3 smoke-tests exited with rc=${SMOKE_RC}; log tail:" >&2
+    tail -n 35 "${WP_SMOKE_LOG}" >&2
+    exit "${SMOKE_RC}"
+  fi
+fi
+SMOKE_END_TS="$(python3 -c 'import time; print(time.monotonic())')"
+
+python3 - "${OUT_JSON}" "${WP_RAW_JSON}" "${WP_LOG}" "${WP_STRAT_LOG}" "${WP_SMOKE_JSON}" "${WP_SMOKE_LOG}" "${SMOKE_ENABLED}" "${SMOKE_START_TS}" "${SMOKE_END_TS}" "${FC_BIN}" "${WP_SCRIPT_MODE}" "${CANONICAL_MLW_COUNT}" "${START_TS}" "${END_TS}" <<'PY'
 import json, pathlib, re, subprocess, sys
 
 out_json = pathlib.Path(sys.argv[1])
 raw_json_path = pathlib.Path(sys.argv[2])
 wp_log_text = pathlib.Path(sys.argv[3]).read_text(encoding="utf-8", errors="replace")
-fc_bin = sys.argv[4]
-script_mode = sys.argv[5]
-mlw_count = int(sys.argv[6])
-elapsed_s = round(float(sys.argv[8]) - float(sys.argv[7]), 3)
+wp_strat_path = pathlib.Path(sys.argv[4])
+wp_strat_text = wp_strat_path.read_text(encoding="utf-8", errors="replace") if wp_strat_path.is_file() else ""
+smoke_json_path = pathlib.Path(sys.argv[5])
+smoke_log_text = pathlib.Path(sys.argv[6]).read_text(encoding="utf-8", errors="replace") if pathlib.Path(sys.argv[6]).is_file() else ""
+smoke_enabled = sys.argv[7] == "1"
+smoke_elapsed_s = round(float(sys.argv[9]) - float(sys.argv[8]), 3)
+fc_bin = sys.argv[10]
+script_mode = sys.argv[11]
+mlw_count = int(sys.argv[12])
+elapsed_s = round(float(sys.argv[14]) - float(sys.argv[13]), 3)
+
+WP_UNSOUND_RE = re.compile(
+    r"might be unsound|not yet supported \(skipped\)|Missing RTE guards|annot:missing-spec"
+    r"|interpreted as reads nothing|using unguarded behavior assigns"
+    r"|using complete behaviors assigns|Memory model hypotheses for function"
+)
+
+def scan_unsound(text: str) -> list[str]:
+    hits: list[str] = []
+    seen: set[str] = set()
+    for ln in text.splitlines():
+        if WP_UNSOUND_RE.search(ln):
+            s = ln.strip()
+            if s not in seen:
+                seen.add(s)
+                hits.append(s)
+    return hits
+
+unsound_diagnostics = scan_unsound(wp_strat_text + "\n" + wp_log_text)
 
 if not raw_json_path.is_file():
     raise SystemExit(f"WP did not produce JSON report at {raw_json_path}.\nLog tail:\n{wp_log_text[-2000:]}")
@@ -189,6 +248,30 @@ if m_proved:
 if log_prover_counts:
     prover_counts = log_prover_counts
 
+# Parse Stage 3 smoke-test results (fail-closed on any doomed/failed smoke goal)
+smoke_goals_total = 0
+smoke_goals_passed = 0
+smoke_goals_failed = 0
+smoke_failed_list: list[str] = []
+smoke_status = "skipped"
+if smoke_enabled:
+    smoke_raw = json.loads(smoke_json_path.read_text(encoding="utf-8")) if smoke_json_path.is_file() else []
+    smoke_items = smoke_raw if isinstance(smoke_raw, list) else list(smoke_raw.values()) if isinstance(smoke_raw, dict) else []
+    for sg in smoke_items:
+        if not isinstance(sg, dict) or not sg.get("smoke", False):
+            continue
+        smoke_goals_total += 1
+        if sg.get("passed", False) is True and int(sg.get("failed", 0) or 0) == 0:
+            smoke_goals_passed += 1
+        else:
+            smoke_goals_failed += 1
+            smoke_failed_list.append(str(sg.get("goal") or sg.get("property") or "unknown"))
+    log_smoke_failed = "Failed smoke-test" in smoke_log_text or "(Doomed)" in smoke_log_text
+    if smoke_goals_total > 0 and smoke_goals_failed == 0 and not log_smoke_failed:
+        smoke_status = "passed"
+    else:
+        smoke_status = "failed"
+
 fc_ver = subprocess.check_output(
     ["opam", "exec", "--", fc_bin, "-version"], text=True
 ).splitlines()[0].strip()
@@ -199,6 +282,10 @@ if len(goals) == 0:
 if non_valid:
     status = "failed"
 if log_proved is not None and log_total is not None and log_proved != log_total:
+    status = "failed"
+if unsound_diagnostics:
+    status = "failed"
+if smoke_enabled and smoke_status != "passed":
     status = "failed"
 
 report = {
@@ -215,16 +302,33 @@ report = {
     "verdict_counts": verdict_counts,
     "prover_counts": prover_counts,
     "non_valid_goals": non_valid[:20],
+    "unsound_diagnostic_count": len(unsound_diagnostics),
+    "unsound_diagnostics": unsound_diagnostics[:20],
+    "smoke_tests": {
+        "enabled": smoke_enabled,
+        "status": smoke_status,
+        "smoke_goals_total": smoke_goals_total,
+        "smoke_goals_passed": smoke_goals_passed,
+        "smoke_goals_failed": smoke_goals_failed,
+        "failed_goals": smoke_failed_list[:20],
+        "elapsed_seconds": smoke_elapsed_s,
+    },
     "elapsed_seconds": elapsed_s,
 }
 out_json.write_bytes((json.dumps(report, indent=2) + "\n").encode("utf-8"))
 
 print(
     f"[wp-replay] {fc_bin}: status={status} json={report['goals_valid_json']}/{report['goals_total_json']} "
-    f"log={log_proved}/{log_total} ({elapsed_s}s)"
+    f"log={log_proved}/{log_total} unsound={len(unsound_diagnostics)} "
+    f"smoke={smoke_goals_passed}/{smoke_goals_total}({smoke_status}) ({elapsed_s}s)"
 )
 print(f"[wp-replay] Provers: {prover_counts}")
 if status != "passed":
-    print(f"[wp-replay] Non-valid goals: {non_valid[:10]}", file=sys.stderr)
+    if non_valid:
+        print(f"[wp-replay] Non-valid goals: {non_valid[:10]}", file=sys.stderr)
+    if unsound_diagnostics:
+        print(f"[wp-replay] Unsound WP diagnostics: {unsound_diagnostics[:10]}", file=sys.stderr)
+    if smoke_enabled and smoke_status != "passed":
+        print(f"[wp-replay] Smoke-test failures: {smoke_failed_list[:10]}", file=sys.stderr)
     raise SystemExit(1)
 PY
