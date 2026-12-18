@@ -1,0 +1,724 @@
+{
+  "schema_version": "1.0",
+  "case_study": "mlkem1024-case-study",
+  "timestamp_utc": "2026-12-18T03:07:55Z",
+  "status": "passed",
+  "total_elapsed_seconds": 384.659,
+  "reference_provenance": {
+    "upstream_repo": "usnistgov/ACVP-Server",
+    "upstream_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+    "parameter_set": "ML-KEM-1024",
+    "source_files_pinned": 4,
+    "linked_sha3_kdf_files_verified": 4,
+    "vectors_total": 20,
+    "breakdown": {
+      "keyGen": 4,
+      "encap": 4,
+      "decap_valid": 4,
+      "decap_implicit_reject": 4,
+      "ek_check_fail": 2,
+      "dk_check_fail": 2
+    },
+    "c_kat_harness_synced": true,
+    "c_kat_arrays_verified": 60
+  },
+  "pillars": {
+    "spec_sync": {
+      "status": "passed",
+      "phase0_only": false,
+      "acvp_manifest": {
+        "upstream_repo": "usnistgov/ACVP-Server",
+        "upstream_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+        "parameter_set": "ML-KEM-1024",
+        "source_files_pinned": 4,
+        "linked_sha3_kdf_files_verified": 4,
+        "vectors_total": 20,
+        "breakdown": {
+          "keyGen": 4,
+          "encap": 4,
+          "decap_valid": 4,
+          "decap_implicit_reject": 4,
+          "ek_check_fail": 2,
+          "dk_check_fail": 2
+        },
+        "c_kat_harness_synced": true,
+        "c_kat_arrays_verified": 60
+      },
+      "python_fips203_evaluator": {
+        "keyGen_passed": 4,
+        "encap_passed": 4,
+        "decap_valid_passed": 4,
+        "decap_implicit_reject_passed": 4,
+        "ek_check_fail_passed": 2,
+        "dk_check_fail_passed": 2,
+        "total_vectors_passed": 20,
+        "roundtrip_and_tamper_verified": true,
+        "montgomery_ntt_parity_verified": true
+      },
+      "exhaustive_arith_bounds": {
+        "compress_mul": 2580335,
+        "compress_shift": 33,
+        "compress_half_q": 1664,
+        "compress_decompress": {
+          "d1": {
+            "points_verified": 3329,
+            "max_product_u64": 21468387200,
+            "max_product_bits": 35,
+            "decompress_max_mod_error": 832,
+            "decompress_fips203_bound": 833
+          },
+          "d5": {
+            "points_verified": 3329,
+            "max_product_u64": 279089033600,
+            "max_product_bits": 39,
+            "decompress_max_mod_error": 52,
+            "decompress_fips203_bound": 53
+          },
+          "d11": {
+            "points_verified": 3329,
+            "max_product_u64": 17591196471680,
+            "max_product_bits": 44,
+            "decompress_max_mod_error": 1,
+            "decompress_fips203_bound": 1
+          }
+        },
+        "barrett_v": 20159,
+        "barrett_points_verified": 65536,
+        "barrett_output_range": [
+          -1664,
+          1664
+        ],
+        "montgomery_qinv_int16": -3327,
+        "montgomery_qinv_uint16": 62209,
+        "montgomery_r_mod_q": 2285,
+        "montgomery_r2_mod_q": 1353,
+        "f_invntt_std": 3303,
+        "f_invntt_mont_std": 512,
+        "f_invntt_mont_r2": 1441,
+        "zetas_count": 128,
+        "zetas_mont_centered_verified": true
+      },
+      "four_way_sync": {
+        "status": "passed",
+        "params_matched": {
+          "Q": 3329,
+          "N": 256,
+          "K": 4,
+          "ETA1": 2,
+          "ETA2": 2,
+          "DU": 11,
+          "DV": 5,
+          "ZETA": 17
+        },
+        "sizes_matched": {
+          "EK_BYTES": 1568,
+          "DK_PKE_BYTES": 1536,
+          "DK_BYTES": 3168,
+          "CT_BYTES": 1568,
+          "SS_BYTES": 32,
+          "SEED_BYTES": 32
+        },
+        "arith_constants_matched": {
+          "QINV_UINT16": 62209,
+          "QINV_INT16": -3327,
+          "BARRETT_V": 20159,
+          "BARRETT_SHIFT": 26,
+          "MONT_R_MOD_Q": 2285,
+          "MONT_R2_MOD_Q": 1353,
+          "F_INVNTT_STD": 3303,
+          "F_INVNTT_MONT_STD": 512,
+          "F_INVNTT_MONT_R2": 1441,
+          "COMPRESS_HALF_Q": 1664,
+          "COMPRESS_MUL": 2580335,
+          "COMPRESS_SHIFT": 33
+        },
+        "zetas_std_matched": 128,
+        "zetas_mont_matched": 128,
+        "acsl_zetas_mont_matched": 128,
+        "sources_synced": [
+          "c/mlkem1024_types.h",
+          "c/mlkem1024_ntt_spec.h",
+          "c/mlkem1024_codec_spec.h",
+          "c/mlkem1024_pke_spec.h",
+          "c/mlkem1024_kem_spec.h",
+          "c/mlkem1024_ntt.c",
+          "c/mlkem1024_codec.c",
+          "c/mlkem1024_pke.c",
+          "c/mlkem1024_kem.c",
+          "rocq/MlkemField.v",
+          "rocq/MlkemNtt.v",
+          "rocq/MlkemCodec.v",
+          "rocq/MlkemSpec.v"
+        ]
+      },
+      "sha256sums_verified": null
+    },
+    "rocq": {
+      "track": "B",
+      "tool": "rocq",
+      "rocq_version": "The Rocq Prover, version 9.2.1",
+      "theory": "Mlkem1024Verified",
+      "status": "passed",
+      "admitted_count": 0,
+      "custom_axiom_count": 0,
+      "all_closed_under_global_context": true,
+      "theorems_audited": 44,
+      "negative_witness_count": 8,
+      "theorems": [
+        "q_prime",
+        "zeta_pow_128_neg_one",
+        "zeta_order_256",
+        "mont_reduce_mod_q",
+        "mont_reduce_bound",
+        "barrett_reduce_mod_q",
+        "barrett_reduce_bound",
+        "freeze_canonical",
+        "compress_ct_eq_spec",
+        "compress_decompress_error_bound",
+        "zetas_std_spec",
+        "zetas_mont_spec",
+        "ntt_add_linear",
+        "invntt_ntt_id",
+        "ntt_invntt_id",
+        "ntt_mul_homomorphism",
+        "ntt_c_bounds_no_int16_overflow",
+        "ntt_mont_equiv_ntt",
+        "invntt_mont_equiv_invntt",
+        "byte_decode_encode_id",
+        "byte_encode_decode_id",
+        "byte_decode_12_strict_iff",
+        "cbd2_coeff_bound",
+        "sample_ntt_coeff_bound",
+        "ct_memeq_correct",
+        "ct_cmov_correct",
+        "secure_zero_all_zero",
+        "kpke_decrypt_encrypt_correct",
+        "mlkem1024_decaps_valid_ct",
+        "mlkem1024_decaps_implicit_reject",
+        "mlkem1024_check_ek_rejects_noncanonical",
+        "mlkem1024_check_dk_rejects_bad_hash",
+        "mlkem1024_acvp_keygen_kat",
+        "mlkem1024_acvp_encap_kat",
+        "mlkem1024_acvp_decap_valid_kat",
+        "mlkem1024_acvp_decap_implicit_reject_kat",
+        "negative_witness_corrupted_zeta",
+        "negative_witness_dropped_invntt_scale",
+        "negative_witness_dropped_compress_bias",
+        "negative_witness_missing_k4_domain_byte",
+        "negative_witness_noncanonical_ek_coeff",
+        "negative_witness_bad_dk_hash",
+        "negative_witness_broken_fo_implicit_reject",
+        "negative_witness_flipped_ct_cmov"
+      ],
+      "build_seconds": 37.586
+    },
+    "wp_replay": {
+      "tool": "frama-c-verified",
+      "frama_c_version": "35.0~~dev (Bromine)",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "translation_units_total": 4,
+      "translation_units_passed": 4,
+      "goals_total_json": 1934,
+      "goals_valid_json": 1934,
+      "goals_non_valid_json": 0,
+      "log_proved": 1984,
+      "log_total": 1984,
+      "verdict_counts": {
+        "valid": 1934
+      },
+      "prover_counts": {
+        "Terminating": 25,
+        "Unreachable": 25,
+        "Qed": 1240,
+        "Alt-Ergo 2.6.4": 611,
+        "CVC5 1.1.2": 57,
+        "Z3 4.13.3": 26
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 535,
+        "smoke_goals_passed": 535,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 122.802
+      },
+      "hardening_audit": {
+        "strict_mode": true,
+        "diagnostics_clean": true,
+        "smoke_clean": true
+      },
+      "elapsed_seconds": 235.135,
+      "translation_units": [
+        {
+          "file": "c/mlkem1024_ntt.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 488,
+          "goals_valid_json": 488,
+          "goals_non_valid_json": 0,
+          "log_proved": 496,
+          "log_total": 496,
+          "verdict_counts": {
+            "valid": 488
+          },
+          "prover_counts": {
+            "Terminating": 4,
+            "Unreachable": 4,
+            "Qed": 257,
+            "Alt-Ergo 2.6.4": 190,
+            "CVC5 1.1.2": 37,
+            "Z3 4.13.3": 4
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 98,
+            "smoke_goals_passed": 98,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 15.104
+          },
+          "elapsed_seconds": 25.151
+        },
+        {
+          "file": "c/mlkem1024_codec.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 557,
+          "goals_valid_json": 557,
+          "goals_non_valid_json": 0,
+          "log_proved": 587,
+          "log_total": 587,
+          "verdict_counts": {
+            "valid": 557
+          },
+          "prover_counts": {
+            "Terminating": 15,
+            "Unreachable": 15,
+            "Qed": 277,
+            "Alt-Ergo 2.6.4": 241,
+            "CVC5 1.1.2": 19,
+            "Z3 4.13.3": 20
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 116,
+            "smoke_goals_passed": 116,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 18.69
+          },
+          "elapsed_seconds": 37.23
+        },
+        {
+          "file": "c/mlkem1024_pke.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 570,
+          "goals_valid_json": 570,
+          "goals_non_valid_json": 0,
+          "log_proved": 576,
+          "log_total": 576,
+          "verdict_counts": {
+            "valid": 570
+          },
+          "prover_counts": {
+            "Terminating": 3,
+            "Unreachable": 3,
+            "Qed": 452,
+            "Alt-Ergo 2.6.4": 118
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 222,
+            "smoke_goals_passed": 222,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 74.129
+          },
+          "elapsed_seconds": 32.434
+        },
+        {
+          "file": "c/mlkem1024_kem.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 319,
+          "goals_valid_json": 319,
+          "goals_non_valid_json": 0,
+          "log_proved": 325,
+          "log_total": 325,
+          "verdict_counts": {
+            "valid": 319
+          },
+          "prover_counts": {
+            "Terminating": 3,
+            "Unreachable": 3,
+            "Qed": 254,
+            "Alt-Ergo 2.6.4": 62,
+            "CVC5 1.1.2": 1,
+            "Z3 4.13.3": 2
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 99,
+            "smoke_goals_passed": 99,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 14.879
+          },
+          "elapsed_seconds": 17.402
+        }
+      ]
+    },
+    "mutants": {
+      "tool": "frama-c-verified",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "mutants_total": 8,
+      "wp_rejected_count": 8,
+      "kat_rejected_count": 8,
+      "elapsed_seconds": 63.413,
+      "mutants": [
+        {
+          "mutant_id": "mut_mont_qinv",
+          "description": "Corrupted Montgomery inverse MLKEM_QINV_U16 (+1) in mlkem_mont_reduce",
+          "target_file": "c/mlkem1024_ntt.c",
+          "target_function": "mlkem_mont_reduce",
+          "wp_goals_total": 22,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem_mont_reduce_assert_4",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 20,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.036
+        },
+        {
+          "mutant_id": "mut_barrett_v",
+          "description": "Corrupted Barrett multiplier MLKEM_BARRETT_V (+1) in mlkem_barrett_reduce",
+          "target_file": "c/mlkem1024_ntt.c",
+          "target_function": "mlkem_barrett_reduce",
+          "wp_goals_total": 17,
+          "wp_non_valid_count": 2,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem_barrett_reduce_assert",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_mlkem_barrett_reduce_assert_5",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 160,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.91
+        },
+        {
+          "mutant_id": "mut_zeta_table",
+          "description": "Corrupted Montgomery NTT zeta table entry ZETAS_MONT[1] (-758 -> -757) in mlkem_zeta_mont_const",
+          "target_file": "c/mlkem1024_ntt.c",
+          "target_function": "mlkem_zeta_mont_const",
+          "wp_goals_total": 4,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem_zeta_mont_const_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 20,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.744
+        },
+        {
+          "mutant_id": "mut_compress_round",
+          "description": "Dropped +MLKEM_COMPRESS_HALF_Q rounding bias in mlkem_compress_11",
+          "target_file": "c/mlkem1024_codec.c",
+          "target_function": "mlkem_compress_11",
+          "wp_goals_total": 10,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem_compress_11_assert",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 70,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.614
+        },
+        {
+          "mutant_id": "mut_ek_modulus_check",
+          "description": "Weakened strict modulus bound (MLKEM_Q_U -> MLKEM_Q_U + 2U) in mlkem_byte_decode_12_strict",
+          "target_file": "c/mlkem1024_codec.c",
+          "target_function": "mlkem_byte_decode_12_strict",
+          "wp_goals_total": 27,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem_byte_decode_12_strict_loop_invariant_3_preserved",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 130,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.042
+        },
+        {
+          "mutant_id": "mut_cbd2_sign",
+          "description": "Flipped CBD_2 subtraction sign (a0 - b0 -> b0 - a0) in mlkem_sample_poly_cbd2",
+          "target_file": "c/mlkem1024_codec.c",
+          "target_function": "mlkem_sample_poly_cbd2",
+          "wp_goals_total": 27,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem_sample_poly_cbd2_loop_invariant_2_preserved",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 20,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.025
+        },
+        {
+          "mutant_id": "mut_pke_domain_byte",
+          "description": "Corrupted FIPS 203 K-PKE.KeyGen domain byte (MLKEM_K -> 3U) in mlkem1024_prepare_keygen_seed",
+          "target_file": "c/mlkem1024_pke.c",
+          "target_function": "mlkem1024_prepare_keygen_seed",
+          "wp_goals_total": 16,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem1024_prepare_keygen_seed_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 20,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.772
+        },
+        {
+          "mutant_id": "mut_fo_cmov_flip",
+          "description": "Flipped Fujisaki-Okamoto constant-time cmov selection operands in mlkem_ct_cmov",
+          "target_file": "c/mlkem1024_kem.c",
+          "target_function": "mlkem_ct_cmov",
+          "wp_goals_total": 19,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_mlkem_ct_cmov_loop_invariant_2_preserved",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 100,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.213
+        }
+      ]
+    },
+    "compcert_cert": {
+      "status": "passed",
+      "kat_matrix_total": 7,
+      "kat_matrix_passed": 7,
+      "kat_digest_parity": true,
+      "kat_reference_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+      "kat_builds": [
+        {
+          "id": "x86_64_ccomp",
+          "target": "x86_64-linux",
+          "compiler": "ccomp",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+          "binary_sha256": "a1b7e758702cbb53594647abd4fae4b3c9d33513c7fc9952b198936783c4b61e",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 3.637
+        },
+        {
+          "id": "x86_64_gcc",
+          "target": "x86_64-linux",
+          "compiler": "gcc",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+          "binary_sha256": "d4dc4b9276abe9386c9fab7285baf8dbc85dac90a2843ef58c14721d78b1a83d",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.576
+        },
+        {
+          "id": "x86_64_clang",
+          "target": "x86_64-linux",
+          "compiler": "clang",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+          "binary_sha256": "36ba3188a5a1cf3cad397663972263b747a08ac81a243da657fff199413dfd03",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.727
+        },
+        {
+          "id": "aarch64_ccomp",
+          "target": "aarch64-linux",
+          "compiler": "ccomp-aarch64",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+          "binary_sha256": "919aa91bce3c49e718c60d52c362279ac73bc1e561ef8c1cfc8f677df5062f46",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 5.57
+        },
+        {
+          "id": "aarch64_gcc",
+          "target": "aarch64-linux",
+          "compiler": "aarch64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+          "binary_sha256": "a529c751d76cf9e58221cd5b0ffaf9dba0688f7f94d35885b9bbe8470d2a2798",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.317
+        },
+        {
+          "id": "riscv64_ccomp",
+          "target": "riscv64-linux",
+          "compiler": "ccomp-riscv64",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+          "binary_sha256": "f4e726d8259cb4ea4bd381cc2fbe829dd4424c2d1e1d48ad14b07ff1c096f528",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 6.96
+        },
+        {
+          "id": "riscv64_gcc",
+          "target": "riscv64-linux",
+          "compiler": "riscv64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "c5383f941556a4c41f44423e45fffb52f64ee69e4ccad86f5217cf02818b7740",
+          "binary_sha256": "61364459463f658519a260cd180247b825351b59f83359d319cf3d266a0e5cdb",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.358
+        }
+      ],
+      "fc_certc_total": 3,
+      "fc_certc_passed": 3,
+      "fc_certc_parity": true,
+      "fc_certc_runs": [
+        {
+          "target": "x86_64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/mlkem1024_certc_x86_64_linux.cert.json",
+          "cert_html": "reports/certs/mlkem1024_certc_x86_64_linux.cert.html",
+          "elf_machine": "EM_X86_64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 21,
+          "functions_checked": 27,
+          "digest": "3bc7e905",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 3.0
+        },
+        {
+          "target": "aarch64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/mlkem1024_certc_aarch64_linux.cert.json",
+          "cert_html": "reports/certs/mlkem1024_certc_aarch64_linux.cert.html",
+          "elf_machine": "EM_AARCH64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 21,
+          "functions_checked": 27,
+          "digest": "3bc7e905",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 2.578
+        },
+        {
+          "target": "riscv64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/mlkem1024_certc_riscv64_linux.cert.json",
+          "cert_html": "reports/certs/mlkem1024_certc_riscv64_linux.cert.html",
+          "elf_machine": "EM_RISCV",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 21,
+          "functions_checked": 27,
+          "digest": "3bc7e905",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 2.591
+        }
+      ],
+      "elapsed_seconds": 41.437
+    }
+  }
+}

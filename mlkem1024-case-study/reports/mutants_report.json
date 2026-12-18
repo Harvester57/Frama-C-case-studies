@@ -1,0 +1,159 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 8,
+  "wp_rejected_count": 8,
+  "kat_rejected_count": 8,
+  "elapsed_seconds": 63.413,
+  "mutants": [
+    {
+      "mutant_id": "mut_mont_qinv",
+      "description": "Corrupted Montgomery inverse MLKEM_QINV_U16 (+1) in mlkem_mont_reduce",
+      "target_file": "c/mlkem1024_ntt.c",
+      "target_function": "mlkem_mont_reduce",
+      "wp_goals_total": 22,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem_mont_reduce_assert_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.036
+    },
+    {
+      "mutant_id": "mut_barrett_v",
+      "description": "Corrupted Barrett multiplier MLKEM_BARRETT_V (+1) in mlkem_barrett_reduce",
+      "target_file": "c/mlkem1024_ntt.c",
+      "target_function": "mlkem_barrett_reduce",
+      "wp_goals_total": 17,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem_barrett_reduce_assert",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_mlkem_barrett_reduce_assert_5",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 160,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.91
+    },
+    {
+      "mutant_id": "mut_zeta_table",
+      "description": "Corrupted Montgomery NTT zeta table entry ZETAS_MONT[1] (-758 -> -757) in mlkem_zeta_mont_const",
+      "target_file": "c/mlkem1024_ntt.c",
+      "target_function": "mlkem_zeta_mont_const",
+      "wp_goals_total": 4,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem_zeta_mont_const_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.744
+    },
+    {
+      "mutant_id": "mut_compress_round",
+      "description": "Dropped +MLKEM_COMPRESS_HALF_Q rounding bias in mlkem_compress_11",
+      "target_file": "c/mlkem1024_codec.c",
+      "target_function": "mlkem_compress_11",
+      "wp_goals_total": 10,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem_compress_11_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 70,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.614
+    },
+    {
+      "mutant_id": "mut_ek_modulus_check",
+      "description": "Weakened strict modulus bound (MLKEM_Q_U -> MLKEM_Q_U + 2U) in mlkem_byte_decode_12_strict",
+      "target_file": "c/mlkem1024_codec.c",
+      "target_function": "mlkem_byte_decode_12_strict",
+      "wp_goals_total": 27,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem_byte_decode_12_strict_loop_invariant_3_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 130,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.042
+    },
+    {
+      "mutant_id": "mut_cbd2_sign",
+      "description": "Flipped CBD_2 subtraction sign (a0 - b0 -> b0 - a0) in mlkem_sample_poly_cbd2",
+      "target_file": "c/mlkem1024_codec.c",
+      "target_function": "mlkem_sample_poly_cbd2",
+      "wp_goals_total": 27,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem_sample_poly_cbd2_loop_invariant_2_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.025
+    },
+    {
+      "mutant_id": "mut_pke_domain_byte",
+      "description": "Corrupted FIPS 203 K-PKE.KeyGen domain byte (MLKEM_K -> 3U) in mlkem1024_prepare_keygen_seed",
+      "target_file": "c/mlkem1024_pke.c",
+      "target_function": "mlkem1024_prepare_keygen_seed",
+      "wp_goals_total": 16,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem1024_prepare_keygen_seed_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.772
+    },
+    {
+      "mutant_id": "mut_fo_cmov_flip",
+      "description": "Flipped Fujisaki-Okamoto constant-time cmov selection operands in mlkem_ct_cmov",
+      "target_file": "c/mlkem1024_kem.c",
+      "target_function": "mlkem_ct_cmov",
+      "wp_goals_total": 19,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mlkem_ct_cmov_loop_invariant_2_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 100,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.213
+    }
+  ]
+}
