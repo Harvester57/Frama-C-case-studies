@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Offline verification of ecgdsa-case-study/rocq (Rocq 9.2, Track B):
-#   - 8x32-bit limb arithmetic, CIOS Montgomery multiplication, Bezout witnesses, fe_div2, OS2I/I2OS
-#   - Constructive pure-Pocklington primality certificates for BP256_P and BP256_N
-#   - Constructive Fermat's Little Theorem, FP_Inv/FN_Inv, no 2-torsion, FP_ModSqrt
+# Offline verification of ecgdsa-case-study/rocq (Rocq 9.2, Track B, dual-curve BP256 + BP384):
+#   - 8x32-bit (BP256) and 12x32-bit (BP384) limb arithmetic, CIOS Montgomery multiplication, Bezout witnesses, fe_div2, OS2I/I2OS
+#   - Constructive pure-Pocklington primality certificates for BP256_P and BP256_N, and ECPP + Pocklington for BP384_P and BP384_N
+#   - Constructive Fermat's Little Theorem, FP_Inv/FN_Inv, no 2-torsion, FP_ModSqrt (254-bit and 382-bit)
 #   - Generic arbitrary-a short Weierstrass affine group law (closure, commutativity, associativity, homomorphism)
-#   - Arbitrary-a Jacobian arithmetic, 257-step 3k-NAF, 257-step Solinas twin-mult
-#   - Renes-Costello-Batina 2016 Algorithm 1 complete homogeneous addition and 256-step branchless EC_MultCT
-#   - Generator order [BP256_N]G = O, compressed/uncompressed/plain-sig codecs, BSI TR-03111 ECGDSA soundness & KAT1-3
-#   - 8 concrete negative-witness theorems
+#   - Arbitrary-a Jacobian arithmetic, 257/385-step 3k-NAF, 257/385-step Solinas twin-mult
+#   - Renes-Costello-Batina 2016 Algorithm 1 complete homogeneous addition and 256/384-step branchless EC_MultCT
+#   - Generator order [BP256_N]G = O and [BP384_N]G384 = O, compressed/uncompressed/plain-sig codecs, BSI TR-03111 ECGDSA soundness & KAT1-3
+#   - 16 concrete negative-witness theorems (8 BP256 + 8 BP384)
 #   - Exhaustive Print Assumptions audit ("Closed under the global context")
 set -euo pipefail
 
@@ -22,6 +22,10 @@ ROCQ_FILES=(
   EcJacobian.v
   BP256EcgdsaProof.v
   BP256NegativeWitnesses.v
+  BP384Field.v
+  BP384Prime.v
+  BP384EcgdsaProof.v
+  BP384NegativeWitnesses.v
   Audit.v
 )
 
@@ -127,6 +131,75 @@ EXPECTED_THEOREMS=(
   negative_witness_wrong_a_minus3
   negative_witness_swapped_sign_plus_e
   negative_witness_tampered_sig_rejected
+  r384_eq_pow
+  bp384_limbs_val_eq
+  n384_limbs_val_eq
+  bp384_r2_limbs_val_eq
+  n384_r2_limbs_val_eq
+  bp384_m0inv_spec
+  n384_m0inv_spec
+  bp384_bezout_r2
+  bp384_bezout_rinv
+  n384_bezout_r2
+  n384_bezout_rinv
+  mod_add_limbs_384_sound
+  mod_sub_limbs_384_sound
+  cios_step_384_sound
+  cios_mont_mul_384_generic_sound
+  bp384_cios_mont_mul_sound
+  n384_cios_mont_mul_sound
+  bp384_mont_mul_correct
+  n384_mont_mul_correct
+  fe384_div2_limbs_sound
+  os2i_384_bounds
+  os2i_i2os_384_roundtrip
+  i2os_os2i_384_roundtrip
+  ecpp_prime
+  bp384_p_prime
+  bp384_n_prime
+  fp384_inv_correct
+  fn384_inv_correct
+  bp384_p_mod_4
+  bp384_b3_eq
+  bp384_non_singular
+  G384_on_curve_eq
+  G384_on_curve_bounds_eq
+  bp384_no_2_torsion
+  fp384_mod_sqrt_eq_pow
+  fp384_mod_sqrt_bounds
+  mp_mod_sqrt_384_correct
+  ec_mult_naf_384_sound
+  ec_twin_mult_384_sound
+  ec_mult_ct_384_sound
+  G384_on_curve
+  G384_proj_on_curve
+  G384_order_n
+  decompress384_correct
+  uncompressed384_roundtrip_correct
+  plain_sig384_roundtrip_correct
+  ecgdsa384_public_key_ct_equiv
+  ecgdsa384_sign_ct_equiv
+  ecgdsa384_sign_verify_sound
+  ecgdsa384_sign_ct_verify_sound
+  kat1_bp384_pubkey
+  kat1_bp384_pubkey_ct
+  kat1_bp384_sign
+  kat1_bp384_sign_ct
+  kat1_bp384_verify
+  kat2_bp384_pubkey
+  kat2_bp384_sign
+  kat2_bp384_verify
+  kat3_bp384_pubkey
+  kat3_bp384_sign
+  kat3_bp384_verify
+  negative_witness_bp384_r_zero_rejected
+  negative_witness_bp384_s_zero_rejected
+  negative_witness_bp384_r_ge_n_rejected
+  negative_witness_bp384_s_ge_n_rejected
+  negative_witness_bp384_d_zero_keygen_rejected
+  negative_witness_bp384_wrong_a_minus3
+  negative_witness_bp384_swapped_sign_plus_e
+  negative_witness_bp384_tampered_sig_rejected
 )
 
 WORK_DIR="$(mktemp -d /tmp/bp256-rocq-verify.XXXXXX)"
@@ -203,7 +276,7 @@ counts_out.write_text(json.dumps({"source_theorems": total_theorems, "source_lem
 print(f"Source hygiene OK across {len(files)} Rocq files ({total_theorems} Theorems, {total_lemmas} Lemmas).")
 PY
 
-echo "[2/3] Clean Rocq 9.2 dune build (bounded 600s)..."
+echo "[2/3] Clean Rocq 9.2 dune build (bounded 1200s)..."
 mkdir -p "${WORK_DIR}/src"
 cp "${SCRIPT_DIR}/dune-project" "${SCRIPT_DIR}/dune" "${WORK_DIR}/src/"
 for f in "${ROCQ_FILES[@]}"; do
@@ -213,7 +286,7 @@ done
 START_TS="$(python3 -c 'import time; print(time.monotonic())')"
 (
   cd "${WORK_DIR}/src"
-  if ! timeout -k 10 600 opam exec -- dune build > "${BUILD_LOG}" 2>&1; then
+  if ! timeout -k 10 1200 opam exec -- dune build > "${BUILD_LOG}" 2>&1; then
     tail -n 60 "${BUILD_LOG}" >&2
     exit 1
   fi
@@ -223,7 +296,7 @@ END_TS="$(python3 -c 'import time; print(time.monotonic())')"
 echo "[3/3] Exhaustive Print Assumptions audit..."
 (
   cd "${WORK_DIR}/src"
-  if ! timeout -k 10 90 opam exec -- rocq compile -Q _build/default BP256Verified Audit.v > "${AUDIT_LOG}" 2>&1; then
+  if ! timeout -k 10 120 opam exec -- rocq compile -Q _build/default BP256Verified Audit.v > "${AUDIT_LOG}" 2>&1; then
     tail -n 60 "${AUDIT_LOG}" >&2
     exit 1
   fi

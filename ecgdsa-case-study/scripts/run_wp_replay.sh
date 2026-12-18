@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-# Offline Frama-C WP + RTE verification & deterministic replay across all 4 core
-# RFC 5639 brainpoolP256r1 / BSI TR-03111 v2.0 ECGDSA C99 translation units:
+# Offline Frama-C WP + RTE verification & deterministic replay across all 8 core
+# dual-curve RFC 5639 brainpoolP256r1 + brainpoolP384r1 / BSI TR-03111 v2.0 ECGDSA
+# C99 translation units:
 #   - c/bp256_field.c
 #   - c/bp256_scalar.c
 #   - c/bp256_curve.c
 #   - c/bp256_ecgdsa.c
+#   - c/bp384_field.c
+#   - c/bp384_scalar.c
+#   - c/bp384_curve.c
+#   - c/bp384_ecgdsa.c
 #
 # Uses all 12 canonical Rocq-proved frama_c_wp/*.mlw theories staged into a
 # writable temporary -wp-share directory, runs full-TU -wp -wp-rte with
@@ -39,7 +44,7 @@ if [ -z "${MLW_SRC}" ]; then
   fi
 fi
 
-WORK_DIR="$(mktemp -d /tmp/bp256-wp-replay.XXXXXX)"
+WORK_DIR="$(mktemp -d /tmp/ecgdsa-wp-replay.XXXXXX)"
 trap 'rm -rf "${WORK_DIR}"' EXIT
 
 # Stage a writable WP share directory overlaid with all 12 canonical Rocq-proved .mlw theories
@@ -71,6 +76,10 @@ CORE_FILES=(
   bp256_scalar.c
   bp256_curve.c
   bp256_ecgdsa.c
+  bp384_field.c
+  bp384_scalar.c
+  bp384_curve.c
+  bp384_ecgdsa.c
 )
 
 WP_SCRIPTS_SRC="${CASE_DIR}/wp_scripts"
@@ -83,6 +92,8 @@ if [ "${WP_SKIP_SMOKE:-0}" = "1" ]; then
 fi
 STRICT_HARDENING="${WP_STRICT_HARDENING:-1}"
 WP_TIMEOUT="${WP_TIMEOUT:-20}"
+WP_TU_TIMEOUT="${WP_TU_TIMEOUT:-900}"
+WP_SMOKE_TU_TIMEOUT="${WP_SMOKE_TU_TIMEOUT:-420}"
 # Stage 3 (-wp-smoke-tests) uses Alt-Ergo + CVC5 because Z3 4.13.3 in the
 # offline containers has a confirmed refutational soundness bug on satisfiable
 # quantified nonlinear limb-prefix preconditions (fixed upstream in Z3 5.5.0).
@@ -120,7 +131,7 @@ for cfile in "${CORE_FILES[@]}"; do
     echo "[wp-replay] ${cfile}: Stage 2 batch replay with pinned scripts + Alt-Ergo/Z3/CVC5..."
     (
       cd "${C_DIR}"
-      timeout -k 10 600 opam exec -- "${FC_BIN}" \
+      timeout -k 10 "${WP_TU_TIMEOUT}" opam exec -- "${FC_BIN}" \
         -wp \
         -wp-rte \
         -wp-share "${WP_SHARE}" \
@@ -160,7 +171,7 @@ for cfile in "${CORE_FILES[@]}"; do
     echo "[wp-replay] ${cfile}: Stage 2 full-TU batch replay (-wp-prover script,alt-ergo,z3,cvc5)..."
     (
       cd "${C_DIR}"
-      timeout -k 10 600 opam exec -- "${FC_BIN}" \
+      timeout -k 10 "${WP_TU_TIMEOUT}" opam exec -- "${FC_BIN}" \
         -wp \
         -wp-rte \
         -wp-share "${WP_SHARE}" \
@@ -179,7 +190,7 @@ for cfile in "${CORE_FILES[@]}"; do
     echo "[wp-replay] ${cfile}: Full-TU -wp -wp-rte (-wp-prover alt-ergo,z3,cvc5 -wp-timeout ${WP_TIMEOUT})..."
     (
       cd "${C_DIR}"
-      timeout -k 10 600 opam exec -- "${FC_BIN}" \
+      timeout -k 10 "${WP_TU_TIMEOUT}" opam exec -- "${FC_BIN}" \
         -wp \
         -wp-rte \
         -wp-share "${WP_SHARE}" \
@@ -206,7 +217,7 @@ for cfile in "${CORE_FILES[@]}"; do
     smoke_rc=0
     (
       cd "${C_DIR}"
-      timeout -k 10 300 opam exec -- "${FC_BIN}" \
+      timeout -k 10 "${WP_SMOKE_TU_TIMEOUT}" opam exec -- "${FC_BIN}" \
         -wp \
         -wp-rte \
         -wp-share "${WP_SHARE}" \

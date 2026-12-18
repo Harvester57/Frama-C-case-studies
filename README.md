@@ -21,7 +21,7 @@ Every figure below is relayed from the committed JSON certification reports insi
 | **`p384-case-study`** | NIST FIPS 186-5 P-384 arithmetic & pre-hashed ECDSA (NSA Foundation Cryptol pin) | `75` (`0`) | `4,624 / 4,624` (`4,668 / 4,668`) | `4,624 / 4,624` | `7 / 7` (`7 / 7`) | `7 / 7` | `3 / 3` | [README](./p384-case-study/README.md) |
 | **`sha3-kdf-case-study`** | NIST FIPS 202 SHA-3/SHAKE, FIPS 180-4 SHA-384, HMAC-SHA-384 & HKDF-SHA-384 | `53` (`0`) | `1,257 / 1,257` (`1,295 / 1,295`) | `1,257 / 1,257` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./sha3-kdf-case-study/README.md) |
 | **`mlkem1024-case-study`** | NIST FIPS 203 ML-KEM-1024 (composing `sha3-kdf-case-study` Keccak sponge; NIST ACVP) | `44` (`0`) | `1,934 / 1,934` (`1,984 / 1,984`) | `1,934 / 1,934` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./mlkem1024-case-study/README.md) |
-| **`ecgdsa-case-study`** | BSI TR-03111 / RFC 5639 `brainpoolP256r1` EC-GDSA (general-`a` Jacobian/RCB CT curve) | `101` (`0`) | `4,939 / 4,939` (`4,981 / 4,981`) | `4,939 / 4,939` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./ecgdsa-case-study/README.md) |
+| **`ecgdsa-case-study`** | BSI TR-03111 / RFC 5639 `brainpoolP256r1` + `brainpoolP384r1` EC-GDSA (general-`a` Jacobian/RCB CT curves) | `170` (`0`) | `9,969 / 9,969` (`10,053 / 10,053`) | `9,969 / 9,969` | `16 / 16` (`16 / 16`) | `14 / 14` | `6 / 6` | [README](./ecgdsa-case-study/README.md) |
 
 ---
 

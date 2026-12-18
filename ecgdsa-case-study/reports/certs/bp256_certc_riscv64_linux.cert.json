@@ -7,7 +7,7 @@
   "certification_mode": "full_executable",
   "status": "certified",
   "failed_gate": null,
-  "timestamp_utc": "2026-12-18T03:17:37Z",
+  "timestamp_utc": "2026-12-18T14:26:22Z",
   "target": "riscv64-linux",
   "machdep": "riscv64",
   "source": {
@@ -44,6 +44,7 @@
       "acsl_total": 2,
       "acsl_valid": 2,
       "acsl_unproved": 0,
+      "unreached_dead_properties": 0,
       "wp_mutual_induction_cycles": 0,
       "failing_properties": []
     }
@@ -51,10 +52,10 @@
   "rocq_bridge_core": {
     "module": "CilClightBridge_core",
     "rocq_report_present": true,
-    "rocq_report_sha256": "6ac3c633f9dc7510d89f366d8680f41a7c174d203a13a66734d9aeb44866e4d2",
+    "rocq_report_sha256": "35c4553f04099651bd741031e651d3dd52edb97c3b936807696743184fb8c737",
     "extracted_sha256": {
-      "extracted/cil_clight_bridge_core_rocq.ml": "6bb1b582519321c25ace8e7f53c1ce843d965c6ca29c3b3310d11f0ec897de29",
-      "extracted/cil_clight_bridge_core_rocq.mli": "3f2cf2409c0c4ba0d4ef9245679045149094cc317eb5d8d2275e0dc62b61178b"
+      "extracted/cil_clight_bridge_core_rocq.ml": "6ff17734cd2872710adc06190dfd3907042dfe766b604dab43475019457e24fb",
+      "extracted/cil_clight_bridge_core_rocq.mli": "37724bd4be04374602837c298e05b2f657e1e16954dd89bd41402b9c3837fc0d"
     },
     "key_theorems": [
       "MachdepLockstep.check_machdep_x86_64_ok",
@@ -70,6 +71,16 @@
       "ValidatorSoundness.validate_stmt_core_sound",
       "ValidatorSoundness.validate_function_body_sound",
       "ValidatorSoundness.full_stack_ub_freedom_handoff",
+      "ValidatorTierBSoundness.validate_indirect_call_sig_sound",
+      "ValidatorTierBSoundness.validate_call_target_eval_sound",
+      "ValidatorTierBSoundness.validate_indirect_call_exec_sound",
+      "ValidatorTierBSoundness.validate_struct_pass_param_sound",
+      "ValidatorTierBSoundness.validate_struct_return_assign_sound",
+      "ValidatorTierBSoundness.validate_sret_call_target_classify_sound",
+      "ValidatorTierBSoundness.validate_wstrlit_global_sound",
+      "ValidatorTierBSoundness.find_label_seq_skip_equiv",
+      "ValidatorTierBSoundness.check_labels_ok_sound",
+      "ValidatorTierBSoundness.validate_fam_struct_complete_sound",
       "MultiTuLink.validate_multi_tu_checks_each_tu",
       "MultiTuLink.validate_multi_tu_no_dup_exports",
       "MultiTuLink.validate_multi_tu_resolves_imports",
@@ -83,13 +94,13 @@
     "status": "passed",
     "admitted_count": 0,
     "zero_custom_axioms": true,
-    "theorem_count": 345,
-    "lemma_count": 762,
-    "total_proved_statements": 1107,
-    "assumptions_checked": 345,
-    "closed_under_global_context_count": 211,
-    "stdlib_reals_only_count": 82,
-    "stdlib_reals_and_compcert_count": 52
+    "theorem_count": 411,
+    "lemma_count": 906,
+    "total_proved_statements": 1317,
+    "assumptions_checked": 411,
+    "closed_under_global_context_count": 249,
+    "stdlib_reals_only_count": 88,
+    "stdlib_reals_and_compcert_count": 74
   },
   "bridge_validation": {
     "status": "ok",
@@ -796,7 +807,8 @@
         "module_dag_verified": true,
         "eva_vars_exported": 12
       }
-    ]
+    ],
+    "struct_passing_enabled": false
   },
   "compcert_compilation": {
     "compiler": "ccomp-riscv64",
@@ -805,10 +817,11 @@
     "flags": [
       "-O2"
     ],
+    "struct_passing_enabled": false,
     "compile_only": false,
     "compiled": true,
     "output_path": "bp256_certc_riscv64_linux",
-    "binary_sha256": "623c6a24bcbd56d45cee2d767d02e55b3b5d2c1494c06054f91be19a9820e69f",
+    "binary_sha256": "2007ba7d52001076524065e62e6f1329c6c6c3f96fd6af7656ce3be06c7fd1d9",
     "binary_size_bytes": 17688,
     "elf_machine_expected": "EM_RISCV",
     "elf_machine_observed": "RISC-V",

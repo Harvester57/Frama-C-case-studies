@@ -73,6 +73,21 @@ def test_manifest_and_primality_certificates() -> None:
     assert info["primality_certificates"]["BP256_P"]["verified"] is True
     assert info["primality_certificates"]["BP256_N"]["verified"] is True
 
+    info384, _parsed384 = check_spec_sync.verify_manifest_bp384(CASE_DIR)
+    assert info384["manifest_path"] == "reference/TR03111_RFC5639_BP384_MANIFEST.json"
+    assert info384["curve"] == "brainpoolP384r1 (RFC 5639 Section 3.6)"
+    assert info384["p_mod_4"] == 3
+    assert info384["sqrt_exp_bits"] == 382
+    assert info384["kat_count"] == 3
+    assert info384["montgomery_verified"]["p_m0inv"] == "0xea9ec825"
+    assert info384["montgomery_verified"]["n_m0inv"] == "0x5cb5bb93"
+    assert info384["montgomery_verified"]["bezout_identities_verified"] == 4
+    assert info384["no_2_torsion_certificate"]["verified"] is True
+    assert info384["primality_certificates"]["BP384_P"]["verified"] is True
+    assert info384["primality_certificates"]["BP384_P"]["ecpp_nodes"] >= 1
+    assert info384["primality_certificates"]["BP384_N"]["verified"] is True
+    assert info384["primality_certificates"]["BP384_N"]["ecpp_nodes"] >= 1
+
 
 @pytest.mark.unit
 def test_four_way_manifest_acsl_c_rocq_sync() -> None:
@@ -98,6 +113,28 @@ def test_four_way_manifest_acsl_c_rocq_sync() -> None:
     assert sync["kat1_rocq_synced"] is True
     assert sync["kat1_c_harness_synced"] is True
 
+    _info384, parsed384 = check_spec_sync.verify_manifest_bp384(CASE_DIR)
+    sync384 = check_spec_sync.audit_four_way_sync_bp384(CASE_DIR, parsed384)
+    assert sync384["domain_constants_matched"] == [
+        "BP384_P",
+        "BP384_N",
+        "BP384_A",
+        "BP384_B",
+        "BP384_B3",
+        "BP384_GX",
+        "BP384_GY",
+        "BP384_SQRT_EXP",
+    ]
+    assert sync384["h_no2tor_rocq_synced"] is True
+    mont384 = sync384["montgomery_constants_matched"]
+    assert mont384["p_m0inv"] == "0xea9ec825"
+    assert mont384["n_m0inv"] == "0x5cb5bb93"
+    assert mont384["r2_mod_p_verified"] is True
+    assert mont384["r2_mod_n_verified"] is True
+    assert mont384["bezout_witnesses_verified"] == 4
+    assert sync384["kat1_rocq_synced"] is True
+    assert sync384["kat1_c_harness_synced"] is True
+
 
 @pytest.mark.unit
 def test_python_acsl_bp256_evaluator() -> None:
@@ -116,18 +153,65 @@ def test_python_acsl_bp256_evaluator() -> None:
 
 
 @pytest.mark.unit
+def test_python_acsl_bp384_evaluator() -> None:
+    _info384, parsed384 = check_spec_sync.verify_manifest_bp384(CASE_DIR)
+    ev384 = check_spec_sync.eval_manifest_and_kats_bp384(parsed384)
+    assert ev384["generator_on_curve"] is True
+    assert ev384["generator_order_n_verified"] is True
+    assert ev384["rcb_alg1_cases_passed"] >= 16
+    assert ev384["manifest_kats_passed"] == 3
+    assert ev384["compressed_tags_covered"] == [2, 3]
+    assert ev384["digest_ge_n_kat_covered"] is True
+    assert ev384["negative_verify_vectors_rejected"] >= 10
+    assert ev384["edge_scalar_ct_shamir_parity_passed"] >= 10
+    assert ev384["compress_decompress_roundtrips_passed"] >= 12
+    assert ev384["sign_verify_roundtrips_passed"] >= 12
+
+
+@pytest.mark.unit
 def test_rocq_source_hygiene() -> None:
     rocq_dir = CASE_DIR / "rocq"
     v_files = sorted(rocq_dir.glob("*.v"))
-    assert len(v_files) == 7
+    expected_v_files = {
+        "Audit.v",
+        "BP256EcgdsaProof.v",
+        "BP256Field.v",
+        "BP256NegativeWitnesses.v",
+        "BP256Prime.v",
+        "BP384EcgdsaProof.v",
+        "BP384Field.v",
+        "BP384NegativeWitnesses.v",
+        "BP384Prime.v",
+        "EcGroupLaw.v",
+        "EcJacobian.v",
+    }
+    assert {vf.name for vf in v_files} == expected_v_files
 
     dune_text = (rocq_dir / "dune").read_text(encoding="utf-8")
     assert "-w +deprecated,-deprecated-transitive-library-file" in dune_text
     assert "(theories Stdlib Flocq compcert)" in dune_text
 
     audit_text = (rocq_dir / "Audit.v").read_text(encoding="utf-8")
-    audited_theorems = re.findall(r"^\s*Print Assumptions\s+\S+\.", audit_text, re.MULTILINE)
-    assert len(audited_theorems) == 101
+    audited_theorems = re.findall(r"^\s*Print Assumptions\s+(\S+)\.", audit_text, re.MULTILINE)
+    assert len(audited_theorems) > 101
+    for key_thm in (
+        "bp256_p_prime",
+        "bp256_n_prime",
+        "bp256_no_2_torsion",
+        "bp256_mont_mul_correct",
+        "ecgdsa_sign_verify_sound",
+        "ecgdsa_sign_ct_verify_sound",
+        "ecpp_prime",
+        "bp384_p_prime",
+        "bp384_n_prime",
+        "bp384_no_2_torsion",
+        "bp384_mont_mul_correct",
+        "n384_mont_mul_correct",
+        "ec_mult_naf_384_sound",
+        "ec_twin_mult_384_sound",
+        "ec_mult_ct_384_sound",
+    ):
+        assert key_thm in audited_theorems, f"Missing key dual-curve theorem {key_thm!r} in Audit.v"
 
     for ext in (".lia.cache", ".nia.cache", ".nra.cache"):
         assert list(CASE_DIR.rglob(f"*{ext}")) == []
@@ -169,6 +253,7 @@ def test_authored_files_lf_and_no_emojis() -> None:
         "scripts/*.py",
         "tests/*.py",
         "reference/TR03111_RFC5639_MANIFEST.json",
+        "reference/TR03111_RFC5639_BP384_MANIFEST.json",
     ]
     checked = 0
     for pat in authored_globs:
@@ -180,7 +265,7 @@ def test_authored_files_lf_and_no_emojis() -> None:
             text = raw.decode("utf-8")
             assert EMOJI_RE.search(text) is None, f"Emoji detected in {p.relative_to(CASE_DIR)}"
             checked += 1
-    assert checked >= 20
+    assert checked >= 35
 
 
 @pytest.mark.unit
@@ -202,7 +287,14 @@ def test_markdown_relative_links() -> None:
 @pytest.mark.unit
 def test_acsl_specs_have_no_axioms() -> None:
     acsl_block_re = re.compile(r"/\*@(.*?)\*/", re.DOTALL)
-    for header in ("bp256_field_spec.h", "bp256_curve_spec.h", "bp256_ecgdsa_spec.h"):
+    for header in (
+        "bp256_field_spec.h",
+        "bp256_curve_spec.h",
+        "bp256_ecgdsa_spec.h",
+        "bp384_field_spec.h",
+        "bp384_curve_spec.h",
+        "bp384_ecgdsa_spec.h",
+    ):
         spec_text = (CASE_DIR / "c" / header).read_text(encoding="utf-8")
         blocks = acsl_block_re.findall(spec_text)
         assert len(blocks) > 0, f"No ACSL annotation blocks found in {header}"
@@ -216,8 +308,12 @@ def test_acsl_specs_have_no_axioms() -> None:
 @pytest.mark.unit
 def test_mutant_anchors_unique() -> None:
     statuses = run_mutants.check_anchors(CASE_DIR / "c", require_all=True)
-    assert len(statuses) == 8
+    assert len(statuses) == 16
     assert all(st == "matched" for st in statuses.values())
+    bp256_muts = [m for m in run_mutants.MUTANTS if m.curve == "brainpoolP256r1"]
+    bp384_muts = [m for m in run_mutants.MUTANTS if m.curve == "brainpoolP384r1"]
+    assert len(bp256_muts) == 8
+    assert len(bp384_muts) == 8
 
 
 @pytest.mark.unit
@@ -227,20 +323,48 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert spec_sync["mode"] == "four_way_sync"
     assert spec_sync["manifest"]["kat_count"] == 3
     assert spec_sync["four_way_sync"]["kat1_c_harness_synced"] is True
+    assert spec_sync["bp384_manifest"]["kat_count"] == 3
+    assert spec_sync["bp384_four_way_sync"]["kat1_c_harness_synced"] is True
+    assert spec_sync["bp384_python_acsl_evaluator"]["manifest_kats_passed"] == 3
 
     rocq = json.loads((REPORTS_DIR / "rocq_report.json").read_text(encoding="utf-8"))
     assert rocq["status"] == "passed"
     assert rocq["admitted_count"] == 0
     assert rocq["custom_axiom_count"] == 0
     assert rocq["all_closed_under_global_context"] is True
-    assert rocq["theorems_audited"] == 101
+    audit_text = (CASE_DIR / "rocq" / "Audit.v").read_text(encoding="utf-8")
+    expected_audited = re.findall(r"^\s*Print Assumptions\s+(\S+)\.", audit_text, re.MULTILINE)
+    assert rocq["theorems_audited"] == len(expected_audited)
+    assert rocq["theorems_audited"] > 101
+    for key_thm in (
+        "bp256_p_prime",
+        "bp256_n_prime",
+        "ecgdsa_sign_verify_sound",
+        "ecpp_prime",
+        "bp384_p_prime",
+        "bp384_n_prime",
+        "bp384_no_2_torsion",
+        "ec_mult_ct_384_sound",
+    ):
+        assert key_thm in rocq["theorems"], f"Missing audited theorem {key_thm!r} in rocq_report.json"
 
     wp = json.loads((REPORTS_DIR / "wp_replay_report.json").read_text(encoding="utf-8"))
     assert wp["status"] == "passed"
     assert wp["canonical_mlw_overlaid"] == 12
-    assert wp["translation_units_total"] == 4
-    assert wp["translation_units_passed"] == 4
-    assert wp["goals_total_json"] > 3000
+    assert wp["translation_units_total"] == 8
+    assert wp["translation_units_passed"] == 8
+    expected_tus = [
+        "c/bp256_field.c",
+        "c/bp256_scalar.c",
+        "c/bp256_curve.c",
+        "c/bp256_ecgdsa.c",
+        "c/bp384_field.c",
+        "c/bp384_scalar.c",
+        "c/bp384_curve.c",
+        "c/bp384_ecgdsa.c",
+    ]
+    assert [tu["file"] for tu in wp["translation_units"]] == expected_tus
+    assert wp["goals_total_json"] > 8000
     assert wp["goals_valid_json"] == wp["goals_total_json"]
     assert wp["goals_non_valid_json"] == 0
     assert wp["log_proved"] == wp["log_total"]
@@ -263,6 +387,8 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     wp_up = json.loads((REPORTS_DIR / "wp_upstream_cross_replay_report.json").read_text(encoding="utf-8"))
     assert wp_up["status"] == "passed"
     assert wp_up["canonical_mlw_overlaid"] == 12
+    assert wp_up["translation_units_total"] == 8
+    assert wp_up["translation_units_passed"] == 8
     assert wp_up["goals_non_valid_json"] == 0
     assert wp_up["goals_total_json"] == wp["goals_total_json"]
     assert wp_up["goals_valid_json"] == wp["goals_valid_json"]
@@ -281,28 +407,55 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     mut = json.loads((REPORTS_DIR / "mutants_report.json").read_text(encoding="utf-8"))
     assert mut["status"] == "passed"
     assert mut["canonical_mlw_overlaid"] == 12
-    assert mut["mutants_total"] == 8
-    assert mut["wp_rejected_count"] == 8
-    assert mut["kat_rejected_count"] == 8
-    assert mut["both_rejected_count"] == 8
+    assert mut["mutants_total"] == 16
+    assert mut["wp_rejected_count"] == 16
+    assert mut["kat_rejected_count"] == 16
+    assert mut["both_rejected_count"] == 16
+    assert mut["by_curve"]["brainpoolP256r1"]["both_rejected_count"] == 8
+    assert mut["by_curve"]["brainpoolP384r1"]["both_rejected_count"] == 8
 
     cc = json.loads((REPORTS_DIR / "compcert_cert_report.json").read_text(encoding="utf-8"))
     assert cc["status"] == "passed"
-    assert cc["kat_matrix_total"] == 7
-    assert cc["kat_matrix_passed"] == 7
+    assert cc["total_builds"] == 14
+    assert cc["passed_builds"] == 14
+    assert cc["kat_matrix_total"] == 14
+    assert cc["kat_matrix_passed"] == 14
     assert cc["kat_digest_parity"] is True
     assert cc["kat_reference_digest"] is not None
-    assert cc["fc_certc_total"] == 3
-    assert cc["fc_certc_passed"] == 3
+    assert cc["kat_reference_digests"]["brainpoolP256r1"]
+    assert cc["kat_reference_digests"]["brainpoolP384r1"]
+    assert cc["total_certs"] == 6
+    assert cc["passed_certs"] == 6
+    assert cc["fc_certc_total"] == 6
+    assert cc["fc_certc_passed"] == 6
     assert cc["fc_certc_parity"] is True
+    for curve_name in ("brainpoolP256r1", "brainpoolP384r1"):
+        c_rep = cc["curves"][curve_name]
+        assert c_rep["kat_matrix_total"] == 7
+        assert c_rep["kat_matrix_passed"] == 7
+        assert c_rep["kat_digest_parity"] is True
+        assert c_rep["kat_digest"]
+        assert c_rep["fc_certc_total"] == 3
+        assert c_rep["fc_certc_passed"] == 3
+        assert c_rep["fc_certc_parity"] is True
+        assert c_rep["cert_digest"]
+    assert len(cc["fc_certc_runs"]) == 6
     for run in cc["fc_certc_runs"]:
+        assert run["passed"] is True
+        assert run["status"] == "certified"
+        assert run["bridge_status"] == "ok"
+        assert run["alarms_total"] == 0
+        assert run["functions_checked"] > 0
+        assert run["certified_eva_functions"] == run["functions_checked"]
         assert (CASE_DIR / run["cert_json"]).is_file()
         assert (CASE_DIR / run["cert_html"]).is_file()
 
     master = json.loads((REPORTS_DIR / "ecgdsa_case_study_report.json").read_text(encoding="utf-8"))
     assert master["status"] == "passed"
     assert master["case_study"] == "ecgdsa-case-study"
+    assert master["curves"] == ["brainpoolP256r1", "brainpoolP384r1"]
     assert master["reference_provenance"]["manifest_path"] == "reference/TR03111_RFC5639_MANIFEST.json"
+    assert master["bp384_reference_provenance"]["manifest_path"] == "reference/TR03111_RFC5639_BP384_MANIFEST.json"
 
     readme_text = (CASE_DIR / "README.md").read_text(encoding="utf-8")
     for count in (rocq["theorems_audited"], wp["goals_total_json"], wp["smoke_tests"]["smoke_goals_total"]):
@@ -312,7 +465,7 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
 
     sums = check_spec_sync.verify_sha256sums(CASE_DIR)
     assert sums["status"] == "passed"
-    assert sums["verified_files"] >= 30
+    assert sums["verified_files"] >= 50
 
 
 @pytest.mark.unit
@@ -325,5 +478,13 @@ def test_wp_replay_script_hardening_gates() -> None:
         "Memory model hypotheses for function",
         "-wp-smoke-tests",
         "Failed smoke-test",
+        "bp256_field.c",
+        "bp256_scalar.c",
+        "bp256_curve.c",
+        "bp256_ecgdsa.c",
+        "bp384_field.c",
+        "bp384_scalar.c",
+        "bp384_curve.c",
+        "bp384_ecgdsa.c",
     ):
         assert token in script, f"Missing WP hardening token {token!r} in run_wp_replay.sh"

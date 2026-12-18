@@ -2,22 +2,26 @@
  *
  * Track B (Rocq 9.2, zero axioms, zero Admitted, zero classical logic).
  *
- * Formal counterparts of c/bp256_curve_spec.h and c/bp256_curve.c:
+ * Formal counterparts of c/bp256_curve_spec.h, c/bp256_curve.c,
+ * c/bp384_curve_spec.h, and c/bp384_curve.c:
  *   - Arbitrary-a Jacobian doubling (M = 3*X^2 + a*Z^4), Jacobian addition,
  *     full addition and subtraction
- *   - 257-step 3k-NAF signed binary scalar multiplication (ec_mult / ec_mult_naf)
- *   - 257-step Solinas 6-bit sliding-window twin multiplication (ec_twin_mult)
+ *   - 257-step and 385-step 3k-NAF signed binary scalar multiplication
+ *     (ec_mult_naf, ec_mult_naf_384)
+ *   - 257-step and 385-step Solinas 6-bit sliding-window twin multiplication
+ *     (ec_twin_mult, ec_twin_mult_384)
  *   - Renes-Costello-Batina 2016 Algorithm 1 (ePrint 2015/1060) complete
  *     homogeneous projective addition for arbitrary a (ec_rcb_add)
- *   - 256-step branchless constant-time scalar multiplication (ec_mult_ct)
+ *   - 256-step and 384-step branchless constant-time scalar multiplication
+ *     (ec_mult_ct, ec_mult_ct_384)
  *
  * Proves soundness with respect to the arbitrary-a affine group law in EcGroupLaw.v:
  *   - ec_projectify_sound, ec_affinify_sound
- *   - ec_double_sound (ec_jdouble_sound), ec_add_sound (ec_jadd_sound),
- *     ec_full_add_sound (ec_jadd_full_sound), ec_full_sub_sound
- *   - ec_mult_sound (ec_mult_naf_sound), ec_twin_mult_sound
+ *   - ec_jdouble_sound, ec_jadd_sound, ec_jadd_full_sound, ec_jsub_full_sound
+ *   - ec_mult_naf_sound, ec_mult_naf_384_sound
+ *   - ec_twin_mult_sound, ec_twin_mult_384_sound
  *   - ec_jac_to_hom_sound, ec_hom_to_jac_sound, ec_rcb_add_sound (under no_2_torsion)
- *   - ec_mult_ct_sound
+ *   - ec_mult_ct_sound, ec_mult_ct_384_sound
  *)
 
 From Stdlib Require Import ZArith Znumtheory Bool List Lia Setoid Morphisms Ring Field.
@@ -687,6 +691,108 @@ Section EcJacobianTheory.
           lia.
   Qed.
 
+  (** ** 5b. 385-Step 3k-NAF Signed Binary Scalar Multiplication (384-bit Scalars) *)
+
+  Fixpoint ec_mult_naf_loop_384 (d : Z) (Sp : proj_pt) (step : nat) : proj_pt :=
+    match step with
+    | O => proj_O
+    | S s =>
+        let R := ec_mult_naf_loop_384 d Sp s in
+        ec_mult_naf_step R Sp d (385 - Z.of_nat s)
+    end.
+
+  Definition ec_mult_naf_384 (d : Z) (S : proj_pt) : proj_pt :=
+    if orb (Z.eqb d 0) (Z.eqb (pz S) 0) then proj_O
+    else if Z.eqb d 1 then S
+    else
+      let Sp := if Z.eqb (pz S) 1 then S else ec_projectify (ec_affinify S) in
+      ec_mult_naf_loop_384 d Sp 385.
+
+  Lemma ec_mult_naf_loop_384_invariant : forall d Sp step,
+    0 <= d < 2 ^ 384 -> (step <= 385)%nat ->
+    proj_on_curve Sp ->
+    let R := ec_mult_naf_loop_384 d Sp step in
+    proj_on_curve R /\
+    proj_to_aff R =
+      aff_mul p a (3 * d / 2 ^ (386 - Z.of_nat step) - d / 2 ^ (386 - Z.of_nat step)) (proj_to_aff Sp).
+  Proof.
+    intros d Sp step Hd Hle HSp.
+    induction step as [| s IH].
+    - cbn [ec_mult_naf_loop_384 Z.of_nat]. rewrite Z.sub_0_r.
+      assert (H3d : 3 * d / 2 ^ 386 = 0).
+      { apply Z.div_small. assert (2 ^ 386 = 4 * 2 ^ 384) by (change 386 with (2 + 384); rewrite Z.pow_add_r by lia; reflexivity). lia. }
+      assert (Hd0 : d / 2 ^ 386 = 0).
+      { apply Z.div_small. assert (2 ^ 386 = 4 * 2 ^ 384) by (change 386 with (2 + 384); rewrite Z.pow_add_r by lia; reflexivity). lia. }
+      rewrite H3d, Hd0. split; [exact proj_O_on_curve | reflexivity].
+    - destruct (IH ltac:(lia)) as [HR_oc HR_aff].
+      cbn [ec_mult_naf_loop_384]. unfold ec_mult_naf_step. cbv zeta.
+      remember (ec_mult_naf_loop_384 d Sp s) as R eqn:ER.
+      remember (385 - Z.of_nat s) as i eqn:Ei.
+      assert (Hi : 0 <= i) by lia.
+      assert (Hi1 : 386 - Z.of_nat s = i + 1) by lia.
+      assert (Hi0 : 386 - Z.of_nat (S s) = i) by lia.
+      rewrite Hi0. rewrite Hi1 in HR_aff.
+      remember (3 * d / 2 ^ (i + 1) - d / 2 ^ (i + 1)) as q eqn:Eq.
+      assert (Hstep_arith :
+        3 * d / 2 ^ i - d / 2 ^ i = 2 * q + (bit_at (3 * d) i - bit_at d i)).
+      { rewrite Eq, (div_pow2_step (3 * d) i Hi), (div_pow2_step d i Hi). lia. }
+      assert (HSp_aff : on_curve p a b (proj_to_aff Sp)) by (apply proj_to_aff_on_curve; exact HSp).
+      destruct (ec_jdouble_sound R HR_oc) as [HD_oc HD_aff].
+      rewrite HR_aff in HD_aff.
+      assert (HD_mul : proj_to_aff (ec_jdouble R) = aff_mul p a (2 * q) (proj_to_aff Sp)).
+      { rewrite HD_aff, <- (aff_mul_add p Hp Hp3 a b Hns q q _ HSp_aff). f_equal. lia. }
+      destruct (bit_at_01 (3 * d) i) as [Hh | Hh];
+      destruct (bit_at_01 d i) as [Hk | Hk];
+      rewrite Hh, Hk in *; cbn [Z.eqb Pos.eqb andb].
+      + split; [exact HD_oc | rewrite HD_mul, Hstep_arith; f_equal; lia].
+      + destruct (ec_jsub_full_sound (ec_jdouble R) Sp HD_oc HSp) as [Hres_oc Hres_aff].
+        split; [exact Hres_oc |].
+        rewrite Hres_aff, HD_mul, Hstep_arith.
+        replace (2 * q + (0 - 1)) with (2 * q - 1) by lia.
+        rewrite (aff_mul_sub p Hp Hp3 a b Hns (2 * q) 1 _ HSp_aff), aff_mul_1. reflexivity.
+      + destruct (ec_jadd_full_sound (ec_jdouble R) Sp HD_oc HSp) as [Hres_oc Hres_aff].
+        split; [exact Hres_oc |].
+        rewrite Hres_aff, HD_mul, Hstep_arith.
+        replace (2 * q + (1 - 0)) with (2 * q + 1) by lia.
+        rewrite (aff_mul_add p Hp Hp3 a b Hns (2 * q) 1 _ HSp_aff), aff_mul_1. reflexivity.
+      + split; [exact HD_oc | rewrite HD_mul, Hstep_arith; f_equal; lia].
+  Qed.
+
+  Theorem ec_mult_naf_384_sound : forall d S,
+    0 <= d < 2 ^ 384 -> proj_on_curve S ->
+    proj_on_curve (ec_mult_naf_384 d S) /\
+    proj_to_aff (ec_mult_naf_384 d S) = aff_mul p a d (proj_to_aff S).
+  Proof.
+    intros d S Hd HS. unfold ec_mult_naf_384.
+    destruct (Z.eqb_spec d 0) as [Hd0 | Hdnz].
+    - subst d. simpl. split; [exact proj_O_on_curve | reflexivity].
+    - destruct (Z.eqb_spec (pz S) 0) as [Hsz0 | Hsznz].
+      + simpl. split; [exact proj_O_on_curve |].
+        replace (proj_to_aff S) with AffInf by (unfold proj_to_aff, ec_affinify; rewrite Hsz0; reflexivity).
+        rewrite aff_mul_inf. reflexivity.
+      + cbn [orb]. destruct (Z.eqb_spec d 1) as [Hd1 | Hdne1].
+        * subst d. rewrite aff_mul_1. split; [exact HS | reflexivity].
+        * assert (HSp : proj_on_curve (if Z.eqb (pz S) 1 then S else ec_projectify (ec_affinify S)) /\
+                        proj_to_aff (if Z.eqb (pz S) 1 then S else ec_projectify (ec_affinify S)) = proj_to_aff S).
+          { destruct (Z.eqb_spec (pz S) 1); [split; [exact HS | reflexivity] |].
+            apply ec_projectify_sound. apply proj_to_aff_on_curve; exact HS. }
+          destruct HSp as [HSp_oc HSp_aff].
+          destruct (ec_mult_naf_loop_384_invariant d _ 385 Hd ltac:(lia) HSp_oc) as [Hres_oc Hres_aff].
+          split; [exact Hres_oc |].
+          cbv zeta. rewrite Hres_aff, HSp_aff. f_equal.
+          replace (386 - Z.of_nat 385) with 1 by lia.
+          change (2 ^ 1) with 2.
+          pose proof (Z.div_mod d 2 ltac:(lia)) as Hdm.
+          pose proof (Z.mod_pos_bound d 2 ltac:(lia)) as Hmb.
+          assert (H3d : 3 * d / 2 = 3 * (d / 2) + (d mod 2)).
+          { assert (Hmod : d mod 2 = 0 \/ d mod 2 = 1) by lia.
+            destruct Hmod as [Hm | Hm].
+            - replace (3 * d) with ((3 * (d / 2)) * 2) by lia. rewrite Z.div_mul by lia. lia.
+            - replace (3 * d) with (1 + (3 * (d / 2) + 1) * 2) by lia.
+              rewrite Z.div_add, (Z.div_small 1 2) by lia. lia. }
+          lia.
+  Qed.
+
   (** ** 6. 257-Step Solinas Twin Multiplication *)
 
   Definition ec_twin_F (t : Z) : Z :=
@@ -1005,7 +1111,183 @@ Section EcJacobianTheory.
     subst A0 A1. cbn [snd]. split; assumption.
   Qed.
 
-  (** ** 7. Renes-Costello-Batina 2016 Algorithm 1 (ePrint 2015/1060) Complete Homogeneous Addition & 256-Step EC_MultCT *)
+  (** ** 6b. 385-Step Solinas Twin Multiplication (384-bit Scalars) *)
+
+  Fixpoint ec_twin_loop_384 (d0 d1 : Z) (S T SpT SmT : proj_pt) (step : nat) : Z * Z * proj_pt :=
+    match step with
+    | O => (Z.shiftr d0 380 mod 16, Z.shiftr d1 380 mod 16, proj_O)
+    | S s =>
+        let '(c0, c1, R) := ec_twin_loop_384 d0 d1 S T SpT SmT s in
+        let h0 := ec_twin_H c0 in
+        let h1 := ec_twin_H c1 in
+        let u0 := ec_twin_U c0 h0 h1 in
+        let u1 := ec_twin_U c1 h1 h0 in
+        let e0k := if Nat.ltb s 380 then bit_at d0 (379 - Z.of_nat s) else 0 in
+        let e1k := if Nat.ltb s 380 then bit_at d1 (379 - Z.of_nat s) else 0 in
+        (ec_twin_next_c c0 u0 e0k,
+         ec_twin_next_c c1 u1 e1k,
+         ec_twin_step_pt R u0 u1 S T SpT SmT)
+    end.
+
+  Definition ec_twin_mult_384 (d0 : Z) (S : proj_pt) (d1 : Z) (T : proj_pt) : proj_pt :=
+    let SpT := ec_jadd_full S T in
+    let SmT := ec_jsub_full S T in
+    snd (ec_twin_loop_384 d0 d1 S T SpT SmT 385).
+
+  Definition twin_prefix_384 (d : Z) (s : nat) : Z :=
+    if Nat.leb s 380 then d / 2 ^ (380 - Z.of_nat s)
+    else d * 2 ^ (Z.of_nat s - 380).
+
+  Lemma twin_prefix_384_step : forall d s,
+    twin_prefix_384 d (S s) =
+      2 * twin_prefix_384 d s + (if Nat.ltb s 380 then bit_at d (379 - Z.of_nat s) else 0).
+  Proof.
+    intros d s. unfold twin_prefix_384.
+    destruct (Nat.ltb_spec s 380) as [Hlt | Hge].
+    - assert (L1 : Nat.leb (S s) 380 = true) by (apply Nat.leb_le; lia).
+      assert (L2 : Nat.leb s 380 = true) by (apply Nat.leb_le; lia).
+      rewrite L1, L2.
+      replace (380 - Z.of_nat (S s)) with (379 - Z.of_nat s) by lia.
+      replace (380 - Z.of_nat s) with ((379 - Z.of_nat s) + 1) by lia.
+      apply div_pow2_step; lia.
+    - assert (L1 : Nat.leb (S s) 380 = false) by (apply Nat.leb_gt; lia).
+      rewrite L1, Z.add_0_r.
+      destruct (Nat.eq_dec s 380) as [E380 | Hgt].
+      + subst s. cbn [Nat.leb Z.of_nat]. replace (380 - 380) with 0 by lia.
+        replace (381 - 380) with 1 by lia. change (2 ^ 0) with 1. change (2 ^ 1) with 2.
+        rewrite Z.div_1_r. lia.
+      + assert (L2 : Nat.leb s 380 = false) by (apply Nat.leb_gt; lia).
+        rewrite L2.
+        replace (Z.of_nat (S s) - 380) with ((Z.of_nat s - 380) + 1) by lia.
+        rewrite Z.pow_add_r, Z.pow_1_r by lia.
+        rewrite (Z.mul_comm (2 ^ (Z.of_nat s - 380)) 2), Z.mul_assoc, (Z.mul_comm d 2), <- Z.mul_assoc. reflexivity.
+  Qed.
+
+  Lemma ec_twin_loop_384_invariant : forall d0 d1 S T SpT SmT step,
+    0 <= d0 < 2 ^ 384 -> 0 <= d1 < 2 ^ 384 -> (step <= 385)%nat ->
+    proj_on_curve S -> proj_on_curve T ->
+    proj_on_curve SpT -> proj_on_curve SmT ->
+    proj_to_aff SpT = aff_add p a (proj_to_aff S) (proj_to_aff T) ->
+    proj_to_aff SmT = aff_add p a (proj_to_aff S) (aff_neg p (proj_to_aff T)) ->
+    let '(c0, c1, R) := ec_twin_loop_384 d0 d1 S T SpT SmT step in
+    0 <= c0 < 64 /\ c0 <> 32 /\
+    0 <= c1 < 64 /\ c1 <> 32 /\
+    ((380 <= step)%nat -> (2 ^ (Z.of_nat step - 380) | c0) /\ (2 ^ (Z.of_nat step - 380) | c1)) /\
+    proj_on_curve R /\
+    exists A0 A1,
+      32 * A0 + signed6 c0 = twin_prefix_384 d0 step /\
+      32 * A1 + signed6 c1 = twin_prefix_384 d1 step /\
+      proj_to_aff R = aff_add p a (aff_mul p a A0 (proj_to_aff S)) (aff_mul p a A1 (proj_to_aff T)).
+  Proof.
+    intros d0 d1 P0 T SpT SmT step Hd0 Hd1 Hle HS HT HSpT HSmT HSpTa HSmTa.
+    assert (HocS : on_curve p a b (proj_to_aff P0)) by (apply proj_to_aff_on_curve; exact HS).
+    assert (HocT : on_curve p a b (proj_to_aff T)) by (apply proj_to_aff_on_curve; exact HT).
+    induction step as [| s IH].
+    - cbn [ec_twin_loop_384]. unfold twin_prefix_384. cbn [Nat.leb Z.of_nat]. rewrite Z.sub_0_r.
+      rewrite !Z.shiftr_div_pow2 by lia.
+      assert (Hpow : 2 ^ 384 = 16 * 2 ^ 380) by (change 384 with (4 + 380); rewrite Z.pow_add_r by lia; reflexivity).
+      assert (H0 : 0 <= d0 / 2 ^ 380 < 16) by (split; [apply Z.div_pos; lia | apply Z.div_lt_upper_bound; lia]).
+      assert (H1 : 0 <= d1 / 2 ^ 380 < 16) by (split; [apply Z.div_pos; lia | apply Z.div_lt_upper_bound; lia]).
+      rewrite !Z.mod_small by lia.
+      unfold signed6.
+      destruct (Z.leb_spec 32 (d0 / 2 ^ 380)); [lia |].
+      destruct (Z.leb_spec 32 (d1 / 2 ^ 380)); [lia |].
+      split; [lia | split; [lia | split; [lia | split; [lia |]]]].
+      split; [lia | split; [exact proj_O_on_curve |]].
+      exists 0, 0. cbn [aff_mul aff_add]. split; [lia | split; [lia | reflexivity]].
+    - cbn [ec_twin_loop_384]. specialize (IH ltac:(lia)).
+      destruct (ec_twin_loop_384 d0 d1 P0 T SpT SmT s) as [[c0 c1] R] in *.
+      destruct IH as (Hc0 & Hc0_32 & Hc1 & Hc1_32 & Hdiv & HR_oc & A0 & A1 & HA0 & HA1 & HR_aff).
+      set (u0 := ec_twin_U c0 (ec_twin_H c0) (ec_twin_H c1)).
+      set (u1 := ec_twin_U c1 (ec_twin_H c1) (ec_twin_H c0)).
+      set (e0k := if Nat.ltb s 380 then bit_at d0 (379 - Z.of_nat s) else 0).
+      set (e1k := if Nat.ltb s 380 then bit_at d1 (379 - Z.of_nat s) else 0).
+      assert (He0 : e0k = 0 \/ e0k = 1) by (unfold e0k; destruct (Nat.ltb s 380); [apply bit_at_01 | left; reflexivity]).
+      assert (He1 : e1k = 0 \/ e1k = 1) by (unfold e1k; destruct (Nat.ltb s 380); [apply bit_at_01 | left; reflexivity]).
+      destruct (ec_twin_next_c_invariant c0 (ec_twin_H c1) e0k Hc0 Hc0_32 He0) as (Hu0 & Hc0' & Hc0'_32 & Hs0').
+      destruct (ec_twin_next_c_invariant c1 (ec_twin_H c0) e1k Hc1 Hc1_32 He1) as (Hu1 & Hc1' & Hc1'_32 & Hs1').
+      fold u0 in Hu0, Hc0', Hc0'_32, Hs0'. fold u1 in Hu1, Hc1', Hc1'_32, Hs1'.
+      destruct (ec_twin_step_pt_sound R u0 u1 P0 T SpT SmT HR_oc HS HT HSpT HSmT HSpTa HSmTa Hu0 Hu1) as [HR'_oc HR'_aff].
+      split; [exact Hc0' | split; [exact Hc0'_32 | split; [exact Hc1' | split; [exact Hc1'_32 |]]]].
+      split.
+      + intros Hge.
+        destruct (Nat.eq_dec (S s) 380) as [E380 | Hgt380].
+        * replace (Z.of_nat (S s) - 380) with 0 by lia. change (2 ^ 0) with 1.
+          split; apply Z.divide_1_l.
+        * assert (Hs380 : (380 <= s)%nat) by lia.
+          destruct (Hdiv Hs380) as [Hd0p Hd1p].
+          assert (Hlt_f : Nat.ltb s 380 = false) by (apply Nat.ltb_ge; lia).
+          assert (Ee0 : e0k = 0) by (unfold e0k; rewrite Hlt_f; reflexivity).
+          assert (Ee1 : e1k = 0) by (unfold e1k; rewrite Hlt_f; reflexivity).
+          rewrite Ee0, Ee1.
+          replace (Z.of_nat (S s) - 380) with ((Z.of_nat s - 380) + 1) by lia.
+          split; apply ec_twin_next_c_div_pow2; lia || assumption.
+      + split; [exact HR'_oc |].
+        exists (2 * A0 + u0), (2 * A1 + u1).
+        assert (Hpref0 : twin_prefix_384 d0 (S s) = 2 * twin_prefix_384 d0 s + e0k) by apply twin_prefix_384_step.
+        assert (Hpref1 : twin_prefix_384 d1 (S s) = 2 * twin_prefix_384 d1 s + e1k) by apply twin_prefix_384_step.
+        split; [lia | split; [lia |]].
+        rewrite HR'_aff, HR_aff.
+        set (PS := proj_to_aff P0). set (PT := proj_to_aff T).
+        assert (Hmo : forall k P, on_curve p a b P -> on_curve p a b (aff_mul p a k P))
+          by (intros; apply (aff_mul_on_curve p Hp Hp3 a b); assumption).
+        assert (Hao : forall P Q, on_curve p a b P -> on_curve p a b Q -> on_curve p a b (aff_add p a P Q))
+          by (intros; apply (aff_add_on_curve p Hp Hp3 a b); assumption).
+        rewrite (aff_mul_add p Hp Hp3 a b Hns (2 * A0) u0 PS HocS).
+        rewrite (aff_mul_add p Hp Hp3 a b Hns (2 * A1) u1 PT HocT).
+        replace (2 * A0) with (A0 + A0) by lia.
+        replace (2 * A1) with (A1 + A1) by lia.
+        rewrite (aff_mul_add p Hp Hp3 a b Hns A0 A0 PS HocS).
+        rewrite (aff_mul_add p Hp Hp3 a b Hns A1 A1 PT HocT).
+        set (X0 := aff_mul p a A0 PS). set (X1 := aff_mul p a A1 PT).
+        set (Y0 := aff_mul p a u0 PS). set (Y1 := aff_mul p a u1 PT).
+        assert (HX0 : on_curve p a b X0) by (apply Hmo; exact HocS).
+        assert (HX1 : on_curve p a b X1) by (apply Hmo; exact HocT).
+        assert (HY0 : on_curve p a b Y0) by (apply Hmo; exact HocS).
+        assert (HY1 : on_curve p a b Y1) by (apply Hmo; exact HocT).
+        rewrite !(aff_add_assoc p Hp Hp3 a b Hns) by (repeat (assumption || apply Hao)).
+        f_equal.
+        rewrite <- (aff_add_assoc p Hp Hp3 a b Hns X1 X0) by (repeat (assumption || apply Hao)).
+        rewrite (aff_add_comm p Hp Hp3 a b X1 X0) by assumption.
+        rewrite (aff_add_assoc p Hp Hp3 a b Hns X0 X1) by (repeat (assumption || apply Hao)).
+        f_equal.
+        rewrite <- (aff_add_assoc p Hp Hp3 a b Hns X1 X1) by (repeat (assumption || apply Hao)).
+        rewrite <- (aff_add_assoc p Hp Hp3 a b Hns (aff_add p a X1 X1) Y0 Y1) by (repeat (assumption || apply Hao)).
+        rewrite (aff_add_comm p Hp Hp3 a b (aff_add p a X1 X1) Y0) by (repeat (assumption || apply Hao)).
+        rewrite !(aff_add_assoc p Hp Hp3 a b Hns) by (repeat (assumption || apply Hao)).
+        reflexivity.
+  Qed.
+
+  Theorem ec_twin_mult_384_sound : forall d0 S d1 T,
+    0 <= d0 < 2 ^ 384 -> 0 <= d1 < 2 ^ 384 ->
+    proj_on_curve S -> proj_on_curve T ->
+    proj_on_curve (ec_twin_mult_384 d0 S d1 T) /\
+    proj_to_aff (ec_twin_mult_384 d0 S d1 T) =
+      aff_add p a (aff_mul p a d0 (proj_to_aff S)) (aff_mul p a d1 (proj_to_aff T)).
+  Proof.
+    intros d0 S d1 T Hd0 Hd1 HS HT.
+    unfold ec_twin_mult_384.
+    destruct (ec_jadd_full_sound S T HS HT) as [HSpT HSpTa].
+    destruct (ec_jsub_full_sound S T HS HT) as [HSmT HSmTa].
+    pose proof (ec_twin_loop_384_invariant d0 d1 S T _ _ 385 Hd0 Hd1 ltac:(lia) HS HT HSpT HSmT HSpTa HSmTa) as Hinv.
+    destruct (ec_twin_loop_384 d0 d1 S T (ec_jadd_full S T) (ec_jsub_full S T) 385) as [[c0 c1] R] in *.
+    destruct Hinv as (Hc0 & Hc0_32 & Hc1 & Hc1_32 & Hdiv & HR_oc & A0 & A1 & HA0 & HA1 & HR_aff).
+    destruct (Hdiv ltac:(lia)) as [[q0 Hq0] [q1 Hq1]].
+    replace (Z.of_nat 385 - 380) with 5 in Hq0, Hq1 by lia.
+    change (2 ^ 5) with 32 in Hq0, Hq1.
+    assert (Ec0 : c0 = 0) by lia.
+    assert (Ec1 : c1 = 0) by lia.
+    rewrite Ec0 in HA0. rewrite Ec1 in HA1.
+    assert (Hs0 : signed6 0 = 0) by reflexivity.
+    assert (Hp0 : twin_prefix_384 d0 385 = d0 * 32) by (unfold twin_prefix_384; reflexivity).
+    assert (Hp1 : twin_prefix_384 d1 385 = d1 * 32) by (unfold twin_prefix_384; reflexivity).
+    rewrite Hs0, Hp0 in HA0. rewrite Hs0, Hp1 in HA1.
+    assert (EA0 : A0 = d0) by lia.
+    assert (EA1 : A1 = d1) by lia.
+    subst A0 A1. cbn [snd]. split; assumption.
+  Qed.
+
+  (** ** 7. Renes-Costello-Batina 2016 Algorithm 1 (ePrint 2015/1060) Complete Homogeneous Addition & 256/384-Step EC_MultCT *)
 
   Definition hom_valid (H : hom_pt) : Prop :=
     0 <= hx H < p /\ 0 <= hy H < p /\ 0 <= hz H < p.
@@ -1096,6 +1378,19 @@ Section EcJacobianTheory.
   Definition ec_mult_ct (d : Z) (S : proj_pt) : proj_pt :=
     let P := ec_jac_to_hom S in
     let H := ec_mult_ct_loop d P 256 in
+    ec_hom_to_jac H.
+
+  Fixpoint ec_mult_ct_loop_384 (d : Z) (P : hom_pt) (step : nat) : hom_pt :=
+    match step with
+    | O => hom_O
+    | S s =>
+        let R := ec_mult_ct_loop_384 d P s in
+        ec_mult_ct_step R P (bit_at d (383 - Z.of_nat s))
+    end.
+
+  Definition ec_mult_ct_384 (d : Z) (S : proj_pt) : proj_pt :=
+    let P := ec_jac_to_hom S in
+    let H := ec_mult_ct_loop_384 d P 384 in
     ec_hom_to_jac H.
 
   Lemma hom_O_on_curve : hom_on_curve hom_O.
@@ -1530,6 +1825,51 @@ Section EcJacobianTheory.
       split; [exact HR_oc |].
       rewrite HR_aff, HH_aff, HP_aff.
       replace (256 - Z.of_nat 256) with 0 by lia.
+      change (2 ^ 0) with 1. rewrite Z.div_1_r. reflexivity.
+    Qed.
+
+    Lemma ec_mult_ct_loop_384_invariant : forall d P step,
+      0 <= d < 2 ^ 384 -> (step <= 384)%nat ->
+      hom_on_curve P ->
+      let R := ec_mult_ct_loop_384 d P step in
+      hom_on_curve R /\
+      hom_to_aff R = aff_mul p a (d / 2 ^ (384 - Z.of_nat step)) (hom_to_aff P).
+    Proof.
+      intros d P step Hd Hle HP.
+      assert (HP_aff : on_curve p a b (hom_to_aff P)) by (apply hom_to_aff_on_curve; exact HP).
+      induction step as [| s IH].
+      - cbn [ec_mult_ct_loop_384 Z.of_nat]. rewrite Z.sub_0_r, Z.div_small by exact Hd. split; [exact hom_O_on_curve | reflexivity].
+      - destruct (IH ltac:(lia)) as [HR_oc HR_aff].
+        cbn [ec_mult_ct_loop_384]. unfold ec_mult_ct_step. cbv zeta.
+        remember (ec_mult_ct_loop_384 d P s) as R eqn:ER.
+        remember (383 - Z.of_nat s) as i eqn:Ei.
+        assert (Hi : 0 <= i) by lia.
+        assert (Hi1 : 384 - Z.of_nat s = i + 1) by lia.
+        assert (Hi0 : 384 - Z.of_nat (S s) = i) by lia.
+        rewrite Hi0. rewrite Hi1 in HR_aff.
+        destruct (ec_rcb_add_sound R R HR_oc HR_oc) as [HD_oc HD_aff].
+        destruct (ec_rcb_add_sound (ec_rcb_add R R) P HD_oc HP) as [HA_oc HA_aff].
+        rewrite HR_aff in HD_aff.
+        assert (HD_mul : hom_to_aff (ec_rcb_add R R) = aff_mul p a (2 * (d / 2 ^ (i + 1))) (hom_to_aff P)).
+        { rewrite HD_aff, <- (aff_mul_add p Hp Hp3 a b Hns _ _ _ HP_aff). f_equal. lia. }
+        rewrite (div_pow2_step d i Hi).
+        destruct (bit_at_01 d i) as [Hb0 | Hb1]; [rewrite Hb0 | rewrite Hb1]; cbn [Z.eqb Z.compare].
+        + split; [exact HD_oc | rewrite HD_mul; f_equal; lia].
+        + split; [exact HA_oc | rewrite HA_aff, HD_mul, (aff_mul_add p Hp Hp3 a b Hns _ 1 _ HP_aff), aff_mul_1; reflexivity].
+    Qed.
+
+    Theorem ec_mult_ct_384_sound : forall d S,
+      0 <= d < 2 ^ 384 -> proj_on_curve S ->
+      proj_on_curve (ec_mult_ct_384 d S) /\
+      proj_to_aff (ec_mult_ct_384 d S) = aff_mul p a d (proj_to_aff S).
+    Proof.
+      intros d S Hd HS. unfold ec_mult_ct_384.
+      destruct (ec_jac_to_hom_sound S HS) as [HP_oc HP_aff].
+      destruct (ec_mult_ct_loop_384_invariant d _ 384 Hd ltac:(lia) HP_oc) as [HH_oc HH_aff].
+      destruct (ec_hom_to_jac_sound _ HH_oc) as [HR_oc HR_aff].
+      split; [exact HR_oc |].
+      rewrite HR_aff, HH_aff, HP_aff.
+      replace (384 - Z.of_nat 384) with 0 by lia.
       change (2 ^ 0) with 1. rewrite Z.div_1_r. reflexivity.
     Qed.
 

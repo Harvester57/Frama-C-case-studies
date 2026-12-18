@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """CompCert 3.18 3-architecture certification & fc-certc bridge runner for ecgdsa-case-study.
 
-Runs strictly offline inside framac-certc:local (--network=none):
-  1. Compiles c/bp256_{field,scalar,curve,ecgdsa,kat_harness}.c across 7 compiler/architecture builds:
+Runs strictly offline inside framac-certc:local (--network=none) for dual-curve
+BSI TR-03111 v2.0 ECGDSA (RFC 5639 brainpoolP256r1 + brainpoolP384r1):
+  1. Compiles c/bp256_{field,scalar,curve,ecgdsa,kat_harness}.c and
+     c/bp384_{field,scalar,curve,ecgdsa,kat_harness}.c across 7 compiler/architecture builds
+     per curve (14 builds total):
      - x86_64-linux:  ccomp -fstruct-passing -O2, gcc -std=c99 -O2, clang -std=c99 -O2
      - aarch64-linux: ccomp-aarch64 -fstruct-passing -O2, aarch64-linux-gnu-gcc -std=c99 -O2 (QEMU)
      - riscv64-linux: ccomp-riscv64 -fstruct-passing -O2, riscv64-linux-gnu-gcc -std=c99 -O2 (QEMU)
-     Verifies ELF e_machine headers, exit code 0, and 7/7 bit-exact KAT digest parity.
+     Verifies ELF e_machine headers, exit code 0, and 7/7 bit-exact KAT digest parity per curve.
   2. Builds cil-clight-bridge/fc_certc tools (if needed) and certifies c/bp256_certc_harness.c
-     across x86_64-linux, aarch64-linux, and riscv64-linux, writing JSON and HTML Assurance
-     Certificates to reports/certs/.
+     and c/bp384_certc_harness.c across x86_64-linux, aarch64-linux, and riscv64-linux
+     (6 Assurance Certificates total), writing JSON and HTML certificates to reports/certs/.
   3. Writes reports/compcert_cert_report.json.
 """
 
@@ -31,6 +34,29 @@ KAT_SOURCES: tuple[str, ...] = (
     "bp256_curve.c",
     "bp256_ecgdsa.c",
     "bp256_kat_harness.c",
+)
+
+BP384_KAT_SOURCES: tuple[str, ...] = (
+    "bp384_field.c",
+    "bp384_scalar.c",
+    "bp384_curve.c",
+    "bp384_ecgdsa.c",
+    "bp384_kat_harness.c",
+)
+
+CURVE_SPECS: tuple[dict[str, Any], ...] = (
+    {
+        "curve": "brainpoolP256r1",
+        "prefix": "bp256",
+        "kat_sources": KAT_SOURCES,
+        "certc_harness": "bp256_certc_harness.c",
+    },
+    {
+        "curve": "brainpoolP384r1",
+        "prefix": "bp384",
+        "kat_sources": BP384_KAT_SOURCES,
+        "certc_harness": "bp384_certc_harness.c",
+    },
 )
 
 BUILD_MATRIX: list[dict[str, Any]] = [
@@ -132,8 +158,13 @@ def inspect_elf(binary: pathlib.Path, pattern: str) -> tuple[bool, str]:
     return bool(re.search(pattern, machine)), machine
 
 
-def run_kat_matrix(c_dir: pathlib.Path) -> tuple[list[dict[str, Any]], bool, str | None]:
-    src_paths = [str(c_dir / name) for name in KAT_SOURCES]
+def run_kat_matrix(
+    c_dir: pathlib.Path,
+    curve: str = "brainpoolP256r1",
+    prefix: str = "bp256",
+    kat_sources: tuple[str, ...] = KAT_SOURCES,
+) -> tuple[list[dict[str, Any]], bool, str | None]:
+    src_paths = [str(c_dir / name) for name in kat_sources]
     for p in src_paths:
         if not pathlib.Path(p).is_file():
             raise RuntimeError(f"Missing KAT build source: {p}")
@@ -141,11 +172,12 @@ def run_kat_matrix(c_dir: pathlib.Path) -> tuple[list[dict[str, Any]], bool, str
     results: list[dict[str, Any]] = []
     digests: set[str] = set()
 
-    with tempfile.TemporaryDirectory(prefix="bp256_compcert_kat_") as td:
+    with tempfile.TemporaryDirectory(prefix=f"{prefix}_compcert_kat_") as td:
         tmp = pathlib.Path(td)
         for entry in BUILD_MATRIX:
             t0 = time.monotonic()
-            out_bin = tmp / f"kat_{entry['id']}"
+            build_id = f"{prefix}_{entry['id']}"
+            out_bin = tmp / f"kat_{build_id}"
             compile_cmd = ["opam", "exec", "--", *entry["cmd"], *src_paths, "-o", str(out_bin)]
             cc_res = run_cmd(compile_cmd, cwd=tmp, timeout=240)
             compiled = cc_res.returncode == 0 and out_bin.is_file()
@@ -170,7 +202,9 @@ def run_kat_matrix(c_dir: pathlib.Path) -> tuple[list[dict[str, Any]], bool, str
 
             ok = compiled and elf_ok and run_rc == 0 and bool(digest)
             rec = {
-                "id": entry["id"],
+                "id": build_id,
+                "curve": curve,
+                "prefix": prefix,
                 "target": entry["target"],
                 "compiler": entry["compiler"],
                 "compiled": compiled,
@@ -186,7 +220,7 @@ def run_kat_matrix(c_dir: pathlib.Path) -> tuple[list[dict[str, Any]], bool, str
             }
             results.append(rec)
             print(
-                f"[compcert] {entry['id']}: passed={ok} elf={elf_machine} "
+                f"[compcert:{prefix}] {build_id}: passed={ok} elf={elf_machine} "
                 f"rc={run_rc} digest={digest} ({rec['elapsed_seconds']}s)"
             )
 
@@ -204,36 +238,44 @@ def find_bridge_dir(case_dir: pathlib.Path, explicit: pathlib.Path | None) -> pa
     return None
 
 
-def run_fc_certc_certs(
-    c_dir: pathlib.Path,
-    bridge_dir: pathlib.Path,
-    certs_dir: pathlib.Path,
-) -> tuple[list[dict[str, Any]], bool]:
+def ensure_fc_certc_tools(bridge_dir: pathlib.Path) -> pathlib.Path:
     fc_dir = bridge_dir / "fc_certc"
     tools_dir = fc_dir / "_bin"
-    certs_dir.mkdir(parents=True, exist_ok=True)
-
     if not (tools_dir / "export_cil_sexp.cmxs").is_file() or not (tools_dir / "cil_clight_validator.exe").is_file():
         print("[fc-certc] Building export_cil_sexp.cmxs and cil_clight_validator.exe...")
         b_res = run_cmd(["opam", "exec", "--", "bash", str(fc_dir / "build_tools.sh")], cwd=fc_dir, timeout=180)
         if b_res.returncode != 0:
             raise RuntimeError(f"fc-certc build_tools.sh failed:\n{b_res.stderr or b_res.stdout}")
+    return tools_dir
 
-    harness_c = c_dir / "bp256_certc_harness.c"
+
+def run_fc_certc_certs(
+    c_dir: pathlib.Path,
+    bridge_dir: pathlib.Path,
+    certs_dir: pathlib.Path,
+    curve: str = "brainpoolP256r1",
+    prefix: str = "bp256",
+    harness_name: str = "bp256_certc_harness.c",
+) -> tuple[list[dict[str, Any]], bool, str | None]:
+    fc_dir = bridge_dir / "fc_certc"
+    certs_dir.mkdir(parents=True, exist_ok=True)
+    tools_dir = ensure_fc_certc_tools(bridge_dir)
+
+    harness_c = c_dir / harness_name
     if not harness_c.is_file():
         raise RuntimeError(f"Missing fc-certc harness: {harness_c}")
 
     cert_results: list[dict[str, Any]] = []
     cert_digests: set[str] = set()
 
-    with tempfile.TemporaryDirectory(prefix="bp256_fc_certc_") as td:
+    with tempfile.TemporaryDirectory(prefix=f"{prefix}_fc_certc_") as td:
         tmp = pathlib.Path(td)
         for target in CERTC_TARGETS:
             t0 = time.monotonic()
             tag = target.replace("-", "_")
-            out_bin = tmp / f"bp256_certc_{tag}"
-            cert_json = certs_dir / f"bp256_certc_{tag}.cert.json"
-            cert_html = certs_dir / f"bp256_certc_{tag}.cert.html"
+            out_bin = tmp / f"{prefix}_certc_{tag}"
+            cert_json = certs_dir / f"{prefix}_certc_{tag}.cert.json"
+            cert_html = certs_dir / f"{prefix}_certc_{tag}.cert.html"
             cmd = [
                 "opam",
                 "exec",
@@ -283,6 +325,10 @@ def run_fc_certc_certs(
             alarms_unproved = ub_gate.get("alarms_unproved") if isinstance(ub_gate, dict) else None
             bridge_val = cert_data.get("bridge_validation", {})
             bridge_status = bridge_val.get("status") if isinstance(bridge_val, dict) else None
+            certified_eva_functions = (
+                bridge_val.get("certified_eva_functions") if isinstance(bridge_val, dict) else None
+            )
+            functions_checked = bridge_val.get("functions_checked") if isinstance(bridge_val, dict) else None
 
             qemu_info = cert_data.get("compcert_compilation", {}).get("qemu_execution", {})
             digest = ""
@@ -301,16 +347,24 @@ def run_fc_certc_certs(
                 cert_digests.add(digest)
 
             alarms_ok = (alarms_total == 0) and (alarms_unproved in (0, None))
+            fcts_ok = (
+                isinstance(functions_checked, int)
+                and functions_checked > 0
+                and certified_eva_functions == functions_checked
+            )
             ok = (
                 res.returncode == 0
                 and status == "certified"
                 and bridge_status == "ok"
                 and alarms_ok
+                and fcts_ok
                 and bool(digest)
                 and cert_json.is_file()
                 and cert_html.is_file()
             )
             rec = {
+                "curve": curve,
+                "prefix": prefix,
                 "target": target,
                 "status": status,
                 "exit_code": res.returncode,
@@ -320,10 +374,8 @@ def run_fc_certc_certs(
                 "alarms_valid": alarms_valid,
                 "alarms_total": alarms_total,
                 "bridge_status": bridge_status,
-                "certified_eva_functions": bridge_val.get("certified_eva_functions")
-                if isinstance(bridge_val, dict)
-                else None,
-                "functions_checked": bridge_val.get("functions_checked") if isinstance(bridge_val, dict) else None,
+                "certified_eva_functions": certified_eva_functions,
+                "functions_checked": functions_checked,
                 "digest": digest,
                 "passed": ok,
                 "stderr_tail": (res.stderr or res.stdout)[-400:] if not ok else None,
@@ -331,12 +383,15 @@ def run_fc_certc_certs(
             }
             cert_results.append(rec)
             print(
-                f"[fc-certc] {target}: status={status} passed={ok} "
-                f"alarms={alarms_total} bridge={bridge_status} digest={digest} ({rec['elapsed_seconds']}s)"
+                f"[fc-certc:{prefix}] {target}: status={status} passed={ok} "
+                f"alarms={alarms_total} bridge={bridge_status} "
+                f"fcts={certified_eva_functions}/{functions_checked} "
+                f"digest={digest} ({rec['elapsed_seconds']}s)"
             )
 
     all_ok = all(r["passed"] for r in cert_results) and len(cert_digests) == 1
-    return cert_results, all_ok
+    ref_digest = next(iter(cert_digests)) if len(cert_digests) == 1 else None
+    return cert_results, all_ok, ref_digest
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -352,33 +407,87 @@ def main(argv: list[str] | None = None) -> int:
     reports_dir.mkdir(parents=True, exist_ok=True)
     out_path = args.out or (reports_dir / "compcert_cert_report.json")
 
-    t_start = time.monotonic()
-    kat_builds, kat_ok, kat_digest = run_kat_matrix(c_dir)
-
     bridge_dir = find_bridge_dir(case_dir, args.bridge_dir)
     if bridge_dir is None:
         raise SystemExit("ERROR: cil-clight-bridge directory not found; cannot run fc-certc certification.")
 
-    certc_runs, certc_ok = run_fc_certc_certs(c_dir, bridge_dir, reports_dir / "certs")
-    overall_ok = kat_ok and certc_ok
+    t_start = time.monotonic()
+    all_kat_builds: list[dict[str, Any]] = []
+    all_certc_runs: list[dict[str, Any]] = []
+    curves_report: dict[str, dict[str, Any]] = {}
+    all_kat_ok = True
+    all_certc_ok = True
+
+    for spec in CURVE_SPECS:
+        curve = str(spec["curve"])
+        prefix = str(spec["prefix"])
+        kat_sources: tuple[str, ...] = spec["kat_sources"]
+        certc_harness = str(spec["certc_harness"])
+
+        kat_builds, kat_ok, kat_digest = run_kat_matrix(
+            c_dir,
+            curve=curve,
+            prefix=prefix,
+            kat_sources=kat_sources,
+        )
+        certc_runs, certc_ok, cert_digest = run_fc_certc_certs(
+            c_dir,
+            bridge_dir,
+            reports_dir / "certs",
+            curve=curve,
+            prefix=prefix,
+            harness_name=certc_harness,
+        )
+        all_kat_builds.extend(kat_builds)
+        all_certc_runs.extend(certc_runs)
+        all_kat_ok = all_kat_ok and kat_ok
+        all_certc_ok = all_certc_ok and certc_ok
+
+        curves_report[curve] = {
+            "curve": curve,
+            "prefix": prefix,
+            "kat_matrix_total": len(kat_builds),
+            "kat_matrix_passed": sum(1 for r in kat_builds if r["passed"]),
+            "kat_digest_parity": kat_ok,
+            "kat_digest": kat_digest,
+            "builds": kat_builds,
+            "fc_certc_total": len(certc_runs),
+            "fc_certc_passed": sum(1 for r in certc_runs if r["passed"]),
+            "fc_certc_parity": certc_ok,
+            "cert_digest": cert_digest,
+            "certs": certc_runs,
+        }
+
+    overall_ok = all_kat_ok and all_certc_ok
+    bp256_kat_digest = curves_report["brainpoolP256r1"]["kat_digest"]
 
     report = {
         "status": "passed" if overall_ok else "failed",
-        "kat_matrix_total": len(kat_builds),
-        "kat_matrix_passed": sum(1 for r in kat_builds if r["passed"]),
-        "kat_digest_parity": kat_ok,
-        "kat_reference_digest": kat_digest,
-        "kat_builds": kat_builds,
-        "fc_certc_total": len(certc_runs),
-        "fc_certc_passed": sum(1 for r in certc_runs if r["passed"]),
-        "fc_certc_parity": certc_ok,
-        "fc_certc_runs": certc_runs,
+        "total_builds": len(all_kat_builds),
+        "passed_builds": sum(1 for r in all_kat_builds if r["passed"]),
+        "total_certs": len(all_certc_runs),
+        "passed_certs": sum(1 for r in all_certc_runs if r["passed"]),
+        "kat_matrix_total": len(all_kat_builds),
+        "kat_matrix_passed": sum(1 for r in all_kat_builds if r["passed"]),
+        "kat_digest_parity": all_kat_ok,
+        "kat_reference_digest": bp256_kat_digest,
+        "kat_reference_digests": {name: c["kat_digest"] for name, c in curves_report.items()},
+        "kat_builds": all_kat_builds,
+        "fc_certc_total": len(all_certc_runs),
+        "fc_certc_passed": sum(1 for r in all_certc_runs if r["passed"]),
+        "fc_certc_parity": all_certc_ok,
+        "fc_certc_runs": all_certc_runs,
+        "curves": curves_report,
         "elapsed_seconds": round(time.monotonic() - t_start, 3),
     }
     out_path.write_bytes((json.dumps(report, indent=2) + "\n").encode("utf-8"))
     print(
         f"[compcert-cert] Summary: KAT={report['kat_matrix_passed']}/{report['kat_matrix_total']} "
-        f"(digest={kat_digest}), fc-certc={report['fc_certc_passed']}/{report['fc_certc_total']}, "
+        f"(bp256={curves_report['brainpoolP256r1']['kat_digest']}, "
+        f"bp384={curves_report['brainpoolP384r1']['kat_digest']}), "
+        f"fc-certc={report['fc_certc_passed']}/{report['fc_certc_total']} "
+        f"(bp256={curves_report['brainpoolP256r1']['cert_digest']}, "
+        f"bp384={curves_report['brainpoolP384r1']['cert_digest']}), "
         f"status={report['status']}."
     )
     return 0 if overall_ok else 1

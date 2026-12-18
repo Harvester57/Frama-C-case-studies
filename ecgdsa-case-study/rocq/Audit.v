@@ -1,11 +1,12 @@
-(** * Exhaustive Print Assumptions Audit for BP256Verified
+(** * Exhaustive Print Assumptions Audit for BP256Verified (Dual-Curve BP256 + BP384)
  *
  * Every theorem below must report "Closed under the global context"
  * (zero Admitted, zero custom axioms, zero classical/extensionality axioms).
  *)
 
 From BP256Verified Require Import
-  BP256Field BP256Prime EcGroupLaw EcJacobian BP256EcgdsaProof BP256NegativeWitnesses.
+  BP256Field BP256Prime EcGroupLaw EcJacobian BP256EcgdsaProof BP256NegativeWitnesses
+  BP384Field BP384Prime BP384EcgdsaProof BP384NegativeWitnesses.
 
 (* BP256Field: 8x32-bit limb arithmetic, CIOS Montgomery multiplication, Bezout, div2, OS2I/I2OS *)
 Print Assumptions r256_eq_pow.
@@ -119,3 +120,82 @@ Print Assumptions negative_witness_d_zero_keygen_rejected.
 Print Assumptions negative_witness_wrong_a_minus3.
 Print Assumptions negative_witness_swapped_sign_plus_e.
 Print Assumptions negative_witness_tampered_sig_rejected.
+
+(* BP384Field: 12x32-bit limb arithmetic, CIOS Montgomery multiplication, Bezout, div2, 48-byte OS2I/I2OS *)
+Print Assumptions r384_eq_pow.
+Print Assumptions bp384_limbs_val_eq.
+Print Assumptions n384_limbs_val_eq.
+Print Assumptions bp384_r2_limbs_val_eq.
+Print Assumptions n384_r2_limbs_val_eq.
+Print Assumptions bp384_m0inv_spec.
+Print Assumptions n384_m0inv_spec.
+Print Assumptions bp384_bezout_r2.
+Print Assumptions bp384_bezout_rinv.
+Print Assumptions n384_bezout_r2.
+Print Assumptions n384_bezout_rinv.
+Print Assumptions mod_add_limbs_384_sound.
+Print Assumptions mod_sub_limbs_384_sound.
+Print Assumptions cios_step_384_sound.
+Print Assumptions cios_mont_mul_384_generic_sound.
+Print Assumptions bp384_cios_mont_mul_sound.
+Print Assumptions n384_cios_mont_mul_sound.
+Print Assumptions bp384_mont_mul_correct.
+Print Assumptions n384_mont_mul_correct.
+Print Assumptions fe384_div2_limbs_sound.
+Print Assumptions os2i_384_bounds.
+Print Assumptions os2i_i2os_384_roundtrip.
+Print Assumptions i2os_os2i_384_roundtrip.
+
+(* BP384Prime: Constructive ECPP + Pocklington primality, inverse, no 2-torsion, 382-bit sqrt *)
+Print Assumptions ecpp_prime.
+Print Assumptions bp384_p_prime.
+Print Assumptions bp384_n_prime.
+Print Assumptions fp384_inv_correct.
+Print Assumptions fn384_inv_correct.
+Print Assumptions bp384_p_mod_4.
+Print Assumptions bp384_b3_eq.
+Print Assumptions bp384_non_singular.
+Print Assumptions G384_on_curve_eq.
+Print Assumptions G384_on_curve_bounds_eq.
+Print Assumptions bp384_no_2_torsion.
+Print Assumptions fp384_mod_sqrt_eq_pow.
+Print Assumptions fp384_mod_sqrt_bounds.
+Print Assumptions mp_mod_sqrt_384_correct.
+
+(* EcJacobian (384-bit): 385-step 3k-NAF, 385-step Solinas twin-mult, 384-step RCB 2016 Alg 1 CT *)
+Print Assumptions ec_mult_naf_384_sound.
+Print Assumptions ec_twin_mult_384_sound.
+Print Assumptions ec_mult_ct_384_sound.
+
+(* BP384EcgdsaProof: Generator order, 97B/96B codecs, BSI TR-03111 ECGDSA soundness, KAT1-3 *)
+Print Assumptions G384_on_curve.
+Print Assumptions G384_proj_on_curve.
+Print Assumptions G384_order_n.
+Print Assumptions decompress384_correct.
+Print Assumptions uncompressed384_roundtrip_correct.
+Print Assumptions plain_sig384_roundtrip_correct.
+Print Assumptions ecgdsa384_public_key_ct_equiv.
+Print Assumptions ecgdsa384_sign_ct_equiv.
+Print Assumptions ecgdsa384_sign_verify_sound.
+Print Assumptions ecgdsa384_sign_ct_verify_sound.
+Print Assumptions kat1_bp384_pubkey.
+Print Assumptions kat1_bp384_pubkey_ct.
+Print Assumptions kat1_bp384_sign.
+Print Assumptions kat1_bp384_sign_ct.
+Print Assumptions kat1_bp384_verify.
+Print Assumptions kat2_bp384_pubkey.
+Print Assumptions kat2_bp384_sign.
+Print Assumptions kat2_bp384_verify.
+Print Assumptions kat3_bp384_pubkey.
+Print Assumptions kat3_bp384_sign.
+Print Assumptions kat3_bp384_verify.
+
+(* BP384NegativeWitnesses: 8 concrete brainpoolP384r1 negative witnesses *)
+Print Assumptions negative_witness_bp384_r_zero_rejected.
+Print Assumptions negative_witness_bp384_s_zero_rejected.
+Print Assumptions negative_witness_bp384_r_ge_n_rejected.
+Print Assumptions negative_witness_bp384_s_ge_n_rejected.
+Print Assumptions negative_witness_bp384_d_zero_keygen_rejected.
+Print Assumptions negative_witness_bp384_wrong_a_minus3.
+Print Assumptions negative_witness_bp384_swapped_sign_plus_e.
+Print Assumptions negative_witness_bp384_tampered_sig_rejected.

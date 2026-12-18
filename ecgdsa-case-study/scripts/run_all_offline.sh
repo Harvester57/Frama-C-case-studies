@@ -17,19 +17,19 @@ mkdir -p "${REPORTS_DIR}"
 
 START_TS="$(python3 -c 'import time; print(time.monotonic())')"
 
-echo "=== [1/6] BSI TR-03111 / RFC 5639 Manifest + 4-Way Spec Sync + Python ACSL Evaluator ==="
+echo "=== [1/6] Dual-Curve BSI TR-03111 / RFC 5639 Manifest + 4-Way Spec Sync + Python ACSL Evaluators ==="
 python3 "${SCRIPT_DIR}/check_spec_sync.py" --out "${REPORTS_DIR}/spec_sync_report.json"
 
-echo "=== [2/6] Rocq 9.2 brainpoolP256r1 Limb, Primality, Arbitrary-a Group-Law, RCB-CT, & ECGDSA Proofs ==="
+echo "=== [2/6] Rocq 9.2 Dual-Curve brainpoolP256r1 + brainpoolP384r1 Proofs & Audit ==="
 bash "${CASE_DIR}/rocq/verify.sh" "${REPORTS_DIR}/rocq_report.json"
 
-echo "=== [3/6] Verified Frama-C 35.0 WP + RTE Replay (4 Core C TUs, 12 Canonical .mlw) ==="
+echo "=== [3/6] Verified Frama-C 35.0 WP + RTE Replay (8 Core C TUs, 12 Canonical .mlw) ==="
 bash "${SCRIPT_DIR}/run_wp_replay.sh" "${REPORTS_DIR}/wp_replay_report.json"
 
-echo "=== [4/6] Adversarial 8-Mutant Fail-Closed Rejection Suite ==="
+echo "=== [4/6] Adversarial 16-Mutant Fail-Closed Rejection Suite (8 BP256 + 8 BP384) ==="
 python3 "${SCRIPT_DIR}/run_mutants.py" --out "${REPORTS_DIR}/mutants_report.json"
 
-echo "=== [5/6] CompCert 3.18 3-Arch Certification & fc-certc Assurance Certificates ==="
+echo "=== [5/6] CompCert 3.18 3-Arch Certification (14 Builds & 6 fc-certc Assurance Certificates) ==="
 python3 "${SCRIPT_DIR}/run_compcert_cert.py" --out "${REPORTS_DIR}/compcert_cert_report.json"
 
 echo "=== [6/6] Aggregating Master Report & Pinning SHA256SUMS.json ==="
@@ -58,10 +58,12 @@ all_passed = all(
 master = {
     "schema_version": "1.0",
     "case_study": "ecgdsa-case-study",
+    "curves": ["brainpoolP256r1", "brainpoolP384r1"],
     "timestamp_utc": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "status": "passed" if all_passed else "failed",
     "total_elapsed_seconds": elapsed_s,
     "reference_provenance": spec_sync["manifest"],
+    "bp384_reference_provenance": spec_sync["bp384_manifest"],
     "pillars": {
         "spec_sync": spec_sync,
         "rocq": rocq,

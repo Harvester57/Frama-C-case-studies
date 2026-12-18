@@ -2,14 +2,29 @@
   "tool": "frama-c-verified",
   "canonical_mlw_overlaid": 12,
   "status": "passed",
-  "mutants_total": 8,
-  "wp_rejected_count": 8,
-  "kat_rejected_count": 8,
-  "both_rejected_count": 8,
-  "elapsed_seconds": 68.056,
+  "mutants_total": 16,
+  "wp_rejected_count": 16,
+  "kat_rejected_count": 16,
+  "both_rejected_count": 16,
+  "by_curve": {
+    "brainpoolP256r1": {
+      "mutants_total": 8,
+      "wp_rejected_count": 8,
+      "kat_rejected_count": 8,
+      "both_rejected_count": 8
+    },
+    "brainpoolP384r1": {
+      "mutants_total": 8,
+      "wp_rejected_count": 8,
+      "kat_rejected_count": 8,
+      "both_rejected_count": 8
+    }
+  },
+  "elapsed_seconds": 139.196,
   "mutants": [
     {
       "mutant_id": "mut_carry_drop",
+      "curve": "brainpoolP256r1",
       "description": "Dropped limb carry propagation in bp256_fe_add (carry = sum / 2^32 -> 0)",
       "target_file": "c/bp256_field.c",
       "target_function": "bp256_fe_add",
@@ -25,10 +40,11 @@
       "kat_exit_code": 10,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 9.529
+      "elapsed_seconds": 10.165
     },
     {
       "mutant_id": "mut_mont_m0inv",
+      "curve": "brainpoolP256r1",
       "description": "Corrupted Montgomery quotient constant in fe_mont_q / bp256_fe_mont_mul (BP256_P_M0INV -> BP256_P_M0INV + 1U)",
       "target_file": "c/bp256_field.c",
       "target_function": "fe_mont_q",
@@ -44,10 +60,11 @@
       "kat_exit_code": 10,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.899
+      "elapsed_seconds": 7.525
     },
     {
       "mutant_id": "mut_sqrt_exp",
+      "curve": "brainpoolP256r1",
       "description": "Off-by-one square-root exponent loop bound in bp256_fe_mod_sqrt (k < 254 -> k < 253)",
       "target_file": "c/bp256_field.c",
       "target_function": "bp256_fe_mod_sqrt",
@@ -63,10 +80,11 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.794
+      "elapsed_seconds": 8.034
     },
     {
       "mutant_id": "mut_wrong_a",
+      "curve": "brainpoolP256r1",
       "description": "Replaced curve parameter a with 1 in bp256_ec_is_point_affine (bp256_fe_a() -> bp256_fe_one())",
       "target_file": "c/bp256_curve.c",
       "target_function": "bp256_ec_is_point_affine",
@@ -82,10 +100,11 @@
       "kat_exit_code": 10,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.792
+      "elapsed_seconds": 7.728
     },
     {
       "mutant_id": "mut_double_a_term",
+      "curve": "brainpoolP256r1",
       "description": "Dropped A * Z^4 term in general-a Jacobian doubling bp256_ec_double (bp256_fe_a() -> bp256_fe_zero())",
       "target_file": "c/bp256_curve.c",
       "target_function": "bp256_ec_double",
@@ -105,10 +124,11 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 9.254
+      "elapsed_seconds": 9.141
     },
     {
       "mutant_id": "mut_ecgdsa_sign_plus_e",
+      "curve": "brainpoolP256r1",
       "description": "Flipped - e to + e in ECGDSA signing equation s = (k*r - e)*d mod n in bp256_ecgdsa_sign",
       "target_file": "c/bp256_ecgdsa.c",
       "target_function": "bp256_ecgdsa_sign",
@@ -124,10 +144,11 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 10.081
+      "elapsed_seconds": 10.696
     },
     {
       "mutant_id": "mut_ecgdsa_pubkey_no_inv",
+      "curve": "brainpoolP256r1",
       "description": "Omitted d^-1 mod n inversion in ECGDSA keygen P'_A = [d^-1]G in bp256_ecgdsa_public_key",
       "target_file": "c/bp256_ecgdsa.c",
       "target_function": "bp256_ecgdsa_public_key",
@@ -151,10 +172,11 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.775
+      "elapsed_seconds": 8.043
     },
     {
       "mutant_id": "mut_verify_skip_rs_zero",
+      "curve": "brainpoolP256r1",
       "description": "Fail-open zero-signature guard bypass in bp256_ecgdsa_verify (return 0U -> return 1U)",
       "target_file": "c/bp256_ecgdsa.c",
       "target_function": "bp256_ecgdsa_verify",
@@ -170,7 +192,179 @@
       "kat_exit_code": 37,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.88
+      "elapsed_seconds": 8.17
+    },
+    {
+      "mutant_id": "mut_bp384_carry_drop",
+      "curve": "brainpoolP384r1",
+      "description": "Dropped limb carry propagation in bp384_fe_add (carry = sum / 2^32 -> 0)",
+      "target_file": "c/bp384_field.c",
+      "target_function": "bp384_fe_add",
+      "wp_goals_total": 114,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_bp384_fe_add_assert_12",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 9,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 9.811
+    },
+    {
+      "mutant_id": "mut_bp384_mont_m0inv",
+      "curve": "brainpoolP384r1",
+      "description": "Corrupted Montgomery quotient constant in fe_mont_q / bp384_fe_mont_mul (BP384_P_M0INV -> BP384_P_M0INV + 1U)",
+      "target_file": "c/bp384_field.c",
+      "target_function": "fe_mont_q",
+      "wp_goals_total": 6,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_fe_mont_q_assert_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 8,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 7.89
+    },
+    {
+      "mutant_id": "mut_bp384_sqrt_exp",
+      "curve": "brainpoolP384r1",
+      "description": "Off-by-one square-root exponent loop bound in bp384_fe_mod_sqrt (k < 382 -> k < 381)",
+      "target_file": "c/bp384_field.c",
+      "target_function": "bp384_fe_mod_sqrt",
+      "wp_goals_total": 71,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_bp384_fe_mod_sqrt_ensures_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 8.446
+    },
+    {
+      "mutant_id": "mut_bp384_wrong_a",
+      "curve": "brainpoolP384r1",
+      "description": "Replaced curve parameter a with 1 in bp384_ec_is_point_affine (bp384_fe_a() -> bp384_fe_one())",
+      "target_file": "c/bp384_curve.c",
+      "target_function": "bp384_ec_is_point_affine",
+      "wp_goals_total": 35,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_bp384_ec_is_point_affine_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 7.495
+    },
+    {
+      "mutant_id": "mut_bp384_double_a_term",
+      "curve": "brainpoolP384r1",
+      "description": "Dropped A * Z^4 term in general-a Jacobian doubling bp384_ec_double (bp384_fe_a() -> bp384_fe_zero())",
+      "target_file": "c/bp384_curve.c",
+      "target_function": "bp384_ec_double",
+      "wp_goals_total": 112,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_bp384_ec_double_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_bp384_ec_double_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 9.304
+    },
+    {
+      "mutant_id": "mut_bp384_ecgdsa_sign_plus_e",
+      "curve": "brainpoolP384r1",
+      "description": "Flipped - e to + e in ECGDSA signing equation s = (k*r - e)*d mod n in bp384_ecgdsa_sign",
+      "target_file": "c/bp384_ecgdsa.c",
+      "target_function": "bp384_ecgdsa_sign",
+      "wp_goals_total": 78,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_bp384_ecgdsa_sign_assert_7",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 10.538
+    },
+    {
+      "mutant_id": "mut_bp384_ecgdsa_pubkey_no_inv",
+      "curve": "brainpoolP384r1",
+      "description": "Omitted d^-1 mod n inversion in ECGDSA keygen P'_A = [d^-1]G in bp384_ecgdsa_public_key",
+      "target_file": "c/bp384_ecgdsa.c",
+      "target_function": "bp384_ecgdsa_public_key",
+      "wp_goals_total": 26,
+      "wp_non_valid_count": 3,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_bp384_ecgdsa_public_key_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_bp384_ecgdsa_public_key_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_bp384_ecgdsa_public_key_ensures_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 7.78
+    },
+    {
+      "mutant_id": "mut_bp384_verify_skip_rs_zero",
+      "curve": "brainpoolP384r1",
+      "description": "Fail-open zero-signature guard bypass in bp384_ecgdsa_verify (return 0U -> return 1U)",
+      "target_file": "c/bp384_ecgdsa.c",
+      "target_function": "bp384_ecgdsa_verify",
+      "wp_goals_total": 65,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_bp384_ecgdsa_verify_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 37,
+      "kat_rejected": true,
+      "both_rejected": true,
+      "elapsed_seconds": 8.341
     }
   ]
 }

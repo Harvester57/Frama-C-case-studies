@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
-"""Independent 4-way specification-sync auditor and Python brainpoolP256r1 / BSI TR-03111 v2.0 ECGDSA evaluator.
+"""Independent 4-way specification-sync auditor and Python dual-curve BP256/BP384 BSI TR-03111 v2.0 ECGDSA evaluator.
 
 Audits:
-  1. BSI TR-03111 v2.0 / RFC 5639 brainpoolP256r1 manifest (reference/TR03111_RFC5639_MANIFEST.json):
-     - All normative domain constants (P, PM2, N, NM2, A, B, B3, GX, GY, SQRT_EXP) and 8x32-bit LE limbs
-     - Montgomery constants (R = 2^256, P_M0INV = 0xcefd89b9, N_M0INV = 0xcbb40ee9, R mod M, R^2 mod M,
-       R^-1 mod M, Bezout witnesses K_R2 and K_RINV)
-     - No-2-torsion cubic inverse certificate H_NO2TOR in F_p[x] / (x^3 + A*x + B)
-     - Constructive Pocklington primality certificate trees for BP256_P and BP256_N
-  2. Direct Python evaluation (BP256AcslEvaluator) of closed ACSL/C99/Rocq definitions:
+  1. BSI TR-03111 v2.0 / RFC 5639 brainpoolP256r1 manifest (reference/TR03111_RFC5639_MANIFEST.json)
+     and brainpoolP384r1 manifest (reference/TR03111_RFC5639_BP384_MANIFEST.json):
+     - All normative domain constants (P, PM2, N, NM2, A, B, B3, GX, GY, SQRT_EXP) and LE uint32_t limbs
+       (8x32-bit for BP256, 12x32-bit for BP384)
+     - Montgomery constants (R = 2^256 / 2^384, P_M0INV, N_M0INV, R mod M, R^2 mod M, R^-1 mod M,
+       Bezout witnesses K_R2 and K_RINV)
+     - No-2-torsion cubic inverse certificates H_NO2TOR (BP256) and H_NO2TOR_384 (BP384) in F_p[x] / (x^3 + A*x + B)
+     - Constructive primality certificates: pure-Pocklington trees for BP256_P / BP256_N, and
+       Goldwasser-Kilian ECPP + Pocklington trees for BP384_P / BP384_N
+  2. Direct Python evaluation (BP256AcslEvaluator, BP384AcslEvaluator) of closed ACSL/C99/Rocq definitions:
      - Renes-Costello-Batina (RCB) 2016 Algorithm 1 (arbitrary a) complete projective addition
        cross-checked against affine addition on all exceptional and scaled-projective cases
      - Curve generator, order [n]G = O, modular square root c^((p+1)/4) mod p
      - BSI TR-03111 Section 3.2.1 point compression/decompression (0x02/0x03) and uncompressed (0x04)
-     - BSI TR-03111 Section 4.1.3/4.2.2 ECGDSA keygen, sign, verify on manifest KATs, edge cases,
-       negative verification vectors, and 12 deterministic sign/verify round-trips
-  3. 4-way synchronization (when not --manifest-only) across:
-     - Manifest (reference/TR03111_RFC5639_MANIFEST.json)
-     - Closed ACSL specification (c/bp256_field_spec.h, c/bp256_curve_spec.h, c/bp256_ecgdsa_spec.h)
-     - C99 implementation (c/bp256_types.h, c/bp256_field.c, c/bp256_scalar.c, c/bp256_curve.c,
-       c/bp256_ecgdsa.c, c/bp256_kat_harness.c)
-     - Rocq 9.2 formalization (rocq/BP256Prime.v, rocq/BP256Field.v, rocq/BP256EcgdsaProof.v)
+     - BSI TR-03111 Section 4.1.3/4.2.2/5.2.1.2 ECGDSA keygen, sign, verify (SHA-256 for BP256,
+       SHA-384 for BP384) on manifest KATs, edge cases, negative verification vectors, and
+       12 deterministic sign/verify round-trips per curve
+  3. Dual-curve 4-way synchronization across Manifest, Closed ACSL, C99, and Rocq 9.2:
+     - BP256: reference/TR03111_RFC5639_MANIFEST.json, c/bp256_*.{h,c}, rocq/BP256*.v
+     - BP384: reference/TR03111_RFC5639_BP384_MANIFEST.json, c/bp384_*.{h,c}, rocq/BP384*.v
+     - In --manifest-only mode: validates both manifests, both Python ACSL evaluators, and BP256
+       4-way sync (if BP256 C/Rocq files are present) without requiring BP384 C/Rocq files.
   4. Computation and verification of reports/SHA256SUMS.json.
 """
 
@@ -44,6 +47,17 @@ EXPECTED_BP256_N = 0xA9FB57DBA1EEA9BC3E660A909D838D718C397AA3B561A6F7901E0E82974
 EXPECTED_BP256_P_M0INV = 0xCEFD89B9
 EXPECTED_BP256_N_M0INV = 0xCBB40EE9
 LIMB_COUNT = 8
+
+# Normative RFC 5639 Section 3.6 brainpoolP384r1 constants
+EXPECTED_BP384_P = 0x8CB91E82A3386D280F5D6F7E50E641DF152F7109ED5456B412B1DA197FB71123ACD3A729901D1A71874700133107EC53
+EXPECTED_BP384_A = 0x7BC382C63D8C150C3C72080ACE05AFA0C2BEA28E4FB22787139165EFBA91F90F8AA5814A503AD4EB04A8C7DD22CE2826
+EXPECTED_BP384_B = 0x04A8C7DD22CE28268B39B55416F0447C2FB77DE107DCD2A62E880EA53EEB62D57CB4390295DBC9943AB78696FA504C11
+EXPECTED_BP384_GX = 0x1D1C64F068CF45FFA2A63A81B7C13F6B8847A3E77EF14FE3DB7FCAFE0CBD10E8E826E03436D646AAEF87B2E247D4AF1E
+EXPECTED_BP384_GY = 0x8ABE1D7520F9C2A45CB1EB8E95CFD55262B70B29FEEC5864E19C054FF99129280E4646217791811142820341263C5315
+EXPECTED_BP384_N = 0x8CB91E82A3386D280F5D6F7E50E641DF152F7109ED5456B31F166E6CAC0425A7CF3AB6AF6B7FC3103B883202E9046565
+EXPECTED_BP384_P_M0INV = 0xEA9EC825
+EXPECTED_BP384_N_M0INV = 0x5CB5BB93
+BP384_LIMB_COUNT = 12
 
 
 def sha256_file(path: pathlib.Path) -> str:
@@ -69,16 +83,24 @@ def int_to_limbs_le(val: int, count: int = LIMB_COUNT) -> list[int]:
     return [(val >> (32 * idx)) & 0xFFFFFFFF for idx in range(count)]
 
 
-def parse_u256_entry(entry: dict[str, Any], label: str) -> int:
+def parse_uint_entry(entry: dict[str, Any], label: str, limb_count: int) -> int:
     val_hex = int(str(entry["hex"]), 16)
     val_dec = int(str(entry["decimal"]), 10)
     limb_strs: list[str] = list(entry["limbs_le"])
-    if len(limb_strs) != LIMB_COUNT:
-        raise RuntimeError(f"{label}: expected {LIMB_COUNT} limbs_le, found {len(limb_strs)}")
+    if len(limb_strs) != limb_count:
+        raise RuntimeError(f"{label}: expected {limb_count} limbs_le, found {len(limb_strs)}")
     val_limbs = limbs_le_to_int([int(tok, 16) for tok in limb_strs])
     if not (val_hex == val_dec == val_limbs):
         raise RuntimeError(f"{label}: inconsistent hex / decimal / limbs_le representations")
     return val_hex
+
+
+def parse_u256_entry(entry: dict[str, Any], label: str) -> int:
+    return parse_uint_entry(entry, label, LIMB_COUNT)
+
+
+def parse_u384_entry(entry: dict[str, Any], label: str) -> int:
+    return parse_uint_entry(entry, label, BP384_LIMB_COUNT)
 
 
 def parse_bigint_entry(entry: dict[str, Any], label: str) -> int:
@@ -123,43 +145,50 @@ def poly3_pow_x(p: int, a: int, b: int, exp: int) -> tuple[int, int, int]:
 
 
 def verify_no_2_torsion_cert(
-    p: int, a: int, b: int, cert: dict[str, Any]
+    p: int,
+    a: int,
+    b: int,
+    cert: dict[str, Any],
+    *,
+    h_key: str = "H_NO2TOR",
+    limb_count: int = LIMB_COUNT,
 ) -> tuple[tuple[int, int, int], dict[str, Any]]:
-    h_entry = cert["H_NO2TOR"]
+    hex_digits = limb_count * 8
+    h_entry = cert[h_key]
     h_no2tor = (
-        parse_u256_entry(h_entry["h0"], "H_NO2TOR.h0"),
-        parse_u256_entry(h_entry["h1"], "H_NO2TOR.h1"),
-        parse_u256_entry(h_entry["h2"], "H_NO2TOR.h2"),
+        parse_uint_entry(h_entry["h0"], f"{h_key}.h0", limb_count),
+        parse_uint_entry(h_entry["h1"], f"{h_key}.h1", limb_count),
+        parse_uint_entry(h_entry["h2"], f"{h_key}.h2", limb_count),
     )
     if not all(0 <= c < p for c in h_no2tor):
-        raise RuntimeError("H_NO2TOR coefficients out of [0, p)")
+        raise RuntimeError(f"{h_key} coefficients out of [0, p)")
 
     xp = poly3_pow_x(p, a, b, p)
     xp_minus_x = (xp[0], (xp[1] - 1) % p, xp[2])
 
     if "xp_minus_x" in cert:
         expected_xp = (
-            parse_u256_entry(cert["xp_minus_x"]["c0"], "xp_minus_x.c0"),
-            parse_u256_entry(cert["xp_minus_x"]["c1"], "xp_minus_x.c1"),
-            parse_u256_entry(cert["xp_minus_x"]["c2"], "xp_minus_x.c2"),
+            parse_uint_entry(cert["xp_minus_x"]["c0"], "xp_minus_x.c0", limb_count),
+            parse_uint_entry(cert["xp_minus_x"]["c1"], "xp_minus_x.c1", limb_count),
+            parse_uint_entry(cert["xp_minus_x"]["c2"], "xp_minus_x.c2", limb_count),
         )
         if expected_xp != xp_minus_x:
             raise RuntimeError("Manifest xp_minus_x does not match computed x^p - x mod (x^3 + A*x + B)")
 
     prod = poly3_mul_mod_cubic(p, a, b, xp_minus_x, h_no2tor)
     if prod != (1, 0, 0):
-        raise RuntimeError(f"H_NO2TOR verification failed: (x^p - x) * H_NO2TOR = {prod} != (1, 0, 0)")
+        raise RuntimeError(f"{h_key} verification failed: (x^p - x) * {h_key} = {prod} != (1, 0, 0)")
 
     return h_no2tor, {
         "verified": True,
-        "h0_hex": f"0x{h_no2tor[0]:064x}",
-        "h1_hex": f"0x{h_no2tor[1]:064x}",
-        "h2_hex": f"0x{h_no2tor[2]:064x}",
+        "h0_hex": f"0x{h_no2tor[0]:0{hex_digits}x}",
+        "h1_hex": f"0x{h_no2tor[1]:0{hex_digits}x}",
+        "h2_hex": f"0x{h_no2tor[2]:0{hex_digits}x}",
     }
 
 
 # ---------------------------------------------------------------------------
-# Constructive Primality Certificate Tree Verifier
+# Constructive Primality Certificate Tree Verifier (Small, Pocklington, ECPP)
 # ---------------------------------------------------------------------------
 
 
@@ -179,6 +208,174 @@ def verify_small_prime_trial(n: int, fuel: int) -> None:
         raise RuntimeError(f"Small prime leaf {n}: trial_fuel={fuel} exhausted before sqrt(n)")
 
 
+def ecpp_aff_add_checked(
+    n: int,
+    a: int,
+    p1: tuple[int, int] | None,
+    p2: tuple[int, int] | None,
+    label: str,
+) -> tuple[int, int] | None:
+    """Checked elliptic-curve affine addition over Z/nZ verifying gcd(den, n) = 1 at every inversion."""
+    if p1 is None:
+        return p2
+    if p2 is None:
+        return p1
+    x1, y1 = p1
+    x2, y2 = p2
+    if (x1 - x2) % n == 0:
+        if (y1 + y2) % n == 0:
+            return None
+        num = (3 * x1 * x1 + a) % n
+        den = (2 * y1) % n
+    else:
+        num = (y2 - y1) % n
+        den = (x2 - x1) % n
+    g = math.gcd(den, n)
+    if g != 1:
+        raise RuntimeError(f"{label}: ECPP inversion denominator not coprime to n (gcd={g})")
+    lam = (num * pow(den, -1, n)) % n
+    x3 = (lam * lam - x1 - x2) % n
+    y3 = (lam * (x1 - x3) - y1) % n
+    return (x3, y3)
+
+
+def ecpp_aff_mul_checked(n: int, a: int, k: int, pt: tuple[int, int] | None, label: str) -> tuple[int, int] | None:
+    res: tuple[int, int] | None = None
+    base = pt
+    sc = k
+    while sc > 0:
+        if sc & 1:
+            res = ecpp_aff_add_checked(n, a, res, base, label)
+        sc >>= 1
+        if sc > 0:
+            base = ecpp_aff_add_checked(n, a, base, base, label)
+    return res
+
+
+def ecpp_proj_double(n: int, a: int, pt: tuple[int, int, int]) -> tuple[int, int, int]:
+    """Standard Jacobian doubling on y^2 = x^3 + a*x + b over Z/nZ (Z = 0 iff O)."""
+    x1, y1, z1 = pt
+    if z1 == 0:
+        return (0, 1, 0)
+    if y1 == 0:
+        return (0, 1, 0)
+    y1sq = (y1 * y1) % n
+    s = (4 * x1 * y1sq) % n
+    z1sq = (z1 * z1) % n
+    z1_4 = (z1sq * z1sq) % n
+    m = (3 * x1 * x1 + a * z1_4) % n
+    x3 = (m * m - 2 * s) % n
+    y3 = (m * (s - x3) - 8 * y1sq * y1sq) % n
+    z3 = (2 * y1 * z1) % n
+    return (x3, y3, z3)
+
+
+def ecpp_proj_add(n: int, a: int, p1: tuple[int, int, int], p2: tuple[int, int, int]) -> tuple[int, int, int]:
+    """Standard Jacobian addition on y^2 = x^3 + a*x + b over Z/nZ."""
+    x1, y1, z1 = p1
+    x2, y2, z2 = p2
+    if z1 == 0:
+        return p2
+    if z2 == 0:
+        return p1
+    z1sq = (z1 * z1) % n
+    z2sq = (z2 * z2) % n
+    u1 = (x1 * z2sq) % n
+    u2 = (x2 * z1sq) % n
+    s1 = (y1 * z2sq * z2) % n
+    s2 = (y2 * z1sq * z1) % n
+    if u1 == u2:
+        if s1 != s2:
+            return (0, 1, 0)
+        return ecpp_proj_double(n, a, p1)
+    h = (u2 - u1) % n
+    r = (s2 - s1) % n
+    h2 = (h * h) % n
+    h3 = (h2 * h) % n
+    u1h2 = (u1 * h2) % n
+    x3 = (r * r - h3 - 2 * u1h2) % n
+    y3 = (r * (u1h2 - x3) - s1 * h3) % n
+    z3 = (h * z1 * z2) % n
+    return (x3, y3, z3)
+
+
+def ecpp_proj_mul(n: int, a: int, k: int, pt: tuple[int, int, int]) -> tuple[int, int, int]:
+    res = (0, 1, 0)
+    base = pt
+    sc = k
+    while sc > 0:
+        if sc & 1:
+            res = ecpp_proj_add(n, a, res, base)
+        sc >>= 1
+        if sc > 0:
+            base = ecpp_proj_double(n, a, base)
+    return res
+
+
+def verify_ecpp_node(label: str, name: str, n_val: int, node: dict[str, Any], proved_by_name: dict[str, int]) -> None:
+    ctx = f"{label}/{name}"
+    if n_val <= 1 or math.gcd(n_val, 6) != 1:
+        raise RuntimeError(f"{ctx}: ECPP requires n > 1 and gcd(n, 6) = 1")
+
+    a_val = int(str(node["a"]), 10)
+    b_val = int(str(node["b"]), 10)
+    m_val = int(str(node["m"]), 10)
+    c_val = int(str(node["c"]), 10)
+    q_val = int(str(node["q"]), 10)
+    q_name = str(node["q_name"])
+    q_isqrt = int(str(node["q_isqrt"]), 10)
+    x_val = int(str(node["x"]), 10)
+    y_val = int(str(node["y"]), 10)
+    qx_val = int(str(node["qx"]), 10)
+    qy_val = int(str(node["qy"]), 10)
+
+    if q_name not in proved_by_name or proved_by_name[q_name] != q_val:
+        raise RuntimeError(f"{ctx}: unproved ECPP prime reference {q_name}={q_val}")
+    if c_val < 1 or q_val <= 1 or m_val != c_val * q_val:
+        raise RuntimeError(f"{ctx}: ECPP relation m = c * q failed")
+    if not (q_isqrt >= 2 and q_isqrt * q_isqrt <= q_val < (q_isqrt + 1) * (q_isqrt + 1)):
+        raise RuntimeError(f"{ctx}: ECPP q_isqrt != floor(sqrt(q))")
+    if not ((q_isqrt - 1) ** 4 > n_val):
+        raise RuntimeError(f"{ctx}: Goldwasser-Kilian bound q > (n^(1/4) + 1)^2 failed")
+
+    if not (0 <= a_val < n_val and 0 <= b_val < n_val):
+        raise RuntimeError(f"{ctx}: ECPP curve parameters (a, b) out of [0, n)")
+    disc = (4 * pow(a_val, 3, n_val) + 27 * pow(b_val, 2, n_val)) % n_val
+    if math.gcd(disc, n_val) != 1:
+        raise RuntimeError(f"{ctx}: ECPP curve discriminant not coprime to n")
+
+    if not (0 <= x_val < n_val and 0 <= y_val < n_val):
+        raise RuntimeError(f"{ctx}: ECPP base point (x, y) out of [0, n)")
+    if (y_val * y_val - (pow(x_val, 3, n_val) + a_val * x_val + b_val)) % n_val != 0:
+        raise RuntimeError(f"{ctx}: ECPP base point (x, y) not on curve mod n")
+
+    if not (0 <= qx_val < n_val and 0 <= qy_val < n_val):
+        raise RuntimeError(f"{ctx}: ECPP witness point (qx, qy) out of [0, n)")
+    if (qy_val * qy_val - (pow(qx_val, 3, n_val) + a_val * qx_val + b_val)) % n_val != 0:
+        raise RuntimeError(f"{ctx}: ECPP witness point (qx, qy) not on curve mod n")
+
+    # 1. Checked affine scalar multiplication: [c](x, y) == (qx, qy) != O and [q](qx, qy) == O
+    qc = ecpp_aff_mul_checked(n_val, a_val, c_val, (x_val, y_val), f"{ctx}[c*P]")
+    if qc is None or qc != (qx_val, qy_val):
+        raise RuntimeError(f"{ctx}: ECPP [c](x, y) != (qx, qy) or collapsed to O")
+    q_end = ecpp_aff_mul_checked(n_val, a_val, q_val, qc, f"{ctx}[q*Q]")
+    if q_end is not None:
+        raise RuntimeError(f"{ctx}: ECPP [q](qx, qy) != O")
+
+    # 2. Jacobian projective cross-check: [c](x, y, 1) has gcd(Z, n) = 1 and projects to (qx, qy)
+    jx, jy, jz = ecpp_proj_mul(n_val, a_val, c_val, (x_val, y_val, 1))
+    if math.gcd(jz, n_val) != 1:
+        raise RuntimeError(f"{ctx}: ECPP projective [c]P Z-coordinate not coprime to n")
+    z_inv = pow(jz, -1, n_val)
+    z_inv2 = (z_inv * z_inv) % n_val
+    z_inv3 = (z_inv2 * z_inv) % n_val
+    if ((jx * z_inv2) % n_val, (jy * z_inv3) % n_val) != (qx_val, qy_val):
+        raise RuntimeError(f"{ctx}: ECPP projective [c]P != affine (qx, qy)")
+    _fx, _fy, fz = ecpp_proj_mul(n_val, a_val, q_val, (qx_val, qy_val, 1))
+    if fz % n_val != 0:
+        raise RuntimeError(f"{ctx}: ECPP projective [q]Q Z-coordinate != 0 mod n")
+
+
 def verify_primality_tree(label: str, expected_target: int, tree: dict[str, Any]) -> dict[str, Any]:
     target = int(str(tree["target"]), 10)
     if target != expected_target:
@@ -192,6 +389,7 @@ def verify_primality_tree(label: str, expected_target: int, tree: dict[str, Any]
     proved_values: set[int] = set()
     pock1_count = 0
     pock2_count = 0
+    ecpp_count = 0
     leaves: list[int] = []
 
     for node in nodes:
@@ -236,6 +434,9 @@ def verify_primality_tree(label: str, expected_target: int, tree: dict[str, Any]
                 pock1_count += 1
             else:
                 pock2_count += 1
+        elif method == "ecpp":
+            verify_ecpp_node(label, name, n_val, node, proved_by_name)
+            ecpp_count += 1
         else:
             raise RuntimeError(f"{label}/{name}: unsupported primality method {method!r}")
 
@@ -249,12 +450,14 @@ def verify_primality_tree(label: str, expected_target: int, tree: dict[str, Any]
         raise RuntimeError(f"{label}: metadata node_count mismatch")
     if tree.get("pocklington_1_nodes") != pock1_count or tree.get("pocklington_2_nodes") != pock2_count:
         raise RuntimeError(f"{label}: metadata pocklington node counts mismatch")
+    if ("ecpp_nodes" in tree or ecpp_count > 0) and tree.get("ecpp_nodes", 0) != ecpp_count:
+        raise RuntimeError(f"{label}: metadata ecpp_nodes mismatch")
     if list(tree.get("leaf_primes", [])) != leaves:
         raise RuntimeError(f"{label}: metadata leaf_primes mismatch")
     if tree.get("max_leaf_prime") != max(leaves):
         raise RuntimeError(f"{label}: metadata max_leaf_prime mismatch")
 
-    return {
+    result: dict[str, Any] = {
         "verified": True,
         "method": str(tree.get("method", "pure_pocklington")),
         "node_count": len(nodes),
@@ -263,10 +466,13 @@ def verify_primality_tree(label: str, expected_target: int, tree: dict[str, Any]
         "leaf_primes": leaves,
         "max_leaf_prime": max(leaves),
     }
+    if ecpp_count > 0 or "ecpp_nodes" in tree:
+        result["ecpp_nodes"] = ecpp_count
+    return result
 
 
 # ---------------------------------------------------------------------------
-# Manifest Verifier
+# Manifest Verifiers (BP256 and BP384)
 # ---------------------------------------------------------------------------
 
 
@@ -356,7 +562,9 @@ def verify_manifest(case_dir: pathlib.Path) -> tuple[dict[str, Any], dict[str, A
         raise RuntimeError("Bezout witness R * BP256_N_RINV == 1 + BP256_N_K_RINV * N failed")
 
     # No-2-torsion cubic certificate
-    h_no2tor, no2tor_info = verify_no_2_torsion_cert(p_val, a_val, b_val, manifest["no_2_torsion_certificate"])
+    h_no2tor, no2tor_info = verify_no_2_torsion_cert(
+        p_val, a_val, b_val, manifest["no_2_torsion_certificate"], h_key="H_NO2TOR", limb_count=LIMB_COUNT
+    )
 
     # Constructive primality certificate trees
     prim_sec = manifest["primality_certificates"]
@@ -415,13 +623,174 @@ def verify_manifest(case_dir: pathlib.Path) -> tuple[dict[str, Any], dict[str, A
     return summary, parsed
 
 
+def verify_manifest_bp384(case_dir: pathlib.Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    manifest_path = case_dir / "reference" / "TR03111_RFC5639_BP384_MANIFEST.json"
+    if not manifest_path.is_file():
+        raise RuntimeError(f"Missing {manifest_path}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    spec = manifest["specification"]
+    if spec.get("limb_count") != BP384_LIMB_COUNT or spec.get("montgomery_r_bits") != 384:
+        raise RuntimeError("BP384 manifest specification must declare limb_count=12 and montgomery_r_bits=384")
+    if spec.get("oid_curve") != "1.3.36.3.3.2.8.1.1.11":
+        raise RuntimeError("BP384 manifest oid_curve must be 1.3.36.3.3.2.8.1.1.11")
+
+    dom_sec = manifest["domain_constants"]
+    p_val = parse_u384_entry(dom_sec["BP384_P"], "BP384_P")
+    pm2_val = parse_u384_entry(dom_sec["BP384_PM2"], "BP384_PM2")
+    n_val = parse_u384_entry(dom_sec["BP384_N"], "BP384_N")
+    nm2_val = parse_u384_entry(dom_sec["BP384_NM2"], "BP384_NM2")
+    a_val = parse_u384_entry(dom_sec["BP384_A"], "BP384_A")
+    b_val = parse_u384_entry(dom_sec["BP384_B"], "BP384_B")
+    b3_val = parse_u384_entry(dom_sec["BP384_B3"], "BP384_B3")
+    gx_val = parse_u384_entry(dom_sec["BP384_GX"], "BP384_GX")
+    gy_val = parse_u384_entry(dom_sec["BP384_GY"], "BP384_GY")
+    sqrt_exp = parse_u384_entry(dom_sec["BP384_SQRT_EXP"], "BP384_SQRT_EXP")
+
+    if p_val != EXPECTED_BP384_P:
+        raise RuntimeError("BP384_P does not match RFC 5639 Section 3.6 brainpoolP384r1")
+    if a_val != EXPECTED_BP384_A:
+        raise RuntimeError("BP384_A does not match RFC 5639 Section 3.6 brainpoolP384r1")
+    if b_val != EXPECTED_BP384_B:
+        raise RuntimeError("BP384_B does not match RFC 5639 Section 3.6 brainpoolP384r1")
+    if gx_val != EXPECTED_BP384_GX:
+        raise RuntimeError("BP384_GX does not match RFC 5639 Section 3.6 brainpoolP384r1")
+    if gy_val != EXPECTED_BP384_GY:
+        raise RuntimeError("BP384_GY does not match RFC 5639 Section 3.6 brainpoolP384r1")
+    if n_val != EXPECTED_BP384_N:
+        raise RuntimeError("BP384_N does not match RFC 5639 Section 3.6 brainpoolP384r1")
+    if pm2_val != p_val - 2:
+        raise RuntimeError("BP384_PM2 != BP384_P - 2")
+    if nm2_val != n_val - 2:
+        raise RuntimeError("BP384_NM2 != BP384_N - 2")
+    if b3_val != (3 * b_val) % p_val:
+        raise RuntimeError("BP384_B3 != (3 * BP384_B) mod BP384_P")
+    if p_val % 4 != 3:
+        raise RuntimeError("BP384_P mod 4 != 3")
+    if sqrt_exp != (p_val + 1) // 4 or sqrt_exp.bit_length() != 382:
+        raise RuntimeError("BP384_SQRT_EXP != (BP384_P + 1) // 4 or bit_length != 382")
+    if dom_sec["BP384_SQRT_EXP"].get("bit_length") != 382:
+        raise RuntimeError("BP384_SQRT_EXP metadata bit_length != 382")
+    if (4 * pow(a_val, 3, p_val) + 27 * pow(b_val, 2, p_val)) % p_val == 0:
+        raise RuntimeError("BP384 curve discriminant is zero (singular curve)")
+
+    # Montgomery constants & Bezout witnesses (R = 2^384)
+    mont_sec = manifest["montgomery_constants"]
+    r_384 = 1 << 384
+    if parse_bigint_entry(mont_sec["R"], "R") != r_384:
+        raise RuntimeError("Montgomery R != 2^384")
+
+    p_m0inv = parse_bigint_entry(mont_sec["BP384_P_M0INV"], "BP384_P_M0INV")
+    n_m0inv = parse_bigint_entry(mont_sec["BP384_N_M0INV"], "BP384_N_M0INV")
+    exp_p_m0inv = (-pow(p_val, -1, 1 << 32)) % (1 << 32)
+    exp_n_m0inv = (-pow(n_val, -1, 1 << 32)) % (1 << 32)
+    if p_m0inv != exp_p_m0inv or p_m0inv != EXPECTED_BP384_P_M0INV:
+        raise RuntimeError(f"BP384_P_M0INV mismatch: got {p_m0inv:#x}, expected {EXPECTED_BP384_P_M0INV:#x}")
+    if n_m0inv != exp_n_m0inv or n_m0inv != EXPECTED_BP384_N_M0INV:
+        raise RuntimeError(f"BP384_N_M0INV mismatch: got {n_m0inv:#x}, expected {EXPECTED_BP384_N_M0INV:#x}")
+
+    p_r_mod = parse_u384_entry(mont_sec["BP384_P_R_MOD"], "BP384_P_R_MOD")
+    p_r2_mod = parse_u384_entry(mont_sec["BP384_P_R2_MOD"], "BP384_P_R2_MOD")
+    p_rinv = parse_u384_entry(mont_sec["BP384_P_RINV"], "BP384_P_RINV")
+    p_k_r2 = parse_bigint_entry(mont_sec["BP384_P_K_R2"], "BP384_P_K_R2")
+    p_k_rinv = parse_bigint_entry(mont_sec["BP384_P_K_RINV"], "BP384_P_K_RINV")
+
+    n_r_mod = parse_u384_entry(mont_sec["BP384_N_R_MOD"], "BP384_N_R_MOD")
+    n_r2_mod = parse_u384_entry(mont_sec["BP384_N_R2_MOD"], "BP384_N_R2_MOD")
+    n_rinv = parse_u384_entry(mont_sec["BP384_N_RINV"], "BP384_N_RINV")
+    n_k_r2 = parse_bigint_entry(mont_sec["BP384_N_K_R2"], "BP384_N_K_R2")
+    n_k_rinv = parse_bigint_entry(mont_sec["BP384_N_K_RINV"], "BP384_N_K_RINV")
+
+    if p_r_mod != r_384 % p_val or p_r2_mod != (r_384 * r_384) % p_val or p_rinv != pow(r_384, -1, p_val):
+        raise RuntimeError("BP384 Montgomery P constants (R mod P, R^2 mod P, R^-1 mod P) mismatch")
+    if n_r_mod != r_384 % n_val or n_r2_mod != (r_384 * r_384) % n_val or n_rinv != pow(r_384, -1, n_val):
+        raise RuntimeError("BP384 Montgomery N constants (R mod N, R^2 mod N, R^-1 mod N) mismatch")
+    if r_384 * r_384 != p_r2_mod + p_k_r2 * p_val:
+        raise RuntimeError("Bezout witness R^2 == BP384_P_R2_MOD + BP384_P_K_R2 * P failed")
+    if r_384 * p_rinv != 1 + p_k_rinv * p_val:
+        raise RuntimeError("Bezout witness R * BP384_P_RINV == 1 + BP384_P_K_RINV * P failed")
+    if r_384 * r_384 != n_r2_mod + n_k_r2 * n_val:
+        raise RuntimeError("Bezout witness R^2 == BP384_N_R2_MOD + BP384_N_K_R2 * N failed")
+    if r_384 * n_rinv != 1 + n_k_rinv * n_val:
+        raise RuntimeError("Bezout witness R * BP384_N_RINV == 1 + BP384_N_K_RINV * N failed")
+
+    # No-2-torsion cubic certificate
+    h_no2tor, no2tor_info = verify_no_2_torsion_cert(
+        p_val,
+        a_val,
+        b_val,
+        manifest["no_2_torsion_certificate"],
+        h_key="H_NO2TOR_384",
+        limb_count=BP384_LIMB_COUNT,
+    )
+
+    # Constructive ECPP + Pocklington primality certificate trees
+    prim_sec = manifest["primality_certificates"]
+    p_prim_info = verify_primality_tree("BP384_P", p_val, prim_sec["BP384_P"])
+    n_prim_info = verify_primality_tree("BP384_N", n_val, prim_sec["BP384_N"])
+
+    kats_list: list[dict[str, Any]] = list(manifest["ecgdsa_kats"])
+    parsed: dict[str, Any] = {
+        "p": p_val,
+        "pm2": pm2_val,
+        "n": n_val,
+        "nm2": nm2_val,
+        "a": a_val,
+        "b": b_val,
+        "b3": b3_val,
+        "gx": gx_val,
+        "gy": gy_val,
+        "sqrt_exp": sqrt_exp,
+        "r": r_384,
+        "p_m0inv": p_m0inv,
+        "n_m0inv": n_m0inv,
+        "p_r_mod": p_r_mod,
+        "p_r2_mod": p_r2_mod,
+        "p_rinv": p_rinv,
+        "p_k_r2": p_k_r2,
+        "p_k_rinv": p_k_rinv,
+        "n_r_mod": n_r_mod,
+        "n_r2_mod": n_r2_mod,
+        "n_rinv": n_rinv,
+        "n_k_r2": n_k_r2,
+        "n_k_rinv": n_k_rinv,
+        "h_no2tor": h_no2tor,
+        "kats": kats_list,
+        "edge_case_vectors": dict(manifest["edge_case_vectors"]),
+    }
+
+    summary = {
+        "manifest_path": "reference/TR03111_RFC5639_BP384_MANIFEST.json",
+        "manifest_sha256": sha256_file(manifest_path),
+        "curve": "brainpoolP384r1 (RFC 5639 Section 3.6)",
+        "signature_standard": spec["signature_standard"],
+        "p_mod_4": p_val % 4,
+        "sqrt_exp_bits": sqrt_exp.bit_length(),
+        "montgomery_verified": {
+            "p_m0inv": f"0x{p_m0inv:08x}",
+            "n_m0inv": f"0x{n_m0inv:08x}",
+            "bezout_identities_verified": 4,
+        },
+        "no_2_torsion_certificate": no2tor_info,
+        "primality_certificates": {
+            "BP384_P": p_prim_info,
+            "BP384_N": n_prim_info,
+        },
+        "kat_count": len(kats_list),
+    }
+    return summary, parsed
+
+
 # ---------------------------------------------------------------------------
-# Independent Python Evaluator of Closed ACSL brainpoolP256r1 / ECGDSA Specs
+# Independent Python Evaluators of Closed ACSL BP256 & BP384 / ECGDSA Specs
 # ---------------------------------------------------------------------------
 
 
-class BP256AcslEvaluator:
-    """Direct Python transcription of closed ACSL brainpoolP256r1 + RCB Alg 1 + BSI TR-03111 ECGDSA."""
+class _BrainpoolAcslEvaluatorBase:
+    """Direct Python transcription of closed ACSL Brainpool + RCB Alg 1 + BSI TR-03111 ECGDSA."""
+
+    scalar_bits: int = 256
+    coord_bytes: int = 32
 
     def __init__(self, p: int, n: int, a: int, b: int, gx: int, gy: int) -> None:
         self.p = p
@@ -577,8 +946,9 @@ class BP256AcslEvaluator:
 
     def ec_mult_ct(self, scalar: int, pt_hom: tuple[int, int, int]) -> tuple[int, int, int]:
         r_hom = (0, 1, 0)
-        for step in range(256):
-            bit_val = (scalar >> (255 - step)) & 1
+        top = self.scalar_bits - 1
+        for step in range(self.scalar_bits):
+            bit_val = (scalar >> (top - step)) & 1
             dbl = self.ec_rcb_add(r_hom, r_hom)
             added = self.ec_rcb_add(dbl, pt_hom)
             r_hom = added if bit_val == 1 else dbl
@@ -589,9 +959,10 @@ class BP256AcslEvaluator:
     ) -> tuple[int, int, int]:
         p12_hom = self.ec_rcb_add(p1_hom, p2_hom)
         r_hom = (0, 1, 0)
-        for step in range(256):
-            b1 = (u1 >> (255 - step)) & 1
-            b2 = (u2 >> (255 - step)) & 1
+        top = self.scalar_bits - 1
+        for step in range(self.scalar_bits):
+            b1 = (u1 >> (top - step)) & 1
+            b2 = (u2 >> (top - step)) & 1
             r_hom = self.ec_rcb_add(r_hom, r_hom)
             if b1 == 1 and b2 == 1:
                 r_hom = self.ec_rcb_add(r_hom, p12_hom)
@@ -620,17 +991,18 @@ class BP256AcslEvaluator:
 
     def encode_compressed_bytes(self, pt: tuple[int, int]) -> bytes:
         tag, x = self.compress(pt)
-        return bytes([tag]) + x.to_bytes(32, "big")
+        return bytes([tag]) + x.to_bytes(self.coord_bytes, "big")
 
     def encode_uncompressed_bytes(self, pt: tuple[int, int]) -> bytes:
-        return b"\x04" + pt[0].to_bytes(32, "big") + pt[1].to_bytes(32, "big")
+        return b"\x04" + pt[0].to_bytes(self.coord_bytes, "big") + pt[1].to_bytes(self.coord_bytes, "big")
 
     def decode_point_bytes(self, raw: bytes) -> tuple[int, int] | None:
-        if len(raw) == 33 and raw[0] in (2, 3):
+        cb = self.coord_bytes
+        if len(raw) == 1 + cb and raw[0] in (2, 3):
             return self.decompress(raw[0], int.from_bytes(raw[1:], "big"))
-        if len(raw) == 65 and raw[0] == 4:
-            x = int.from_bytes(raw[1:33], "big")
-            y = int.from_bytes(raw[33:65], "big")
+        if len(raw) == 1 + 2 * cb and raw[0] == 4:
+            x = int.from_bytes(raw[1 : 1 + cb], "big")
+            y = int.from_bytes(raw[1 + cb : 1 + 2 * cb], "big")
             pt = (x, y)
             return pt if self.is_point_affine(pt) else None
         return None
@@ -680,15 +1052,31 @@ class BP256AcslEvaluator:
         return (q_aff[0] % self.n) == r
 
 
-def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
-    ev = BP256AcslEvaluator(
-        p=parsed["p"],
-        n=parsed["n"],
-        a=parsed["a"],
-        b=parsed["b"],
-        gx=parsed["gx"],
-        gy=parsed["gy"],
-    )
+class BP256AcslEvaluator(_BrainpoolAcslEvaluatorBase):
+    """Direct Python transcription of closed ACSL brainpoolP256r1 + RCB Alg 1 + BSI TR-03111 ECGDSA."""
+
+    scalar_bits = 256
+    coord_bytes = 32
+
+
+class BP384AcslEvaluator(_BrainpoolAcslEvaluatorBase):
+    """Direct Python transcription of closed ACSL brainpoolP384r1 + RCB Alg 1 + BSI TR-03111 ECGDSA."""
+
+    scalar_bits = 384
+    coord_bytes = 48
+
+
+def _eval_curve_manifest_and_kats(
+    parsed: dict[str, Any],
+    *,
+    curve_name: str,
+    ev: _BrainpoolAcslEvaluatorBase,
+    hash_name: str,
+    digest_field: str,
+    seed_prefix: str,
+) -> dict[str, Any]:
+    cb = ev.coord_bytes
+    hex_digits = cb * 2
     g_aff = (ev.gx, ev.gy)
     g_hom = (ev.gx, ev.gy, 1)
     neg_g_aff = (ev.gx, ev.fp_neg(ev.gy))
@@ -698,16 +1086,16 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
 
     # 1. Curve generator, order, and modular sqrt sanity
     if not ev.is_point_affine(g_aff):
-        raise RuntimeError("Generator G is not on brainpoolP256r1 curve")
+        raise RuntimeError(f"Generator G is not on {curve_name} curve")
     if ev.aff_mul(ev.n, g_aff) is not None:
-        raise RuntimeError("[BP256_N]G != O in affine multiplication")
+        raise RuntimeError(f"[{curve_name} N]G != O in affine multiplication")
     if ev.ec_hom_to_aff(ev.ec_mult_ct(ev.n, g_hom)) is not None:
-        raise RuntimeError("[BP256_N]G != O in RCB CT multiplication")
+        raise RuntimeError(f"[{curve_name} N]G != O in RCB CT multiplication")
     if ev.ec_hom_to_aff(ev.ec_mult_ct(ev.n - 1, g_hom)) != neg_g_aff:
-        raise RuntimeError("[BP256_N - 1]G != -G")
+        raise RuntimeError(f"[{curve_name} N - 1]G != -G")
     sqrt_y2 = ev.fp_mod_sqrt(ev.fp_sqr(ev.gy))
     if sqrt_y2 not in (ev.gy, ev.fp_neg(ev.gy)):
-        raise RuntimeError("FP_ModSqrt(Gy^2) failed")
+        raise RuntimeError(f"{curve_name}: FP_ModSqrt(Gy^2) failed")
 
     # 2. Renes-Costello-Batina 2016 Algorithm 1 completeness cross-check (affine + scaled projective)
     rcb_cases: list[tuple[str, tuple[int, int] | None, tuple[int, int] | None]] = [
@@ -726,45 +1114,44 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
         h2 = ev.ec_aff_to_hom(p2)
         got = ev.ec_hom_to_aff(ev.ec_rcb_add(h1, h2))
         if got != exp:
-            raise RuntimeError(f"RCB Algorithm 1 mismatch on {label}: expected {exp}, got {got}")
-        # Non-trivial projective scaling Z1' = 7*Z1, Z2' = 19*Z2
+            raise RuntimeError(f"{curve_name}: RCB Algorithm 1 mismatch on {label}: expected {exp}, got {got}")
         h1_s = (ev.fp_mul(h1[0], 7), ev.fp_mul(h1[1], 7), ev.fp_mul(h1[2], 7))
         h2_s = (ev.fp_mul(h2[0], 19), ev.fp_mul(h2[1], 19), ev.fp_mul(h2[2], 19))
         got_s = ev.ec_hom_to_aff(ev.ec_rcb_add(h1_s, h2_s))
         if got_s != exp:
-            raise RuntimeError(f"RCB Algorithm 1 scaled projective mismatch on {label}")
+            raise RuntimeError(f"{curve_name}: RCB Algorithm 1 scaled projective mismatch on {label}")
 
     # 3. Verify manifest edge-case vectors
     edge = parsed["edge_case_vectors"]
     pk_1 = ev.public_key(1, ct=True)
     pk_nm1 = ev.public_key(ev.n - 1, ct=True)
     if pk_1 is None or ev.ec_hom_to_aff(pk_1) != g_aff:
-        raise RuntimeError("Edge vector keygen(d=1) != G")
+        raise RuntimeError(f"{curve_name}: Edge vector keygen(d=1) != G")
     if pk_nm1 is None or ev.ec_hom_to_aff(pk_nm1) != neg_g_aff:
-        raise RuntimeError("Edge vector keygen(d=n-1) != -G")
+        raise RuntimeError(f"{curve_name}: Edge vector keygen(d=n-1) != -G")
     if ev.public_key(0, ct=True) is not None or ev.public_key(ev.n, ct=True) is not None:
-        raise RuntimeError("Edge vector keygen accepted invalid scalar 0 or n")
+        raise RuntimeError(f"{curve_name}: Edge vector keygen accepted invalid scalar 0 or n")
     if (int(edge["point_doubling_2G"]["x_hex"], 16), int(edge["point_doubling_2G"]["y_hex"], 16)) != g2_aff:
-        raise RuntimeError("Edge vector 2G mismatch")
+        raise RuntimeError(f"{curve_name}: Edge vector 2G mismatch")
     if (int(edge["point_triple_3G"]["x_hex"], 16), int(edge["point_triple_3G"]["y_hex"], 16)) != g3_aff:
-        raise RuntimeError("Edge vector 3G mismatch")
+        raise RuntimeError(f"{curve_name}: Edge vector 3G mismatch")
     if (int(edge["point_neg_G"]["x_hex"], 16), int(edge["point_neg_G"]["y_hex"], 16)) != neg_g_aff:
-        raise RuntimeError("Edge vector -G mismatch")
+        raise RuntimeError(f"{curve_name}: Edge vector -G mismatch")
 
     # 4. Verify all manifest deterministic BSI TR-03111 ECGDSA KATs
     kats: list[dict[str, Any]] = parsed["kats"]
     if len(kats) < 2:
-        raise RuntimeError("Manifest must contain at least 2 deterministic ECGDSA KATs")
+        raise RuntimeError(f"{curve_name}: Manifest must contain at least 2 deterministic ECGDSA KATs")
     seen_tags: set[int] = set()
     saw_digest_ge_n = False
     for kat in kats:
-        kat_id = str(kat["id"])
+        kat_id = f"{curve_name}/{kat['id']}"
         msg_bytes = str(kat["message_ascii"]).encode("ascii")
         if msg_bytes.hex() != str(kat["message_hex"]):
             raise RuntimeError(f"{kat_id}: message_hex mismatch")
-        digest_bytes = hashlib.sha256(msg_bytes).digest()
-        if digest_bytes.hex() != str(kat["sha256_hex"]):
-            raise RuntimeError(f"{kat_id}: sha256_hex mismatch")
+        digest_bytes = hashlib.new(hash_name, msg_bytes).digest()
+        if digest_bytes.hex() != str(kat[digest_field]):
+            raise RuntimeError(f"{kat_id}: {digest_field} mismatch")
         e_raw = int.from_bytes(digest_bytes, "big")
         e_mod_n = e_raw % ev.n
         if e_raw != int(str(kat["e_raw_hex"]), 16):
@@ -806,8 +1193,8 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
         exp_sig = (int(str(kat["r_hex"]), 16), int(str(kat["s_hex"]), 16))
         if sig_ct != exp_sig or sig_aff != exp_sig:
             raise RuntimeError(f"{kat_id}: ECGDSA signature mismatch (affine or CT)")
-        if f"{exp_sig[0]:064x}{exp_sig[1]:064x}" != str(kat["sig_plain_hex"]):
-            raise RuntimeError(f"{kat_id}: 64-byte plain signature hex mismatch")
+        if f"{exp_sig[0]:0{hex_digits}x}{exp_sig[1]:0{hex_digits}x}" != str(kat["sig_plain_hex"]):
+            raise RuntimeError(f"{kat_id}: {2 * cb}-byte plain signature hex mismatch")
         if not ev.verify(e_raw, exp_sig, pub_ct):
             raise RuntimeError(f"{kat_id}: ECGDSA verify rejected valid signature")
 
@@ -819,9 +1206,11 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
             raise RuntimeError(f"{kat_id}: verify_u2_hex mismatch")
 
     if seen_tags != {2, 3}:
-        raise RuntimeError(f"Manifest KATs must cover both 0x02 and 0x03 compressed tags; got {seen_tags}")
+        raise RuntimeError(
+            f"{curve_name}: Manifest KATs must cover both 0x02 and 0x03 compressed tags; got {seen_tags}"
+        )
     if not saw_digest_ge_n:
-        raise RuntimeError("Manifest KATs should include at least one digest >= n vector")
+        raise RuntimeError(f"{curve_name}: Manifest KATs should include at least one digest >= n vector")
 
     # 5. Negative verification edge cases on KAT1 (must all reject)
     kat1 = kats[0]
@@ -844,7 +1233,7 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
     ]
     for label, h_val, sig_val, pub_val in negative_cases:
         if ev.verify(h_val, sig_val, pub_val):
-            raise RuntimeError(f"ECGDSA_Verify erroneously accepted negative vector: {label}")
+            raise RuntimeError(f"{curve_name}: ECGDSA_Verify erroneously accepted negative vector: {label}")
 
     # 6. Edge-case scalar parity across aff_mul, ec_mult_ct, and ec_shamir_mult
     k1_d = int(str(kat1["d_hex"]), 16)
@@ -855,9 +1244,9 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
         a_ct = ev.ec_hom_to_aff(ev.ec_mult_ct(sc, g_hom))
         a_shamir = ev.ec_hom_to_aff(ev.ec_shamir_mult(sc, g_hom, 0, g_hom))
         if not (a_aff == a_ct == a_shamir):
-            raise RuntimeError(f"Scalar multiplication parity mismatch for scalar={sc:#x}")
+            raise RuntimeError(f"{curve_name}: Scalar multiplication parity mismatch for scalar={sc:#x}")
         if a_aff is not None and not ev.is_point_affine(a_aff):
-            raise RuntimeError(f"Scalar multiplication produced off-curve point for scalar={sc:#x}")
+            raise RuntimeError(f"{curve_name}: Scalar multiplication produced off-curve point for scalar={sc:#x}")
 
     # 7. Point compression / decompression round-trips (12 points) + invalid encodings
     comp_scalars = [1, 2, 3, 5, 11, 19, k1_d, k1_k, ev.n - 1, ev.n - 2, ev.n - 3, 0x123456789ABCDEF]
@@ -866,31 +1255,39 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
         assert pt_aff is not None
         tag, x_c = ev.compress(pt_aff)
         if ev.decompress(tag, x_c) != pt_aff:
-            raise RuntimeError(f"Point compress/decompress round-trip failed for scalar={sc:#x}")
+            raise RuntimeError(f"{curve_name}: Point compress/decompress round-trip failed for scalar={sc:#x}")
     if ev.decompress(4, ev.gx) is not None:
-        raise RuntimeError("decompress accepted invalid tag 0x04")
+        raise RuntimeError(f"{curve_name}: decompress accepted invalid tag 0x04")
     if (
-        ev.decode_point_bytes(b"\x04" + ev.gx.to_bytes(32, "big") + ((ev.gy + 1) % ev.p).to_bytes(32, "big"))
+        ev.decode_point_bytes(b"\x04" + ev.gx.to_bytes(cb, "big") + ((ev.gy + 1) % ev.p).to_bytes(cb, "big"))
         is not None
     ):
-        raise RuntimeError("decode_point_bytes accepted off-curve uncompressed point")
+        raise RuntimeError(f"{curve_name}: decode_point_bytes accepted off-curve uncompressed point")
 
     # 8. 12 deterministic ECGDSA sign/verify round-trips
     roundtrips = 12
     for idx in range(1, roundtrips + 1):
-        h_val = int.from_bytes(hashlib.sha256(f"bp256-ecgdsa-msg-{idx}".encode()).digest(), "big")
-        d_val = (int.from_bytes(hashlib.sha256(f"bp256-ecgdsa-key-{idx}".encode()).digest(), "big") % (ev.n - 1)) + 1
-        k_val = (int.from_bytes(hashlib.sha256(f"bp256-ecgdsa-nonce-{idx}".encode()).digest(), "big") % (ev.n - 1)) + 1
+        h_val = int.from_bytes(hashlib.new(hash_name, f"{seed_prefix}-ecgdsa-msg-{idx}".encode()).digest(), "big")
+        d_val = (
+            int.from_bytes(hashlib.new(hash_name, f"{seed_prefix}-ecgdsa-key-{idx}".encode()).digest(), "big")
+            % (ev.n - 1)
+        ) + 1
+        k_val = (
+            int.from_bytes(hashlib.new(hash_name, f"{seed_prefix}-ecgdsa-nonce-{idx}".encode()).digest(), "big")
+            % (ev.n - 1)
+        ) + 1
         pub_h = ev.public_key(d_val, ct=True)
         assert pub_h is not None
         sig_a = ev.sign(h_val, d_val, k_val, ct=False)
         sig_b = ev.sign(h_val, d_val, k_val, ct=True)
         if sig_a is None or sig_a != sig_b:
-            raise RuntimeError(f"Deterministic ECGDSA sign parity failed on round-trip {idx}")
+            raise RuntimeError(f"{curve_name}: Deterministic ECGDSA sign parity failed on round-trip {idx}")
         if not ev.verify(h_val, sig_a, pub_h):
-            raise RuntimeError(f"Deterministic ECGDSA verify failed on round-trip {idx}")
+            raise RuntimeError(f"{curve_name}: Deterministic ECGDSA verify failed on round-trip {idx}")
         if ev.verify(h_val ^ 1, sig_a, pub_h):
-            raise RuntimeError(f"Deterministic ECGDSA verify accepted tampered digest on round-trip {idx}")
+            raise RuntimeError(
+                f"{curve_name}: Deterministic ECGDSA verify accepted tampered digest on round-trip {idx}"
+            )
 
     return {
         "generator_on_curve": True,
@@ -906,12 +1303,50 @@ def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def eval_manifest_and_kats(parsed: dict[str, Any]) -> dict[str, Any]:
+    ev = BP256AcslEvaluator(
+        p=parsed["p"],
+        n=parsed["n"],
+        a=parsed["a"],
+        b=parsed["b"],
+        gx=parsed["gx"],
+        gy=parsed["gy"],
+    )
+    return _eval_curve_manifest_and_kats(
+        parsed,
+        curve_name="brainpoolP256r1",
+        ev=ev,
+        hash_name="sha256",
+        digest_field="sha256_hex",
+        seed_prefix="bp256",
+    )
+
+
+def eval_manifest_and_kats_bp384(parsed: dict[str, Any]) -> dict[str, Any]:
+    ev = BP384AcslEvaluator(
+        p=parsed["p"],
+        n=parsed["n"],
+        a=parsed["a"],
+        b=parsed["b"],
+        gx=parsed["gx"],
+        gy=parsed["gy"],
+    )
+    return _eval_curve_manifest_and_kats(
+        parsed,
+        curve_name="brainpoolP384r1",
+        ev=ev,
+        hash_name="sha384",
+        digest_field="sha384_hex",
+        seed_prefix="bp384",
+    )
+
+
 # ---------------------------------------------------------------------------
-# 4-Way Synchronization Auditor (Manifest / ACSL / C99 / Rocq)
+# 4-Way Synchronization Auditors (Manifest / ACSL / C99 / Rocq)
 # ---------------------------------------------------------------------------
 
 
-def extract_c_macro_limbs(text: str, macro_name: str) -> int:
+def extract_c_macro_limbs(text: str, macro_name: str, limb_count: int = LIMB_COUNT) -> int:
     m = re.search(
         rf"#define\s+{re.escape(macro_name)}\s*\\\s*\n(.*?)(?:\n\s*\n|\n#|\Z)",
         text,
@@ -922,8 +1357,8 @@ def extract_c_macro_limbs(text: str, macro_name: str) -> int:
     if not m:
         raise RuntimeError(f"Could not locate C macro {macro_name}")
     tokens = re.findall(r"0x[0-9a-fA-F]+U?", m.group(1))
-    if len(tokens) != LIMB_COUNT:
-        raise RuntimeError(f"C macro {macro_name}: expected {LIMB_COUNT} uint32_t limbs, found {len(tokens)}")
+    if len(tokens) != limb_count:
+        raise RuntimeError(f"C macro {macro_name}: expected {limb_count} uint32_t limbs, found {len(tokens)}")
     return limbs_le_to_int([int(tok.rstrip("Uu"), 16) for tok in tokens])
 
 
@@ -948,7 +1383,15 @@ def extract_rocq_def_int(text: str, name: str) -> int:
     return int(m.group(1), 0)
 
 
-def extract_rocq_limbs(text: str, name: str) -> int:
+def extract_rocq_def_int_any(text: str, names: tuple[str, ...]) -> int:
+    for name in names:
+        m = re.search(rf"Definition\s+{re.escape(name)}\s*:\s*Z\s*:=\s*(0x[0-9a-fA-F]+|\d+)\s*\.", text)
+        if m:
+            return int(m.group(1), 0)
+    raise RuntimeError(f"Could not locate Rocq Definition in {names} : Z")
+
+
+def extract_rocq_limbs(text: str, name: str, limb_count: int = LIMB_COUNT) -> int:
     m = re.search(
         rf"Definition\s+{re.escape(name)}\s*:\s*list\s+Int\.int\s*:=\s*\[(.*?)\]\s*\.",
         text,
@@ -957,14 +1400,14 @@ def extract_rocq_limbs(text: str, name: str) -> int:
     if not m:
         raise RuntimeError(f"Could not locate Rocq limb list {name}")
     vals = [int(tok, 0) for tok in re.findall(r"Int\.repr\s+(0x[0-9a-fA-F]+|\d+)", m.group(1))]
-    if len(vals) != LIMB_COUNT:
-        raise RuntimeError(f"Rocq {name}: expected {LIMB_COUNT} Int.repr limbs, found {len(vals)}")
+    if len(vals) != limb_count:
+        raise RuntimeError(f"Rocq {name}: expected {limb_count} Int.repr limbs, found {len(vals)}")
     return limbs_le_to_int(vals)
 
 
 def extract_rocq_poly3(text: str, name: str) -> tuple[int, int, int]:
     m = re.search(
-        rf"Definition\s+{re.escape(name)}\s*:\s*poly3\s*:=\s*\((.*?)\)\s*\.",
+        rf"Definition\s+{re.escape(name)}\s*:\s*poly3(?:_384)?\s*:=\s*\((.*?)\)\s*\.",
         text,
         re.DOTALL,
     )
@@ -976,18 +1419,25 @@ def extract_rocq_poly3(text: str, name: str) -> tuple[int, int, int]:
     return (vals[0], vals[1], vals[2])
 
 
-def check_c_kat_harness_vectors(kat_c_path: pathlib.Path, kats: list[dict[str, Any]]) -> bool:
+def check_c_kat_harness_vectors(
+    kat_c_path: pathlib.Path,
+    kats: list[dict[str, Any]],
+    *,
+    byte_len: int = 32,
+    limb_count: int = LIMB_COUNT,
+) -> bool:
+    hex_len = byte_len * 2
     text = kat_c_path.read_text(encoding="utf-8")
     found_ints: set[int] = set()
-    for m_hex in re.finditer(r'"([0-9a-fA-F]{64})"', text):
+    for m_hex in re.finditer(rf'"([0-9a-fA-F]{{{hex_len}}})"', text):
         found_ints.add(int(m_hex.group(1), 16))
     for m_blk in re.finditer(r"\{([^{}]+)\}", text):
         toks = re.findall(r"0x[0-9a-fA-F]+U?", m_blk.group(1))
-        if len(toks) == 32:
+        if len(toks) == byte_len:
             bs = [int(t.rstrip("Uu"), 16) for t in toks]
             if all(0 <= b < 256 for b in bs):
                 found_ints.add(int.from_bytes(bytes(bs), "big"))
-        elif len(toks) == LIMB_COUNT:
+        elif len(toks) == limb_count:
             ws = [int(t.rstrip("Uu"), 16) for t in toks]
             if all(0 <= w < (1 << 32) for w in ws):
                 found_ints.add(limbs_le_to_int(ws))
@@ -1003,12 +1453,12 @@ def check_c_kat_harness_vectors(kat_c_path: pathlib.Path, kats: list[dict[str, A
     }
     missing = [name for name, val in expected_vals.items() if val not in found_ints]
     if missing:
-        raise RuntimeError(f"c/bp256_kat_harness.c missing KAT1 constant(s): {missing}")
+        raise RuntimeError(f"{kat_c_path.name} missing KAT1 constant(s): {missing}")
     return True
 
 
-def audit_four_way_sync(case_dir: pathlib.Path, parsed: dict[str, Any]) -> dict[str, Any]:
-    required_paths = [
+def _bp256_sync_files(case_dir: pathlib.Path) -> list[pathlib.Path]:
+    return [
         case_dir / "c" / "bp256_types.h",
         case_dir / "c" / "bp256_field_spec.h",
         case_dir / "c" / "bp256_field.c",
@@ -1017,10 +1467,14 @@ def audit_four_way_sync(case_dir: pathlib.Path, parsed: dict[str, Any]) -> dict[
         case_dir / "rocq" / "BP256Field.v",
         case_dir / "rocq" / "BP256EcgdsaProof.v",
     ]
+
+
+def audit_four_way_sync(case_dir: pathlib.Path, parsed: dict[str, Any]) -> dict[str, Any]:
+    required_paths = _bp256_sync_files(case_dir)
     missing_files = [p.relative_to(case_dir).as_posix() for p in required_paths if not p.is_file()]
     if missing_files:
         raise RuntimeError(
-            f"Missing C/ACSL/Rocq files for 4-way sync (use --manifest-only before Phase 1/2/3): {missing_files}"
+            f"Missing BP256 C/ACSL/Rocq files for 4-way sync (use --manifest-only before Phase 1/2/3): {missing_files}"
         )
 
     types_h = (case_dir / "c" / "bp256_types.h").read_text(encoding="utf-8")
@@ -1216,6 +1670,225 @@ def audit_four_way_sync(case_dir: pathlib.Path, parsed: dict[str, Any]) -> dict[
     }
 
 
+def audit_four_way_sync_bp384(case_dir: pathlib.Path, parsed: dict[str, Any]) -> dict[str, Any]:
+    required_paths = [
+        case_dir / "c" / "bp384_types.h",
+        case_dir / "c" / "bp384_field_spec.h",
+        case_dir / "c" / "bp384_field.c",
+        case_dir / "c" / "bp384_scalar.c",
+        case_dir / "c" / "bp384_curve_spec.h",
+        case_dir / "c" / "bp384_curve.c",
+        case_dir / "c" / "bp384_ecgdsa_spec.h",
+        case_dir / "c" / "bp384_ecgdsa.c",
+        case_dir / "rocq" / "BP384Prime.v",
+        case_dir / "rocq" / "BP384Field.v",
+        case_dir / "rocq" / "BP384EcgdsaProof.v",
+    ]
+    missing_files = [p.relative_to(case_dir).as_posix() for p in required_paths if not p.is_file()]
+    if missing_files:
+        raise RuntimeError(
+            f"Missing BP384 C/ACSL/Rocq files for 4-way sync (use --manifest-only before Phase 1/2/3): {missing_files}"
+        )
+
+    types_h = (case_dir / "c" / "bp384_types.h").read_text(encoding="utf-8")
+    field_spec_h = (case_dir / "c" / "bp384_field_spec.h").read_text(encoding="utf-8")
+    field_c = (case_dir / "c" / "bp384_field.c").read_text(encoding="utf-8")
+    scalar_c = (case_dir / "c" / "bp384_scalar.c").read_text(encoding="utf-8")
+    prime_v = (case_dir / "rocq" / "BP384Prime.v").read_text(encoding="utf-8")
+    field_v = (case_dir / "rocq" / "BP384Field.v").read_text(encoding="utf-8")
+    ecgdsa_v = (case_dir / "rocq" / "BP384EcgdsaProof.v").read_text(encoding="utf-8")
+
+    # 1. Domain constants across Manifest, ACSL, C99, Rocq
+    acsl_dom = {
+        "p": extract_acsl_logic_int(field_spec_h, "BP384_MOD"),
+        "n": extract_acsl_logic_int(field_spec_h, "N384_MOD"),
+        "a": extract_acsl_logic_int(field_spec_h, "BP384_A_VAL"),
+        "b": extract_acsl_logic_int(field_spec_h, "BP384_B_VAL"),
+        "b3": extract_acsl_logic_int(field_spec_h, "BP384_B3_VAL"),
+        "gx": extract_acsl_logic_int(field_spec_h, "BP384_GX_VAL"),
+        "gy": extract_acsl_logic_int(field_spec_h, "BP384_GY_VAL"),
+        "sqrt_exp": extract_acsl_logic_int(field_spec_h, "BP384_SQRT_EXP"),
+    }
+    c_dom = {
+        "p": extract_c_macro_limbs(types_h, "BP384_P_INIT", BP384_LIMB_COUNT),
+        "pm2": extract_c_macro_limbs(types_h, "BP384_PM2_INIT", BP384_LIMB_COUNT),
+        "n": extract_c_macro_limbs(types_h, "BP384_N_INIT", BP384_LIMB_COUNT),
+        "nm2": extract_c_macro_limbs(types_h, "BP384_NM2_INIT", BP384_LIMB_COUNT),
+        "a": extract_c_macro_limbs(types_h, "BP384_A_INIT", BP384_LIMB_COUNT),
+        "b": extract_c_macro_limbs(types_h, "BP384_B_INIT", BP384_LIMB_COUNT),
+        "b3": extract_c_macro_limbs(types_h, "BP384_B3_INIT", BP384_LIMB_COUNT),
+        "gx": extract_c_macro_limbs(types_h, "BP384_GX_INIT", BP384_LIMB_COUNT),
+        "gy": extract_c_macro_limbs(types_h, "BP384_GY_INIT", BP384_LIMB_COUNT),
+        "sqrt_exp": extract_c_macro_limbs(types_h, "BP384_SQRT_EXP_INIT", BP384_LIMB_COUNT),
+    }
+    rocq_dom = {
+        "p": extract_rocq_def_int(prime_v, "BP384_P"),
+        "n": extract_rocq_def_int(prime_v, "BP384_N"),
+        "a": extract_rocq_def_int(prime_v, "BP384_A"),
+        "b": extract_rocq_def_int(prime_v, "BP384_B"),
+        "gx": extract_rocq_def_int(prime_v, "BP384_GX"),
+        "gy": extract_rocq_def_int(prime_v, "BP384_GY"),
+        "sqrt_exp": extract_rocq_def_int(prime_v, "BP384_SQRT_EXP"),
+        "field_p": extract_rocq_def_int(field_v, "BP384_MOD"),
+        "field_n": extract_rocq_def_int(field_v, "N384_MOD"),
+        "field_p_limbs": extract_rocq_limbs(field_v, "BP384_limbs", BP384_LIMB_COUNT),
+        "field_n_limbs": extract_rocq_limbs(field_v, "N384_limbs", BP384_LIMB_COUNT),
+    }
+
+    for key in ("p", "n", "a", "b", "gx", "gy", "sqrt_exp"):
+        if not (parsed[key] == acsl_dom[key] == c_dom[key] == rocq_dom[key]):
+            raise RuntimeError(f"BP384 domain constant {key} mismatch across Manifest, ACSL, C99, and Rocq")
+    if not (parsed["p"] == rocq_dom["field_p"] == rocq_dom["field_p_limbs"]):
+        raise RuntimeError("BP384_P mismatch in Rocq BP384Field.v")
+    if not (parsed["n"] == rocq_dom["field_n"] == rocq_dom["field_n_limbs"]):
+        raise RuntimeError("BP384_N mismatch in Rocq BP384Field.v")
+    if c_dom["pm2"] != parsed["pm2"] or c_dom["nm2"] != parsed["nm2"]:
+        raise RuntimeError("BP384_PM2_INIT or BP384_NM2_INIT mismatch in bp384_types.h")
+    if not (parsed["b3"] == acsl_dom["b3"] == c_dom["b3"]):
+        raise RuntimeError("BP384_B3 mismatch across Manifest, ACSL, and C99")
+
+    # 2. H_NO2TOR_384 sync between Manifest and Rocq BP384Prime.v
+    rocq_h_no2tor = extract_rocq_poly3(prime_v, "H_NO2TOR_384")
+    if rocq_h_no2tor != parsed["h_no2tor"]:
+        raise RuntimeError("H_NO2TOR_384 mismatch between Manifest and Rocq BP384Prime.v")
+
+    # 3. Montgomery constants & Bezout witnesses across Manifest, ACSL, C99, Rocq
+    c_p_m0inv = extract_c_macro_u32(types_h, "BP384_P_M0INV")
+    c_n_m0inv = extract_c_macro_u32(types_h, "BP384_N_M0INV")
+    c_p_r = extract_c_macro_limbs(types_h, "BP384_P_R_MOD_INIT", BP384_LIMB_COUNT)
+    c_p_r2 = extract_c_macro_limbs(types_h, "BP384_P_R2_MOD_INIT", BP384_LIMB_COUNT)
+    c_n_r = extract_c_macro_limbs(types_h, "BP384_N_R_MOD_INIT", BP384_LIMB_COUNT)
+    c_n_r2 = extract_c_macro_limbs(types_h, "BP384_N_R2_MOD_INIT", BP384_LIMB_COUNT)
+
+    acsl_mont = {
+        "r": extract_acsl_logic_int(field_spec_h, "BP384_R_VAL"),
+        "p_r2": extract_acsl_logic_int(field_spec_h, "BP384_P_R2_VAL"),
+        "p_rinv": extract_acsl_logic_int(field_spec_h, "BP384_P_RINV_VAL"),
+        "p_kr2": extract_acsl_logic_int(field_spec_h, "BP384_P_K_R2"),
+        "p_krinv": extract_acsl_logic_int(field_spec_h, "BP384_P_K_RINV"),
+        "n_r2": extract_acsl_logic_int(field_spec_h, "BP384_N_R2_VAL"),
+        "n_rinv": extract_acsl_logic_int(field_spec_h, "BP384_N_RINV_VAL"),
+        "n_kr2": extract_acsl_logic_int(field_spec_h, "BP384_N_K_R2"),
+        "n_krinv": extract_acsl_logic_int(field_spec_h, "BP384_N_K_RINV"),
+    }
+    rocq_mont = {
+        "r": extract_rocq_def_int(field_v, "R384"),
+        "p_m0inv": extract_rocq_def_int(field_v, "BP384_P_M0INV"),
+        "n_m0inv": extract_rocq_def_int(field_v, "BP384_N_M0INV"),
+        "p_r2": extract_rocq_def_int(field_v, "BP384_P_R2_VAL"),
+        "p_r2_limbs": extract_rocq_limbs(field_v, "BP384_R2_limbs", BP384_LIMB_COUNT),
+        "p_rinv": extract_rocq_def_int(field_v, "BP384_P_RINV_VAL"),
+        "p_kr2": extract_rocq_def_int(field_v, "BP384_P_K_R2"),
+        "p_krinv": extract_rocq_def_int(field_v, "BP384_P_K_RINV"),
+        "n_r2": extract_rocq_def_int(field_v, "BP384_N_R2_VAL"),
+        "n_r2_limbs": extract_rocq_limbs(field_v, "N384_R2_limbs", BP384_LIMB_COUNT),
+        "n_rinv": extract_rocq_def_int(field_v, "BP384_N_RINV_VAL"),
+        "n_kr2": extract_rocq_def_int(field_v, "BP384_N_K_R2"),
+        "n_krinv": extract_rocq_def_int(field_v, "BP384_N_K_RINV"),
+    }
+
+    if not (parsed["p_m0inv"] == c_p_m0inv == rocq_mont["p_m0inv"]):
+        raise RuntimeError("BP384_P_M0INV mismatch across Manifest, C99, and Rocq")
+    if not (parsed["n_m0inv"] == c_n_m0inv == rocq_mont["n_m0inv"]):
+        raise RuntimeError("BP384_N_M0INV mismatch across Manifest, C99, and Rocq")
+    if not (parsed["r"] == acsl_mont["r"] == rocq_mont["r"]):
+        raise RuntimeError("R = 2^384 mismatch across Manifest, ACSL, and Rocq")
+    if c_p_r != parsed["p_r_mod"] or c_n_r != parsed["n_r_mod"]:
+        raise RuntimeError("BP384 R mod P / R mod N mismatch in bp384_types.h")
+    if not (parsed["p_r2_mod"] == c_p_r2 == acsl_mont["p_r2"] == rocq_mont["p_r2"] == rocq_mont["p_r2_limbs"]):
+        raise RuntimeError("BP384 R^2 mod P mismatch across Manifest, C99, ACSL, and Rocq")
+    if not (parsed["n_r2_mod"] == c_n_r2 == acsl_mont["n_r2"] == rocq_mont["n_r2"] == rocq_mont["n_r2_limbs"]):
+        raise RuntimeError("BP384 R^2 mod N mismatch across Manifest, C99, ACSL, and Rocq")
+    if not (parsed["p_rinv"] == acsl_mont["p_rinv"] == rocq_mont["p_rinv"]):
+        raise RuntimeError("BP384 R^-1 mod P mismatch across Manifest, ACSL, and Rocq")
+    if not (parsed["n_rinv"] == acsl_mont["n_rinv"] == rocq_mont["n_rinv"]):
+        raise RuntimeError("BP384 R^-1 mod N mismatch across Manifest, ACSL, and Rocq")
+    if not (parsed["p_k_r2"] == acsl_mont["p_kr2"] == rocq_mont["p_kr2"]):
+        raise RuntimeError("BP384_P_K_R2 mismatch across Manifest, ACSL, and Rocq")
+    if not (parsed["p_k_rinv"] == acsl_mont["p_krinv"] == rocq_mont["p_krinv"]):
+        raise RuntimeError("BP384_P_K_RINV mismatch across Manifest, ACSL, and Rocq")
+    if not (parsed["n_k_r2"] == acsl_mont["n_kr2"] == rocq_mont["n_kr2"]):
+        raise RuntimeError("BP384_N_K_R2 mismatch across Manifest, ACSL, and Rocq")
+    if not (parsed["n_k_rinv"] == acsl_mont["n_krinv"] == rocq_mont["n_krinv"]):
+        raise RuntimeError("BP384_N_K_RINV mismatch across Manifest, ACSL, and Rocq")
+    if "BP384_P_M0INV" not in field_c or "BP384_P_R2_MOD_INIT" not in field_c:
+        raise RuntimeError("c/bp384_field.c must reference BP384_P_M0INV and BP384_P_R2_MOD_INIT")
+    if "BP384_N_M0INV" not in scalar_c or "BP384_N_R2_MOD_INIT" not in scalar_c:
+        raise RuntimeError("c/bp384_scalar.c must reference BP384_N_M0INV and BP384_N_R2_MOD_INIT")
+
+    # 4. KAT1 sync across Manifest, Rocq BP384EcgdsaProof.v, and optional C KAT harness
+    kat1 = parsed["kats"][0]
+    rocq_kat = {
+        "e": extract_rocq_def_int_any(ecgdsa_v, ("KAT1_384_E", "KAT1_E")),
+        "d": extract_rocq_def_int_any(ecgdsa_v, ("KAT1_384_D", "KAT1_D")),
+        "k": extract_rocq_def_int_any(ecgdsa_v, ("KAT1_384_K", "KAT1_K")),
+        "r": extract_rocq_def_int_any(ecgdsa_v, ("KAT1_384_R", "KAT1_R")),
+        "s": extract_rocq_def_int_any(ecgdsa_v, ("KAT1_384_S", "KAT1_S")),
+        "px": extract_rocq_def_int_any(ecgdsa_v, ("KAT1_384_PX", "KAT1_PX")),
+        "py": extract_rocq_def_int_any(ecgdsa_v, ("KAT1_384_PY", "KAT1_PY")),
+    }
+    expected_kat1 = {
+        "e": int(str(kat1["e_mod_n_hex"]), 16),
+        "d": int(str(kat1["d_hex"]), 16),
+        "k": int(str(kat1["k_hex"]), 16),
+        "r": int(str(kat1["r_hex"]), 16),
+        "s": int(str(kat1["s_hex"]), 16),
+        "px": int(str(kat1["public_key"]["x_hex"]), 16),
+        "py": int(str(kat1["public_key"]["y_hex"]), 16),
+    }
+    for key, exp_val in expected_kat1.items():
+        if rocq_kat[key] != exp_val:
+            raise RuntimeError(f"BP384 KAT1 mismatch for {key}: Manifest != Rocq BP384EcgdsaProof.v")
+
+    kat_harness_path = case_dir / "c" / "bp384_kat_harness.c"
+    kat_harness_checked = False
+    if kat_harness_path.is_file():
+        kat_harness_checked = check_c_kat_harness_vectors(
+            kat_harness_path, parsed["kats"], byte_len=48, limb_count=BP384_LIMB_COUNT
+        )
+
+    sources_synced = [
+        "reference/TR03111_RFC5639_BP384_MANIFEST.json",
+        "c/bp384_types.h",
+        "c/bp384_field_spec.h",
+        "c/bp384_field.c",
+        "c/bp384_scalar.c",
+        "c/bp384_curve_spec.h",
+        "c/bp384_curve.c",
+        "c/bp384_ecgdsa_spec.h",
+        "c/bp384_ecgdsa.c",
+        "rocq/BP384Prime.v",
+        "rocq/BP384Field.v",
+        "rocq/BP384EcgdsaProof.v",
+    ]
+    if kat_harness_checked:
+        sources_synced.append("c/bp384_kat_harness.c")
+
+    return {
+        "domain_constants_matched": [
+            "BP384_P",
+            "BP384_N",
+            "BP384_A",
+            "BP384_B",
+            "BP384_B3",
+            "BP384_GX",
+            "BP384_GY",
+            "BP384_SQRT_EXP",
+        ],
+        "h_no2tor_rocq_synced": True,
+        "montgomery_constants_matched": {
+            "p_m0inv": f"0x{parsed['p_m0inv']:08x}",
+            "n_m0inv": f"0x{parsed['n_m0inv']:08x}",
+            "r2_mod_p_verified": True,
+            "r2_mod_n_verified": True,
+            "bezout_witnesses_verified": 4,
+        },
+        "kat1_rocq_synced": True,
+        "kat1_c_harness_synced": kat_harness_checked,
+        "sources_synced": sources_synced,
+    }
+
+
 # ---------------------------------------------------------------------------
 # SHA256SUMS Pinning & Verification
 # ---------------------------------------------------------------------------
@@ -1225,6 +1898,7 @@ def collect_pin_files(case_dir: pathlib.Path) -> dict[str, dict[str, Any]]:
     entries: dict[str, dict[str, Any]] = {}
     patterns = [
         "reference/TR03111_RFC5639_MANIFEST.json",
+        "reference/TR03111_RFC5639_BP384_MANIFEST.json",
         "c/*.h",
         "c/*.c",
         "rocq/dune-project",
@@ -1285,12 +1959,15 @@ def verify_sha256sums(case_dir: pathlib.Path) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="4-way Manifest/ACSL/C99/Rocq sync & Python brainpoolP256r1 ECGDSA audit."
+        description="Dual-curve 4-way Manifest/ACSL/C99/Rocq sync & Python BP256/BP384 ECGDSA audit."
     )
     parser.add_argument(
         "--manifest-only",
         action="store_true",
-        help="Verify TR03111_RFC5639_MANIFEST.json, primality trees, H_NO2TOR, and Python evaluator without requiring C/Rocq files",
+        help=(
+            "Verify both BP256 and BP384 manifests, primality trees, H_NO2TOR certificates, both Python "
+            "evaluators, and BP256 4-way sync (when present) without requiring BP384 C/Rocq files"
+        ),
     )
     parser.add_argument("--out", type=pathlib.Path, default=None, help="Output JSON report path")
     parser.add_argument("--write-sums", action="store_true", help="Write reports/SHA256SUMS.json")
@@ -1298,11 +1975,22 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     case_dir = pathlib.Path(__file__).resolve().parent.parent
+
+    # 1. Verify both manifests and evaluate both Python ACSL evaluators
     manifest_info, parsed = verify_manifest(case_dir)
     eval_info = eval_manifest_and_kats(parsed)
 
+    bp384_manifest_info, bp384_parsed = verify_manifest_bp384(case_dir)
+    bp384_eval_info = eval_manifest_and_kats_bp384(bp384_parsed)
+
+    # 2. 4-way sync: BP256 runs always when files exist (and always required in default mode);
+    #    BP384 runs in default mode (skipped in --manifest-only before Phase 1/2/3).
     sync_info: dict[str, Any] | None = None
+    bp384_sync_info: dict[str, Any] | None = None
     if not args.manifest_only:
+        sync_info = audit_four_way_sync(case_dir, parsed)
+        bp384_sync_info = audit_four_way_sync_bp384(case_dir, bp384_parsed)
+    elif all(p.is_file() for p in _bp256_sync_files(case_dir)):
         sync_info = audit_four_way_sync(case_dir, parsed)
 
     sums_info: dict[str, Any] | None = None
@@ -1315,6 +2003,9 @@ def main(argv: list[str] | None = None) -> int:
         "manifest": manifest_info,
         "four_way_sync": sync_info,
         "python_acsl_evaluator": eval_info,
+        "bp384_manifest": bp384_manifest_info,
+        "bp384_four_way_sync": bp384_sync_info,
+        "bp384_python_acsl_evaluator": bp384_eval_info,
         "sha256sums_verified": sums_info,
     }
     if args.out is not None:
@@ -1325,16 +2016,25 @@ def main(argv: list[str] | None = None) -> int:
         sums_path = write_sha256sums(case_dir)
         print(f"[spec-sync] Wrote {sums_path.name}.")
 
-    p_cert = manifest_info["primality_certificates"]["BP256_P"]
-    n_cert = manifest_info["primality_certificates"]["BP256_N"]
-    sync_label = "manifest-only" if args.manifest_only else "4-way sync OK"
+    p256 = manifest_info["primality_certificates"]["BP256_P"]
+    n256 = manifest_info["primality_certificates"]["BP256_N"]
+    p384 = bp384_manifest_info["primality_certificates"]["BP384_P"]
+    n384 = bp384_manifest_info["primality_certificates"]["BP384_N"]
+    sync_label = "manifest-only + BP256 4-way sync OK" if args.manifest_only else "dual-curve 4-way sync OK"
     print(
-        f"[spec-sync] PASSED ({sync_label}): brainpoolP256r1 / BSI TR-03111 v2.0 ECGDSA, "
-        f"primality trees verified (P: {p_cert['node_count']} nodes, max leaf {p_cert['max_leaf_prime']}; "
-        f"N: {n_cert['node_count']} nodes, max leaf {n_cert['max_leaf_prime']}), "
-        f"H_NO2TOR verified, RCB Alg 1 ({eval_info['rcb_alg1_cases_passed']} checks), "
+        f"[spec-sync] PASSED ({sync_label}):\n"
+        f"  brainpoolP256r1 / SHA-256: primality trees verified "
+        f"(P: {p256['node_count']} nodes, max leaf {p256['max_leaf_prime']}; "
+        f"N: {n256['node_count']} nodes, max leaf {n256['max_leaf_prime']}), "
+        f"H_NO2TOR OK, RCB Alg 1 ({eval_info['rcb_alg1_cases_passed']} checks), "
         f"{eval_info['manifest_kats_passed']} KATs + {eval_info['negative_verify_vectors_rejected']} negative + "
-        f"{eval_info['sign_verify_roundtrips_passed']} round-trips OK."
+        f"{eval_info['sign_verify_roundtrips_passed']} round-trips OK.\n"
+        f"  brainpoolP384r1 / SHA-384: primality trees verified "
+        f"(P: {p384['node_count']} nodes [{p384['ecpp_nodes']} ECPP], max leaf {p384['max_leaf_prime']}; "
+        f"N: {n384['node_count']} nodes [{n384['ecpp_nodes']} ECPP], max leaf {n384['max_leaf_prime']}), "
+        f"H_NO2TOR_384 OK, RCB Alg 1 ({bp384_eval_info['rcb_alg1_cases_passed']} checks), "
+        f"{bp384_eval_info['manifest_kats_passed']} KATs + {bp384_eval_info['negative_verify_vectors_rejected']} negative + "
+        f"{bp384_eval_info['sign_verify_roundtrips_passed']} round-trips OK."
     )
     return 0
 

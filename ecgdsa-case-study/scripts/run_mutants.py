@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Adversarial 8-mutant fail-closed rejection suite for ecgdsa-case-study.
+"""Adversarial 16-mutant fail-closed rejection suite for ecgdsa-case-study.
 
-Applies 8 isolated single-defect mutations to temporary copies of the
-brainpoolP256r1 / BSI TR-03111 ECGDSA C99 sources (never modifying the source
-tree) and asserts that:
+Applies 16 isolated single-defect mutations (8 brainpoolP256r1 + 8 brainpoolP384r1)
+to temporary copies of the dual-curve BSI TR-03111 ECGDSA C99 sources (never modifying
+the source tree) and asserts that:
   1. Frama-C WP + RTE (with all 12 canonical proved .mlw theories overlaid)
      rejects the mutated function's contract obligation (non-valid > 0).
-  2. The standalone ECGDSA KAT harness rejects the mutated binary (exit_code != 0).
+  2. The corresponding curve's standalone ECGDSA KAT harness rejects the mutated
+     binary (exit_code != 0).
 Writes reports/mutants_report.json.
 """
 
@@ -32,6 +33,7 @@ class MutantSpec:
     target_function: str
     old_snippet: str
     new_snippet: str
+    curve: str = "brainpoolP256r1"
     regex_pattern: str | None = None
     regex_replacement: str | None = None
 
@@ -163,6 +165,140 @@ MUTANTS: tuple[MutantSpec, ...] = (
             "  }"
         ),
     ),
+    MutantSpec(
+        mutant_id="mut_bp384_carry_drop",
+        description="Dropped limb carry propagation in bp384_fe_add (carry = sum / 2^32 -> 0)",
+        target_file="bp384_field.c",
+        target_function="bp384_fe_add",
+        curve="brainpoolP384r1",
+        old_snippet=(
+            "    uint64_t sum = (uint64_t)a.w[i] + (uint64_t)b.w[i] + carry;\n"
+            "    s.w[i] = (uint32_t)(sum % 4294967296ULL);\n"
+            "    carry = sum / 4294967296ULL;"
+        ),
+        new_snippet=(
+            "    uint64_t sum = (uint64_t)a.w[i] + (uint64_t)b.w[i] + carry;\n"
+            "    s.w[i] = (uint32_t)(sum % 4294967296ULL);\n"
+            "    carry = 0ULL;"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_bp384_mont_m0inv",
+        description=(
+            "Corrupted Montgomery quotient constant in fe_mont_q / bp384_fe_mont_mul "
+            "(BP384_P_M0INV -> BP384_P_M0INV + 1U)"
+        ),
+        target_file="bp384_field.c",
+        target_function="fe_mont_q",
+        curve="brainpoolP384r1",
+        old_snippet=(
+            "  uint64_t q_prod = (uint64_t)t0 * (uint64_t)BP384_P_M0INV;\n"
+            "  uint32_t q = (uint32_t)(q_prod % 4294967296ULL);"
+        ),
+        new_snippet=(
+            "  uint64_t q_prod = (uint64_t)t0 * (uint64_t)(BP384_P_M0INV + 1U);\n"
+            "  uint32_t q = (uint32_t)(q_prod % 4294967296ULL);"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_bp384_sqrt_exp",
+        description="Off-by-one square-root exponent loop bound in bp384_fe_mod_sqrt (k < 382 -> k < 381)",
+        target_file="bp384_field.c",
+        target_function="bp384_fe_mod_sqrt",
+        curve="brainpoolP384r1",
+        old_snippet=(
+            "  for (int k = 0; k < 382; k++) {\n    uint32_t bit = bp384_fe_get_bit(exp, (uint32_t)(381 - k));"
+        ),
+        new_snippet=(
+            "  for (int k = 0; k < 381; k++) {\n    uint32_t bit = bp384_fe_get_bit(exp, (uint32_t)(381 - k));"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_bp384_wrong_a",
+        description="Replaced curve parameter a with 1 in bp384_ec_is_point_affine (bp384_fe_a() -> bp384_fe_one())",
+        target_file="bp384_curve.c",
+        target_function="bp384_ec_is_point_affine",
+        curve="brainpoolP384r1",
+        old_snippet=(
+            "  bp384_fe_t ax = bp384_fe_mul(bp384_fe_a(), S.x);\n"
+            "  bp384_fe_t rhs = bp384_fe_add(bp384_fe_add(x3, ax), bp384_fe_b());"
+        ),
+        new_snippet=(
+            "  bp384_fe_t ax = bp384_fe_mul(bp384_fe_one(), S.x);\n"
+            "  bp384_fe_t rhs = bp384_fe_add(bp384_fe_add(x3, ax), bp384_fe_b());"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_bp384_double_a_term",
+        description="Dropped A * Z^4 term in general-a Jacobian doubling bp384_ec_double (bp384_fe_a() -> bp384_fe_zero())",
+        target_file="bp384_curve.c",
+        target_function="bp384_ec_double",
+        curve="brainpoolP384r1",
+        old_snippet=("  bp384_fe_t az4 = bp384_fe_mul(bp384_fe_a(), z4);\n  bp384_fe_t m = bp384_fe_add(x2_3, az4);"),
+        new_snippet=(
+            "  bp384_fe_t az4 = bp384_fe_mul(bp384_fe_zero(), z4);\n  bp384_fe_t m = bp384_fe_add(x2_3, az4);"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_bp384_ecgdsa_sign_plus_e",
+        description="Flipped - e to + e in ECGDSA signing equation s = (k*r - e)*d mod n in bp384_ecgdsa_sign",
+        target_file="bp384_ecgdsa.c",
+        target_function="bp384_ecgdsa_sign",
+        curve="brainpoolP384r1",
+        old_snippet=(
+            "  bp384_sc_t kr = bp384_sc_mul(k, r);\n"
+            "  bp384_sc_t kr_minus_e = bp384_sc_sub(kr, e);\n"
+            "  bp384_sc_t s = bp384_sc_mul(kr_minus_e, d);\n"
+            "  /*@ assert sc_val(s) == ECGDSA_Sign_s(bytes48_val(digest), sc_val(d), sc_val(k)); */"
+        ),
+        new_snippet=(
+            "  bp384_sc_t kr = bp384_sc_mul(k, r);\n"
+            "  bp384_sc_t kr_minus_e = bp384_sc_add(kr, e);\n"
+            "  bp384_sc_t s = bp384_sc_mul(kr_minus_e, d);\n"
+            "  /*@ assert sc_val(s) == ECGDSA_Sign_s(bytes48_val(digest), sc_val(d), sc_val(k)); */"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_bp384_ecgdsa_pubkey_no_inv",
+        description="Omitted d^-1 mod n inversion in ECGDSA keygen P'_A = [d^-1]G in bp384_ecgdsa_public_key",
+        target_file="bp384_ecgdsa.c",
+        target_function="bp384_ecgdsa_public_key",
+        curve="brainpoolP384r1",
+        old_snippet=(
+            "  bp384_sc_t d_inv = bp384_sc_inv(d);\n"
+            "  bp384_fe_t d_inv_fe = bp384_sc_to_fe(d_inv);\n"
+            "  bp384_point_t G = bp384_point_G();\n"
+            "  return bp384_ec_mult(d_inv_fe, G);"
+        ),
+        new_snippet=(
+            "  bp384_fe_t d_inv_fe = bp384_sc_to_fe(d);\n"
+            "  bp384_point_t G = bp384_point_G();\n"
+            "  return bp384_ec_mult(d_inv_fe, G);"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_bp384_verify_skip_rs_zero",
+        description="Fail-open zero-signature guard bypass in bp384_ecgdsa_verify (return 0U -> return 1U)",
+        target_file="bp384_ecgdsa.c",
+        target_function="bp384_ecgdsa_verify",
+        curve="brainpoolP384r1",
+        old_snippet=(
+            "  if (bp384_sc_is_zero(sig.r) != 0U) {\n"
+            "    return 0U;\n"
+            "  }\n"
+            "  if (bp384_sc_is_zero(sig.s) != 0U) {\n"
+            "    return 0U;\n"
+            "  }"
+        ),
+        new_snippet=(
+            "  if (bp384_sc_is_zero(sig.r) != 0U) {\n"
+            "    return 1U;\n"
+            "  }\n"
+            "  if (bp384_sc_is_zero(sig.s) != 0U) {\n"
+            "    return 1U;\n"
+            "  }"
+        ),
+    ),
 )
 
 KAT_C_SOURCES: tuple[str, ...] = (
@@ -172,6 +308,19 @@ KAT_C_SOURCES: tuple[str, ...] = (
     "bp256_ecgdsa.c",
     "bp256_kat_harness.c",
 )
+
+BP384_KAT_C_SOURCES: tuple[str, ...] = (
+    "bp384_field.c",
+    "bp384_scalar.c",
+    "bp384_curve.c",
+    "bp384_ecgdsa.c",
+    "bp384_kat_harness.c",
+)
+
+KAT_C_SOURCES_BY_CURVE: dict[str, tuple[str, ...]] = {
+    "brainpoolP256r1": KAT_C_SOURCES,
+    "brainpoolP384r1": BP384_KAT_C_SOURCES,
+}
 
 
 def apply_mutation_text(original: str, spec: MutantSpec) -> str:
@@ -261,7 +410,7 @@ def run_mutant(
     wp_share: pathlib.Path,
 ) -> dict[str, Any]:
     t0 = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix=f"bp256_{spec.mutant_id}_") as td:
+    with tempfile.TemporaryDirectory(prefix=f"ecgdsa_{spec.mutant_id}_") as td:
         work = pathlib.Path(td)
         for src in sorted(c_dir.iterdir()):
             if src.is_file() and src.suffix in (".h", ".c"):
@@ -277,7 +426,7 @@ def run_mutant(
             "timeout",
             "-k",
             "10",
-            "120",
+            "180",
             "opam",
             "exec",
             "--",
@@ -302,10 +451,11 @@ def run_mutant(
         total_goals, non_valid = parse_wp_json(wp_json)
         wp_rejected = len(non_valid) > 0 or wp_res.returncode != 0
 
-        # Also verify the ECGDSA KAT harness fails closed on the mutant
+        # Also verify the corresponding curve's ECGDSA KAT harness fails closed on the mutant
+        kat_sources = KAT_C_SOURCES_BY_CURVE[spec.curve]
         kat_bin = work / "kat_mut"
         cc_res = subprocess.run(
-            ["gcc", "-std=c99", "-O2", *KAT_C_SOURCES, "-o", str(kat_bin)],
+            ["gcc", "-std=c99", "-O2", *kat_sources, "-o", str(kat_bin)],
             cwd=str(work),
             capture_output=True,
             text=True,
@@ -322,6 +472,7 @@ def run_mutant(
     elapsed = round(time.monotonic() - t0, 3)
     return {
         "mutant_id": spec.mutant_id,
+        "curve": spec.curve,
         "description": spec.description,
         "target_file": f"c/{spec.target_file}",
         "target_function": spec.target_function,
@@ -337,7 +488,9 @@ def run_mutant(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run 8 adversarial ECGDSA single-defect mutants against WP + KAT.")
+    parser = argparse.ArgumentParser(
+        description="Run 16 adversarial dual-curve ECGDSA single-defect mutants against WP + KAT."
+    )
     parser.add_argument("--out", type=pathlib.Path, default=None, help="Output JSON report path")
     parser.add_argument("--mlw-dir", type=pathlib.Path, default=None, help="Canonical proved .mlw directory")
     parser.add_argument(
@@ -373,7 +526,7 @@ def main(argv: list[str] | None = None) -> int:
     fc_bin = find_framac_bin()
     t_start = time.monotonic()
 
-    with tempfile.TemporaryDirectory(prefix="bp256_mut_share_") as share_tmp:
+    with tempfile.TemporaryDirectory(prefix="ecgdsa_mut_share_") as share_tmp:
         wp_share = pathlib.Path(share_tmp) / "wp"
         overlaid = prepare_wp_share(fc_bin, mlw_dir, wp_share)
         results: list[dict[str, Any]] = []
@@ -381,7 +534,7 @@ def main(argv: list[str] | None = None) -> int:
             res = run_mutant(spec, c_dir, fc_bin, wp_share)
             results.append(res)
             print(
-                f"[mutants] {spec.mutant_id} ({spec.target_file}:{spec.target_function}): "
+                f"[mutants] {spec.mutant_id} ({spec.curve} {spec.target_file}:{spec.target_function}): "
                 f"wp_rejected={res['wp_rejected']} (non_valid={res['wp_non_valid_count']}/{res['wp_goals_total']}), "
                 f"kat_rejected={res['kat_rejected']} (rc={res['kat_exit_code']}) [{res['elapsed_seconds']}s]"
             )
@@ -391,6 +544,16 @@ def main(argv: list[str] | None = None) -> int:
     both_rejected_count = sum(1 for r in results if r["both_rejected"])
     all_passed = both_rejected_count == len(MUTANTS)
 
+    by_curve: dict[str, dict[str, int]] = {}
+    for curve_name in ("brainpoolP256r1", "brainpoolP384r1"):
+        c_rows = [r for r in results if r["curve"] == curve_name]
+        by_curve[curve_name] = {
+            "mutants_total": len(c_rows),
+            "wp_rejected_count": sum(1 for r in c_rows if r["wp_rejected"]),
+            "kat_rejected_count": sum(1 for r in c_rows if r["kat_rejected"]),
+            "both_rejected_count": sum(1 for r in c_rows if r["both_rejected"]),
+        }
+
     report = {
         "tool": fc_bin,
         "canonical_mlw_overlaid": overlaid,
@@ -399,6 +562,7 @@ def main(argv: list[str] | None = None) -> int:
         "wp_rejected_count": wp_rejected_count,
         "kat_rejected_count": kat_rejected_count,
         "both_rejected_count": both_rejected_count,
+        "by_curve": by_curve,
         "elapsed_seconds": round(time.monotonic() - t_start, 3),
         "mutants": results,
     }
