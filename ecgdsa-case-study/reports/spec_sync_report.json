@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "mode": "four_way_sync",
+  "manifest": {
+    "manifest_path": "reference/TR03111_RFC5639_MANIFEST.json",
+    "manifest_sha256": "c875a795262f07530d743aa62e7a291f28fec1c6b2fa91960f941b921f119e67",
+    "curve": "brainpoolP256r1 (RFC 5639 Section 3.4)",
+    "signature_standard": "BSI TR-03111 Version 2.0 (2012-06-28), Sections 3.2.1, 4.1.3, 4.2.2",
+    "p_mod_4": 3,
+    "sqrt_exp_bits": 254,
+    "montgomery_verified": {
+      "p_m0inv": "0xcefd89b9",
+      "n_m0inv": "0xcbb40ee9",
+      "bezout_identities_verified": 4
+    },
+    "no_2_torsion_certificate": {
+      "verified": true,
+      "h0_hex": "0x0bd2b7536d35a263f586e97f7b66e78444e69e617ed01536e0e87bd07853b82d",
+      "h1_hex": "0x50d896a99b7d30af798989c75e0120eda56c0b7b8e3a43ee036dbb7c8a5aee5c",
+      "h2_hex": "0x7eaeb74aa0bbf986c92d07761337edfe6c056bfa2312ede766b220ccc85014bc"
+    },
+    "primality_certificates": {
+      "BP256_P": {
+        "verified": true,
+        "method": "pure_pocklington",
+        "node_count": 13,
+        "pocklington_1_nodes": 10,
+        "pocklington_2_nodes": 1,
+        "leaf_primes": [
+          37,
+          277
+        ],
+        "max_leaf_prime": 277
+      },
+      "BP256_N": {
+        "verified": true,
+        "method": "pure_pocklington",
+        "node_count": 9,
+        "pocklington_1_nodes": 8,
+        "pocklington_2_nodes": 0,
+        "leaf_primes": [
+          659
+        ],
+        "max_leaf_prime": 659
+      }
+    },
+    "kat_count": 3
+  },
+  "four_way_sync": {
+    "domain_constants_matched": [
+      "BP256_P",
+      "BP256_N",
+      "BP256_A",
+      "BP256_B",
+      "BP256_B3",
+      "BP256_GX",
+      "BP256_GY",
+      "BP256_SQRT_EXP"
+    ],
+    "h_no2tor_rocq_synced": true,
+    "montgomery_constants_matched": {
+      "p_m0inv": "0xcefd89b9",
+      "n_m0inv": "0xcbb40ee9",
+      "r2_mod_p_verified": true,
+      "r2_mod_n_verified": true,
+      "bezout_witnesses_verified": 4
+    },
+    "kat1_rocq_synced": true,
+    "kat1_c_harness_synced": true,
+    "sources_synced": [
+      "reference/TR03111_RFC5639_MANIFEST.json",
+      "c/bp256_types.h",
+      "c/bp256_field_spec.h",
+      "c/bp256_field.c",
+      "c/bp256_scalar.c",
+      "rocq/BP256Prime.v",
+      "rocq/BP256Field.v",
+      "rocq/BP256EcgdsaProof.v",
+      "c/bp256_kat_harness.c"
+    ]
+  },
+  "python_acsl_evaluator": {
+    "generator_on_curve": true,
+    "generator_order_n_verified": true,
+    "rcb_alg1_cases_passed": 16,
+    "manifest_kats_passed": 3,
+    "compressed_tags_covered": [
+      2,
+      3
+    ],
+    "digest_ge_n_kat_covered": true,
+    "negative_verify_vectors_rejected": 10,
+    "edge_scalar_ct_shamir_parity_passed": 10,
+    "compress_decompress_roundtrips_passed": 12,
+    "sign_verify_roundtrips_passed": 12
+  },
+  "sha256sums_verified": null
+}

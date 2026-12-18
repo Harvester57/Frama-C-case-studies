@@ -1,0 +1,793 @@
+{
+  "schema_version": "1.0",
+  "case_study": "ecgdsa-case-study",
+  "timestamp_utc": "2026-12-18T03:17:52Z",
+  "status": "passed",
+  "total_elapsed_seconds": 883.938,
+  "reference_provenance": {
+    "manifest_path": "reference/TR03111_RFC5639_MANIFEST.json",
+    "manifest_sha256": "c875a795262f07530d743aa62e7a291f28fec1c6b2fa91960f941b921f119e67",
+    "curve": "brainpoolP256r1 (RFC 5639 Section 3.4)",
+    "signature_standard": "BSI TR-03111 Version 2.0 (2012-06-28), Sections 3.2.1, 4.1.3, 4.2.2",
+    "p_mod_4": 3,
+    "sqrt_exp_bits": 254,
+    "montgomery_verified": {
+      "p_m0inv": "0xcefd89b9",
+      "n_m0inv": "0xcbb40ee9",
+      "bezout_identities_verified": 4
+    },
+    "no_2_torsion_certificate": {
+      "verified": true,
+      "h0_hex": "0x0bd2b7536d35a263f586e97f7b66e78444e69e617ed01536e0e87bd07853b82d",
+      "h1_hex": "0x50d896a99b7d30af798989c75e0120eda56c0b7b8e3a43ee036dbb7c8a5aee5c",
+      "h2_hex": "0x7eaeb74aa0bbf986c92d07761337edfe6c056bfa2312ede766b220ccc85014bc"
+    },
+    "primality_certificates": {
+      "BP256_P": {
+        "verified": true,
+        "method": "pure_pocklington",
+        "node_count": 13,
+        "pocklington_1_nodes": 10,
+        "pocklington_2_nodes": 1,
+        "leaf_primes": [
+          37,
+          277
+        ],
+        "max_leaf_prime": 277
+      },
+      "BP256_N": {
+        "verified": true,
+        "method": "pure_pocklington",
+        "node_count": 9,
+        "pocklington_1_nodes": 8,
+        "pocklington_2_nodes": 0,
+        "leaf_primes": [
+          659
+        ],
+        "max_leaf_prime": 659
+      }
+    },
+    "kat_count": 3
+  },
+  "pillars": {
+    "spec_sync": {
+      "status": "passed",
+      "mode": "four_way_sync",
+      "manifest": {
+        "manifest_path": "reference/TR03111_RFC5639_MANIFEST.json",
+        "manifest_sha256": "c875a795262f07530d743aa62e7a291f28fec1c6b2fa91960f941b921f119e67",
+        "curve": "brainpoolP256r1 (RFC 5639 Section 3.4)",
+        "signature_standard": "BSI TR-03111 Version 2.0 (2012-06-28), Sections 3.2.1, 4.1.3, 4.2.2",
+        "p_mod_4": 3,
+        "sqrt_exp_bits": 254,
+        "montgomery_verified": {
+          "p_m0inv": "0xcefd89b9",
+          "n_m0inv": "0xcbb40ee9",
+          "bezout_identities_verified": 4
+        },
+        "no_2_torsion_certificate": {
+          "verified": true,
+          "h0_hex": "0x0bd2b7536d35a263f586e97f7b66e78444e69e617ed01536e0e87bd07853b82d",
+          "h1_hex": "0x50d896a99b7d30af798989c75e0120eda56c0b7b8e3a43ee036dbb7c8a5aee5c",
+          "h2_hex": "0x7eaeb74aa0bbf986c92d07761337edfe6c056bfa2312ede766b220ccc85014bc"
+        },
+        "primality_certificates": {
+          "BP256_P": {
+            "verified": true,
+            "method": "pure_pocklington",
+            "node_count": 13,
+            "pocklington_1_nodes": 10,
+            "pocklington_2_nodes": 1,
+            "leaf_primes": [
+              37,
+              277
+            ],
+            "max_leaf_prime": 277
+          },
+          "BP256_N": {
+            "verified": true,
+            "method": "pure_pocklington",
+            "node_count": 9,
+            "pocklington_1_nodes": 8,
+            "pocklington_2_nodes": 0,
+            "leaf_primes": [
+              659
+            ],
+            "max_leaf_prime": 659
+          }
+        },
+        "kat_count": 3
+      },
+      "four_way_sync": {
+        "domain_constants_matched": [
+          "BP256_P",
+          "BP256_N",
+          "BP256_A",
+          "BP256_B",
+          "BP256_B3",
+          "BP256_GX",
+          "BP256_GY",
+          "BP256_SQRT_EXP"
+        ],
+        "h_no2tor_rocq_synced": true,
+        "montgomery_constants_matched": {
+          "p_m0inv": "0xcefd89b9",
+          "n_m0inv": "0xcbb40ee9",
+          "r2_mod_p_verified": true,
+          "r2_mod_n_verified": true,
+          "bezout_witnesses_verified": 4
+        },
+        "kat1_rocq_synced": true,
+        "kat1_c_harness_synced": true,
+        "sources_synced": [
+          "reference/TR03111_RFC5639_MANIFEST.json",
+          "c/bp256_types.h",
+          "c/bp256_field_spec.h",
+          "c/bp256_field.c",
+          "c/bp256_scalar.c",
+          "rocq/BP256Prime.v",
+          "rocq/BP256Field.v",
+          "rocq/BP256EcgdsaProof.v",
+          "c/bp256_kat_harness.c"
+        ]
+      },
+      "python_acsl_evaluator": {
+        "generator_on_curve": true,
+        "generator_order_n_verified": true,
+        "rcb_alg1_cases_passed": 16,
+        "manifest_kats_passed": 3,
+        "compressed_tags_covered": [
+          2,
+          3
+        ],
+        "digest_ge_n_kat_covered": true,
+        "negative_verify_vectors_rejected": 10,
+        "edge_scalar_ct_shamir_parity_passed": 10,
+        "compress_decompress_roundtrips_passed": 12,
+        "sign_verify_roundtrips_passed": 12
+      },
+      "sha256sums_verified": null
+    },
+    "rocq": {
+      "track": "B",
+      "tool": "rocq",
+      "rocq_version": "The Rocq Prover, version 9.2.1",
+      "theory": "BP256Verified",
+      "status": "passed",
+      "admitted": 0,
+      "admitted_count": 0,
+      "axioms": 0,
+      "custom_axiom_count": 0,
+      "closed_under_global_context": true,
+      "all_closed_under_global_context": true,
+      "source_theorems": 102,
+      "lemmas": 200,
+      "theorems_audited": 101,
+      "theorems": [
+        "r256_eq_pow",
+        "bp256_limbs_val_eq",
+        "n256_limbs_val_eq",
+        "bp256_r2_limbs_val_eq",
+        "n256_r2_limbs_val_eq",
+        "bp256_m0inv_spec",
+        "n256_m0inv_spec",
+        "bp256_bezout_r2",
+        "bp256_bezout_rinv",
+        "n256_bezout_r2",
+        "n256_bezout_rinv",
+        "limbs_add_carry_sound",
+        "limbs_sub_borrow_sound",
+        "mod_add_limbs_sound",
+        "mod_sub_limbs_sound",
+        "limbs_mul_add_sound",
+        "cios_prod_fits_uint64",
+        "cios_step_sound",
+        "cios_mont_mul_generic_sound",
+        "bp256_cios_mont_mul_sound",
+        "n256_cios_mont_mul_sound",
+        "bp256_mont_mul_correct",
+        "n256_mont_mul_correct",
+        "fe_div2_limbs_sound",
+        "os2i_bounds",
+        "os2i_i2os_roundtrip",
+        "i2os_os2i_roundtrip",
+        "fermat_little_theorem",
+        "fermat_pow_p",
+        "finv_spec",
+        "finv_bounds",
+        "pocklington_1",
+        "pocklington_2",
+        "bp256_p_prime",
+        "bp256_n_prime",
+        "fp_inv_correct",
+        "fn_inv_correct",
+        "bp256_p_mod_4",
+        "bp256_b3_eq",
+        "bp256_non_singular",
+        "G_on_curve_eq",
+        "G_on_curve_bounds_eq",
+        "bp256_no_2_torsion",
+        "fp_mod_sqrt_eq_pow",
+        "fp_mod_sqrt_bounds",
+        "mp_mod_sqrt_correct",
+        "aff_add_on_curve",
+        "aff_add_id_l",
+        "aff_add_id_r",
+        "aff_add_inv_l",
+        "aff_add_inv_r",
+        "aff_add_comm",
+        "aff_add_assoc",
+        "aff_mul_add",
+        "aff_mul_mul",
+        "aff_mul_hom",
+        "aff_mul_mod_order",
+        "ec_mul_add",
+        "ec_mul_mul",
+        "ec_mul_mod_order",
+        "ec_projectify_sound",
+        "ec_affinify_sound",
+        "ec_jdouble_sound",
+        "ec_jadd_sound",
+        "ec_jadd_full_sound",
+        "ec_jsub_full_sound",
+        "ec_mult_naf_sound",
+        "ec_twin_mult_sound",
+        "ec_jac_to_hom_sound",
+        "ec_hom_to_jac_sound",
+        "ec_rcb_add_sound",
+        "ec_mult_ct_sound",
+        "G_on_curve",
+        "G_proj_on_curve",
+        "G_order_n",
+        "decompress_correct",
+        "uncompressed_roundtrip_correct",
+        "plain_sig_roundtrip_correct",
+        "ecgdsa_public_key_ct_equiv",
+        "ecgdsa_sign_ct_equiv",
+        "ecgdsa_sign_verify_sound",
+        "ecgdsa_sign_ct_verify_sound",
+        "kat1_bp256_pubkey",
+        "kat1_bp256_pubkey_ct",
+        "kat1_bp256_sign",
+        "kat1_bp256_sign_ct",
+        "kat1_bp256_verify",
+        "kat2_bp256_pubkey",
+        "kat2_bp256_sign",
+        "kat2_bp256_verify",
+        "kat3_bp256_pubkey",
+        "kat3_bp256_sign",
+        "kat3_bp256_verify",
+        "negative_witness_r_zero_rejected",
+        "negative_witness_s_zero_rejected",
+        "negative_witness_r_ge_n_rejected",
+        "negative_witness_s_ge_n_rejected",
+        "negative_witness_d_zero_keygen_rejected",
+        "negative_witness_wrong_a_minus3",
+        "negative_witness_swapped_sign_plus_e",
+        "negative_witness_tampered_sig_rejected"
+      ],
+      "build_seconds": 365.67
+    },
+    "wp_replay": {
+      "tool": "frama-c-verified",
+      "frama_c_version": "35.0~~dev (Bromine)",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "translation_units_total": 4,
+      "translation_units_passed": 4,
+      "goals_total_json": 4939,
+      "goals_valid_json": 4939,
+      "goals_non_valid_json": 0,
+      "log_proved": 4981,
+      "log_total": 4981,
+      "verdict_counts": {
+        "valid": 4939
+      },
+      "prover_counts": {
+        "Terminating": 21,
+        "Unreachable": 21,
+        "Qed": 3150,
+        "Alt-Ergo 2.6.4": 1134,
+        "CVC5 1.1.2": 527,
+        "Z3 4.13.3": 128
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 857,
+        "smoke_goals_passed": 857,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 135.398
+      },
+      "hardening_audit": {
+        "strict_mode": true,
+        "diagnostics_clean": true,
+        "smoke_clean": true
+      },
+      "elapsed_seconds": 360.929,
+      "translation_units": [
+        {
+          "file": "c/bp256_field.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 1826,
+          "goals_valid_json": 1826,
+          "goals_non_valid_json": 0,
+          "log_proved": 1846,
+          "log_total": 1846,
+          "verdict_counts": {
+            "valid": 1826
+          },
+          "prover_counts": {
+            "Terminating": 10,
+            "Unreachable": 10,
+            "Qed": 979,
+            "Alt-Ergo 2.6.4": 484,
+            "CVC5 1.1.2": 290,
+            "Z3 4.13.3": 73
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 252,
+            "smoke_goals_passed": 252,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 38.268
+          },
+          "elapsed_seconds": 95.116
+        },
+        {
+          "file": "c/bp256_scalar.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 1448,
+          "goals_valid_json": 1448,
+          "goals_non_valid_json": 0,
+          "log_proved": 1464,
+          "log_total": 1464,
+          "verdict_counts": {
+            "valid": 1448
+          },
+          "prover_counts": {
+            "Terminating": 8,
+            "Unreachable": 8,
+            "Qed": 788,
+            "Alt-Ergo 2.6.4": 368,
+            "CVC5 1.1.2": 237,
+            "Z3 4.13.3": 55
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 194,
+            "smoke_goals_passed": 194,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 29.825
+          },
+          "elapsed_seconds": 71.377
+        },
+        {
+          "file": "c/bp256_curve.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 1250,
+          "goals_valid_json": 1250,
+          "goals_non_valid_json": 0,
+          "log_proved": 1256,
+          "log_total": 1256,
+          "verdict_counts": {
+            "valid": 1250
+          },
+          "prover_counts": {
+            "Terminating": 3,
+            "Unreachable": 3,
+            "Qed": 1032,
+            "Alt-Ergo 2.6.4": 218
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 368,
+            "smoke_goals_passed": 368,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 59.256
+          },
+          "elapsed_seconds": 45.178
+        },
+        {
+          "file": "c/bp256_ecgdsa.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 415,
+          "goals_valid_json": 415,
+          "goals_non_valid_json": 0,
+          "log_proved": 415,
+          "log_total": 415,
+          "verdict_counts": {
+            "valid": 415
+          },
+          "prover_counts": {
+            "Qed": 351,
+            "Alt-Ergo 2.6.4": 64
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 43,
+            "smoke_goals_passed": 43,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 8.049
+          },
+          "elapsed_seconds": 13.776
+        }
+      ]
+    },
+    "mutants": {
+      "tool": "frama-c-verified",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "mutants_total": 8,
+      "wp_rejected_count": 8,
+      "kat_rejected_count": 8,
+      "both_rejected_count": 8,
+      "elapsed_seconds": 68.056,
+      "mutants": [
+        {
+          "mutant_id": "mut_carry_drop",
+          "description": "Dropped limb carry propagation in bp256_fe_add (carry = sum / 2^32 -> 0)",
+          "target_file": "c/bp256_field.c",
+          "target_function": "bp256_fe_add",
+          "wp_goals_total": 114,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_bp256_fe_add_assert_12",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 10,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 9.529
+        },
+        {
+          "mutant_id": "mut_mont_m0inv",
+          "description": "Corrupted Montgomery quotient constant in fe_mont_q / bp256_fe_mont_mul (BP256_P_M0INV -> BP256_P_M0INV + 1U)",
+          "target_file": "c/bp256_field.c",
+          "target_function": "fe_mont_q",
+          "wp_goals_total": 6,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_fe_mont_q_assert_3",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 10,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 7.899
+        },
+        {
+          "mutant_id": "mut_sqrt_exp",
+          "description": "Off-by-one square-root exponent loop bound in bp256_fe_mod_sqrt (k < 254 -> k < 253)",
+          "target_file": "c/bp256_field.c",
+          "target_function": "bp256_fe_mod_sqrt",
+          "wp_goals_total": 67,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_bp256_fe_mod_sqrt_ensures_2",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 7.794
+        },
+        {
+          "mutant_id": "mut_wrong_a",
+          "description": "Replaced curve parameter a with 1 in bp256_ec_is_point_affine (bp256_fe_a() -> bp256_fe_one())",
+          "target_file": "c/bp256_curve.c",
+          "target_function": "bp256_ec_is_point_affine",
+          "wp_goals_total": 35,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_bp256_ec_is_point_affine_assert",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 10,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 7.792
+        },
+        {
+          "mutant_id": "mut_double_a_term",
+          "description": "Dropped A * Z^4 term in general-a Jacobian doubling bp256_ec_double (bp256_fe_a() -> bp256_fe_zero())",
+          "target_file": "c/bp256_curve.c",
+          "target_function": "bp256_ec_double",
+          "wp_goals_total": 112,
+          "wp_non_valid_count": 2,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_bp256_ec_double_ensures_2",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_bp256_ec_double_ensures_3",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 9.254
+        },
+        {
+          "mutant_id": "mut_ecgdsa_sign_plus_e",
+          "description": "Flipped - e to + e in ECGDSA signing equation s = (k*r - e)*d mod n in bp256_ecgdsa_sign",
+          "target_file": "c/bp256_ecgdsa.c",
+          "target_function": "bp256_ecgdsa_sign",
+          "wp_goals_total": 78,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_bp256_ecgdsa_sign_assert_7",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 10.081
+        },
+        {
+          "mutant_id": "mut_ecgdsa_pubkey_no_inv",
+          "description": "Omitted d^-1 mod n inversion in ECGDSA keygen P'_A = [d^-1]G in bp256_ecgdsa_public_key",
+          "target_file": "c/bp256_ecgdsa.c",
+          "target_function": "bp256_ecgdsa_public_key",
+          "wp_goals_total": 26,
+          "wp_non_valid_count": 3,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_bp256_ecgdsa_public_key_ensures_2",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_bp256_ecgdsa_public_key_ensures_3",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_bp256_ecgdsa_public_key_ensures_4",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 7.775
+        },
+        {
+          "mutant_id": "mut_verify_skip_rs_zero",
+          "description": "Fail-open zero-signature guard bypass in bp256_ecgdsa_verify (return 0U -> return 1U)",
+          "target_file": "c/bp256_ecgdsa.c",
+          "target_function": "bp256_ecgdsa_verify",
+          "wp_goals_total": 65,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_bp256_ecgdsa_verify_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 37,
+          "kat_rejected": true,
+          "both_rejected": true,
+          "elapsed_seconds": 7.88
+        }
+      ]
+    },
+    "compcert_cert": {
+      "status": "passed",
+      "kat_matrix_total": 7,
+      "kat_matrix_passed": 7,
+      "kat_digest_parity": true,
+      "kat_reference_digest": "9f0f6e63",
+      "kat_builds": [
+        {
+          "id": "x86_64_ccomp",
+          "target": "x86_64-linux",
+          "compiler": "ccomp",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "9f0f6e63",
+          "binary_sha256": "929bcf33cfd5488ae21ee09cb6020c68df01ce9c5bf814d49796a1fb60646caf",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.858
+        },
+        {
+          "id": "x86_64_gcc",
+          "target": "x86_64-linux",
+          "compiler": "gcc",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "9f0f6e63",
+          "binary_sha256": "914a0cb3b1f78ab03ba171800431f2095f8e58a3d0449f042f5482780449dea1",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.682
+        },
+        {
+          "id": "x86_64_clang",
+          "target": "x86_64-linux",
+          "compiler": "clang",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "9f0f6e63",
+          "binary_sha256": "27e38b621de8d8b3d5bcb79c35dc931d7000cd09acb8733963b97645e233c7f7",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.548
+        },
+        {
+          "id": "aarch64_ccomp",
+          "target": "aarch64-linux",
+          "compiler": "ccomp-aarch64",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "9f0f6e63",
+          "binary_sha256": "5d77b8b4b132a6410e3b41079ce168de9b1dfcc906810eec998b18efe9e6cf5b",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.348
+        },
+        {
+          "id": "aarch64_gcc",
+          "target": "aarch64-linux",
+          "compiler": "aarch64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "9f0f6e63",
+          "binary_sha256": "e9777a3f540c0b5eec101356972c27b461bab675f6d0642417ddb9f385880959",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.463
+        },
+        {
+          "id": "riscv64_ccomp",
+          "target": "riscv64-linux",
+          "compiler": "ccomp-riscv64",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "9f0f6e63",
+          "binary_sha256": "3a69d324e115dfcc8a728bc100f8274c7064c06c11b134a42a7f956dbfb689e7",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 2.117
+        },
+        {
+          "id": "riscv64_gcc",
+          "target": "riscv64-linux",
+          "compiler": "riscv64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "9f0f6e63",
+          "binary_sha256": "574dabcf0ec63c8bc5b787b08e718b96d4b7b6d12570122ca29d1d6d71674028",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.591
+        }
+      ],
+      "fc_certc_total": 3,
+      "fc_certc_passed": 3,
+      "fc_certc_parity": true,
+      "fc_certc_runs": [
+        {
+          "target": "x86_64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/bp256_certc_x86_64_linux.cert.json",
+          "cert_html": "reports/certs/bp256_certc_x86_64_linux.cert.html",
+          "elf_machine": "EM_X86_64",
+          "alarms_valid": 0,
+          "alarms_total": 0,
+          "bridge_status": "ok",
+          "certified_eva_functions": 46,
+          "functions_checked": 46,
+          "digest": "1ea2a396",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 15.384
+        },
+        {
+          "target": "aarch64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/bp256_certc_aarch64_linux.cert.json",
+          "cert_html": "reports/certs/bp256_certc_aarch64_linux.cert.html",
+          "elf_machine": "EM_AARCH64",
+          "alarms_valid": 0,
+          "alarms_total": 0,
+          "bridge_status": "ok",
+          "certified_eva_functions": 46,
+          "functions_checked": 46,
+          "digest": "1ea2a396",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 15.916
+        },
+        {
+          "target": "riscv64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/bp256_certc_riscv64_linux.cert.json",
+          "cert_html": "reports/certs/bp256_certc_riscv64_linux.cert.html",
+          "elf_machine": "EM_RISCV",
+          "alarms_valid": 0,
+          "alarms_total": 0,
+          "bridge_status": "ok",
+          "certified_eva_functions": 46,
+          "functions_checked": 46,
+          "digest": "1ea2a396",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 15.337
+        }
+      ],
+      "elapsed_seconds": 60.651
+    }
+  }
+}
