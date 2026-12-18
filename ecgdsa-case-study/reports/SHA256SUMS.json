@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "file_count": 40,
+  "files": {
+    "c/bp256_certc_harness.c": {
+      "sha256": "808d4a280cd6838ff1c47fb9ea40a66aa8238daffa3153b5741f41882f3bb872",
+      "bytes": 25078
+    },
+    "c/bp256_curve.c": {
+      "sha256": "9eab5e7fd7187d4a8d7708f95fec25c02db0c2a2a2301335184bf4849b3f206a",
+      "bytes": 24946
+    },
+    "c/bp256_curve_spec.h": {
+      "sha256": "f0d859ab3ede8e1f917c82fba6e76aa3b5868d8942a0ab95541ad9fe32d6fa4b",
+      "bytes": 25449
+    },
+    "c/bp256_ecgdsa.c": {
+      "sha256": "58c34faeb4d6d9e98a507a50bb9516f2bd30183678f1be985381ff34b8761bc3",
+      "bytes": 8959
+    },
+    "c/bp256_ecgdsa_spec.h": {
+      "sha256": "7bfaecb92863b269eda3f5aa15a5b8495ee77d6cc71230a7f6ea5afbc3f85efe",
+      "bytes": 7306
+    },
+    "c/bp256_field.c": {
+      "sha256": "20eb049c45dba2beeb795c5a05237f1b89a2d41cbd8e0abc37a6f2edf0d9e90e",
+      "bytes": 92886
+    },
+    "c/bp256_field_spec.h": {
+      "sha256": "813c37271c72d5d7535005dc5a4d5aa901de10c7251cbb82277013595151c42a",
+      "bytes": 15029
+    },
+    "c/bp256_kat_harness.c": {
+      "sha256": "b0da705619fb62feb1f7944296d0c16b1f2370ba2f1fcd9b0730b6e195de9175",
+      "bytes": 28811
+    },
+    "c/bp256_scalar.c": {
+      "sha256": "7886d809ee8706dc3d874d9c48041ae534e80898db4125baaf2fd631613e271f",
+      "bytes": 71797
+    },
+    "c/bp256_types.h": {
+      "sha256": "1b1290cfa1d3edda13946ad441f2b0ddd712a0db8fe331a875567c7198553ad5",
+      "bytes": 8724
+    },
+    "reference/TR03111_RFC5639_MANIFEST.json": {
+      "sha256": "c875a795262f07530d743aa62e7a291f28fec1c6b2fa91960f941b921f119e67",
+      "bytes": 31772
+    },
+    "reports/certs/bp256_certc_aarch64_linux.cert.html": {
+      "sha256": "9bf00add89cd3b4ea0948364a2004b67f28592672c47bac731fcf924942bec94",
+      "bytes": 16196
+    },
+    "reports/certs/bp256_certc_aarch64_linux.cert.json": {
+      "sha256": "56868677695e7d1760e2ba120614d24b332a771fb9419f62a94022ca45b7c3c5",
+      "bytes": 22436
+    },
+    "reports/certs/bp256_certc_riscv64_linux.cert.html": {
+      "sha256": "db948b367e7ff0218b92f89e02a480a4e7e9b46e3e34da3ac15cb0bf3ecec3d8",
+      "bytes": 16222
+    },
+    "reports/certs/bp256_certc_riscv64_linux.cert.json": {
+      "sha256": "f41b2bb7cf9cf20e335fb020e8213dce4eac84354b27ddfa29f82e838f012705",
+      "bytes": 22462
+    },
+    "reports/certs/bp256_certc_x86_64_linux.cert.html": {
+      "sha256": "e48f647c17d793274208be6153752c2ad828dc8b238c02452f395f3392b22b26",
+      "bytes": 16090
+    },
+    "reports/certs/bp256_certc_x86_64_linux.cert.json": {
+      "sha256": "f352e57244d5d6a0f7d4e699dcee4129fbbd20c21a079455be4c5a5330601508",
+      "bytes": 22335
+    },
+    "reports/compcert_cert_report.json": {
+      "sha256": "6ab6865bf7cf937d35fc3c1bd46e1b943c6546b3902337f85bf675f193fe4e68",
+      "bytes": 5061
+    },
+    "reports/ecgdsa_case_study_report.json": {
+      "sha256": "7a653dd61b02791d275cf48cdef4c5ae26eb6c5619f9ec302587a20075ac70db",
+      "bytes": 25283
+    },
+    "reports/mutants_report.json": {
+      "sha256": "3185df2bde07a3fc5318d126e9157245c6e159a7c3fae5399362be672f528989",
+      "bytes": 5367
+    },
+    "reports/rocq_report.json": {
+      "sha256": "6d86ca13bc14d6e09d2744235762dec102a7275d0f165dc61995abbdf9a9e1e6",
+      "bytes": 3059
+    },
+    "reports/spec_sync_report.json": {
+      "sha256": "76d05bf9b2a05a644928070c2e4037c3dc93a6e810f3baa01356b64e23ed0976",
+      "bytes": 2783
+    },
+    "reports/wp_replay_report.json": {
+      "sha256": "d905b836d70b8eabc5d54eae3a2ebf9f4e717d792031ea0129de36deddb74249",
+      "bytes": 4358
+    },
+    "reports/wp_upstream_cross_replay_report.json": {
+      "sha256": "5560a228c2149ae2a80e91ec4653ee0c1e11fae4ef136b182f758e01d825526f",
+      "bytes": 4350
+    },
+    "rocq/Audit.v": {
+      "sha256": "d0f37c7570656ada86b075d1b04ef1b80c970ed1194173cf22c1af061132fc06",
+      "bytes": 4704
+    },
+    "rocq/BP256EcgdsaProof.v": {
+      "sha256": "e4d2d1ec6944a83ec452750e7d8f54e515e121c67b18a58fbf22ab28b8539226",
+      "bytes": 28569
+    },
+    "rocq/BP256Field.v": {
+      "sha256": "5a8fb6fdc2441452d5d376e6dca3d1e41d8fd402eb294d5094aebac073b36062",
+      "bytes": 46101
+    },
+    "rocq/BP256NegativeWitnesses.v": {
+      "sha256": "c9986cdae19c91dbd426a3779859a7cfd6cdb46e8d05282b2459bf075dbb1fc1",
+      "bytes": 8919
+    },
+    "rocq/BP256Prime.v": {
+      "sha256": "51d5c058b90161de0eb4afc495aaaa92fc876e5802e548b387c64e714eb9875d",
+      "bytes": 48561
+    },
+    "rocq/EcGroupLaw.v": {
+      "sha256": "c47fa092ae5200fa0c1167d65654efae6e51f50e81c286bd4ffa14e585532132",
+      "bytes": 79146
+    },
+    "rocq/EcJacobian.v": {
+      "sha256": "2f0150e8680068d492af2f5743e1d5a012f2148216c71285eb5d8159b7fff3c5",
+      "bytes": 88198
+    },
+    "rocq/dune": {
+      "sha256": "b05746a489b4b4ce67cf967fa4ee156c26c8617f625f5dadde9252cc8daa28a1",
+      "bytes": 140
+    },
+    "rocq/dune-project": {
+      "sha256": "e7aaecaee57119d6aca893ab4344190971e3d8be00553a41bf0a56c720b04723",
+      "bytes": 35
+    },
+    "rocq/verify.sh": {
+      "sha256": "8149604b0ed2e08dfc74ad9b27444b589847ef8c6b959fee0e5661f77bf3d87c",
+      "bytes": 8494
+    },
+    "scripts/check_spec_sync.py": {
+      "sha256": "c4da60d6479ea586a798d328b5de4dcd6a6177e99af62aad6f6f27bd8c408687",
+      "bytes": 59918
+    },
+    "scripts/run_all_offline.sh": {
+      "sha256": "d9825aa35f8b45e0edd46b978a9ec99bd3025fd5bfa4620bcb6db3a60b866b7f",
+      "bytes": 3380
+    },
+    "scripts/run_compcert_cert.py": {
+      "sha256": "c158fb6f3e211015b5f32898f3dd5f4b0c1c99b09f35aefd232b069fa3c063b3",
+      "bytes": 15344
+    },
+    "scripts/run_mutants.py": {
+      "sha256": "da97b7b546bb02e42ff18b9f3dea8e9ce056d2ba1a2b78eafe3d5a08d172436d",
+      "bytes": 15858
+    },
+    "scripts/run_wp_replay.sh": {
+      "sha256": "ed3a58781597f2f84a158b19e032fdba8a1c063cad27c1d84e9beb3f338f4f7e",
+      "bytes": 19289
+    },
+    "wp_scripts/README.md": {
+      "sha256": "0e0ea70a15af2b8e9df91eb603619a45424bbad51c6145053920d45050337ca1",
+      "bytes": 1386
+    }
+  }
+}
