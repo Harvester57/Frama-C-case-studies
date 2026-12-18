@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "foundation_manifest": {
+    "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+    "branch": "main",
+    "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+    "commit_date": "2026-11-19",
+    "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+    "retained_files_count": 26,
+    "retained_files_verified": 26
+  },
+  "nist_rfc_manifest": {
+    "vectors_total": 34,
+    "vectors_verified_stdlib": 34,
+    "breakdown": {
+      "fips202_sha3": 12,
+      "fips202_shake": 6,
+      "fips180_4_sha384": 5,
+      "rfc4231_hmac_sha384": 7,
+      "rfc5869_hkdf_sha384": 4
+    },
+    "c_kat_harness_synced": true
+  },
+  "four_way_sync": {
+    "keccak_rc_matched": 24,
+    "keccak_rho_matched": 24,
+    "keccak_pi_matched": 24,
+    "keccak_domain_separators_matched": {
+      "sha3": "0x06",
+      "shake": "0x1f",
+      "pad_end": "0x80"
+    },
+    "sha384_h0_matched": 8,
+    "sha384_k_matched": 80,
+    "hmac_pads_matched": {
+      "ipad": "0x36",
+      "opad": "0x5c"
+    },
+    "hkdf_max_okm_matched": 12240,
+    "sources_synced": [
+      "reference/foundation_cryptol/algorithms/Keccak/StepMappings.cry",
+      "reference/foundation_cryptol/algorithms/SHA3/SHA3_256.cry",
+      "reference/foundation_cryptol/algorithms/SHAKE/Main.cry",
+      "reference/foundation_cryptol/algorithms/SHA2/Preprocessing.cry",
+      "reference/foundation_cryptol/algorithms/SHA2/Functions.cry",
+      "reference/foundation_cryptol/algorithms/HMAC/Main.cry",
+      "c/sha3_kdf_types.h",
+      "c/sha3_keccak_spec.h",
+      "c/sha3_keccak.c",
+      "c/sha384_spec.h",
+      "c/sha384_core.c",
+      "c/hmac_hkdf_spec.h",
+      "c/hmac_hkdf.c",
+      "rocq/KeccakSpec.v",
+      "rocq/Sha384Spec.v",
+      "rocq/HmacHkdfSpec.v"
+    ]
+  },
+  "python_acsl_evaluator": {
+    "sha3_vectors_passed": 12,
+    "shake_vectors_passed": 6,
+    "sha384_vectors_passed": 5,
+    "hmac_vectors_passed": 7,
+    "hkdf_vectors_passed": 4,
+    "total_vectors_passed": 34,
+    "sha384_128bit_carry_verified": true,
+    "ct_memeq_verified": true,
+    "hkdf_overflow_rejected": true
+  },
+  "sha256sums_verified": null
+}

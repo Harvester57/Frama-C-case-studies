@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "description": "Pinned offline NIST FIPS 202, FIPS 180-4, RFC 4231, and RFC 5869 (SHA-384) test vectors cross-verified against Python hashlib/hmac.",
+  "cross_verified_with": "Python stdlib hashlib + hmac",
+  "fips202_sha3": [
+    {
+      "id": "sha3_256_empty",
+      "alg": "sha3_256",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "",
+      "digest_hex": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+    },
+    {
+      "id": "sha3_256_abc",
+      "alg": "sha3_256",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "616263",
+      "digest_hex": "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532"
+    },
+    {
+      "id": "sha3_256_896bit",
+      "alg": "sha3_256",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "61626364656667686263646566676869636465666768696a6465666768696a6b65666768696a6b6c666768696a6b6c6d6768696a6b6c6d6e68696a6b6c6d6e6f696a6b6c6d6e6f706a6b6c6d6e6f70716b6c6d6e6f7071726c6d6e6f707172736d6e6f70717273746e6f707172737475",
+      "digest_hex": "916f6061fe879741ca6469b43971dfdb28b1a32dc36cb3254e812be27aad1d18"
+    },
+    {
+      "id": "sha3_256_rate_minus_1",
+      "alg": "sha3_256",
+      "source": "Boundary (pos == rate - 1, single-byte pad10*1)",
+      "msg_hex": "01060b10151a1f24292e33383d42474c51565b60656a6f74797e83888d92979ca1a6abb0b5babfc4c9ced3d8dde2e7ecf1f6fb00050a0f14191e23282d32373c41464b50555a5f64696e73787d82878c91969ba0a5aaafb4b9bec3c8cdd2d7dce1e6ebf0f5faff04090e13181d22272c31363b40454a4f54595e63686d72777c81868b90959a9f",
+      "digest_hex": "58a306e1663a3193cc888a74f8cdf89b2cf8d87d3592dbc817f39c35ef80379a"
+    },
+    {
+      "id": "sha3_256_exact_rate",
+      "alg": "sha3_256",
+      "source": "Boundary (len == rate == 136)",
+      "msg_hex": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959ca3aab1b8bfc6cdd4dbe2e9f0f7fe050c131a21282f363d444b525960676e757c838a91989fa6adb4",
+      "digest_hex": "743bd32e775ac7387a57d4d574c89ddef5ebcb08bb5cc6b88c55a27b5035cc45"
+    },
+    {
+      "id": "sha3_256_multiblock_200",
+      "alg": "sha3_256",
+      "source": "Boundary (multi-block len == 200)",
+      "msg_hex": "0114273a4d60738699acbfd2e5f80b1e3144576a7d90a3b6c9dcef0215283b4e6174879aadc0d3e6f90c1f3245586b7e91a4b7caddf00316293c4f6275889baec1d4e7fa0d203346596c7f92a5b8cbdef104172a3d506376899cafc2d5e8fb0e2134475a6d8093a6b9ccdff205182b3e5164778a9db0c3d6e9fc0f2235485b6e8194a7bacde0f306192c3f5265788b9eb1c4d7eafd102336495c6f8295a8bbcee1f4071a2d405366798c9fb2c5d8ebfe1124374a5d708396a9bccfe2f5081b2e4154677a8da0b3c6",
+      "digest_hex": "52eb46b2a80c34aa62b8a5027bfdff7a5522b93e23f949b650df589959dc7840"
+    },
+    {
+      "id": "sha3_384_empty",
+      "alg": "sha3_384",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "",
+      "digest_hex": "0c63a75b845e4f7d01107d852e4c2485c51a50aaaa94fc61995e71bbee983a2ac3713831264adb47fb6bd1e058d5f004"
+    },
+    {
+      "id": "sha3_384_abc",
+      "alg": "sha3_384",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "616263",
+      "digest_hex": "ec01498288516fc926459f58e2c6ad8df9b473cb0fc08c2596da7cf0e49be4b298d88cea927ac7f539f1edf228376d25"
+    },
+    {
+      "id": "sha3_384_exact_rate",
+      "alg": "sha3_384",
+      "source": "Boundary (len == rate == 104)",
+      "msg_hex": "05101b26313c47525d68737e89949faab5c0cbd6e1ecf7020d18232e39444f5a65707b86919ca7b2bdc8d3dee9f4ff0a15202b36414c57626d78838e99a4afbac5d0dbe6f1fc07121d28333e49545f6a75808b96a1acb7c2cdd8e3eef9040f1a25303b46515c6772",
+      "digest_hex": "cc4c182db921985a419e73e67aaf4ad31d129fcaed5f093b3dc60059d379e56af98dc289c748bbe1b74ea8d37f6b543c"
+    },
+    {
+      "id": "sha3_512_empty",
+      "alg": "sha3_512",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "",
+      "digest_hex": "a69f73cca23a9ac5c8b567dc185a756e97c982164fe25859e0d1dcc1475c80a615b2123af1f5f94c11e3e9402c3ac558f500199d95b6d3e301758586281dcd26"
+    },
+    {
+      "id": "sha3_512_abc",
+      "alg": "sha3_512",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "616263",
+      "digest_hex": "b751850b1a57168a5693cd924b6b096e08f621827444f70d884f5d0240d2712e10e116e9192af3c91a7ec57647e3934057340b4cf408d5a56592f8274eec53f0"
+    },
+    {
+      "id": "sha3_512_exact_rate",
+      "alg": "sha3_512",
+      "source": "Boundary (len == rate == 72)",
+      "msg_hex": "0714212e3b4855626f7c8996a3b0bdcad7e4f1fe0b1825323f4c596673808d9aa7b4c1cedbe8f5020f1c293643505d6a7784919eabb8c5d2dfecf90613202d3a4754616e7b8895a2",
+      "digest_hex": "a899d2a1300f42ff2d81f9a855cf3a885056db63b32b1fd26e4e647f3c297f0099d57fd8c411409353c82edf6c709d0171c364d10b0bcc2f4159d66ae96c20c7"
+    }
+  ],
+  "fips202_shake": [
+    {
+      "id": "shake128_empty_32",
+      "alg": "shake128",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "",
+      "out_len": 32,
+      "digest_hex": "7f9c2ba4e88f827d616045507605853ed73b8093f6efbc88eb1a6eacfa66ef26"
+    },
+    {
+      "id": "shake128_abc_32",
+      "alg": "shake128",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "616263",
+      "out_len": 32,
+      "digest_hex": "5881092dd818bf5cf8a3ddb793fbcba74097d5c526a6d35f97b83351940f2cc8"
+    },
+    {
+      "id": "shake128_abc_200",
+      "alg": "shake128",
+      "source": "Multi-block squeeze (> 168-byte rate)",
+      "msg_hex": "616263",
+      "out_len": 200,
+      "digest_hex": "5881092dd818bf5cf8a3ddb793fbcba74097d5c526a6d35f97b83351940f2cc844c50af32acd3f2cdd066568706f509bc1bdde58295dae3f891a9a0fca5783789a41f8611214ce612394df286a62d1a2252aa94db9c538956c717dc2bed4f232a0294c857c730aa16067ac1062f1201fb0d377cfb9cde4c63599b27f3462bba4a0ed296c801f9ff7f57302bb3076ee145f97a32ae68e76ab66c48d51675bd49acc29082f5647584e6aa01b3f5af057805f973ff8ecb8b226ac32ada6f01c1fcd4818cb006aa5b4cd"
+    },
+    {
+      "id": "shake256_empty_64",
+      "alg": "shake256",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "",
+      "out_len": 64,
+      "digest_hex": "46b9dd2b0ba88d13233b3feb743eeb243fcd52ea62b81b82b50c27646ed5762fd75dc4ddd8c0f200cb05019d67b592f6fc821c49479ab48640292eacb3b7c4be"
+    },
+    {
+      "id": "shake256_abc_64",
+      "alg": "shake256",
+      "source": "NIST FIPS 202 / CSRC",
+      "msg_hex": "616263",
+      "out_len": 64,
+      "digest_hex": "483366601360a8771c6863080cc4114d8db44530f8f1e1ee4f94ea37e78b5739d5a15bef186a5386c75744c0527e1faa9f8726e462a12a4feb06bd8801e751e4"
+    },
+    {
+      "id": "shake256_abc_200",
+      "alg": "shake256",
+      "source": "Multi-block squeeze (> 136-byte rate)",
+      "msg_hex": "616263",
+      "out_len": 200,
+      "digest_hex": "483366601360a8771c6863080cc4114d8db44530f8f1e1ee4f94ea37e78b5739d5a15bef186a5386c75744c0527e1faa9f8726e462a12a4feb06bd8801e751e41385141204f329979fd3047a13c5657724ada64d2470157b3cdc288620944d78dbcddbd912993f0913f164fb2ce95131a2d09a3e6d51cbfc622720d7a75c6334e8a2d7ec71a7cc29cf0ea610eeff1a588290a53000faa79932becec0bd3cd0b33a7e5d397fed1ada9442b99903f4dcfd8559ed3950faf40fe6f3b5d710ed3b677513771af6bfe119"
+    }
+  ],
+  "fips180_4_sha384": [
+    {
+      "id": "sha384_empty",
+      "source": "NIST FIPS 180-4 / CSRC",
+      "msg_hex": "",
+      "digest_hex": "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b"
+    },
+    {
+      "id": "sha384_abc",
+      "source": "NIST FIPS 180-4 / CSRC",
+      "msg_hex": "616263",
+      "digest_hex": "cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7"
+    },
+    {
+      "id": "sha384_896bit_2block",
+      "source": "NIST FIPS 180-4 / CSRC (112 bytes -> 2 blocks)",
+      "msg_hex": "61626364656667686263646566676869636465666768696a6465666768696a6b65666768696a6b6c666768696a6b6c6d6768696a6b6c6d6e68696a6b6c6d6e6f696a6b6c6d6e6f706a6b6c6d6e6f70716b6c6d6e6f7071726c6d6e6f707172736d6e6f70717273746e6f707172737475",
+      "digest_hex": "09330c33f71147e83d192fc782cd1b4753111b173b3b05d22fa08086e3b0f712fcc7c71a557e2db966c3e9fa91746039"
+    },
+    {
+      "id": "sha384_111byte_1block",
+      "source": "Boundary (111 bytes -> fits in 1 block)",
+      "msg_hex": "090c0f1215181b1e2124272a2d303336393c3f4245484b4e5154575a5d606366696c6f7275787b7e8184878a8d909396999c9fa2a5a8abaeb1b4b7babdc0c3c6c9cccfd2d5d8dbdee1e4e7eaedf0f3f6f9fcff0205080b0e1114171a1d202326292c2f3235383b3e4144474a4d5053",
+      "digest_hex": "0481831305adc1990c54c966c530e9bbc7233152fb34d17c0a315c18d49984bba66d8f1f9aac765919ee567eb1975857"
+    },
+    {
+      "id": "sha384_128byte_2block",
+      "source": "Boundary (128 bytes == exact block size)",
+      "msg_hex": "02132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1f30415263748596a7b8c9daebfc0d1e2f405162738495a6b7c8d9eafb0c1d2e3f5061728394a5b6c7d8e9fa0b1c2d3e4f6071",
+      "digest_hex": "14b1ddaaf9533b091a7da4e2be09675b645b230df5c85bb11febde87fb5d09398d2f0199734334d02e6597def86c3f7b"
+    }
+  ],
+  "rfc4231_hmac_sha384": [
+    {
+      "id": "rfc4231_tc1",
+      "source": "RFC 4231 Section 4 (HMAC-SHA-384)",
+      "key_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "msg_hex": "4869205468657265",
+      "mac_hex": "afd03944d84895626b0825f4ab46907f15f9dadbe4101ec682aa034c7cebc59cfaea9ea9076ede7f4af152e8b2fa9cb6"
+    },
+    {
+      "id": "rfc4231_tc2",
+      "source": "RFC 4231 Section 4 (HMAC-SHA-384)",
+      "key_hex": "4a656665",
+      "msg_hex": "7768617420646f2079612077616e7420666f72206e6f7468696e673f",
+      "mac_hex": "af45d2e376484031617f78d2b58a6b1b9c7ef464f5a01b47e42ec3736322445e8e2240ca5e69e2c78b3239ecfab21649"
+    },
+    {
+      "id": "rfc4231_tc3",
+      "source": "RFC 4231 Section 4 (HMAC-SHA-384)",
+      "key_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "msg_hex": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "mac_hex": "88062608d3e6ad8a0aa2ace014c8a86f0aa635d947ac9febe83ef4e55966144b2a5ab39dc13814b94e3ab6e101a34f27"
+    },
+    {
+      "id": "rfc4231_tc4",
+      "source": "RFC 4231 Section 4 (HMAC-SHA-384)",
+      "key_hex": "0102030405060708090a0b0c0d0e0f10111213141516171819",
+      "msg_hex": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "mac_hex": "3e8a69b7783c25851933ab6290af6ca77a9981480850009cc5577c6e1f573b4e6801dd23c4a7d679ccf8a386c674cffb"
+    },
+    {
+      "id": "rfc4231_tc5",
+      "source": "RFC 4231 Section 4 (HMAC-SHA-384)",
+      "key_hex": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+      "msg_hex": "546573742057697468205472756e636174696f6e",
+      "mac_hex": "3abf34c3503b2a23a46efc619baef897f4c8e42c934ce55ccbae9740fcbc1af4ca62269e2a37cd88ba926341efe4aeea"
+    },
+    {
+      "id": "rfc4231_tc6",
+      "source": "RFC 4231 Section 4 (HMAC-SHA-384)",
+      "key_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "msg_hex": "54657374205573696e67204c6172676572205468616e20426c6f636b2d53697a65204b6579202d2048617368204b6579204669727374",
+      "mac_hex": "4ece084485813e9088d2c63a041bc5b44f9ef1012a2b588f3cd11f05033ac4c60c2ef6ab4030fe8296248df163f44952"
+    },
+    {
+      "id": "rfc4231_tc7",
+      "source": "RFC 4231 Section 4 (HMAC-SHA-384)",
+      "key_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "msg_hex": "5468697320697320612074657374207573696e672061206c6172676572207468616e20626c6f636b2d73697a65206b657920616e642061206c6172676572207468616e20626c6f636b2d73697a6520646174612e20546865206b6579206e6565647320746f20626520686173686564206265666f7265206265696e6720757365642062792074686520484d414320616c676f726974686d2e",
+      "mac_hex": "6617178e941f020d351e2f254e8fd32c602420feb0b8fb9adccebb82461e99c5a678cc31e799176d3860e6110c46523e"
+    }
+  ],
+  "rfc5869_hkdf_sha384": [
+    {
+      "id": "hkdf_sha384_rfc5869_inputs_tc1",
+      "source": "RFC 5869 Test Case 1 inputs instantiated with HMAC-SHA-384 (L=42)",
+      "ikm_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "salt_hex": "000102030405060708090a0b0c",
+      "info_hex": "f0f1f2f3f4f5f6f7f8f9",
+      "okm_len": 42,
+      "prk_hex": "704b39990779ce1dc548052c7dc39f303570dd13fb39f7acc564680bef80e8dec70ee9a7e1f3e293ef68eceb072a5ade",
+      "okm_hex": "9b5097a86038b805309076a44b3a9f38063e25b516dcbf369f394cfab43685f748b6457763e4f0204fc5"
+    },
+    {
+      "id": "hkdf_sha384_rfc5869_inputs_tc2_multiblock",
+      "source": "RFC 5869 Test Case 2 longer inputs instantiated with HMAC-SHA-384 (L=82, 2 blocks)",
+      "ikm_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+      "salt_hex": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+      "info_hex": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "okm_len": 82,
+      "prk_hex": "b319f6831dff9314efb643baa29263b30e4a8d779fe31e9c901efd7de737c85b62e676d4dc87b0895c6a7dc97b52cebb",
+      "okm_hex": "484ca052b8cc724fd1c4ec64d57b4e818c7e25a8e0f4569ed72a6a05fe0649eebf69f8d5c832856bf4e4fbc17967d54975324a94987f7f41835817d8994fdbd6f4c09c5500dca24a56222fea53d8967a8b2e"
+    },
+    {
+      "id": "hkdf_sha384_rfc5869_inputs_tc3_empty_salt_info",
+      "source": "RFC 5869 Test Case 3 zero-length salt/info instantiated with HMAC-SHA-384 (L=42)",
+      "ikm_hex": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+      "salt_hex": "",
+      "info_hex": "",
+      "okm_len": 42,
+      "prk_hex": "10e40cf072a4c5626e43dd22c1cf727d4bb140975c9ad0cbc8e45b40068f8f0ba57cdb598af9dfa6963a96899af047e5",
+      "okm_hex": "c8c96e710f89b0d7990bca68bcdec8cf854062e54c73a7abc743fade9b242daacc1cea5670415b52849c"
+    },
+    {
+      "id": "hkdf_sha384_three_blocks",
+      "source": "CNSA 2.0 multi-block expansion (L=100, 3 HMAC-SHA-384 blocks)",
+      "ikm_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+      "salt_hex": "636e7361322d73616c74",
+      "info_hex": "636e7361322d686b64662d7368613338342d636f6e74657874",
+      "okm_len": 100,
+      "prk_hex": "c6678e855e2014eb88252808ecf898b636789745731f1395288237b5afae7ac6c7fe075572464ff361deedc041fc178e",
+      "okm_hex": "268a96779c68a8977dadbc2beea84d71efeb53d39a733b9c23d6500894922659a1070878511a992d536856cc9647cf04b69d03046bbd657144c3a906fd95d14841ba6d4a01d158229194fc23a0c4b6cd4d378d24ff9773877993e05e0b1cfcda80aaec5c"
+    }
+  ]
+}

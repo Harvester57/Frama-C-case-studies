@@ -1,0 +1,159 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 8,
+  "wp_rejected_count": 8,
+  "kat_rejected_count": 8,
+  "elapsed_seconds": 59.433,
+  "mutants": [
+    {
+      "mutant_id": "mut_keccak_rc",
+      "description": "Corrupted Keccak-f[1600] round constant RC[0] (0x01 -> 0x03) checked by keccak_rc_const",
+      "target_file": "c/sha3_keccak.c",
+      "target_function": "keccak_rc_const",
+      "wp_goals_total": 3,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_keccak_rc_const_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.415
+    },
+    {
+      "mutant_id": "mut_keccak_rho",
+      "description": "Off-by-one Keccak rho rotation offset RHO[0] (1U -> 2U) checked by keccak_rho_const",
+      "target_file": "c/sha3_keccak.c",
+      "target_function": "keccak_rho_const",
+      "wp_goals_total": 4,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_keccak_rho_const_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.266
+    },
+    {
+      "mutant_id": "mut_domain_sep_swap",
+      "description": "Swapped SHA-3 domain separator to SHAKE domain separator in sha3_256_init",
+      "target_file": "c/sha3_keccak.c",
+      "target_function": "sha3_256_init",
+      "wp_goals_total": 13,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sha3_256_init_ensures_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.647
+    },
+    {
+      "mutant_id": "mut_pad_drop_end_bit",
+      "description": "Dropped final 0x80 pad10*1 end bit XOR in keccak_pad_block",
+      "target_file": "c/sha3_keccak.c",
+      "target_function": "keccak_pad_block",
+      "wp_goals_total": 24,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_keccak_pad_block_ensures_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_keccak_pad_block_ensures_9",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 12,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.716
+    },
+    {
+      "mutant_id": "mut_sha384_k",
+      "description": "Corrupted SHA-384 round constant K[0] (0x428a2f98d728ae22 -> ...23) checked by sha384_k_const",
+      "target_file": "c/sha384_core.c",
+      "target_function": "sha384_k_const",
+      "wp_goals_total": 3,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sha384_k_const_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 43,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.395
+    },
+    {
+      "mutant_id": "mut_sha384_len_carry_drop",
+      "description": "Dropped 64-to-128-bit length carry increment in sha384_add_bits",
+      "target_file": "c/sha384_core.c",
+      "target_function": "sha384_add_bits",
+      "wp_goals_total": 9,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sha384_add_bits_ensures_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 110,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.295
+    },
+    {
+      "mutant_id": "mut_hmac_ipad_opad_swap",
+      "description": "Swapped HMAC ipad/opad XOR constants in hmac_prepare_pads",
+      "target_file": "c/hmac_hkdf.c",
+      "target_function": "hmac_prepare_pads",
+      "wp_goals_total": 16,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_hmac_prepare_pads_loop_invariant_2_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 54,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.474
+    },
+    {
+      "mutant_id": "mut_hkdf_counter_zero",
+      "description": "Started HKDF-Expand block counter at 0 instead of 1 in hkdf_block_counter",
+      "target_file": "c/hmac_hkdf.c",
+      "target_function": "hkdf_block_counter",
+      "wp_goals_total": 2,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_hkdf_block_counter_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 85,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.153
+    }
+  ]
+}

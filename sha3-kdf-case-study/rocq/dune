@@ -1,0 +1,4 @@
+(rocq.theory
+ (name Sha3KdfVerified)
+ (theories Stdlib Flocq compcert)
+ (flags :standard -w +deprecated,-deprecated-transitive-library-file))

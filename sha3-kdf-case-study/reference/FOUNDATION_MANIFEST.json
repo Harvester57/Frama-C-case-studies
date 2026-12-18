@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+  "branch": "main",
+  "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+  "commit_date": "2026-11-19",
+  "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+  "covered_algorithms": [
+    "Keccak-f[1600] (FIPS 202)",
+    "Sponge Construction (FIPS 202)",
+    "SHA3-256 / SHA3-384 / SHA3-512 (FIPS 202)",
+    "SHAKE128 / SHAKE256 (FIPS 202)",
+    "SHA-384 / SHA-512 (FIPS 180-4)",
+    "HMAC (FIPS 198-1 / RFC 2104)"
+  ],
+  "absent_from_foundation": [
+    "HKDF-SHA-384 (RFC 5869 / NIST SP 800-56C) \u2014 not present in NationalSecurityAgency/Foundation at commit 470fd9bf; pinned via NIST_RFC_MANIFEST.json and verified directly against RFC 5869."
+  ],
+  "retained_files_count": 26,
+  "retained_files": {
+    "DISCLAIMER.md": {
+      "local_path": "reference/foundation_cryptol/DISCLAIMER.md",
+      "sha256": "2282f125fe195df5dcb57fc6cc500fc35d19e0f3f7832c00be9326826efc98f3",
+      "bytes": 1792
+    },
+    "LICENSE": {
+      "local_path": "reference/foundation_cryptol/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "NOTICE.md": {
+      "local_path": "reference/foundation_cryptol/NOTICE.md",
+      "sha256": "12ae8b41dd150fc41fa4a8f62a5498567b0e6c590630c674ff57c23105a38bd6",
+      "bytes": 1646
+    },
+    "algorithms/Keccak/Bibliography.md": {
+      "local_path": "reference/foundation_cryptol/algorithms/Keccak/Bibliography.md",
+      "sha256": "b18ac55f29a7e283aafb68cbbd97a35372ef4fbaa087e9c326334f4c67deec05",
+      "bytes": 612
+    },
+    "algorithms/Keccak/Main.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/Keccak/Main.cry",
+      "sha256": "431cb1b10814b9de441998cdc334e18adfb94787b076b9bd5ca17673f4e69734",
+      "bytes": 4656
+    },
+    "algorithms/Keccak/StateConversions.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/Keccak/StateConversions.cry",
+      "sha256": "44d90d9709262d59c0eb2f98beb871522bbba6d20f4a5851276e65525b064153",
+      "bytes": 1357
+    },
+    "algorithms/Keccak/StepMappings.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/Keccak/StepMappings.cry",
+      "sha256": "df3593838198ebeaacf5cbe9c013272a868886b5e1708f978e1c2bc1b3c861d8",
+      "bytes": 4650
+    },
+    "algorithms/Keccak/Types.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/Keccak/Types.cry",
+      "sha256": "d54d46d853ab3510886a28d9785f65e90d08b4e0923d109f07c818067920d7e8",
+      "bytes": 603
+    },
+    "algorithms/Keccak/derived.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/Keccak/derived.cry",
+      "sha256": "dd4b1247fc6816907704fa4b1a6857ebdc341e4810350e5f293f5c6f82ef73bb",
+      "bytes": 3734
+    },
+    "shared/sponge/Bibliography.md": {
+      "local_path": "reference/foundation_cryptol/shared/sponge/Bibliography.md",
+      "sha256": "c056d79905885a5aa50af7b093f0419aa7cca84bce8ed7e70f5af2c81a7b0b8d",
+      "bytes": 139
+    },
+    "shared/sponge/Main.cry": {
+      "local_path": "reference/foundation_cryptol/shared/sponge/Main.cry",
+      "sha256": "ccc5b439840eef394c2ae8eff4ba54d4edd75346c42418c7d4e795c17aa14947",
+      "bytes": 1724
+    },
+    "algorithms/SHA3/Bibliography.md": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA3/Bibliography.md",
+      "sha256": "4ab18491331b1caf64e1dada642114941f5f9e25f002f0fa856b34fd00b46842",
+      "bytes": 561
+    },
+    "algorithms/SHA3/SHA3_256.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA3/SHA3_256.cry",
+      "sha256": "14076be6ca363cf5d5c500f87db67e336e839f71f55e4d983ead3e68882c8af1",
+      "bytes": 430
+    },
+    "algorithms/SHA3/SHA3_384.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA3/SHA3_384.cry",
+      "sha256": "d2d9e0d817c6a6662a51c79f9e19f5720e145d3cda059ad3a8114a0db405dbfb",
+      "bytes": 430
+    },
+    "algorithms/SHA3/SHA3_512.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA3/SHA3_512.cry",
+      "sha256": "5db178aa522ac800f4eaf6ae2d8a6bc1146385de049ece8b22887febc13aae0a",
+      "bytes": 430
+    },
+    "algorithms/SHAKE/Bibliography.md": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHAKE/Bibliography.md",
+      "sha256": "0adff23e7408d8e005f49190d06d7d49c4ac0dbdd79e7f5b918478be916087b2",
+      "bytes": 560
+    },
+    "algorithms/SHAKE/Main.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHAKE/Main.cry",
+      "sha256": "74472c53273cbe1683eff5c0daeb71dcec300b5daab5ea67611659a80a1bebcd",
+      "bytes": 2355
+    },
+    "algorithms/SHA2/Bibliography.md": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA2/Bibliography.md",
+      "sha256": "56d6f5d0ed0e50faaa9be709ec6ba244225ce590f639700368879ccf179278ee",
+      "bytes": 114
+    },
+    "algorithms/SHA2/Functions.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA2/Functions.cry",
+      "sha256": "e0f507136dbe9bcc0a38c5a8e76b1b6a80626c0c3cd392c3d3fa305d30278867",
+      "bytes": 4340
+    },
+    "algorithms/SHA2/Main.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA2/Main.cry",
+      "sha256": "dfbe7d0b4b401cb9141989dd38e35aad8d873c47c3e0bca6a00b3a21abb9906e",
+      "bytes": 2472
+    },
+    "algorithms/SHA2/Notation.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA2/Notation.cry",
+      "sha256": "6475ab9e4bdb6245533642378be6f554eab368078fc4cdda5ba147a2bd2fd865",
+      "bytes": 5088
+    },
+    "algorithms/SHA2/Preprocessing.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA2/Preprocessing.cry",
+      "sha256": "953df0b7fea1ef5f7252d9860a17b925ebfc5a675042ad873f49a0ce1fdbd01e",
+      "bytes": 5010
+    },
+    "algorithms/SHA2/SHA384.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA2/SHA384.cry",
+      "sha256": "c68d3db323b5e1e7cf5e344cfcff887a3642f84ba78a6b5837b42f189bf4da0d",
+      "bytes": 845
+    },
+    "algorithms/SHA2/SHA512.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/SHA2/SHA512.cry",
+      "sha256": "406bd80c188bc699a97451b94dea8168dd0c5bb4a6735f862df47debc2184979",
+      "bytes": 845
+    },
+    "algorithms/HMAC/Bibliography.md": {
+      "local_path": "reference/foundation_cryptol/algorithms/HMAC/Bibliography.md",
+      "sha256": "f589adb7e8b9803fe3a18022343eac7412ab36f60c17780e5f19902cd456a7b4",
+      "bytes": 476
+    },
+    "algorithms/HMAC/Main.cry": {
+      "local_path": "reference/foundation_cryptol/algorithms/HMAC/Main.cry",
+      "sha256": "b853e76b721f5abe70e0764c2b1548b6fc37d85bb05cd10d95b285f19a4f4cbe",
+      "bytes": 1935
+    }
+  }
+}

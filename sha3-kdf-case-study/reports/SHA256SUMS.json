@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "file_count": 64,
+  "files": {
+    "c/hmac_hkdf.c": {
+      "sha256": "387f679071185c46fef93c4472fb323b13dcfea76322845946040b9cd5c89f3b",
+      "bytes": 7455
+    },
+    "c/hmac_hkdf_spec.h": {
+      "sha256": "65b3e2d167e8687ddb7a1cd6a510ae085cc7e7365c28fc21062564a70d64d9c1",
+      "bytes": 5246
+    },
+    "c/sha384_core.c": {
+      "sha256": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1",
+      "bytes": 10405
+    },
+    "c/sha384_spec.h": {
+      "sha256": "becb119ca30e90822d1de3a244cb02d23f07b6cb32338fd6c0c95ac35e8ca205",
+      "bytes": 10082
+    },
+    "c/sha3_kdf_certc_harness.c": {
+      "sha256": "de31d0bfef3dc8e58316e9f10ac270996c2ec45f56b76798adb5382d933f9521",
+      "bytes": 20709
+    },
+    "c/sha3_kdf_kat_harness.c": {
+      "sha256": "c696f84a188458333926089c90f0f0d29d35a158de9904d0a19f6047eb5e7ead",
+      "bytes": 24523
+    },
+    "c/sha3_kdf_types.h": {
+      "sha256": "09f5cc7cadd49210e3b0f45935e6b301094288507fd74b842c411eca3cd55b31",
+      "bytes": 2486
+    },
+    "c/sha3_keccak.c": {
+      "sha256": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+      "bytes": 12275
+    },
+    "c/sha3_keccak_spec.h": {
+      "sha256": "d0cf39827de61c7ddc463a09e836a126fe71902412ddd6c407f66cd122fab32f",
+      "bytes": 14525
+    },
+    "reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "9f92cfd088680abd71c981f88026dd55cb57a901267e81a9eeaa32d0d62453ff",
+      "bytes": 6748
+    },
+    "reference/NIST_RFC_MANIFEST.json": {
+      "sha256": "affd1f79c05d6072fa49b255655167f55b4a48643467ddd2cd936225e2880c29",
+      "bytes": 15099
+    },
+    "reference/foundation_cryptol/DISCLAIMER.md": {
+      "sha256": "2282f125fe195df5dcb57fc6cc500fc35d19e0f3f7832c00be9326826efc98f3",
+      "bytes": 1792
+    },
+    "reference/foundation_cryptol/LICENSE": {
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    "reference/foundation_cryptol/NOTICE.md": {
+      "sha256": "12ae8b41dd150fc41fa4a8f62a5498567b0e6c590630c674ff57c23105a38bd6",
+      "bytes": 1646
+    },
+    "reference/foundation_cryptol/algorithms/HMAC/Bibliography.md": {
+      "sha256": "f589adb7e8b9803fe3a18022343eac7412ab36f60c17780e5f19902cd456a7b4",
+      "bytes": 476
+    },
+    "reference/foundation_cryptol/algorithms/HMAC/Main.cry": {
+      "sha256": "b853e76b721f5abe70e0764c2b1548b6fc37d85bb05cd10d95b285f19a4f4cbe",
+      "bytes": 1935
+    },
+    "reference/foundation_cryptol/algorithms/Keccak/Bibliography.md": {
+      "sha256": "b18ac55f29a7e283aafb68cbbd97a35372ef4fbaa087e9c326334f4c67deec05",
+      "bytes": 612
+    },
+    "reference/foundation_cryptol/algorithms/Keccak/Main.cry": {
+      "sha256": "431cb1b10814b9de441998cdc334e18adfb94787b076b9bd5ca17673f4e69734",
+      "bytes": 4656
+    },
+    "reference/foundation_cryptol/algorithms/Keccak/StateConversions.cry": {
+      "sha256": "44d90d9709262d59c0eb2f98beb871522bbba6d20f4a5851276e65525b064153",
+      "bytes": 1357
+    },
+    "reference/foundation_cryptol/algorithms/Keccak/StepMappings.cry": {
+      "sha256": "df3593838198ebeaacf5cbe9c013272a868886b5e1708f978e1c2bc1b3c861d8",
+      "bytes": 4650
+    },
+    "reference/foundation_cryptol/algorithms/Keccak/Types.cry": {
+      "sha256": "d54d46d853ab3510886a28d9785f65e90d08b4e0923d109f07c818067920d7e8",
+      "bytes": 603
+    },
+    "reference/foundation_cryptol/algorithms/Keccak/derived.cry": {
+      "sha256": "dd4b1247fc6816907704fa4b1a6857ebdc341e4810350e5f293f5c6f82ef73bb",
+      "bytes": 3734
+    },
+    "reference/foundation_cryptol/algorithms/SHA2/Bibliography.md": {
+      "sha256": "56d6f5d0ed0e50faaa9be709ec6ba244225ce590f639700368879ccf179278ee",
+      "bytes": 114
+    },
+    "reference/foundation_cryptol/algorithms/SHA2/Functions.cry": {
+      "sha256": "e0f507136dbe9bcc0a38c5a8e76b1b6a80626c0c3cd392c3d3fa305d30278867",
+      "bytes": 4340
+    },
+    "reference/foundation_cryptol/algorithms/SHA2/Main.cry": {
+      "sha256": "dfbe7d0b4b401cb9141989dd38e35aad8d873c47c3e0bca6a00b3a21abb9906e",
+      "bytes": 2472
+    },
+    "reference/foundation_cryptol/algorithms/SHA2/Notation.cry": {
+      "sha256": "6475ab9e4bdb6245533642378be6f554eab368078fc4cdda5ba147a2bd2fd865",
+      "bytes": 5088
+    },
+    "reference/foundation_cryptol/algorithms/SHA2/Preprocessing.cry": {
+      "sha256": "953df0b7fea1ef5f7252d9860a17b925ebfc5a675042ad873f49a0ce1fdbd01e",
+      "bytes": 5010
+    },
+    "reference/foundation_cryptol/algorithms/SHA2/SHA384.cry": {
+      "sha256": "c68d3db323b5e1e7cf5e344cfcff887a3642f84ba78a6b5837b42f189bf4da0d",
+      "bytes": 845
+    },
+    "reference/foundation_cryptol/algorithms/SHA2/SHA512.cry": {
+      "sha256": "406bd80c188bc699a97451b94dea8168dd0c5bb4a6735f862df47debc2184979",
+      "bytes": 845
+    },
+    "reference/foundation_cryptol/algorithms/SHA3/Bibliography.md": {
+      "sha256": "4ab18491331b1caf64e1dada642114941f5f9e25f002f0fa856b34fd00b46842",
+      "bytes": 561
+    },
+    "reference/foundation_cryptol/algorithms/SHA3/SHA3_256.cry": {
+      "sha256": "14076be6ca363cf5d5c500f87db67e336e839f71f55e4d983ead3e68882c8af1",
+      "bytes": 430
+    },
+    "reference/foundation_cryptol/algorithms/SHA3/SHA3_384.cry": {
+      "sha256": "d2d9e0d817c6a6662a51c79f9e19f5720e145d3cda059ad3a8114a0db405dbfb",
+      "bytes": 430
+    },
+    "reference/foundation_cryptol/algorithms/SHA3/SHA3_512.cry": {
+      "sha256": "5db178aa522ac800f4eaf6ae2d8a6bc1146385de049ece8b22887febc13aae0a",
+      "bytes": 430
+    },
+    "reference/foundation_cryptol/algorithms/SHAKE/Bibliography.md": {
+      "sha256": "0adff23e7408d8e005f49190d06d7d49c4ac0dbdd79e7f5b918478be916087b2",
+      "bytes": 560
+    },
+    "reference/foundation_cryptol/algorithms/SHAKE/Main.cry": {
+      "sha256": "74472c53273cbe1683eff5c0daeb71dcec300b5daab5ea67611659a80a1bebcd",
+      "bytes": 2355
+    },
+    "reference/foundation_cryptol/shared/sponge/Bibliography.md": {
+      "sha256": "c056d79905885a5aa50af7b093f0419aa7cca84bce8ed7e70f5af2c81a7b0b8d",
+      "bytes": 139
+    },
+    "reference/foundation_cryptol/shared/sponge/Main.cry": {
+      "sha256": "ccc5b439840eef394c2ae8eff4ba54d4edd75346c42418c7d4e795c17aa14947",
+      "bytes": 1724
+    },
+    "reports/certs/sha3_kdf_certc_aarch64_linux.cert.html": {
+      "sha256": "736ea87e835823c6da578a445031e6816fddf57bacb68f25859fd6abc2eb0e02",
+      "bytes": 10494
+    },
+    "reports/certs/sha3_kdf_certc_aarch64_linux.cert.json": {
+      "sha256": "82dd2175cc388fbc782aba279c7a765676ece52704f7299d733ad515634b6f59",
+      "bytes": 11623
+    },
+    "reports/certs/sha3_kdf_certc_riscv64_linux.cert.html": {
+      "sha256": "30a65c44452a554a2069571c77fcac3fffd67648fb242d65a16d29d478cae622",
+      "bytes": 10520
+    },
+    "reports/certs/sha3_kdf_certc_riscv64_linux.cert.json": {
+      "sha256": "adab0c006ab09b00b3d7ed8034eb6df8f0f274335476f277dcce274e6d18a96c",
+      "bytes": 11649
+    },
+    "reports/certs/sha3_kdf_certc_x86_64_linux.cert.html": {
+      "sha256": "6840e236870c20431852d4b88d043384fe561191792c595d6f21099e45d5fa53",
+      "bytes": 10388
+    },
+    "reports/certs/sha3_kdf_certc_x86_64_linux.cert.json": {
+      "sha256": "b4c329ec99591708b46ba5f8fc9f11a3a96f428c9dee4a91ed49a6ad7f640216",
+      "bytes": 11522
+    },
+    "reports/compcert_cert_report.json": {
+      "sha256": "4a567861cdc0088aec98c42805b6dab98a4c0d4b7260d777c34ae8548da17bc9",
+      "bytes": 5798
+    },
+    "reports/mutants_report.json": {
+      "sha256": "19cdaa55e93a3cd93c1c98298573ee7dd1d9d36830b2133197fa3cd8beebea71",
+      "bytes": 4739
+    },
+    "reports/rocq_report.json": {
+      "sha256": "895211c12937a2a7207df924425c8e90dc2a567950dab8592a7c02edacc4cc20",
+      "bytes": 1928
+    },
+    "reports/sha3_kdf_case_study_report.json": {
+      "sha256": "f23754fc38eb71665a1298299bdf95c405da081f786061b83f7a035e4c76bcd6",
+      "bytes": 21325
+    },
+    "reports/spec_sync_report.json": {
+      "sha256": "c5595d63efa6227b76ab7424a997923f080640fdf8b3f8e08e33a99964c7c0b1",
+      "bytes": 2160
+    },
+    "reports/wp_replay_report.json": {
+      "sha256": "f1fb75628caea9724e82fd9c53f368fc0035c5f8cf36da8ac6b5a6b4c514cae3",
+      "bytes": 3603
+    },
+    "reports/wp_upstream_cross_replay_report.json": {
+      "sha256": "0e916870246906c6d676715ab5bf05903f6a00e23d6cbe9e018a8a83408ccb1d",
+      "bytes": 3593
+    },
+    "rocq/Audit.v": {
+      "sha256": "24ec2d3cabdcc0615ee56f26bea354823d4256ea9fc97b004b8b74486250b98b",
+      "bytes": 2851
+    },
+    "rocq/HmacHkdfSpec.v": {
+      "sha256": "c3c5e2760186926ef7615e8a18d60a3ceadbb2672dd9a40675841506c7196656",
+      "bytes": 19611
+    },
+    "rocq/KeccakSpec.v": {
+      "sha256": "5f3fee96533e58234f7bf714067b2857ff1571d4e3f0f2c8bfb98563b3c71ca7",
+      "bytes": 45975
+    },
+    "rocq/NegativeWitnesses.v": {
+      "sha256": "65b7abe961512fd3cf85deebc8e6b092b2598d93c3207f2f70707941c03421f7",
+      "bytes": 7145
+    },
+    "rocq/Sha384Spec.v": {
+      "sha256": "ddf7b18b4dcc1f98483107d4f8ee31cd52bc40eb6a6ea354b1e83d075b4b5b11",
+      "bytes": 18667
+    },
+    "rocq/dune": {
+      "sha256": "385b8af394d4001c20efcf3778f59c4449ea9fec2c5e60c57089f3debde2d1ed",
+      "bytes": 142
+    },
+    "rocq/dune-project": {
+      "sha256": "e7aaecaee57119d6aca893ab4344190971e3d8be00553a41bf0a56c720b04723",
+      "bytes": 35
+    },
+    "rocq/verify.sh": {
+      "sha256": "d38c5e631a8507e7452c3852730548ab186c1dd5f015b37c4ce351b59f59d3b7",
+      "bytes": 6861
+    },
+    "scripts/check_spec_sync.py": {
+      "sha256": "d30cd0ab87a7e936d0f47711f377964968bcb6f700315b0ea55bb96e7b3e3579",
+      "bytes": 42505
+    },
+    "scripts/run_all_offline.sh": {
+      "sha256": "b7f0d402c4280979a5396bbca5abf0dd761643eabc86f86e7a60410b23741947",
+      "bytes": 3388
+    },
+    "scripts/run_compcert_cert.py": {
+      "sha256": "b0ee464f773f0a7c1511cbeea859817b767ffa5dd28d1af4b95397b04f6ed81c",
+      "bytes": 15056
+    },
+    "scripts/run_mutants.py": {
+      "sha256": "48f0204ffdb56ef073d5af460c425292b6610b151cff056531140549c149558c",
+      "bytes": 13581
+    },
+    "scripts/run_wp_replay.sh": {
+      "sha256": "6f7305487cef06436ddac3db35eb378ad5b30cc623f2acc22be77f8c4b4386a4",
+      "bytes": 19151
+    },
+    "wp_scripts/README.md": {
+      "sha256": "a060d78444c31e58256d870dec112d2ef9bea6be30bd76d27fb36a66dfd7fa8f",
+      "bytes": 1309
+    }
+  }
+}

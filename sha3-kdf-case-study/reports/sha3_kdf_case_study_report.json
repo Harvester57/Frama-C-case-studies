@@ -1,0 +1,633 @@
+{
+  "schema_version": "1.0",
+  "case_study": "sha3-kdf-case-study",
+  "timestamp_utc": "2026-12-18T01:49:13Z",
+  "status": "passed",
+  "total_elapsed_seconds": 313.701,
+  "reference_provenance": {
+    "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+    "branch": "main",
+    "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+    "commit_date": "2026-11-19",
+    "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+    "retained_files_count": 26,
+    "retained_files_verified": 26
+  },
+  "pillars": {
+    "spec_sync": {
+      "status": "passed",
+      "foundation_manifest": {
+        "upstream_url": "https://github.com/NationalSecurityAgency/Foundation",
+        "branch": "main",
+        "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+        "commit_date": "2026-11-19",
+        "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+        "retained_files_count": 26,
+        "retained_files_verified": 26
+      },
+      "nist_rfc_manifest": {
+        "vectors_total": 34,
+        "vectors_verified_stdlib": 34,
+        "breakdown": {
+          "fips202_sha3": 12,
+          "fips202_shake": 6,
+          "fips180_4_sha384": 5,
+          "rfc4231_hmac_sha384": 7,
+          "rfc5869_hkdf_sha384": 4
+        },
+        "c_kat_harness_synced": true
+      },
+      "four_way_sync": {
+        "keccak_rc_matched": 24,
+        "keccak_rho_matched": 24,
+        "keccak_pi_matched": 24,
+        "keccak_domain_separators_matched": {
+          "sha3": "0x06",
+          "shake": "0x1f",
+          "pad_end": "0x80"
+        },
+        "sha384_h0_matched": 8,
+        "sha384_k_matched": 80,
+        "hmac_pads_matched": {
+          "ipad": "0x36",
+          "opad": "0x5c"
+        },
+        "hkdf_max_okm_matched": 12240,
+        "sources_synced": [
+          "reference/foundation_cryptol/algorithms/Keccak/StepMappings.cry",
+          "reference/foundation_cryptol/algorithms/SHA3/SHA3_256.cry",
+          "reference/foundation_cryptol/algorithms/SHAKE/Main.cry",
+          "reference/foundation_cryptol/algorithms/SHA2/Preprocessing.cry",
+          "reference/foundation_cryptol/algorithms/SHA2/Functions.cry",
+          "reference/foundation_cryptol/algorithms/HMAC/Main.cry",
+          "c/sha3_kdf_types.h",
+          "c/sha3_keccak_spec.h",
+          "c/sha3_keccak.c",
+          "c/sha384_spec.h",
+          "c/sha384_core.c",
+          "c/hmac_hkdf_spec.h",
+          "c/hmac_hkdf.c",
+          "rocq/KeccakSpec.v",
+          "rocq/Sha384Spec.v",
+          "rocq/HmacHkdfSpec.v"
+        ]
+      },
+      "python_acsl_evaluator": {
+        "sha3_vectors_passed": 12,
+        "shake_vectors_passed": 6,
+        "sha384_vectors_passed": 5,
+        "hmac_vectors_passed": 7,
+        "hkdf_vectors_passed": 4,
+        "total_vectors_passed": 34,
+        "sha384_128bit_carry_verified": true,
+        "ct_memeq_verified": true,
+        "hkdf_overflow_rejected": true
+      },
+      "sha256sums_verified": null
+    },
+    "rocq": {
+      "track": "B",
+      "tool": "rocq",
+      "rocq_version": "The Rocq Prover, version 9.2.1",
+      "theory": "Sha3KdfVerified",
+      "status": "passed",
+      "admitted_count": 0,
+      "custom_axiom_count": 0,
+      "all_closed_under_global_context": true,
+      "theorems_audited": 53,
+      "negative_witness_count": 8,
+      "theorems": [
+        "lane_of_bits_inv",
+        "bits_of_lane_inv",
+        "keccak_theta_bijective",
+        "keccak_rho_bijective",
+        "keccak_pi_bijective",
+        "keccak_chi_bijective",
+        "keccak_iota_bijective",
+        "keccak_round_bijective",
+        "keccak_f1600_bijective",
+        "pad10star1_injective",
+        "sha3_shake_domain_disjoint",
+        "sha3_256_len_32",
+        "sha3_384_len_48",
+        "sha3_512_len_64",
+        "shake128_len",
+        "shake256_len",
+        "sha3_256_empty_kat",
+        "sha3_256_abc_kat",
+        "sha3_384_abc_kat",
+        "sha3_512_abc_kat",
+        "shake128_abc_kat",
+        "shake256_abc_kat",
+        "sha384_pad_length_multiple_128",
+        "sha384_pad_injective",
+        "sha384_output_len_48",
+        "sha384_deterministic",
+        "sha384_empty_kat",
+        "sha384_abc_kat",
+        "sha384_multiblock_kat",
+        "hmac_key_norm_len_128",
+        "hmac_ipad_neq_opad",
+        "hmac_output_len_48",
+        "ct_memeq_binary",
+        "ct_memeq_correct",
+        "secure_zero_len",
+        "secure_zero_all_zero",
+        "hkdf_extract_len_48",
+        "hkdf_expand_len_exact",
+        "hkdf_expand_rejects_overflow",
+        "hmac_sha384_rfc4231_tc1_kat",
+        "hmac_sha384_rfc4231_tc2_kat",
+        "hmac_sha384_rfc4231_tc6_long_key_kat",
+        "hkdf_sha384_tc1_kat",
+        "hkdf_sha384_tc2_multiblock_kat",
+        "hkdf_sha384_tc3_empty_salt_info_kat",
+        "negative_witness_keccak_bad_rc",
+        "negative_witness_keccak_bad_rho",
+        "negative_witness_sha3_shake_domain_swap",
+        "negative_witness_keccak_dropped_pad_end",
+        "negative_witness_sha384_bad_k",
+        "negative_witness_hmac_ipad_eq_opad",
+        "negative_witness_hkdf_counter_zero",
+        "negative_witness_broken_ct_memeq"
+      ],
+      "build_seconds": 40.537
+    },
+    "wp_replay": {
+      "tool": "frama-c-verified",
+      "frama_c_version": "35.0~~dev (Bromine)",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "translation_units_total": 3,
+      "translation_units_passed": 3,
+      "goals_total_json": 1257,
+      "goals_valid_json": 1257,
+      "goals_non_valid_json": 0,
+      "log_proved": 1295,
+      "log_total": 1295,
+      "verdict_counts": {
+        "valid": 1257
+      },
+      "prover_counts": {
+        "Terminating": 19,
+        "Unreachable": 19,
+        "Qed": 917,
+        "Alt-Ergo 2.6.4": 324,
+        "CVC5 1.1.2": 5,
+        "Z3 4.13.3": 11
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 308,
+        "smoke_goals_passed": 308,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 72.742
+      },
+      "hardening_audit": {
+        "strict_mode": true,
+        "diagnostics_clean": true,
+        "smoke_clean": true
+      },
+      "elapsed_seconds": 179.122,
+      "translation_units": [
+        {
+          "file": "c/sha3_keccak.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 521,
+          "goals_valid_json": 521,
+          "goals_non_valid_json": 0,
+          "log_proved": 535,
+          "log_total": 535,
+          "verdict_counts": {
+            "valid": 521
+          },
+          "prover_counts": {
+            "Terminating": 7,
+            "Unreachable": 7,
+            "Qed": 361,
+            "Alt-Ergo 2.6.4": 156,
+            "CVC5 1.1.2": 2,
+            "Z3 4.13.3": 2
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 124,
+            "smoke_goals_passed": 124,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 20.662
+          },
+          "elapsed_seconds": 17.408
+        },
+        {
+          "file": "c/sha384_core.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 420,
+          "goals_valid_json": 420,
+          "goals_non_valid_json": 0,
+          "log_proved": 436,
+          "log_total": 436,
+          "verdict_counts": {
+            "valid": 420
+          },
+          "prover_counts": {
+            "Terminating": 8,
+            "Unreachable": 8,
+            "Qed": 288,
+            "Alt-Ergo 2.6.4": 123,
+            "CVC5 1.1.2": 2,
+            "Z3 4.13.3": 7
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 79,
+            "smoke_goals_passed": 79,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 14.702
+          },
+          "elapsed_seconds": 54.192
+        },
+        {
+          "file": "c/hmac_hkdf.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 316,
+          "goals_valid_json": 316,
+          "goals_non_valid_json": 0,
+          "log_proved": 324,
+          "log_total": 324,
+          "verdict_counts": {
+            "valid": 316
+          },
+          "prover_counts": {
+            "Terminating": 4,
+            "Unreachable": 4,
+            "Qed": 268,
+            "Alt-Ergo 2.6.4": 45,
+            "CVC5 1.1.2": 1,
+            "Z3 4.13.3": 2
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 105,
+            "smoke_goals_passed": 105,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 37.378
+          },
+          "elapsed_seconds": 34.685
+        }
+      ]
+    },
+    "mutants": {
+      "tool": "frama-c-verified",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "mutants_total": 8,
+      "wp_rejected_count": 8,
+      "kat_rejected_count": 8,
+      "elapsed_seconds": 59.433,
+      "mutants": [
+        {
+          "mutant_id": "mut_keccak_rc",
+          "description": "Corrupted Keccak-f[1600] round constant RC[0] (0x01 -> 0x03) checked by keccak_rc_const",
+          "target_file": "c/sha3_keccak.c",
+          "target_function": "keccak_rc_const",
+          "wp_goals_total": 3,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_keccak_rc_const_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.415
+        },
+        {
+          "mutant_id": "mut_keccak_rho",
+          "description": "Off-by-one Keccak rho rotation offset RHO[0] (1U -> 2U) checked by keccak_rho_const",
+          "target_file": "c/sha3_keccak.c",
+          "target_function": "keccak_rho_const",
+          "wp_goals_total": 4,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_keccak_rho_const_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.266
+        },
+        {
+          "mutant_id": "mut_domain_sep_swap",
+          "description": "Swapped SHA-3 domain separator to SHAKE domain separator in sha3_256_init",
+          "target_file": "c/sha3_keccak.c",
+          "target_function": "sha3_256_init",
+          "wp_goals_total": 13,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_sha3_256_init_ensures_4",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.647
+        },
+        {
+          "mutant_id": "mut_pad_drop_end_bit",
+          "description": "Dropped final 0x80 pad10*1 end bit XOR in keccak_pad_block",
+          "target_file": "c/sha3_keccak.c",
+          "target_function": "keccak_pad_block",
+          "wp_goals_total": 24,
+          "wp_non_valid_count": 2,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_keccak_pad_block_ensures_6",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_keccak_pad_block_ensures_9",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 12,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.716
+        },
+        {
+          "mutant_id": "mut_sha384_k",
+          "description": "Corrupted SHA-384 round constant K[0] (0x428a2f98d728ae22 -> ...23) checked by sha384_k_const",
+          "target_file": "c/sha384_core.c",
+          "target_function": "sha384_k_const",
+          "wp_goals_total": 3,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_sha384_k_const_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 43,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.395
+        },
+        {
+          "mutant_id": "mut_sha384_len_carry_drop",
+          "description": "Dropped 64-to-128-bit length carry increment in sha384_add_bits",
+          "target_file": "c/sha384_core.c",
+          "target_function": "sha384_add_bits",
+          "wp_goals_total": 9,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_sha384_add_bits_ensures_2",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 110,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.295
+        },
+        {
+          "mutant_id": "mut_hmac_ipad_opad_swap",
+          "description": "Swapped HMAC ipad/opad XOR constants in hmac_prepare_pads",
+          "target_file": "c/hmac_hkdf.c",
+          "target_function": "hmac_prepare_pads",
+          "wp_goals_total": 16,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_hmac_prepare_pads_loop_invariant_2_preserved",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 54,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.474
+        },
+        {
+          "mutant_id": "mut_hkdf_counter_zero",
+          "description": "Started HKDF-Expand block counter at 0 instead of 1 in hkdf_block_counter",
+          "target_file": "c/hmac_hkdf.c",
+          "target_function": "hkdf_block_counter",
+          "wp_goals_total": 2,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_hkdf_block_counter_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 85,
+          "kat_rejected": true,
+          "elapsed_seconds": 7.153
+        }
+      ]
+    },
+    "compcert_cert": {
+      "status": "passed",
+      "kat_matrix_total": 7,
+      "kat_matrix_passed": 7,
+      "kat_digest_parity": true,
+      "kat_reference_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+      "kat_builds": [
+        {
+          "id": "x86_64_ccomp",
+          "target": "x86_64-linux",
+          "compiler": "ccomp",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+          "binary_sha256": "dc9aaaa2d8c3013407d5f9dc7af0b7627ef1cf280b1894b1123435764df81d7f",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.259
+        },
+        {
+          "id": "x86_64_gcc",
+          "target": "x86_64-linux",
+          "compiler": "gcc",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+          "binary_sha256": "5c34e61d93c4cc20cd96701faed4f34efa8fe2eb60f42dc6e548f4d69de14552",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.285
+        },
+        {
+          "id": "x86_64_clang",
+          "target": "x86_64-linux",
+          "compiler": "clang",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+          "binary_sha256": "2547df382044a3e86146dcef82534dc44096f234cf2a32fb05fbd7dfbb6a5f61",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.349
+        },
+        {
+          "id": "aarch64_ccomp",
+          "target": "aarch64-linux",
+          "compiler": "ccomp-aarch64",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+          "binary_sha256": "50d560d411c3318cc82e0b5f1c4ec35aadac6a53f9fd9a35d9c1db8b826f2053",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.299
+        },
+        {
+          "id": "aarch64_gcc",
+          "target": "aarch64-linux",
+          "compiler": "aarch64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+          "binary_sha256": "d78fec112a186c21e3e44348a0163812e9933a702ddc90e666e83e55a0435e40",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.367
+        },
+        {
+          "id": "riscv64_ccomp",
+          "target": "riscv64-linux",
+          "compiler": "ccomp-riscv64",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+          "binary_sha256": "880213775397f180dd447fce6d227e23a7620deb7011556341fee7f6465049f2",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.277
+        },
+        {
+          "id": "riscv64_gcc",
+          "target": "riscv64-linux",
+          "compiler": "riscv64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "be881f710a24277766471641d8ca19c09fe82295c44edf65d8504085a24a8c567f9878a972f59566538a4f2287c3b8c9",
+          "binary_sha256": "692356d232c8ed2649124c28806a4c2ccd8ac00aef01c2179f62f44d673590aa",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 0.371
+        }
+      ],
+      "fc_certc_total": 3,
+      "fc_certc_passed": 3,
+      "fc_certc_parity": true,
+      "fc_certc_runs": [
+        {
+          "target": "x86_64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/sha3_kdf_certc_x86_64_linux.cert.json",
+          "cert_html": "reports/certs/sha3_kdf_certc_x86_64_linux.cert.html",
+          "elf_machine": "EM_X86_64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 17,
+          "functions_checked": 17,
+          "digest": "9bcaf097",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 5.757
+        },
+        {
+          "target": "aarch64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/sha3_kdf_certc_aarch64_linux.cert.json",
+          "cert_html": "reports/certs/sha3_kdf_certc_aarch64_linux.cert.html",
+          "elf_machine": "EM_AARCH64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 17,
+          "functions_checked": 17,
+          "digest": "9bcaf097",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 6.021
+        },
+        {
+          "target": "riscv64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/sha3_kdf_certc_riscv64_linux.cert.json",
+          "cert_html": "reports/certs/sha3_kdf_certc_riscv64_linux.cert.html",
+          "elf_machine": "EM_RISCV",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 17,
+          "functions_checked": 17,
+          "digest": "9bcaf097",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 5.928
+        }
+      ],
+      "elapsed_seconds": 25.473
+    }
+  }
+}
