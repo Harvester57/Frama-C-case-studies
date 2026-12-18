@@ -1,0 +1,59 @@
+# Formally Verified C99 Cryptographic Case Studies (`Frama-C-case-studies`)
+
+End-to-end formally verified ISO C99 cryptographic implementations proved with closed, zero-axiom ACSL, Rocq `9.2` (Track B), Frama-C `35.0` WP + RTE over all 12 canonical Rocq-proved `.mlw` theories, adversarial mutation rejection suites, CompCert `3.18` 3-architecture parity (`x86_64`, `aarch64`, `riscv64`), and `fc-certc` translation validation.
+
+This repository is the companion case-study corpus to:
+
+- **[Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification)**: Rocq `9.2` models of Frama-C, the 12 canonical Rocq-proved `.mlw` WP background theories (`wp-why3-proofcheck/mlw_sync/canonical_mlw`), and the `fc-certc` CompCert `3.18` translation validator (`cil-clight-bridge`).
+- **[Harvester57/Frama-C-verified-fork](https://github.com/Harvester57/Frama-C-verified-fork)**: directly compilable verified Frama-C `35.0` fork and Docker images.
+
+All five case studies were migrated here with full commit history from `Harvester57/Frama-C-verification`.
+
+---
+
+## Case Study Corpus
+
+Every figure below is relayed from the committed JSON certification reports inside each case study directory (`reports/*_case_study_report.json` and `reports/wp_upstream_cross_replay_report.json`).
+
+| Case Study | Standard / Scope | Rocq Theorems (`Admitted`) | WP + RTE Goals (JSON / Log) | Upstream WP Cross-Replay | Mutants Rejected (WP / KAT) | KAT Builds (`ccomp`/`gcc`/`clang`) | `fc-certc` 3-Arch Certs | Docs |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **`aes128-case-study`** | NIST FIPS 197 AES-128 (encrypt, decrypt, CT algebraic S-Box; NSA Foundation `spark-v1.0`) | `34` (`0`) | `726 / 726` (`744 / 744`) | `726 / 726` | `7 / 7` (`7 / 7`) | `7 / 7` | `3 / 3` | [README](./aes128-case-study/README.md) |
+| **`p384-case-study`** | NIST FIPS 186-5 P-384 arithmetic & pre-hashed ECDSA (NSA Foundation Cryptol pin) | `75` (`0`) | `4,624 / 4,624` (`4,668 / 4,668`) | `4,624 / 4,624` | `7 / 7` (`7 / 7`) | `7 / 7` | `3 / 3` | [README](./p384-case-study/README.md) |
+| **`sha3-kdf-case-study`** | NIST FIPS 202 SHA-3/SHAKE, FIPS 180-4 SHA-384, HMAC-SHA-384 & HKDF-SHA-384 | `53` (`0`) | `1,257 / 1,257` (`1,295 / 1,295`) | `1,257 / 1,257` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./sha3-kdf-case-study/README.md) |
+| **`mlkem1024-case-study`** | NIST FIPS 203 ML-KEM-1024 (composing `sha3-kdf-case-study` Keccak sponge; NIST ACVP) | `44` (`0`) | `1,934 / 1,934` (`1,984 / 1,984`) | `1,934 / 1,934` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./mlkem1024-case-study/README.md) |
+| **`ecgdsa-case-study`** | BSI TR-03111 / RFC 5639 `brainpoolP256r1` EC-GDSA (general-`a` Jacobian/RCB CT curve) | `101` (`0`) | `4,939 / 4,939` (`4,981 / 4,981`) | `4,939 / 4,939` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./ecgdsa-case-study/README.md) |
+
+---
+
+## Six-Pillar Certification Architecture
+
+Every case study follows the same six-pillar offline verification pipeline (documented in [`./.agents/skills/framac-wp-case-study/SKILL.md`](./.agents/skills/framac-wp-case-study/SKILL.md)):
+
+1. **Specification Traceability & 4-Way Sync**: pins upstream Cryptol / NIST ACVP / BSI test vectors in `reference/*_MANIFEST.json` and cross-checks constants and reference evaluators across C99, ACSL, Rocq, and Python (`scripts/check_spec_sync.py`).
+2. **Rocq `9.2` Mathematical Proofs**: proves field, group, sponge, lattice, or cipher algebra and negative witnesses in Rocq (`rocq/verify.sh`) with zero `Admitted` and zero custom axioms (`Print Assumptions`).
+3. **Closed ACSL + Frama-C `35.0` WP + RTE Replay**: verifies all C translation units under `-wp -wp-rte -wp-cache none` with all 12 canonical Rocq-proved `.mlw` theories overlaid, fail-closed `WP_UNSOUND` diagnostic gating, an isolated `-wp-smoke-tests` vacuity pass, and identical goal counts across both `frama-c-verified` and upstream `frama-c` (`scripts/run_wp_replay.sh`).
+4. **Adversarial Mutant Rejection**: injects targeted cryptographic and boundary defects and confirms every mutant is rejected by both WP and the KAT suite (`scripts/run_mutants.py`).
+5. **CompCert `3.18` + GCC + Clang 3-Architecture Parity**: compiles and executes KAT harnesses across `x86_64`, `aarch64`, and `riscv64` (`ccomp`, `ccomp-aarch64`, `ccomp-riscv64`, `gcc`, `clang` + QEMU user-mode + `readelf -h`) and asserts byte-identical output digests (`scripts/run_compcert_cert.py`).
+6. **`fc-certc` Translation Validation & SHA-256 Binding**: validates compiled binaries against the verified Frama-C/CompCert Clight bridge across all three target architectures and binds every source, script, certificate, and JSON report in `reports/SHA256SUMS.json`.
+
+---
+
+## Quick Start (Windows PowerShell)
+
+### 1. Host Verification Suite & Linters
+
+Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all five case studies:
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+python -m pytest -n auto
+$tests = (Resolve-Path "*-case-study/tests").Path
+python -m ruff check $tests
+python -m ruff format --check $tests
+```
+
+### 2. Offline Docker Certification Replay
+
+Full Rocq, WP/RTE, mutant, CompCert `3.18`, and `fc-certc` replays run strictly offline (`--network=none`) inside `framac-certc:local` and `framac-dropin-src:local` via `docker create` + `docker cp` + `docker start -a` + `docker rm -f` (avoiding `-v` bind mounts on OneDrive).
+
+Stage the target case study directory alongside `wp-why3-proofcheck/mlw_sync/canonical_mlw` and `cil-clight-bridge` from a sibling checkout of [Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification) (and `sha3-kdf-case-study` when replaying `mlkem1024-case-study`). See each case study's `README.md` for its exact replay command.

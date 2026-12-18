@@ -1,0 +1,39 @@
+name: CI
+
+# Host checks only: validates committed certification reports, SHA-256 manifests,
+# 4-way spec synchronization, Rocq/ACSL source hygiene, LF endings, and Markdown links.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  host:
+    name: Host tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install tools
+        run: python -m pip install --disable-pip-version-check "pytest>=8.0,<10.0" pytest-xdist ruff==0.17.6 mypy==2.4.1
+      - name: Ruff
+        run: |
+          paths="aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests"
+          python -m ruff check $paths
+          python -m ruff format --check $paths
+      - name: Mypy
+        run: python -m mypy aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests
+      - name: Host test suite
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -m pytest -n auto
