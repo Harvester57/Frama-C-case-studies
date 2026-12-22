@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "phase0_only": false,
+  "acvp_manifest": {
+    "upstream_repo": "usnistgov/ACVP-Server",
+    "upstream_commit": "3adf0837732eab0f801b387692b2db2166687208",
+    "parameter_set": "ML-DSA-87",
+    "source_files_pinned": 6,
+    "linked_sha3_kdf_files_verified": 4,
+    "galois_cryptol_files_verified": 5,
+    "vectors_total": 24,
+    "breakdown": {
+      "keyGen": 4,
+      "sigGen_det": 4,
+      "sigGen_hedged": 2,
+      "sigGen_external_mu": 2,
+      "sigVer_valid": 4,
+      "sigVer_invalid": 8
+    }
+  },
+  "python_fips204_evaluator": {
+    "keyGen_passed": 4,
+    "sigGen_det_passed": 4,
+    "sigGen_hedged_passed": 2,
+    "sigGen_external_mu_passed": 2,
+    "sigVer_valid_passed": 4,
+    "sigVer_invalid_passed": 8,
+    "total_vectors_passed": 24,
+    "max_kappa_sigGen_det": 84,
+    "max_kappa_sigGen_hedged": 14,
+    "max_kappa_sigGen_external_mu": 63,
+    "sigVer_invalid_reasons": {
+      "c_tilde_mismatch": 5,
+      "sig_decode_or_hint_fail": 3
+    },
+    "roundtrip_and_strict_reject_verified": true,
+    "montgomery_ntt_parity_verified": true
+  },
+  "exhaustive_arith_bounds": {
+    "power2round_exhaustive_points": 8380417,
+    "decompose_exhaustive_points": 8380417,
+    "reduce32_samples_verified": 33643,
+    "reduce32_observed_range": [
+      -4201990,
+      6283008
+    ],
+    "montgomery_qinv_u32": 58728449,
+    "montgomery_r_mod_q": 4193792,
+    "montgomery_r_centered": -4186625,
+    "montgomery_r2_mod_q": 2365951,
+    "f_invntt_std": 8347681,
+    "f_invntt_mont": 16382,
+    "f_invntt_r2": 41978,
+    "zetas_count": 256,
+    "zetas_mont_centered_verified": true,
+    "make_use_hint_identities_verified": true
+  },
+  "four_way_sync": {
+    "status": "passed",
+    "c_macros_matched": 48,
+    "rocq_scalars_matched": 26,
+    "zetas_std_matched": 256,
+    "zetas_mont_matched": 256,
+    "acsl_zetas_mont_matched": 256,
+    "certc_zetas_mont_matched": 256,
+    "kat_harness_vectors_matched": 24,
+    "sources_synced": [
+      "c/mldsa87_types.h",
+      "c/mldsa87_ntt_spec.h",
+      "c/mldsa87_codec_spec.h",
+      "c/mldsa87_keygen_spec.h",
+      "c/mldsa87_sign_spec.h",
+      "c/mldsa87_ntt.c",
+      "c/mldsa87_codec.c",
+      "c/mldsa87_keygen.c",
+      "c/mldsa87_sign.c",
+      "c/mldsa87_kat_harness.c",
+      "c/mldsa87_certc_harness.c",
+      "rocq/MldsaField.v",
+      "rocq/MldsaNtt.v",
+      "rocq/MldsaCodec.v",
+      "rocq/MldsaSpec.v"
+    ]
+  }
+}

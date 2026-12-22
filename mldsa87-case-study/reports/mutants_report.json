@@ -1,0 +1,211 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 8,
+  "wp_rejected_count": 8,
+  "kat_rejected_count": 8,
+  "elapsed_seconds": 259.075,
+  "mutants": [
+    {
+      "mutant_id": "mut_mont_qinv",
+      "description": "Corrupted Montgomery inverse MLDSA_QINV_U32 (+1) in mldsa_mont_reduce",
+      "target_file": "c/mldsa87_ntt.c",
+      "target_function": "mldsa_mont_reduce",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 28,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 28,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mldsa_mont_reduce_assert_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 24.167
+    },
+    {
+      "mutant_id": "mut_zeta_table",
+      "description": "Corrupted Montgomery NTT zeta table entry MLDSA_ZETAS_MONT[1] (25847 -> 25848) in mldsa_zeta_mont_const",
+      "target_file": "c/mldsa87_ntt.c",
+      "target_function": "mldsa_zeta_mont_const",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 4,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 4,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mldsa_zeta_mont_const_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 22.771
+    },
+    {
+      "mutant_id": "mut_decompose_corner",
+      "description": "Dropped r >= q - gamma2 corner-case subtraction in mldsa_decompose",
+      "target_file": "c/mldsa87_ntt.c",
+      "target_function": "mldsa_decompose",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 24,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 20,
+      "wp_non_valid_count": 3,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mldsa_decompose_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_mldsa_decompose_ensures_4",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_mldsa_decompose_ensures_6",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 40,
+      "kat_rejected": true,
+      "elapsed_seconds": 23.959
+    },
+    {
+      "mutant_id": "mut_hint_drop_set",
+      "description": "Dropped hint bit assignment h[i][in[idx]] = 1U (-> 0U) in mldsa_unpack_hint",
+      "target_file": "c/mldsa87_codec.c",
+      "target_function": "mldsa_unpack_hint",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 106,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 106,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mldsa_unpack_hint_loop_invariant_20_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 70,
+      "kat_rejected": true,
+      "elapsed_seconds": 38.266
+    },
+    {
+      "mutant_id": "mut_eta2_strict_bypass",
+      "description": "Weakened strict eta=2 code bound (uj <= 4 -> uj <= 5) in mldsa_unpack_eta2",
+      "target_file": "c/mldsa87_codec.c",
+      "target_function": "mldsa_unpack_eta2",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 65,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 65,
+      "wp_non_valid_count": 3,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mldsa_unpack_eta2_assert_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_mldsa_unpack_eta2_loop_invariant_7_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_mldsa_unpack_eta2_assert_13",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 134,
+      "kat_rejected": true,
+      "elapsed_seconds": 51.445
+    },
+    {
+      "mutant_id": "mut_mat_vec_mul_drop_term",
+      "description": "Dropped 7th inner-product term p6 in dot7_at (mldsa87_mat_vec_mul core)",
+      "target_file": "c/mldsa87_keygen.c",
+      "target_function": "dot7_at",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 77,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 75,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_dot7_at_assert_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 50,
+      "kat_rejected": true,
+      "elapsed_seconds": 37.613
+    },
+    {
+      "mutant_id": "mut_z_norm_bound",
+      "description": "Weakened z infinity-norm bound (MLDSA_GAMMA1 - MLDSA_BETA -> +1) in mldsa87_check_z_bound",
+      "target_file": "c/mldsa87_sign.c",
+      "target_function": "mldsa87_check_z_bound",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 25,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 25,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mldsa87_check_z_bound_loop_invariant_3_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 149,
+      "kat_rejected": true,
+      "elapsed_seconds": 24.503
+    },
+    {
+      "mutant_id": "mut_verify_bypass_hint",
+      "description": "Bypassed mldsa_unpack_hint strict canonical rejection in mldsa87_verify_internal_mu",
+      "target_file": "c/mldsa87_sign.c",
+      "target_function": "mldsa87_verify_internal_mu",
+      "wp_timeout_seconds": 20,
+      "wp_baseline_goals_total": 116,
+      "wp_baseline_passed": true,
+      "wp_clean_invocation": true,
+      "wp_goals_total": 116,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_mldsa87_verify_internal_mu_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 98,
+      "kat_rejected": true,
+      "elapsed_seconds": 36.288
+    }
+  ]
+}
