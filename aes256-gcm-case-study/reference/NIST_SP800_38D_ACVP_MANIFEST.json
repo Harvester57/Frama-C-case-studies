@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "case_study": "aes256-gcm-case-study",
+  "description": "Pinned offline provenance manifest and curated test vectors for FIPS 197 AES-256, NIST SP 800-38D AES-256-GCM, and RFC 8446 Section 5.2/5.3 TLS 1.3 record protection (TLS_AES_256_GCM_SHA384, 0x1302).",
+  "upstream_sources": {
+    "nist_acvp_server": {
+      "repo": "usnistgov/ACVP-Server",
+      "url": "https://github.com/usnistgov/ACVP-Server",
+      "commit_sha": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+      "raw_source_files": {
+        "ACVP-AES-GCM-1.0/prompt.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-GCM-1.0/prompt.json",
+          "sha256": "78114cb01d1f436a1f6d0b47bf2fdb9a78f805fbae59c31a813c32edb4e00821",
+          "bytes": 15187
+        },
+        "ACVP-AES-GCM-1.0/expectedResults.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-GCM-1.0/expectedResults.json",
+          "sha256": "5d4f4bfff5af3284548296f3637ed75bb92f7eb94e6fa04524d1546353e4cff8",
+          "bytes": 6067
+        },
+        "ACVP-AES-GCM-1.0/internalProjection.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-GCM-1.0/internalProjection.json",
+          "sha256": "0703118c1f751f32cdb8d32b8e54d5f80eb9bbe7bb99b83a6b0221cb40b34f0e",
+          "bytes": 22351
+        },
+        "NIST.CVP.ACVTS.Libraries.Crypto.AES_GCM.Tests/CAVS_HealthCheckTests.cs": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/src/crypto/test/NIST.CVP.ACVTS.Libraries.Crypto.AES_GCM.Tests/CAVS_HealthCheckTests.cs",
+          "sha256": "e50da2286c7596773ea73a0c00dbb169b7d7bea8490ee0d861849f11f246d064",
+          "bytes": 26014
+        },
+        "ACVP-AES-ECB-1.0/prompt.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-ECB-1.0/prompt.json",
+          "sha256": "b4ec2a6e7011a9d7fb453aef52b32872cc7509dda07b13b28237d9b8f56076e9",
+          "bytes": 369982
+        },
+        "ACVP-AES-ECB-1.0/expectedResults.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-ECB-1.0/expectedResults.json",
+          "sha256": "4893c2718529d4af5a10f10335118e5a462808a0857005440c52b1083d71da18",
+          "bytes": 343166
+        },
+        "ACVP-AES-ECB-1.0/internalProjection.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-ECB-1.0/internalProjection.json",
+          "sha256": "a804bbe1b4efbb775ec5a365245739ffaedad50f43d91b07ede26733e0f3b256",
+          "bytes": 619104
+        }
+      }
+    },
+    "standards": {
+      "fips_197": "Advanced Encryption Standard (AES), Appendix C.3 (AES-256)",
+      "sp_800_38a": "Recommendation for Block Cipher Modes of Operation, Section F.1.5 (ECB-AES256)",
+      "sp_800_38d": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "rfc_8446": "The Transport Layer Security (TLS) Protocol Version 1.3, Sections 5.2, 5.3, 5.4 (TLS_AES_256_GCM_SHA384, 0x1302)"
+    }
+  },
+  "linked_sibling_manifests": {
+    "aes128-case-study/reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "6834871decee320ca3cc1ee417024467ef8b0338ab0e7ef912b7ad2e86be16f4",
+      "bytes": 83330
+    },
+    "secp384r1-mlkem1024-case-study/reference/PROVENANCE_MANIFEST.json": {
+      "sha256": "ef984f794822975422d49c2f034cbfc2e6effd5d5903204a24962eb327ba0290",
+      "bytes": 29564
+    }
+  },
+  "tls13_0x1302_derived_keys_from_case_study_6": {
+    "source_manifest": "secp384r1-mlkem1024-case-study/reference/PROVENANCE_MANIFEST.json",
+    "source_vector": "golden_vectors.tls13_rfc8446_sha384_vec0",
+    "cipher_suite": "TLS_AES_256_GCM_SHA384",
+    "cipher_suite_id": "0x1302",
+    "client_hs_key": "010c9191fc711cc0d8c31858ad8c6f9b642a81142d40f3b8cd9c27c5eeb0c5f9",
+    "client_hs_iv": "f21196b2121bfdbd805f3726",
+    "server_hs_key": "74bc6965a573743c6736c9e5eed824b5689f414f0f0df94c919bab66c8cd95e0",
+    "server_hs_iv": "8562be7cc9a1e4608b9365f3",
+    "client_app_key": "7d0e78af4c227d3fb2f0e1f368673e40a668937cb5c3128e2376004d082bd85d",
+    "client_app_iv": "81cd8f52c97e29f84d4690de",
+    "server_app_key": "eeed9c10231293e41eba09eb2f52f74f978bc0a7a0043dfbf0222c54ab02289f",
+    "server_app_iv": "987eac940ed5ece1f0f4fa6c"
+  },
+  "vector_counts": {
+    "aes256_block_vectors": 8,
+    "gcm_seal_vectors": 13,
+    "gcm_open_vectors": 7,
+    "tls13_record_vectors": 6,
+    "total": 34
+  },
+  "aes256_block_vectors": [
+    {
+      "id": "fips197_app_c3",
+      "source": "NIST FIPS 197 Appendix C.3 (AES-256)",
+      "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "pt": "00112233445566778899aabbccddeeff",
+      "ct": "8ea2b7ca516745bfeafc49904b496089"
+    },
+    {
+      "id": "sp800_38a_f15_blk1",
+      "source": "NIST SP 800-38A Section F.1.5 (ECB-AES256.Encrypt Block 1)",
+      "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+      "pt": "6bc1bee22e409f96e93d7e117393172a",
+      "ct": "f3eed1bdb5d2a03c064b5a7e3db181f8"
+    },
+    {
+      "id": "sp800_38a_f15_blk2",
+      "source": "NIST SP 800-38A Section F.1.5 (ECB-AES256.Encrypt Block 2)",
+      "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+      "pt": "ae2d8a571e03ac9c9eb76fac45af8e51",
+      "ct": "591ccb10d410ed26dc5ba74a31362870"
+    },
+    {
+      "id": "sp800_38a_f15_blk3",
+      "source": "NIST SP 800-38A Section F.1.5 (ECB-AES256.Encrypt Block 3)",
+      "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+      "pt": "30c81c46a35ce411e5fbc1191a0a52ef",
+      "ct": "b6ed21b99ca6f4f9f153e7b1beafed1d"
+    },
+    {
+      "id": "sp800_38a_f15_blk4",
+      "source": "NIST SP 800-38A Section F.1.5 (ECB-AES256.Encrypt Block 4)",
+      "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+      "pt": "f69f2445df4f9b17ad2b417be66c3710",
+      "ct": "23304b7a39f9f3ff067d8d8f9e24ecc7"
+    },
+    {
+      "id": "acvp_ecb256_tg9_tc635",
+      "source": "usnistgov/ACVP-Server ACVP-AES-ECB-1.0 tgId=9 tcId=635 (AES-256 zero key)",
+      "key": "0000000000000000000000000000000000000000000000000000000000000000",
+      "pt": "014730f80ac625fe84f026c60bfd547d",
+      "ct": "5c9d844ed46f9885085e5d6a4f94c7d7"
+    },
+    {
+      "id": "acvp_ecb256_tg10_tc640",
+      "source": "usnistgov/ACVP-Server ACVP-AES-ECB-1.0 tgId=10 tcId=640 (AES-256 zero plaintext)",
+      "key": "28d46cffa158533194214a91e712fc2b45b518076675affd910edeca5f41ac64",
+      "pt": "00000000000000000000000000000000",
+      "ct": "4bf3b0a69aeb6657794f2901b1440ad4"
+    },
+    {
+      "id": "acvp_ecb256_tg27_tc2099",
+      "source": "usnistgov/ACVP-Server ACVP-AES-ECB-1.0 tgId=27 tcId=2099 (AES-256 AFT)",
+      "key": "ca82069d2b53329548c17227b1ba73549d58c2198b72e2d847eea3bca9e2164d",
+      "pt": "2c6c64b05a072eded5ded8223312e165",
+      "ct": "a7e2a6a12f4f3686901c11ff24cecb5f"
+    }
+  ],
+  "gcm_seal_vectors": [
+    {
+      "id": "mcgrew_viega_tc13_zero_empty",
+      "source": "NIST SP 800-38D / McGrew-Viega Test Case 13 (96-bit IV, zero key, empty AAD/PT)",
+      "key": "0000000000000000000000000000000000000000000000000000000000000000",
+      "iv": "000000000000000000000000",
+      "iv_bytes": 12,
+      "j0": "00000000000000000000000000000001",
+      "aad": "",
+      "aad_bytes": 0,
+      "pt": "",
+      "pt_bytes": 0,
+      "ct": "",
+      "tag": "530f8afbc74536b9a963b4f1c4cb738b"
+    },
+    {
+      "id": "mcgrew_viega_tc14_zero_1blk",
+      "source": "NIST SP 800-38D / McGrew-Viega Test Case 14 (96-bit IV, zero key, 16B zero PT)",
+      "key": "0000000000000000000000000000000000000000000000000000000000000000",
+      "iv": "000000000000000000000000",
+      "iv_bytes": 12,
+      "j0": "00000000000000000000000000000001",
+      "aad": "",
+      "aad_bytes": 0,
+      "pt": "00000000000000000000000000000000",
+      "pt_bytes": 16,
+      "ct": "cea7403d4d606b6e074ec5d3baf39d18",
+      "tag": "d0d1c8a799996bf0265b98b5d48ab919"
+    },
+    {
+      "id": "acvp_cavs256_ex1_empty_aad_pt",
+      "source": "usnistgov/ACVP-Server CAVS_HealthCheckTests.cs aesGcmTestDataGroup256_1 (96-bit IV, empty AAD/PT)",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "iv_bytes": 12,
+      "j0": "cafebabefacedbaddecaf88800000001",
+      "aad": "",
+      "aad_bytes": 0,
+      "pt": "",
+      "pt_bytes": 0,
+      "ct": "",
+      "tag": "fd2caa16a5832e76aa132c1453eeda7e"
+    },
+    {
+      "id": "acvp_cavs256_ex2_pt64_only",
+      "source": "usnistgov/ACVP-Server CAVS_HealthCheckTests.cs aesGcmTestDataGroup256_2 / McGrew-Viega TC 15 (96-bit IV, PT-only 64B)",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "iv_bytes": 12,
+      "j0": "cafebabefacedbaddecaf88800000001",
+      "aad": "",
+      "aad_bytes": 0,
+      "pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b391aafd255",
+      "pt_bytes": 64,
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662898015ad",
+      "tag": "b094dac5d93471bdec1a502270e3cc6c"
+    },
+    {
+      "id": "acvp_cavs256_ex3_aad64_only",
+      "source": "usnistgov/ACVP-Server CAVS_HealthCheckTests.cs aesGcmTestDataGroup256_3 (96-bit IV, AAD-only 64B)",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "iv_bytes": 12,
+      "j0": "cafebabefacedbaddecaf88800000001",
+      "aad": "3ad77bb40d7a3660a89ecaf32466ef97f5d3d58503b9699de785895a96fdbaaf43b1cd7f598ece23881b00e3ed0306887b0c785e27e8ad3f8223207104725dd4",
+      "aad_bytes": 64,
+      "pt": "",
+      "pt_bytes": 0,
+      "ct": "",
+      "tag": "de34b6dcd4cee2fdbec3cea01af1ee44"
+    },
+    {
+      "id": "acvp_cavs256_ex4_aad64_pt64",
+      "source": "usnistgov/ACVP-Server CAVS_HealthCheckTests.cs aesGcmTestDataGroup256_4 (96-bit IV, 64B AAD + 64B PT)",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "iv_bytes": 12,
+      "j0": "cafebabefacedbaddecaf88800000001",
+      "aad": "3ad77bb40d7a3660a89ecaf32466ef97f5d3d58503b9699de785895a96fdbaaf43b1cd7f598ece23881b00e3ed0306887b0c785e27e8ad3f8223207104725dd4",
+      "aad_bytes": 64,
+      "pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b391aafd255",
+      "pt_bytes": 64,
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662898015ad",
+      "tag": "c06d76f31930fef37acae23ed465ae62"
+    },
+    {
+      "id": "acvp_cavs256_ex5_unaligned_aad20_pt60",
+      "source": "usnistgov/ACVP-Server CAVS_HealthCheckTests.cs aesGcmTestDataGroup256_5 (96-bit IV, unaligned 20B AAD + 60B PT)",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "iv_bytes": 12,
+      "j0": "cafebabefacedbaddecaf88800000001",
+      "aad": "3ad77bb40d7a3660a89ecaf32466ef97f5d3d585",
+      "aad_bytes": 20,
+      "pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+      "pt_bytes": 60,
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
+      "tag": "e097195f4532da895fb917a5a55c6aa0"
+    },
+    {
+      "id": "acvp_cavs256_xpn_aad16_pt16",
+      "source": "usnistgov/ACVP-Server CAVS_HealthCheckTests.cs AESGCM_XPNNewEngine (96-bit IV, 16B AAD + 16B PT)",
+      "key": "b9eac5c650daeab9c15aec8d362cfd1fccef9d20fe3c0e54fd3215548d203f0d",
+      "iv": "16662e3a2eee70be6e818e38",
+      "iv_bytes": 12,
+      "j0": "16662e3a2eee70be6e818e3800000001",
+      "aad": "56d1dc66b2ae1c5c972aa1c22025c74b",
+      "aad_bytes": 16,
+      "pt": "f15e9ceb86dd8309767c3f675eb5503c",
+      "pt_bytes": 16,
+      "ct": "d7b0a25930e7faf73916a10aa4a81fe1",
+      "tag": "e47971b2c83ed28ad66fb8962478d01f"
+    },
+    {
+      "id": "mcgrew_viega_tc16_unaligned_aad20_pt60",
+      "source": "NIST SP 800-38D / McGrew-Viega Test Case 16 (96-bit IV, unaligned 20B AAD + 60B PT)",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "iv_bytes": 12,
+      "j0": "cafebabefacedbaddecaf88800000001",
+      "aad": "feedfacedeadbeeffeedfacedeadbeefabaddad2",
+      "aad_bytes": 20,
+      "pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+      "pt_bytes": 60,
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
+      "tag": "76fc6ece0f4e1768cddf8853bb2d551b"
+    },
+    {
+      "id": "mcgrew_viega_tc17_iv64_non96",
+      "source": "NIST SP 800-38D / McGrew-Viega Test Case 17 (non-96-bit 64-bit IV, J0=GHASH(H,{},IV))",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbad",
+      "iv_bytes": 8,
+      "j0": "0095df49dd90abe3e4d252475748f5d4",
+      "aad": "feedfacedeadbeeffeedfacedeadbeefabaddad2",
+      "aad_bytes": 20,
+      "pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+      "pt_bytes": 60,
+      "ct": "c3762df1ca787d32ae47c13bf19844cbaf1ae14d0b976afac52ff7d79bba9de0feb582d33934a4f0954cc2363bc73f7862ac430e64abe499f47c9b1f",
+      "tag": "3a337dbf46a792c45e454913fe2ea8f2"
+    },
+    {
+      "id": "mcgrew_viega_tc18_iv480_non96",
+      "source": "NIST SP 800-38D / McGrew-Viega Test Case 18 (non-96-bit 480-bit/60B IV, J0=GHASH(H,{},IV))",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "9313225df88406e555909c5aff5269aa6a7a9538534f7da1e4c303d2a318a728c3c0c95156809539fcf0e2429a6b525416aedbf5a0de6a57a637b39b",
+      "iv_bytes": 60,
+      "j0": "0cd953e2140a5976079f8e2406bc8eb4",
+      "aad": "feedfacedeadbeeffeedfacedeadbeefabaddad2",
+      "aad_bytes": 20,
+      "pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+      "pt_bytes": 60,
+      "ct": "5a8def2f0c9e53f1f75d7853659e2a20eeb2b22aafde6419a058ab4f6f746bf40fc0c3b780f244452da3ebf1c5d82cdea2418997200ef82e44ae7e3f",
+      "tag": "a44a8266ee1c8eb0c8b5d4cf5ae9f19a"
+    },
+    {
+      "id": "gcm256_iv256_non96",
+      "source": "SP 800-38D non-96-bit 256-bit/32B IV with unaligned 7B AAD and 21B PT (cross-verified with OpenSSL 3)",
+      "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+      "iv": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "iv_bytes": 32,
+      "j0": "8a5c69139286584e321885a6e0570247",
+      "aad": "a1a2a3a4a5a6a7",
+      "aad_bytes": 7,
+      "pt": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4",
+      "pt_bytes": 21,
+      "ct": "db7846d99de3da2e65dadea60c03c0d478476bf2e4",
+      "tag": "3bbdcb0238ef84427544f609ce9ca0e6"
+    },
+    {
+      "id": "gcm256_iv128_inc32_wraparound",
+      "source": "SP 800-38D non-96-bit 128-bit IV algebraically solved for J0=0123456789abcdef01234567fffffffe so inc32 wraps 0xFFFFFFFE->0xFFFFFFFF->0x00000000->0x00000001 preserving upper 96 bits (cross-verified with OpenSSL 3)",
+      "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+      "iv": "c69dc62c1b485094396231b436d2d524",
+      "iv_bytes": 16,
+      "j0": "0123456789abcdef01234567fffffffe",
+      "aad": "feedfacedeadbeef0102030405060708090a0b",
+      "aad_bytes": 19,
+      "pt": "00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1fdeadbeef42",
+      "pt_bytes": 53,
+      "ct": "cae212a2d4d690b5b958391fd59e30efca2eb4ce3baf9c3ae3f520f8266d70dfb5ecc0ee15aa442d2531724969df65cf429232ebee",
+      "tag": "117ea7eda87dc2ef4a329e512bab6c12",
+      "tests_inc32_wraparound": true
+    }
+  ],
+  "gcm_open_vectors": [
+    {
+      "id": "gcm_open_valid_cavs256_ex5",
+      "source": "Valid decrypt of acvp_cavs256_ex5_unaligned_aad20_pt60",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "aad": "3ad77bb40d7a3660a89ecaf32466ef97f5d3d585",
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
+      "tag": "e097195f4532da895fb917a5a55c6aa0",
+      "expected_pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+      "expected_pass": true
+    },
+    {
+      "id": "gcm_open_valid_tc17_iv64",
+      "source": "Valid decrypt of mcgrew_viega_tc17_iv64_non96 (64-bit IV)",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbad",
+      "aad": "feedfacedeadbeeffeedfacedeadbeefabaddad2",
+      "ct": "c3762df1ca787d32ae47c13bf19844cbaf1ae14d0b976afac52ff7d79bba9de0feb582d33934a4f0954cc2363bc73f7862ac430e64abe499f47c9b1f",
+      "tag": "3a337dbf46a792c45e454913fe2ea8f2",
+      "expected_pt": "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+      "expected_pass": true
+    },
+    {
+      "id": "gcm_open_valid_inc32_wrap",
+      "source": "Valid decrypt of gcm256_iv128_inc32_wraparound (inc32 0xFFFFFFFF->0x00000000 wrap)",
+      "key": "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+      "iv": "c69dc62c1b485094396231b436d2d524",
+      "aad": "feedfacedeadbeef0102030405060708090a0b",
+      "ct": "cae212a2d4d690b5b958391fd59e30efca2eb4ce3baf9c3ae3f520f8266d70dfb5ecc0ee15aa442d2531724969df65cf429232ebee",
+      "tag": "117ea7eda87dc2ef4a329e512bab6c12",
+      "expected_pt": "00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f2031425364758697a8b9cadbecfd0e1fdeadbeef42",
+      "expected_pass": true
+    },
+    {
+      "id": "gcm_open_reject_flipped_tag_lsb",
+      "source": "Negative test: flip LSB of tag byte 15 on acvp_cavs256_ex5",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "aad": "3ad77bb40d7a3660a89ecaf32466ef97f5d3d585",
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
+      "tag": "e097195f4532da895fb917a5a55c6aa1",
+      "expected_pt": "",
+      "expected_pass": false,
+      "failure_reason": "invalid_tag"
+    },
+    {
+      "id": "gcm_open_reject_flipped_ct_byte0",
+      "source": "Negative test: flip byte 0 of ciphertext on acvp_cavs256_ex5",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "aad": "3ad77bb40d7a3660a89ecaf32466ef97f5d3d585",
+      "ct": "532dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
+      "tag": "e097195f4532da895fb917a5a55c6aa0",
+      "expected_pt": "",
+      "expected_pass": false,
+      "failure_reason": "tampered_ct"
+    },
+    {
+      "id": "gcm_open_reject_flipped_aad_byte0",
+      "source": "Negative test: flip MSB of AAD byte 0 on acvp_cavs256_ex5",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf888",
+      "aad": "bad77bb40d7a3660a89ecaf32466ef97f5d3d585",
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
+      "tag": "e097195f4532da895fb917a5a55c6aa0",
+      "expected_pt": "",
+      "expected_pass": false,
+      "failure_reason": "tampered_aad"
+    },
+    {
+      "id": "gcm_open_reject_flipped_iv_byte11",
+      "source": "Negative test: flip LSB of IV byte 11 on acvp_cavs256_ex5",
+      "key": "feffe9928665731c6d6a8f9467308308feffe9928665731c6d6a8f9467308308",
+      "iv": "cafebabefacedbaddecaf889",
+      "aad": "3ad77bb40d7a3660a89ecaf32466ef97f5d3d585",
+      "ct": "522dc1f099567d07f47f37a32a84427d643a8cdcbfe5c0c97598a2bd2555d1aa8cb08e48590dbb3da7b08b1056828838c5f61e6393ba7a0abcc9f662",
+      "tag": "e097195f4532da895fb917a5a55c6aa0",
+      "expected_pt": "",
+      "expected_pass": false,
+      "failure_reason": "tampered_iv"
+    }
+  ],
+  "tls13_record_vectors": [
+    {
+      "id": "tls13_client_app_seq0_unpadded",
+      "description": "RFC 8446 0x1302 client_app seq=0 unpadded application_data record wired to Case Study #6 derived key/IV",
+      "operation": "protect_and_unprotect",
+      "key_ref": "client_app_key",
+      "iv_ref": "client_app_iv",
+      "key": "7d0e78af4c227d3fb2f0e1f368673e40a668937cb5c3128e2376004d082bd85d",
+      "iv": "81cd8f52c97e29f84d4690de",
+      "seq": 0,
+      "next_seq": 1,
+      "nonce": "81cd8f52c97e29f84d4690de",
+      "aad": "170303002d",
+      "content": "474554202f76657269666965642d63393920485454502f312e310d0a",
+      "content_type": 23,
+      "pad_len": 0,
+      "inner_plaintext": "474554202f76657269666965642d63393920485454502f312e310d0a17",
+      "encrypted_record": "2dbe61c93c59a2076f706b531c04dc6595476fb5d083080eeb552142a9381a42a15f40a4ac413fff2d2c852a8c",
+      "expected_pass": true
+    },
+    {
+      "id": "tls13_client_app_seq1_padded",
+      "description": "RFC 8446 0x1302 client_app seq=1 application_data record with 13 trailing zero padding bytes",
+      "operation": "protect_and_unprotect",
+      "key_ref": "client_app_key",
+      "iv_ref": "client_app_iv",
+      "key": "7d0e78af4c227d3fb2f0e1f368673e40a668937cb5c3128e2376004d082bd85d",
+      "iv": "81cd8f52c97e29f84d4690de",
+      "seq": 1,
+      "next_seq": 2,
+      "nonce": "81cd8f52c97e29f84d4690df",
+      "aad": "170303003a",
+      "content": "5365635033383472314d4c4b454d313032342b41455332353647434d",
+      "content_type": 23,
+      "pad_len": 13,
+      "inner_plaintext": "5365635033383472314d4c4b454d313032342b41455332353647434d1700000000000000000000000000",
+      "encrypted_record": "7bec8b5740fbf3541c1083ac8dba05e9b145eebbbcc09812482b25f74dc8f9d7facb7ac9fc17d00aeb2a40d69d4ccb37df8b471475f41e18666d",
+      "expected_pass": true
+    },
+    {
+      "id": "tls13_server_app_seq2_padded_empty_content",
+      "description": "RFC 8446 0x1302 server_app seq=2 empty-content handshake record (0x16) with 7 trailing zero padding bytes",
+      "operation": "protect_and_unprotect",
+      "key_ref": "server_app_key",
+      "iv_ref": "server_app_iv",
+      "key": "eeed9c10231293e41eba09eb2f52f74f978bc0a7a0043dfbf0222c54ab02289f",
+      "iv": "987eac940ed5ece1f0f4fa6c",
+      "seq": 2,
+      "next_seq": 3,
+      "nonce": "987eac940ed5ece1f0f4fa6e",
+      "aad": "1703030018",
+      "content": "",
+      "content_type": 22,
+      "pad_len": 7,
+      "inner_plaintext": "1600000000000000",
+      "encrypted_record": "5c4e686b73d006addf0ed3cd270eb347ce360e39f8b5d37c",
+      "expected_pass": true
+    },
+    {
+      "id": "tls13_client_hs_seq0_handshake",
+      "description": "RFC 8446 0x1302 client_hs seq=0 handshake Finished-shaped record (0x16) with 4 trailing zero padding bytes",
+      "operation": "protect_and_unprotect",
+      "key_ref": "client_hs_key",
+      "iv_ref": "client_hs_iv",
+      "key": "010c9191fc711cc0d8c31858ad8c6f9b642a81142d40f3b8cd9c27c5eeb0c5f9",
+      "iv": "f21196b2121bfdbd805f3726",
+      "seq": 0,
+      "next_seq": 1,
+      "nonce": "f21196b2121bfdbd805f3726",
+      "aad": "1703030035",
+      "content": "1400001ca5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "content_type": 22,
+      "pad_len": 4,
+      "inner_plaintext": "1400001ca5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a51600000000",
+      "encrypted_record": "20d88cf10bcd52891f4721ddf6a7b7869e8aec99dc922e03e63e7d3fb2966a23f9d815c917eae075288866b00b2c7500db478f7bdc",
+      "expected_pass": true
+    },
+    {
+      "id": "tls13_reject_all_zero_inner_plaintext",
+      "description": "RFC 8446 Section 5.4 negative test: valid AES-256-GCM tag over 16 all-zero TLSInnerPlaintext bytes MUST be rejected (missing nonzero content_type)",
+      "operation": "unprotect",
+      "key_ref": "client_app_key",
+      "iv_ref": "client_app_iv",
+      "key": "7d0e78af4c227d3fb2f0e1f368673e40a668937cb5c3128e2376004d082bd85d",
+      "iv": "81cd8f52c97e29f84d4690de",
+      "seq": 5,
+      "next_seq": 5,
+      "nonce": "81cd8f52c97e29f84d4690db",
+      "aad": "1703030020",
+      "content": "",
+      "content_type": 0,
+      "pad_len": 16,
+      "inner_plaintext": "00000000000000000000000000000000",
+      "encrypted_record": "728745c7cfe8e021f2536f2e3cac7b56bc832029c6c7e5545d67528a84fc74e6",
+      "expected_pass": false,
+      "failure_reason": "all_zero_inner_plaintext"
+    },
+    {
+      "id": "tls13_reject_seq_exhausted_uint64_max",
+      "description": "RFC 8446 Section 5.3 negative test: seq == UINT64_MAX (0xFFFFFFFFFFFFFFFF) MUST fail closed without wrapping sequence counter",
+      "operation": "protect_and_unprotect",
+      "key_ref": "client_app_key",
+      "iv_ref": "client_app_iv",
+      "key": "7d0e78af4c227d3fb2f0e1f368673e40a668937cb5c3128e2376004d082bd85d",
+      "iv": "81cd8f52c97e29f84d4690de",
+      "seq": 18446744073709551615,
+      "next_seq": 18446744073709551615,
+      "nonce": "81cd8f523681d607b2b96f21",
+      "aad": "1703030015",
+      "content": "74657374",
+      "content_type": 23,
+      "pad_len": 0,
+      "inner_plaintext": "7465737417",
+      "encrypted_record": "",
+      "expected_pass": false,
+      "failure_reason": "seq_exhausted"
+    }
+  ]
+}

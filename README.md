@@ -24,6 +24,7 @@ Every figure below is relayed from the committed JSON certification reports insi
 | **`ecgdsa-case-study`** | BSI TR-03111 / RFC 5639 `brainpoolP256r1` + `brainpoolP384r1` EC-GDSA (general-`a` Jacobian/RCB CT curves) | `170` (`0`) | `9,969 / 9,969` (`10,053 / 10,053`) | `9,969 / 9,969` | `16 / 16` (`16 / 16`) | `14 / 14` | `6 / 6` | [README](./ecgdsa-case-study/README.md) |
 | **`secp384r1-mlkem1024-case-study`** | RFC 10024 `SecP384r1MLKEM1024` (`0x11ED`) + RFC 8446 TLS 1.3 HKDF-SHA-384 (`0x1302`, composing `p384`, `sha3-kdf`, `mlkem1024`) | `36` (`0`) | `1,222 / 1,222` (`1,244 / 1,244`) | `1,222 / 1,222` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./secp384r1-mlkem1024-case-study/README.md) |
 | **`ccsds-rs255-case-study`** | CCSDS 131.0-B-5 RS(255,223) (conv + Berlekamp dual-basis, fill, `I=1..5`, PRNG, ASM), 132.0-B-3 TM Frame/CRC-16 & 133.0-B-2 SPP (`ka9q/libfec` + `nasa/cFE` oracle) | `57` (`0`) | `1,915 / 1,915` (`1,939 / 1,939`) | `1,915 / 1,915` | `13 / 13` (`13 / 13`) | `7 / 7` | `3 / 3` | [README](./ccsds-rs255-case-study/README.md) |
+| **`aes256-gcm-case-study`** | NIST FIPS 197 AES-256 + SP 800-38D AES-256-GCM + RFC 8446 TLS 1.3 `0x1302` record AEAD (CT algebraic S-Box, branchless `GF(2^128)`/GHASH, CT unpadding; NIST ACVP) | `73` (`0`) | `3,203 / 3,203` (`3,273 / 3,273`) | `3,203 / 3,203` | `13 / 13` (`13 / 13`) | `7 / 7` | `3 / 3` | [README](./aes256-gcm-case-study/README.md) |
 | **`mldsa87-case-study`** | NIST FIPS 204 ML-DSA-87 (composing `sha3-kdf-case-study` Keccak sponge; NIST ACVP + Galois Cryptol) | `68` (`0`) | `3,983 / 3,983` (`4,041 / 4,041`) | `3,983 / 3,983` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./mldsa87-case-study/README.md) |
 
 ---
@@ -45,7 +46,7 @@ Every case study follows the same six-pillar offline verification pipeline (docu
 
 ### 1. Host Verification Suite & Linters
 
-Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all eight case studies:
+Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all nine case studies:
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
@@ -59,4 +60,4 @@ python -m ruff format --check $tests
 
 Full Rocq, WP/RTE, mutant, CompCert `3.18`, and `fc-certc` replays run strictly offline (`--network=none`) inside `framac-certc:local` and `framac-dropin-src:local` via `docker create` + `docker cp` + `docker start -a` + `docker rm -f` (avoiding `-v` bind mounts on OneDrive).
 
-Stage the target case study directory alongside `wp-why3-proofcheck/mlw_sync/canonical_mlw` and `cil-clight-bridge` from a sibling checkout of [Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification) (`sha3-kdf-case-study` when replaying `mlkem1024-case-study` or `mldsa87-case-study`; `p384-case-study`, `sha3-kdf-case-study`, and `mlkem1024-case-study` when replaying `secp384r1-mlkem1024-case-study`). See each case study's `README.md` for its exact replay command.
+Stage the target case study directory alongside `wp-why3-proofcheck/mlw_sync/canonical_mlw` and `cil-clight-bridge` from a sibling checkout of [Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification) (`sha3-kdf-case-study` when replaying `mlkem1024-case-study` or `mldsa87-case-study`; `p384-case-study`, `sha3-kdf-case-study`, and `mlkem1024-case-study` when replaying `secp384r1-mlkem1024-case-study`; `aes128-case-study` and `secp384r1-mlkem1024-case-study` when replaying `aes256-gcm-case-study`). See each case study's `README.md` for its exact replay command.
