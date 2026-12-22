@@ -7,7 +7,7 @@ This repository is the companion case-study corpus to:
 - **[Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification)**: Rocq `9.2` models of Frama-C, the 12 canonical Rocq-proved `.mlw` WP background theories (`wp-why3-proofcheck/mlw_sync/canonical_mlw`), and the `fc-certc` CompCert `3.18` translation validator (`cil-clight-bridge`).
 - **[Harvester57/Frama-C-verified-fork](https://github.com/Harvester57/Frama-C-verified-fork)**: directly compilable verified Frama-C `35.0` fork and Docker images.
 
-All five case studies were migrated here with full commit history from `Harvester57/Frama-C-verification`.
+The initial five case studies were migrated here with full commit history from `Harvester57/Frama-C-verification`.
 
 ---
 
@@ -23,6 +23,7 @@ Every figure below is relayed from the committed JSON certification reports insi
 | **`mlkem1024-case-study`** | NIST FIPS 203 ML-KEM-1024 (composing `sha3-kdf-case-study` Keccak sponge; NIST ACVP) | `44` (`0`) | `1,934 / 1,934` (`1,984 / 1,984`) | `1,934 / 1,934` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./mlkem1024-case-study/README.md) |
 | **`ecgdsa-case-study`** | BSI TR-03111 / RFC 5639 `brainpoolP256r1` + `brainpoolP384r1` EC-GDSA (general-`a` Jacobian/RCB CT curves) | `170` (`0`) | `9,969 / 9,969` (`10,053 / 10,053`) | `9,969 / 9,969` | `16 / 16` (`16 / 16`) | `14 / 14` | `6 / 6` | [README](./ecgdsa-case-study/README.md) |
 | **`secp384r1-mlkem1024-case-study`** | RFC 10024 `SecP384r1MLKEM1024` (`0x11ED`) + RFC 8446 TLS 1.3 HKDF-SHA-384 (`0x1302`, composing `p384`, `sha3-kdf`, `mlkem1024`) | `36` (`0`) | `1,222 / 1,222` (`1,244 / 1,244`) | `1,222 / 1,222` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./secp384r1-mlkem1024-case-study/README.md) |
+| **`mldsa87-case-study`** | NIST FIPS 204 ML-DSA-87 (composing `sha3-kdf-case-study` Keccak sponge; NIST ACVP + Galois Cryptol) | `68` (`0`) | `3,983 / 3,983` (`4,041 / 4,041`) | `3,983 / 3,983` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./mldsa87-case-study/README.md) |
 
 ---
 
@@ -43,7 +44,7 @@ Every case study follows the same six-pillar offline verification pipeline (docu
 
 ### 1. Host Verification Suite & Linters
 
-Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all six case studies:
+Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all seven case studies:
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
@@ -57,4 +58,4 @@ python -m ruff format --check $tests
 
 Full Rocq, WP/RTE, mutant, CompCert `3.18`, and `fc-certc` replays run strictly offline (`--network=none`) inside `framac-certc:local` and `framac-dropin-src:local` via `docker create` + `docker cp` + `docker start -a` + `docker rm -f` (avoiding `-v` bind mounts on OneDrive).
 
-Stage the target case study directory alongside `wp-why3-proofcheck/mlw_sync/canonical_mlw` and `cil-clight-bridge` from a sibling checkout of [Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification) (`sha3-kdf-case-study` when replaying `mlkem1024-case-study`; `p384-case-study`, `sha3-kdf-case-study`, and `mlkem1024-case-study` when replaying `secp384r1-mlkem1024-case-study`). See each case study's `README.md` for its exact replay command.
+Stage the target case study directory alongside `wp-why3-proofcheck/mlw_sync/canonical_mlw` and `cil-clight-bridge` from a sibling checkout of [Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification) (`sha3-kdf-case-study` when replaying `mlkem1024-case-study` or `mldsa87-case-study`; `p384-case-study`, `sha3-kdf-case-study`, and `mlkem1024-case-study` when replaying `secp384r1-mlkem1024-case-study`). See each case study's `README.md` for its exact replay command.

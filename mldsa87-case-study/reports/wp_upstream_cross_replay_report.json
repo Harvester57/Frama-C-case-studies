@@ -1,0 +1,181 @@
+{
+  "tool": "frama-c",
+  "frama_c_version": "35.0~~dev (Bromine)",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "translation_units_total": 4,
+  "translation_units_passed": 4,
+  "goals_total_json": 3983,
+  "goals_valid_json": 3983,
+  "goals_non_valid_json": 0,
+  "log_proved": 4041,
+  "log_total": 4041,
+  "verdict_counts": {
+    "valid": 3983
+  },
+  "prover_counts": {
+    "Terminating": 29,
+    "Unreachable": 29,
+    "Qed": 2433,
+    "Alt-Ergo 2.6.4": 1394,
+    "CVC5 1.1.2": 50,
+    "Z3 4.13.3": 106
+  },
+  "non_valid_goals": [],
+  "unsound_diagnostic_count": 0,
+  "unsound_diagnostics": [],
+  "smoke_tests": {
+    "enabled": true,
+    "status": "passed",
+    "smoke_goals_total": 966,
+    "smoke_goals_passed": 966,
+    "smoke_goals_failed": 0,
+    "failed_goals": [],
+    "elapsed_seconds": 361.576
+  },
+  "hardening_audit": {
+    "strict_mode": true,
+    "smoke_enabled": true,
+    "diagnostics_clean": true,
+    "smoke_clean": true
+  },
+  "elapsed_seconds": 788.259,
+  "translation_units": [
+    {
+      "file": "c/mldsa87_ntt.c",
+      "script_mode": "smt_direct",
+      "status": "passed",
+      "goals_total_json": 603,
+      "goals_valid_json": 603,
+      "goals_non_valid_json": 0,
+      "log_proved": 619,
+      "log_total": 619,
+      "verdict_counts": {
+        "valid": 603
+      },
+      "prover_counts": {
+        "Terminating": 8,
+        "Unreachable": 8,
+        "Qed": 344,
+        "Alt-Ergo 2.6.4": 230,
+        "CVC5 1.1.2": 20,
+        "Z3 4.13.3": 9
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 105,
+        "smoke_goals_passed": 105,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 15.076
+      },
+      "elapsed_seconds": 25.988
+    },
+    {
+      "file": "c/mldsa87_codec.c",
+      "script_mode": "smt_direct",
+      "status": "passed",
+      "goals_total_json": 1095,
+      "goals_valid_json": 1095,
+      "goals_non_valid_json": 0,
+      "log_proved": 1123,
+      "log_total": 1123,
+      "verdict_counts": {
+        "valid": 1095
+      },
+      "prover_counts": {
+        "Terminating": 14,
+        "Unreachable": 14,
+        "Qed": 608,
+        "Alt-Ergo 2.6.4": 420,
+        "CVC5 1.1.2": 11,
+        "Z3 4.13.3": 56
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 206,
+        "smoke_goals_passed": 206,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 37.88
+      },
+      "elapsed_seconds": 133.214
+    },
+    {
+      "file": "c/mldsa87_keygen.c",
+      "script_mode": "smt_direct",
+      "status": "passed",
+      "goals_total_json": 1066,
+      "goals_valid_json": 1066,
+      "goals_non_valid_json": 0,
+      "log_proved": 1076,
+      "log_total": 1076,
+      "verdict_counts": {
+        "valid": 1066
+      },
+      "prover_counts": {
+        "Terminating": 5,
+        "Unreachable": 5,
+        "Qed": 619,
+        "Alt-Ergo 2.6.4": 418,
+        "CVC5 1.1.2": 8,
+        "Z3 4.13.3": 21
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 272,
+        "smoke_goals_passed": 272,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 112.281
+      },
+      "elapsed_seconds": 141.525
+    },
+    {
+      "file": "c/mldsa87_sign.c",
+      "script_mode": "smt_direct",
+      "status": "passed",
+      "goals_total_json": 1219,
+      "goals_valid_json": 1219,
+      "goals_non_valid_json": 0,
+      "log_proved": 1223,
+      "log_total": 1223,
+      "verdict_counts": {
+        "valid": 1219
+      },
+      "prover_counts": {
+        "Terminating": 2,
+        "Unreachable": 2,
+        "Qed": 862,
+        "Alt-Ergo 2.6.4": 326,
+        "CVC5 1.1.2": 11,
+        "Z3 4.13.3": 20
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 383,
+        "smoke_goals_passed": 383,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 196.339
+      },
+      "elapsed_seconds": 125.858
+    }
+  ]
+}
