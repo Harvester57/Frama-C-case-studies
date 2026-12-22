@@ -1,5 +1,5 @@
 /* Standalone zero-dependency ISO C99 KAT & parity harness for BSI TR-03111
- * v2.0 ECGDSA over RFC 5639 brainpoolP256r1.
+ * v2.10 ECGDSA over RFC 5639 brainpoolP256r1.
  *
  * Verifies:
  *   1. All 3 manifest KAT vectors (KAT1 even-Y, KAT2 odd-Y, KAT3 SHA-256("abc")

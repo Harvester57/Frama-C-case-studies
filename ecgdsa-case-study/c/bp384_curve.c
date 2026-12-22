@@ -5,7 +5,7 @@
  *   - Constant-time Renes-Costello-Batina (RCB) 2016 Algorithm 1 (arbitrary a)
  *     complete homogeneous projective addition and 384-step branchless scalar
  *     multiplication
- *   - BSI TR-03111 v2.0 Section 3.2.1 compressed and uncompressed point codecs
+ *   - BSI TR-03111 v2.10 Sections 3.2.1-3.2.2 compressed and uncompressed point codecs
  *
  * Pure ISO C99 by-value structs, assigns \nothing, zero limb arithmetic:
  * all field operations delegate exclusively to Layer 1 (bp384_field_spec.h).
@@ -240,7 +240,7 @@ uint32_t bp384_ec_is_point_affine(bp384_affine_t S) {
   return bp384_fe_eq(y2, rhs);
 }
 
-/* BSI TR-03111 Section 3.2.1 point compression: 0x02/0x03 || 48-byte X */
+/* BSI TR-03111 Section 3.2.2 point compression: 0x02/0x03 || 48-byte X */
 bp384_compressed_t bp384_ec_compress(bp384_affine_t S) {
   bp384_compressed_t out;
   bp384_bytes48_t xb = bp384_fe_to_bytes(S.x);
@@ -270,7 +270,7 @@ bp384_compressed_t bp384_ec_compress(bp384_affine_t S) {
   return out;
 }
 
-/* BSI TR-03111 Section 3.2.1 point decompression with strict 0 <= x < p */
+/* BSI TR-03111 Section 3.2.2 point decompression with strict 0 <= x < p */
 bp384_affine_opt_t bp384_ec_decompress(bp384_compressed_t S) {
   bp384_affine_opt_t out;
   out.ok = 0U;

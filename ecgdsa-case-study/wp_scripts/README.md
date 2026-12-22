@@ -4,7 +4,7 @@ This directory supports deterministic `-wp-script batch` replay for [ecgdsa-case
 
 ## Automated Replay Policy
 
-1. All eight core dual-curve RFC 5639 (`brainpoolP256r1` + `brainpoolP384r1`) / BSI TR-03111 v2.0 ECGDSA C99 translation units are verified modularly under `-wp -wp-rte -wp-cache none` with all 12 canonical Rocq-proved `.mlw` theories overlaid from [canonical_mlw](https://github.com/Harvester57/Frama-C-verification/tree/main/wp-why3-proofcheck/mlw_sync/canonical_mlw) into a staged writable `-wp-share`:
+1. All eight core dual-curve RFC 5639 (`brainpoolP256r1` + `brainpoolP384r1`) / BSI TR-03111 v2.10 ECGDSA C99 translation units are verified modularly under `-wp -wp-rte -wp-cache none` with all 12 canonical Rocq-proved `.mlw` theories overlaid from [canonical_mlw](https://github.com/Harvester57/Frama-C-verification/tree/main/wp-why3-proofcheck/mlw_sync/canonical_mlw) into a staged writable `-wp-share`:
    - `brainpoolP256r1` (8x32-bit limbs, SHA-256): [bp256_field.c](../c/bp256_field.c), [bp256_scalar.c](../c/bp256_scalar.c), [bp256_curve.c](../c/bp256_curve.c), and [bp256_ecgdsa.c](../c/bp256_ecgdsa.c).
    - `brainpoolP384r1` (12x32-bit limbs, SHA-384): [bp384_field.c](../c/bp384_field.c), [bp384_scalar.c](../c/bp384_scalar.c), [bp384_curve.c](../c/bp384_curve.c), and [bp384_ecgdsa.c](../c/bp384_ecgdsa.c).
 2. Every proof obligation across Layers 1, 2, and 3 for both curves discharges automatically via WP Qed + Alt-Ergo 2.6.4 + CVC5 1.1.2 + Z3 4.13.3 using explicit ghost witnesses and closed zero-axiom ACSL contracts, requiring zero hand-edited proof scripts.

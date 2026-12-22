@@ -1,4 +1,4 @@
-(** * BSI TR-03111 v2.0 ECGDSA over RFC 5639 brainpoolP384r1:
+(** * BSI TR-03111 v2.10 ECGDSA over RFC 5639 brainpoolP384r1:
  *   Soundness, Constant-Time Equivalence, Point & Signature Codecs, and KAT1-3
  *
  * Track B (Rocq 9.2, zero axioms, zero Admitted, zero classical logic).
@@ -225,7 +225,7 @@ Proof.
     reflexivity.
 Qed.
 
-(** ** 2. BSI TR-03111 Section 3.2.1 Point Codecs and Section 5.2.1.2 Plain Signature Codec *)
+(** ** 2. BSI TR-03111 Sections 3.2.1-3.2.2 Point Codecs and Section 5.2.1.2 Plain Signature Codec *)
 
 Definition ec_compress384 (P : aff_pt) : option (Z * Z) :=
   match P with
@@ -389,7 +389,7 @@ Proof.
   rewrite Hchk. reflexivity.
 Qed.
 
-(** ** 3. BSI TR-03111 v2.0 ECGDSA Specification (Standard & Constant-Time) *)
+(** ** 3. BSI TR-03111 v2.10 ECGDSA Specification (Standard & Constant-Time) *)
 
 Definition private_to_public384 (d : Z) : proj_pt :=
   ec_mult_naf_384 BP384_P BP384_A (FN384_Inv d) G384_proj.
@@ -642,7 +642,7 @@ Proof.
   apply (ecgdsa384_sign_verify_sound h d k r s Hd Hk Hsign).
 Qed.
 
-(** ** 5. BSI TR-03111 v2.0 brainpoolP384r1 Known-Answer Tests (KAT1, KAT2, KAT3) *)
+(** ** 5. BSI TR-03111 v2.10 brainpoolP384r1 Known-Answer Tests (KAT1, KAT2, KAT3) *)
 
 Lemma private_to_public384_cert : forall d d_inv px py,
   0 < d < BP384_N -> 0 < d_inv < BP384_N ->

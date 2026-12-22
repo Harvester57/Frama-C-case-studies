@@ -1,4 +1,4 @@
-(** * BSI TR-03111 v2.0 ECGDSA over RFC 5639 brainpoolP256r1:
+(** * BSI TR-03111 v2.10 ECGDSA over RFC 5639 brainpoolP256r1:
  *   Soundness, Constant-Time Equivalence, Point & Signature Codecs, and KAT1-3
  *
  * Track B (Rocq 9.2, zero axioms, zero Admitted, zero classical logic).
@@ -114,7 +114,7 @@ Proof.
   lia.
 Qed.
 
-(** ** 2. BSI TR-03111 Section 3.2.1 Point Codecs and Section 5.2.1.2 Plain Signature Codec *)
+(** ** 2. BSI TR-03111 Sections 3.2.1-3.2.2 Point Codecs and Section 5.2.1.2 Plain Signature Codec *)
 
 Definition ec_compress (P : aff_pt) : option (Z * Z) :=
   match P with
@@ -278,7 +278,7 @@ Proof.
   rewrite Hchk. reflexivity.
 Qed.
 
-(** ** 3. BSI TR-03111 v2.0 ECGDSA Specification (Standard & Constant-Time) *)
+(** ** 3. BSI TR-03111 v2.10 ECGDSA Specification (Standard & Constant-Time) *)
 
 Definition private_to_public (d : Z) : proj_pt :=
   ec_mult_naf BP256_P BP256_A (FN_Inv d) G_proj.
@@ -531,7 +531,7 @@ Proof.
   apply (ecgdsa_sign_verify_sound h d k r s Hd Hk Hsign).
 Qed.
 
-(** ** 5. BSI TR-03111 v2.0 brainpoolP256r1 Known-Answer Tests (KAT1, KAT2, KAT3) *)
+(** ** 5. BSI TR-03111 v2.10 brainpoolP256r1 Known-Answer Tests (KAT1, KAT2, KAT3) *)
 
 (* KAT1: "BSI TR-03111 ECGDSA brainpoolP256r1 test vector 1" (even-Y 0x02, digest < n) *)
 Definition KAT1_E  : Z := 0xa56e21e2a0bbf24d871708231a64c562e8bf9a1ec1deb6611bb01207df45335c.

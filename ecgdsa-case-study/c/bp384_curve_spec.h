@@ -6,7 +6,7 @@
  *   - Constant-time Renes-Costello-Batina (RCB) 2016 Algorithm 1 (arbitrary a)
  *     complete homogeneous projective addition and 384-step branchless scalar
  *     multiplication
- *   - BSI TR-03111 v2.0 Section 3.2.1 compressed (49-byte) and uncompressed
+ *   - BSI TR-03111 v2.10 Sections 3.2.1-3.2.2 compressed (49-byte) and uncompressed
  *     (97-byte) point encodings with strict canonical coordinate validation
  *
  * Zero axioms, zero aggregate struct literals in ACSL, zero nested comments.
@@ -56,7 +56,7 @@
   predicate EC_IsPointAffine(integer x, integer y) =
     FP_Sqr(y) == EC_CurveRHS(x);
 
-  // BSI TR-03111 Section 3.2.1 compressed point codec (49 bytes: 0x02/0x03 || X)
+  // BSI TR-03111 Section 3.2.2 compressed point codec (49 bytes: 0x02/0x03 || X)
   logic integer comp49_x_val_prefix(bp384_compressed_t c, integer k) =
     (k <= 0) ? 0 : comp49_x_val_prefix(c, k - 1) * 256 + c.b[k];
 

@@ -3,7 +3,7 @@
  *
  * Standards:
  *   - RFC 5639 Section 3.4 (brainpoolP256r1)
- *   - BSI TR-03111 Version 2.0 (2012-06-28), Sections 3.2.1, 4.1.3, 4.2.2
+ *   - BSI TR-03111 Version 2.10 (2018-06-01), Sections 3.2.1, 3.2.2, 4.1.3, 4.2.2
  *
  * Zero axioms, zero uninterpreted symbols, zero nested C comments inside ACSL.
  */

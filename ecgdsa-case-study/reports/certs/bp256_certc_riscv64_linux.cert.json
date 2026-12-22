@@ -7,19 +7,19 @@
   "certification_mode": "full_executable",
   "status": "certified",
   "failed_gate": null,
-  "timestamp_utc": "2026-12-18T14:26:22Z",
+  "timestamp_utc": "2026-12-18T15:27:40Z",
   "target": "riscv64-linux",
   "machdep": "riscv64",
   "source": {
     "path": "bp256_certc_harness.c",
-    "sha256": "808d4a280cd6838ff1c47fb9ea40a66aa8238daffa3153b5741f41882f3bb872",
+    "sha256": "7607a58d4b5be9c1a234ac18fb4369efb9a11a804d073f4f47904d20fc044fb0",
     "preprocessed_sha256": "319d7957caa82d56a816f04de371f7db3208bab30cc9c41938750279c80e8d77",
     "multi_tu": false,
     "tu_count": 1,
     "translation_units": [
       {
         "path": "bp256_certc_harness.c",
-        "sha256": "808d4a280cd6838ff1c47fb9ea40a66aa8238daffa3153b5741f41882f3bb872",
+        "sha256": "7607a58d4b5be9c1a234ac18fb4369efb9a11a804d073f4f47904d20fc044fb0",
         "preprocessed_sha256": "319d7957caa82d56a816f04de371f7db3208bab30cc9c41938750279c80e8d77"
       }
     ]
@@ -821,7 +821,7 @@
     "compile_only": false,
     "compiled": true,
     "output_path": "bp256_certc_riscv64_linux",
-    "binary_sha256": "2007ba7d52001076524065e62e6f1329c6c6c3f96fd6af7656ce3be06c7fd1d9",
+    "binary_sha256": "584da0c4d7577624f712c0221b09337c07d5d72d0a9b94c06f648bd0d8d5bb67",
     "binary_size_bytes": 17688,
     "elf_machine_expected": "EM_RISCV",
     "elf_machine_observed": "RISC-V",

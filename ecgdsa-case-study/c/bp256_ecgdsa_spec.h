@@ -1,4 +1,4 @@
-/* Closed, zero-axiom ACSL specification for BSI TR-03111 v2.0 Layer 3
+/* Closed, zero-axiom ACSL specification for BSI TR-03111 v2.10 Layer 3
  * ECGDSA over RFC 5639 brainpoolP256r1 (Sections 4.1.3, 4.2.2, 5.2.1.2).
  *
  * Key differences from FIPS 186-5 ECDSA:
@@ -105,7 +105,7 @@
     0 < r_raw < N256_MOD && 0 < s_raw < N256_MOD;
 */
 
-/* ---- Layer 3: Pre-hashed BSI TR-03111 v2.0 ECGDSA API (bp256_ecgdsa.c) ---- */
+/* ---- Layer 3: Pre-hashed BSI TR-03111 v2.10 ECGDSA API (bp256_ecgdsa.c) ---- */
 
 /*@
   terminates \true;

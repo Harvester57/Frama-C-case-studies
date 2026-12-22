@@ -20,7 +20,7 @@
       "both_rejected_count": 8
     }
   },
-  "elapsed_seconds": 139.196,
+  "elapsed_seconds": 135.837,
   "mutants": [
     {
       "mutant_id": "mut_carry_drop",
@@ -40,7 +40,7 @@
       "kat_exit_code": 10,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 10.165
+      "elapsed_seconds": 9.626
     },
     {
       "mutant_id": "mut_mont_m0inv",
@@ -60,7 +60,7 @@
       "kat_exit_code": 10,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.525
+      "elapsed_seconds": 7.49
     },
     {
       "mutant_id": "mut_sqrt_exp",
@@ -80,7 +80,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 8.034
+      "elapsed_seconds": 7.901
     },
     {
       "mutant_id": "mut_wrong_a",
@@ -100,7 +100,7 @@
       "kat_exit_code": 10,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.728
+      "elapsed_seconds": 7.892
     },
     {
       "mutant_id": "mut_double_a_term",
@@ -124,7 +124,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 9.141
+      "elapsed_seconds": 8.966
     },
     {
       "mutant_id": "mut_ecgdsa_sign_plus_e",
@@ -144,7 +144,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 10.696
+      "elapsed_seconds": 9.925
     },
     {
       "mutant_id": "mut_ecgdsa_pubkey_no_inv",
@@ -172,7 +172,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 8.043
+      "elapsed_seconds": 7.598
     },
     {
       "mutant_id": "mut_verify_skip_rs_zero",
@@ -192,7 +192,7 @@
       "kat_exit_code": 37,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 8.17
+      "elapsed_seconds": 8.01
     },
     {
       "mutant_id": "mut_bp384_carry_drop",
@@ -212,7 +212,7 @@
       "kat_exit_code": 9,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 9.811
+      "elapsed_seconds": 10.141
     },
     {
       "mutant_id": "mut_bp384_mont_m0inv",
@@ -232,7 +232,7 @@
       "kat_exit_code": 8,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.89
+      "elapsed_seconds": 7.61
     },
     {
       "mutant_id": "mut_bp384_sqrt_exp",
@@ -252,7 +252,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 8.446
+      "elapsed_seconds": 7.876
     },
     {
       "mutant_id": "mut_bp384_wrong_a",
@@ -272,7 +272,7 @@
       "kat_exit_code": 10,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.495
+      "elapsed_seconds": 7.685
     },
     {
       "mutant_id": "mut_bp384_double_a_term",
@@ -296,7 +296,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 9.304
+      "elapsed_seconds": 9.141
     },
     {
       "mutant_id": "mut_bp384_ecgdsa_sign_plus_e",
@@ -316,7 +316,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 10.538
+      "elapsed_seconds": 10.292
     },
     {
       "mutant_id": "mut_bp384_ecgdsa_pubkey_no_inv",
@@ -344,7 +344,7 @@
       "kat_exit_code": 12,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 7.78
+      "elapsed_seconds": 7.588
     },
     {
       "mutant_id": "mut_bp384_verify_skip_rs_zero",
@@ -364,7 +364,7 @@
       "kat_exit_code": 37,
       "kat_rejected": true,
       "both_rejected": true,
-      "elapsed_seconds": 8.341
+      "elapsed_seconds": 8.012
     }
   ]
 }
