@@ -1,5 +1,5 @@
 /* fc-certc Translation-Validation & 3-Architecture Certification Harness for
- * BSI TR-03111 v2.0 ECGDSA over RFC 5639 brainpoolP384r1.
+ * BSI TR-03111 v2.10 ECGDSA over RFC 5639 brainpoolP384r1.
  *
  * Self-contained pointer/array (uint32_t[12]) ISO C99 companion to
  * c/bp384_{field,scalar,curve,ecgdsa}.c with ZERO struct-by-value passing and

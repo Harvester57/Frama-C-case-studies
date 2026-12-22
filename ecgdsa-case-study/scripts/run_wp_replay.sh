@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Offline Frama-C WP + RTE verification & deterministic replay across all 8 core
-# dual-curve RFC 5639 brainpoolP256r1 + brainpoolP384r1 / BSI TR-03111 v2.0 ECGDSA
+# dual-curve RFC 5639 brainpoolP256r1 + brainpoolP384r1 / BSI TR-03111 v2.10 ECGDSA
 # C99 translation units:
 #   - c/bp256_field.c
 #   - c/bp256_scalar.c

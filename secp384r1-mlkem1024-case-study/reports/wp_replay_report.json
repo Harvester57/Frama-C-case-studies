@@ -1,0 +1,145 @@
+{
+  "tool": "frama-c-verified",
+  "frama_c_version": "35.0~~dev (Bromine)",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "translation_units_total": 3,
+  "translation_units_passed": 3,
+  "goals_total_json": 1222,
+  "goals_valid_json": 1222,
+  "goals_non_valid_json": 0,
+  "log_proved": 1244,
+  "log_total": 1244,
+  "verdict_counts": {
+    "valid": 1222
+  },
+  "prover_counts": {
+    "Terminating": 11,
+    "Unreachable": 11,
+    "Qed": 820,
+    "Alt-Ergo 2.6.4": 328,
+    "CVC5 1.1.2": 36,
+    "Z3 4.13.3": 38
+  },
+  "non_valid_goals": [],
+  "unsound_diagnostic_count": 0,
+  "unsound_diagnostics": [],
+  "smoke_tests": {
+    "enabled": true,
+    "status": "passed",
+    "smoke_goals_total": 364,
+    "smoke_goals_passed": 364,
+    "smoke_goals_failed": 0,
+    "failed_goals": [],
+    "elapsed_seconds": 54.568
+  },
+  "hardening_audit": {
+    "strict_mode": true,
+    "diagnostics_clean": true,
+    "smoke_clean": true
+  },
+  "elapsed_seconds": 106.295,
+  "translation_units": [
+    {
+      "file": "c/p384_ecdh.c",
+      "script_mode": "smt_direct",
+      "status": "passed",
+      "goals_total_json": 396,
+      "goals_valid_json": 396,
+      "goals_non_valid_json": 0,
+      "log_proved": 410,
+      "log_total": 410,
+      "verdict_counts": {
+        "valid": 396
+      },
+      "prover_counts": {
+        "Terminating": 7,
+        "Unreachable": 7,
+        "Qed": 252,
+        "Alt-Ergo 2.6.4": 129,
+        "CVC5 1.1.2": 1,
+        "Z3 4.13.3": 14
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 136,
+        "smoke_goals_passed": 136,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 20.294
+      },
+      "elapsed_seconds": 13.908
+    },
+    {
+      "file": "c/secp384r1_mlkem1024.c",
+      "script_mode": "smt_direct",
+      "status": "passed",
+      "goals_total_json": 422,
+      "goals_valid_json": 422,
+      "goals_non_valid_json": 0,
+      "log_proved": 426,
+      "log_total": 426,
+      "verdict_counts": {
+        "valid": 422
+      },
+      "prover_counts": {
+        "Terminating": 2,
+        "Unreachable": 2,
+        "Qed": 272,
+        "Alt-Ergo 2.6.4": 101,
+        "CVC5 1.1.2": 35,
+        "Z3 4.13.3": 14
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 125,
+        "smoke_goals_passed": 125,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 20.923
+      },
+      "elapsed_seconds": 24.131
+    },
+    {
+      "file": "c/tls13_hkdf_sha384.c",
+      "script_mode": "smt_direct",
+      "status": "passed",
+      "goals_total_json": 404,
+      "goals_valid_json": 404,
+      "goals_non_valid_json": 0,
+      "log_proved": 408,
+      "log_total": 408,
+      "verdict_counts": {
+        "valid": 404
+      },
+      "prover_counts": {
+        "Terminating": 2,
+        "Unreachable": 2,
+        "Qed": 296,
+        "Alt-Ergo 2.6.4": 98,
+        "Z3 4.13.3": 10
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 103,
+        "smoke_goals_passed": 103,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 13.351
+      },
+      "elapsed_seconds": 13.615
+    }
+  ]
+}

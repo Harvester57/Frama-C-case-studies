@@ -7,19 +7,19 @@
   "certification_mode": "full_executable",
   "status": "certified",
   "failed_gate": null,
-  "timestamp_utc": "2026-12-18T14:25:49Z",
+  "timestamp_utc": "2026-12-18T15:27:04Z",
   "target": "x86_64-linux",
   "machdep": "gcc_x86_64",
   "source": {
     "path": "bp256_certc_harness.c",
-    "sha256": "808d4a280cd6838ff1c47fb9ea40a66aa8238daffa3153b5741f41882f3bb872",
+    "sha256": "7607a58d4b5be9c1a234ac18fb4369efb9a11a804d073f4f47904d20fc044fb0",
     "preprocessed_sha256": "bcd92e0b5832e42282b2465c2a27c6e4e63b4cf16d9deacf52ba938a1d5dbb95",
     "multi_tu": false,
     "tu_count": 1,
     "translation_units": [
       {
         "path": "bp256_certc_harness.c",
-        "sha256": "808d4a280cd6838ff1c47fb9ea40a66aa8238daffa3153b5741f41882f3bb872",
+        "sha256": "7607a58d4b5be9c1a234ac18fb4369efb9a11a804d073f4f47904d20fc044fb0",
         "preprocessed_sha256": "bcd92e0b5832e42282b2465c2a27c6e4e63b4cf16d9deacf52ba938a1d5dbb95"
       }
     ]
@@ -821,7 +821,7 @@
     "compile_only": false,
     "compiled": true,
     "output_path": "bp256_certc_x86_64_linux",
-    "binary_sha256": "40d328274185c3b44e9d5afce06022e7d590d40ecc205d8a74c0c12d8c6c4c9b",
+    "binary_sha256": "9a359de7937b29086e624d62ffb3bf61c44244355ab46d2a4f65177a7ff27f1d",
     "binary_size_bytes": 24912,
     "elf_machine_expected": "EM_X86_64",
     "elf_machine_observed": "Advanced Micro Devices X86-64",

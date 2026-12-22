@@ -1,14 +1,14 @@
-# Formally Verified BSI TR-03111 v2.0 ECGDSA / RFC 5639 Dual-Curve Case Study (`ecgdsa-case-study/`)
+# Formally Verified BSI TR-03111 v2.10 ECGDSA / RFC 5639 Dual-Curve Case Study (`ecgdsa-case-study/`)
 
-An open-source, strictly offline, end-to-end formally verified ISO C99 implementation of Elliptic Curve German Digital Signature Algorithm (ECGDSA, BSI TR-03111 Version 2.0) covering both RFC 5639 `brainpoolP256r1` (256-bit, SHA-256) and `brainpoolP384r1` (384-bit, SHA-384) general-$a$ elliptic curves, backed by Rocq 9.2 mathematical proofs, Frama-C 35.0 WP + RTE deductive verification over canonical Rocq-proved `.mlw` theories, adversarial mutant rejection, and CompCert 3.18 / `fc-certc` 3-architecture binary certification.
+An open-source, strictly offline, end-to-end formally verified ISO C99 implementation of Elliptic Curve German Digital Signature Algorithm (ECGDSA, BSI TR-03111 Version 2.10) covering both RFC 5639 `brainpoolP256r1` (256-bit, SHA-256) and `brainpoolP384r1` (384-bit, SHA-384) general-$a$ elliptic curves, backed by Rocq 9.2 mathematical proofs, Frama-C 35.0 WP + RTE deductive verification over canonical Rocq-proved `.mlw` theories, adversarial mutant rejection, and CompCert 3.18 / `fc-certc` 3-architecture binary certification.
 
 ## Normative Specification Anchors
 
 All domain constants, Montgomery Bezout witnesses, constructive primality certificate trees, cubic no-2-torsion inverse witnesses, and deterministic ECGDSA known-answer tests are pinned in two manifests:
 
-- **`brainpoolP256r1` (RFC 5639 Section 3.4, SHA-256)**: [TR03111_RFC5639_MANIFEST.json](./reference/TR03111_RFC5639_MANIFEST.json) (SHA-256 `c875a795262f07530d743aa62e7a291f28fec1c6b2fa91960f941b921f119e67`), general short Weierstrass $y^2 = x^3 + ax + b \pmod{p}$ with $a \neq -3$, $p \equiv 3 \pmod{4}$, cofactor $h = 1$, 32-byte field/scalar codecs, 33-byte compressed (`0x02`/`0x03`) and 65-byte uncompressed (`0x04`) point codecs, and 64-byte plain `R||S` signature encoding.
-- **`brainpoolP384r1` (RFC 5639 Section 3.6, SHA-384)**: [TR03111_RFC5639_BP384_MANIFEST.json](./reference/TR03111_RFC5639_BP384_MANIFEST.json) (SHA-256 `d415b6485aa93a0e9b3478a3fe1069bf0cbd3e93b9c496caebf7a2e01d6d3dba`), general short Weierstrass $y^2 = x^3 + ax + b \pmod{p}$ with $a \neq -3$, $p \equiv 3 \pmod{4}$, cofactor $h = 1$, 48-byte field/scalar codecs, 49-byte compressed (`0x02`/`0x03`) and 97-byte uncompressed (`0x04`) point codecs, and 96-byte plain `R||S` signature encoding.
-- **Signature Standard**: BSI TR-03111 Version 2.0 (2012-06-28), Sections 3.2.1 (point codecs), 4.1.3 (key generation $P'_A = [d_A^{-1} \bmod n]G$), 4.2.2 (inversion-free signing $s = (kr - e)d_A \bmod n$ and verification), and 5.2.1.2 (plain `R||S` signature encoding).
+- **`brainpoolP256r1` (RFC 5639 Section 3.4, SHA-256)**: [TR03111_RFC5639_MANIFEST.json](./reference/TR03111_RFC5639_MANIFEST.json) (SHA-256 `18fe28fc0e8b5f901d3e90c6f635e9e724c16b586aaa1bd75812eb694740f4cc`), general short Weierstrass $y^2 = x^3 + ax + b \pmod{p}$ with $a \neq -3$, $p \equiv 3 \pmod{4}$, cofactor $h = 1$, 32-byte field/scalar codecs, 33-byte compressed (`0x02`/`0x03`) and 65-byte uncompressed (`0x04`) point codecs, and 64-byte plain `R||S` signature encoding.
+- **`brainpoolP384r1` (RFC 5639 Section 3.6, SHA-384)**: [TR03111_RFC5639_BP384_MANIFEST.json](./reference/TR03111_RFC5639_BP384_MANIFEST.json) (SHA-256 `1ee8480392445b541a8c5bd5b4369bd15adf53fcee1b118aa08c190408548756`), general short Weierstrass $y^2 = x^3 + ax + b \pmod{p}$ with $a \neq -3$, $p \equiv 3 \pmod{4}$, cofactor $h = 1$, 48-byte field/scalar codecs, 49-byte compressed (`0x02`/`0x03`) and 97-byte uncompressed (`0x04`) point codecs, and 96-byte plain `R||S` signature encoding.
+- **Signature Standard**: BSI TR-03111 Version 2.10 (2018-06-01), Sections 3.2.1 (uncompressed point codec), 3.2.2 (compressed point codec), 4.1.3 (key generation $P'_A = [d_A^{-1} \bmod n]G$), 4.2.2 (inversion-free signing $s = (kr - e)d_A \bmod n$ and verification), and 5.2.1.2 (plain `R||S` signature encoding).
 
 ---
 
@@ -23,10 +23,10 @@ All domain constants, Montgomery Bezout witnesses, constructive primality certif
 | **Closed Zero-Axiom ACSL** | Zero `axiom`/`axiomatic` blocks across all 6 ACSL headers ([bp256_field_spec.h](./c/bp256_field_spec.h), [bp256_curve_spec.h](./c/bp256_curve_spec.h), [bp256_ecgdsa_spec.h](./c/bp256_ecgdsa_spec.h), [bp384_field_spec.h](./c/bp384_field_spec.h), [bp384_curve_spec.h](./c/bp384_curve_spec.h), [bp384_ecgdsa_spec.h](./c/bp384_ecgdsa_spec.h)); concrete Bezout witness identities eliminate axioms in Montgomery reduction |
 | **Rocq 9.2 Mathematical Proofs** | 11 Track B modules (`Stdlib` + `Flocq` + `coq-compcert.3.18`, strict `-w +deprecated,-deprecated-transitive-library-file`), **171 Theorems** and **291 Lemmas**, **170 / 170** audited headline theorems (`101` BP256 + `69` BP384) `Closed under the global context` (`0 Admitted`, `0` custom axioms, `0` deprecation warnings) |
 | **Deductive Verifier TCB** | Open-source **Rocq-verified Frama-C 35.0 fork** (`frama-c-verified`) + **12 / 12 canonical Rocq-proved `.mlw` WP theories** overlaid from [canonical_mlw](https://github.com/Harvester57/Frama-C-verification/tree/main/wp-why3-proofcheck/mlw_sync/canonical_mlw) + cross-replayed on upstream `frama-c` |
-| **WP + RTE Proof Obligations** | **9,969 / 9,969 JSON goals (`10,053 / 10,053` log goals) 100% `Valid`**, `0` unsound diagnostics, and **1,715 / 1,715 `-wp-smoke-tests` passed** (`WP_STRICT_HARDENING=1`) across all 8 core C translation units (`4` BP256 + `4` BP384) in `787.278s` on `frama-c-verified` and identically (`9,969 / 9,969` JSON, `10,053 / 10,053` log, `0` unsound, `1,715 / 1,715` smoke, `752.137s`) on upstream `frama-c` |
+| **WP + RTE Proof Obligations** | **9,969 / 9,969 JSON goals (`10,053 / 10,053` log goals) 100% `Valid`**, `0` unsound diagnostics, and **1,715 / 1,715 `-wp-smoke-tests` passed** (`WP_STRICT_HARDENING=1`) across all 8 core C translation units (`4` BP256 + `4` BP384) in `752.798s` on `frama-c-verified` and identically (`9,969 / 9,969` JSON, `10,053 / 10,053` log, `0` unsound, `1,715 / 1,715` smoke, `746.440s`) on upstream `frama-c` |
 | **Compiler Gap (C to ELF)** | **CompCert 3.18** (`ccomp`, `ccomp-aarch64`, `ccomp-riscv64`) + `gcc`/`clang` **14-build parity matrix** (`7` BP256 digest `9f0f6e63` + `7` BP384 digest `d9c37494`) across `x86_64`, `aarch64`, and `riscv64` + **6 / 6 `fc-certc` Assurance Certificates** (`46/46` certified Eva functions per target, `0` alarms, BP256 digest `1ea2a396`, BP384 digest `38329585`) |
 | **Adversarial Controls** | **16 / 16 single-defect C mutants** (`8` BP256 + `8` BP384) rejected by both Frama-C WP (`16 / 16`) and KAT harnesses (`16 / 16`) + **16 Rocq negative-witness theorems** ([BP256NegativeWitnesses.v](./rocq/BP256NegativeWitnesses.v) + [BP384NegativeWitnesses.v](./rocq/BP384NegativeWitnesses.v)) |
-| **Full Offline Certification Time** | **1,777.691 seconds** fully unattended, strictly offline (`--network=none`) across all 6 pillars (including `-wp-smoke-tests` vacuity pass) |
+| **Full Offline Certification Time** | **1,715.056 seconds** fully unattended, strictly offline (`--network=none`) across all 6 pillars (including `-wp-smoke-tests` vacuity pass) |
 
 ---
 
@@ -49,7 +49,7 @@ Executed via [check_spec_sync.py](./scripts/check_spec_sync.py) (report: [spec_s
 
 Verified via [rocq/verify.sh](./rocq/verify.sh) (`The Rocq Prover, version 9.2.1`, `rocq-stdlib.9.2.0`, `coq-compcert.3.18`, Track B, strict `-w +deprecated,-deprecated-transitive-library-file` in [rocq/dune](./rocq/dune); report: [rocq_report.json](./reports/rocq_report.json)):
 
-- **Build time**: `673.823s`
+- **Build time**: `642.331s`
 - **Holes / Axioms**: `0 Admitted`, `0` custom axioms, **171 Theorems** and **291 Lemmas** across 11 `.v` files, with **170 / 170** audited headline theorems (`101` BP256 + `69` BP384) reporting `Closed under the global context` in [Audit.v](./rocq/Audit.v).
 - **Modules**:
   - [BP256Field.v](./rocq/BP256Field.v) (27 theorems, 29 lemmas): 8 x 32-bit CompCert `Int.int`/`Int64.int` limb value projections, carry/borrow propagation, uniform CIOS Montgomery reduction soundness for `BP256_P` and `BP256_N`, concrete Bezout witness identities, `fe_div2_limbs_sound`, and 32-byte big-endian `I2OS`/`OS2I` soundness.
@@ -67,25 +67,25 @@ Executed via [run_wp_replay.sh](./scripts/run_wp_replay.sh) across all 8 core C 
 
 | Environment | Binary | Canonical `.mlw` | JSON Goals Valid | Total Log Goals | Unsound / Smoke | Breakdown | Time | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Verified Fork (`framac-certc:local`) | `frama-c-verified` | 12 / 12 | **9,969 / 9,969** (`0` non-valid) | **10,053 / 10,053** | `0` unsound, **1,715 / 1,715** smoke | Terminating: 42, Unreachable: 42, Qed: 6309, Alt-Ergo: 2321, CVC5: 1072, Z3: 267 | 787.278s | [wp_replay_report.json](./reports/wp_replay_report.json) |
-| Upstream (`framac-dropin-src:local`) | `frama-c` | 12 / 12 | **9,969 / 9,969** (`0` non-valid) | **10,053 / 10,053** | `0` unsound, **1,715 / 1,715** smoke | Terminating: 42, Unreachable: 42, Qed: 6309, Alt-Ergo: 2329, CVC5: 1067, Z3: 264 | 752.137s | [wp_upstream_cross_replay_report.json](./reports/wp_upstream_cross_replay_report.json) |
+| Verified Fork (`framac-certc:local`) | `frama-c-verified` | 12 / 12 | **9,969 / 9,969** (`0` non-valid) | **10,053 / 10,053** | `0` unsound, **1,715 / 1,715** smoke | Terminating: 42, Unreachable: 42, Qed: 6309, Alt-Ergo: 2321, CVC5: 1072, Z3: 267 | 752.798s | [wp_replay_report.json](./reports/wp_replay_report.json) |
+| Upstream (`framac-dropin-src:local`) | `frama-c` | 12 / 12 | **9,969 / 9,969** (`0` non-valid) | **10,053 / 10,053** | `0` unsound, **1,715 / 1,715** smoke | Terminating: 42, Unreachable: 42, Qed: 6309, Alt-Ergo: 2328, CVC5: 1066, Z3: 266 | 746.440s | [wp_upstream_cross_replay_report.json](./reports/wp_upstream_cross_replay_report.json) |
 
 Per-translation-unit breakdown (`frama-c-verified`):
 
 | Translation Unit | Curve | JSON Goals Valid | Total Log Goals | Unsound / Smoke | Time |
 | --- | --- | --- | --- | --- | --- |
-| [bp256_field.c](./c/bp256_field.c) | `brainpoolP256r1` | 1,826 / 1,826 | 1,846 / 1,846 | `0` / 252 / 252 | 90.503s |
-| [bp256_scalar.c](./c/bp256_scalar.c) | `brainpoolP256r1` | 1,448 / 1,448 | 1,464 / 1,464 | `0` / 194 / 194 | 75.135s |
-| [bp256_curve.c](./c/bp256_curve.c) | `brainpoolP256r1` | 1,250 / 1,250 | 1,256 / 1,256 | `0` / 368 / 368 | 48.525s |
-| [bp256_ecgdsa.c](./c/bp256_ecgdsa.c) | `brainpoolP256r1` | 415 / 415 | 415 / 415 | `0` / 43 / 43 | 16.010s |
-| [bp384_field.c](./c/bp384_field.c) | `brainpoolP384r1` | 1,885 / 1,885 | 1,905 / 1,905 | `0` / 253 / 253 | 100.537s |
-| [bp384_scalar.c](./c/bp384_scalar.c) | `brainpoolP384r1` | 1,480 / 1,480 | 1,496 / 1,496 | `0` / 194 / 194 | 99.991s |
-| [bp384_curve.c](./c/bp384_curve.c) | `brainpoolP384r1` | 1,250 / 1,250 | 1,256 / 1,256 | `0` / 368 / 368 | 52.728s |
-| [bp384_ecgdsa.c](./c/bp384_ecgdsa.c) | `brainpoolP384r1` | 415 / 415 | 415 / 415 | `0` / 43 / 43 | 14.754s |
+| [bp256_field.c](./c/bp256_field.c) | `brainpoolP256r1` | 1,826 / 1,826 | 1,846 / 1,846 | `0` / 252 / 252 | 92.402s |
+| [bp256_scalar.c](./c/bp256_scalar.c) | `brainpoolP256r1` | 1,448 / 1,448 | 1,464 / 1,464 | `0` / 194 / 194 | 73.364s |
+| [bp256_curve.c](./c/bp256_curve.c) | `brainpoolP256r1` | 1,250 / 1,250 | 1,256 / 1,256 | `0` / 368 / 368 | 51.429s |
+| [bp256_ecgdsa.c](./c/bp256_ecgdsa.c) | `brainpoolP256r1` | 415 / 415 | 415 / 415 | `0` / 43 / 43 | 17.075s |
+| [bp384_field.c](./c/bp384_field.c) | `brainpoolP384r1` | 1,885 / 1,885 | 1,905 / 1,905 | `0` / 253 / 253 | 98.854s |
+| [bp384_scalar.c](./c/bp384_scalar.c) | `brainpoolP384r1` | 1,480 / 1,480 | 1,496 / 1,496 | `0` / 194 / 194 | 76.067s |
+| [bp384_curve.c](./c/bp384_curve.c) | `brainpoolP384r1` | 1,250 / 1,250 | 1,256 / 1,256 | `0` / 368 / 368 | 45.956s |
+| [bp384_ecgdsa.c](./c/bp384_ecgdsa.c) | `brainpoolP384r1` | 415 / 415 | 415 / 415 | `0` / 43 / 43 | 14.177s |
 
 ### Pillar 4: Adversarial 16-Mutant Fail-Closed Rejection Suite (`8` BP256 + `8` BP384)
 
-Executed via [run_mutants.py](./scripts/run_mutants.py) in isolated temporary directories (`139.196s`; report: [mutants_report.json](./reports/mutants_report.json)):
+Executed via [run_mutants.py](./scripts/run_mutants.py) in isolated temporary directories (`135.837s`; report: [mutants_report.json](./reports/mutants_report.json)):
 
 | Mutant ID | Curve | Injected Single Defect | Target File & Function | WP Rejected | KAT Rejected |
 | --- | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Executed via [run_mutants.py](./scripts/run_mutants.py) in isolated temporary di
 
 ### Pillar 5: CompCert 3.18 3-Architecture Certification (14 Builds & 6 `fc-certc` Assurance Certificates)
 
-Executed via [run_compcert_cert.py](./scripts/run_compcert_cert.py) (`141.480s`; report: [compcert_cert_report.json](./reports/compcert_cert_report.json)):
+Executed via [run_compcert_cert.py](./scripts/run_compcert_cert.py) (`148.950s`; report: [compcert_cert_report.json](./reports/compcert_cert_report.json)):
 
 - **Direct CompCert 3.18 + Oracle 14-Build Parity Matrix**:
   - `brainpoolP256r1` (`7 / 7`: [bp256_field.c](./c/bp256_field.c), [bp256_scalar.c](./c/bp256_scalar.c), [bp256_curve.c](./c/bp256_curve.c), [bp256_ecgdsa.c](./c/bp256_ecgdsa.c), [bp256_kat_harness.c](./c/bp256_kat_harness.c)): `ccomp`/`gcc`/`clang` (`x86_64`, `EM_X86_64`), `ccomp-aarch64`/`aarch64-linux-gnu-gcc` (`aarch64`, `EM_AARCH64` via `qemu-aarch64`), `ccomp-riscv64`/`riscv64-linux-gnu-gcc` (`riscv64`, `EM_RISCV` via `qemu-riscv64`) -> `7 / 7` exit `0`, bit-exact KAT digest `9f0f6e63`.

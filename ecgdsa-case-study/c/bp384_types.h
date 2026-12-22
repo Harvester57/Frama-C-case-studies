@@ -1,4 +1,4 @@
-/* brainpoolP384r1 (RFC 5639 Section 3.6) / BSI TR-03111 v2.0 ECGDSA
+/* brainpoolP384r1 (RFC 5639 Section 3.6) / BSI TR-03111 v2.10 ECGDSA
  * core value-semantics C99 types and constants.
  * Pure ISO C99: 12 x uint32_t little-endian limbs, uint64_t products only
  * (zero __uint128_t, CompCert 3.18 safe across x86_64/aarch64/riscv64).

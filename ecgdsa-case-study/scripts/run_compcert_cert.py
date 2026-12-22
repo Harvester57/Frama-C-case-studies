@@ -2,7 +2,7 @@
 """CompCert 3.18 3-architecture certification & fc-certc bridge runner for ecgdsa-case-study.
 
 Runs strictly offline inside framac-certc:local (--network=none) for dual-curve
-BSI TR-03111 v2.0 ECGDSA (RFC 5639 brainpoolP256r1 + brainpoolP384r1):
+BSI TR-03111 v2.10 ECGDSA (RFC 5639 brainpoolP256r1 + brainpoolP384r1):
   1. Compiles c/bp256_{field,scalar,curve,ecgdsa,kat_harness}.c and
      c/bp384_{field,scalar,curve,ecgdsa,kat_harness}.c across 7 compiler/architecture builds
      per curve (14 builds total):

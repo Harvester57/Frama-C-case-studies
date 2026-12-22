@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.0",
+  "case_study": "secp384r1-mlkem1024-case-study",
+  "description": "Multi-source offline provenance manifest for RFC 10024 SecP384r1MLKEM1024 (IANA group 0x11ED) and RFC 8446 Section 7.1/7.3 TLS 1.3 HKDF-SHA-384 (TLS_AES_256_GCM_SHA384, 0x1302).",
+  "protocol_parameters": {
+    "iana_named_group_name": "SecP384r1MLKEM1024",
+    "iana_named_group_id": "0x11ED",
+    "iana_named_group_id_int": 4589,
+    "rfc_hybrid_kem": "RFC 10024",
+    "rfc_tls13": "RFC 8446",
+    "tls_cipher_suite_name": "TLS_AES_256_GCM_SHA384",
+    "tls_cipher_suite_id": "0x1302",
+    "p384_coord_bytes": 48,
+    "p384_scalar_bytes": 48,
+    "p384_uncompressed_tag": 4,
+    "p384_uncompressed_bytes": 97,
+    "p384_ecdh_ss_bytes": 48,
+    "mlkem1024_ek_bytes": 1568,
+    "mlkem1024_dk_bytes": 3168,
+    "mlkem1024_ct_bytes": 1568,
+    "mlkem1024_ss_bytes": 32,
+    "hybrid_client_share_bytes": 1665,
+    "hybrid_server_share_bytes": 1665,
+    "hybrid_ss_bytes": 80,
+    "tls13_sha384_hash_len": 48,
+    "tls13_aes256_gcm_key_len": 32,
+    "tls13_aes256_gcm_iv_len": 12,
+    "tls13_label_prefix": "tls13 ",
+    "tls13_empty_sha384": "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b"
+  },
+  "upstream_sources": {
+    "nsa_foundation": {
+      "repo": "NationalSecurityAgency/Foundation",
+      "url": "https://github.com/NationalSecurityAgency/Foundation",
+      "commit_sha": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+      "license": "Apache-2.0 (with U.S. Government public-domain portions per NOTICE.md)",
+      "sibling_manifests": [
+        "p384-case-study/reference/FOUNDATION_MANIFEST.json",
+        "sha3-kdf-case-study/reference/FOUNDATION_MANIFEST.json"
+      ]
+    },
+    "galois_cryptol_specs": {
+      "repo": "GaloisInc/cryptol-specs",
+      "url": "https://github.com/GaloisInc/cryptol-specs",
+      "commit_sha": "8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c",
+      "license": "BSD-3-Clause",
+      "retained_files_count": 5,
+      "retained_files": {
+        "LICENSE": {
+          "local_path": "reference/galois_mlkem_cryptol/LICENSE",
+          "url": "https://raw.githubusercontent.com/GaloisInc/cryptol-specs/8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c/LICENSE",
+          "sha256": "0c33f41483b634afccdf91a085aa3faf0ae8c53fd43ed3a9bef599dc9e0fd7d8",
+          "bytes": 1504
+        },
+        "Primitive/Asymmetric/KEM/ML_KEM/README.md": {
+          "local_path": "reference/galois_mlkem_cryptol/README.md",
+          "url": "https://raw.githubusercontent.com/GaloisInc/cryptol-specs/8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c/Primitive/Asymmetric/KEM/ML_KEM/README.md",
+          "sha256": "62e4d4ffcd21ebd4c71dde8fc8d8de85c236acc65e8d87d22ff710c2be1c01ee",
+          "bytes": 2480
+        },
+        "Primitive/Asymmetric/KEM/ML_KEM/Specification.cry": {
+          "local_path": "reference/galois_mlkem_cryptol/Specification.cry",
+          "url": "https://raw.githubusercontent.com/GaloisInc/cryptol-specs/8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c/Primitive/Asymmetric/KEM/ML_KEM/Specification.cry",
+          "sha256": "11379d5507806ab0f24576a3cd55bfb87615f22867b01a5244e9e7d0eb50218a",
+          "bytes": 56899
+        },
+        "Primitive/Asymmetric/KEM/ML_KEM/Instantiations/ML_KEM1024.cry": {
+          "local_path": "reference/galois_mlkem_cryptol/Instantiations/ML_KEM1024.cry",
+          "url": "https://raw.githubusercontent.com/GaloisInc/cryptol-specs/8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c/Primitive/Asymmetric/KEM/ML_KEM/Instantiations/ML_KEM1024.cry",
+          "sha256": "cf684124efdfb2aae91b5bbb1d3fa6f9e5ca4544721e4ef157a1cca46459ab04",
+          "bytes": 372
+        },
+        "Primitive/Asymmetric/KEM/ML_KEM/Tests/ML_KEM1024.cry": {
+          "local_path": "reference/galois_mlkem_cryptol/Tests/ML_KEM1024.cry",
+          "url": "https://raw.githubusercontent.com/GaloisInc/cryptol-specs/8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c/Primitive/Asymmetric/KEM/ML_KEM/Tests/ML_KEM1024.cry",
+          "sha256": "6a5162149d08b699ae22b7e5869d51248954fb0226ce9984b6d02a8d135b781a",
+          "bytes": 20021
+        }
+      }
+    },
+    "nist_acvp_server": {
+      "repo": "usnistgov/ACVP-Server",
+      "url": "https://github.com/usnistgov/ACVP-Server",
+      "commit_sha": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+      "local_p384_vectors": {
+        "path": "reference/acvp_kas_ecc_p384.json",
+        "sha256": "26578fa16902d6cb74360dea2b280728f8aa15748be0a35563d47c2146679254",
+        "bytes": 13354
+      },
+      "sibling_mlkem_manifest": "mlkem1024-case-study/reference/NIST_FIPS203_ACVP_MANIFEST.json",
+      "raw_source_files": {
+        "KAS-ECC-CDH-Component-Sp800-56Ar3/prompt.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KAS-ECC-CDH-Component-Sp800-56Ar3/prompt.json",
+          "sha256": "50327db5a09964edaf5fcf01b75d1727d5260160f59ee5abe94745aff810b20f",
+          "bytes": 14839
+        },
+        "KAS-ECC-CDH-Component-Sp800-56Ar3/expectedResults.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KAS-ECC-CDH-Component-Sp800-56Ar3/expectedResults.json",
+          "sha256": "2d6bd61186eb9f9c92548d7b7a6959819ea9aa5460856ccd4745270b02cba2af",
+          "bytes": 18967
+        },
+        "KAS-ECC-CDH-Component-Sp800-56Ar3/internalProjection.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KAS-ECC-CDH-Component-Sp800-56Ar3/internalProjection.json",
+          "sha256": "504eb7be10e68a67944e7f786af5af64509f59a010f59b02d6ac38d8477820dc",
+          "bytes": 45814
+        },
+        "ECDSA-KeyGen-FIPS186-5/prompt.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/prompt.json",
+          "sha256": "16b2f9e9414f5d9735796790beebba6a2be24b7b0bc4004f65a8e05fa2072222",
+          "bytes": 6782
+        },
+        "ECDSA-KeyGen-FIPS186-5/expectedResults.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/expectedResults.json",
+          "sha256": "af854273d20b17db141217061b52ce4ca9dd11eba1a17e48634eda0fdcff8c08",
+          "bytes": 28646
+        },
+        "ECDSA-KeyGen-FIPS186-5/internalProjection.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/internalProjection.json",
+          "sha256": "92ecd4c54e50dfb8f3f5a8e820d0380408727261d16e3035c2f6b5fee01827ca",
+          "bytes": 32990
+        },
+        "ECDSA-KeyVer-FIPS186-5/prompt.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/prompt.json",
+          "sha256": "066e3aef9fc8de4c4788d25759e5160fd59d70c1abc8ffcc766f1532cd2e32ab",
+          "bytes": 10964
+        },
+        "ECDSA-KeyVer-FIPS186-5/expectedResults.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/expectedResults.json",
+          "sha256": "4f989d4daa195550adff96b1d06585b81947b3eb5f06bfa46f2764197faa8d82",
+          "bytes": 3386
+        },
+        "ECDSA-KeyVer-FIPS186-5/internalProjection.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/internalProjection.json",
+          "sha256": "b8c47508838e8fb9f57eac1fbfda75a4f0b7d340e3a685bc667a19fc8c8c4aaa",
+          "bytes": 17432
+        },
+        "TLS-v1.3-KDF-RFC8446/prompt.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/TLS-v1.3-KDF-RFC8446/prompt.json",
+          "sha256": "f880968bb69ec830b07c3e7434039ebd7b4201a8e9794e644618e755462fb1f5",
+          "bytes": 143417
+        },
+        "TLS-v1.3-KDF-RFC8446/expectedResults.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/TLS-v1.3-KDF-RFC8446/expectedResults.json",
+          "sha256": "d87c8889a4d4151ddc5f4048f46c53e3c11d8f69378a29b44b4f6fd875f2cdc9",
+          "bytes": 259060
+        },
+        "TLS-v1.3-KDF-RFC8446/internalProjection.json": {
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/TLS-v1.3-KDF-RFC8446/internalProjection.json",
+          "sha256": "ebdadd55aef7fc9693173dd83bf83d0e56d02688917dbc78638c3f4590d24544",
+          "bytes": 423462
+        }
+      }
+    },
+    "ietf_standards": {
+      "rfc_10024": "Hybrid Key Exchange in TLS 1.3 (SecP384r1MLKEM1024, code point 0x11ED)",
+      "rfc_8446": "The Transport Layer Security (TLS) Protocol Version 1.3 (Sections 7.1 & 7.3, TLS_AES_256_GCM_SHA384)",
+      "rfc_5903": "Elliptic Curve Groups modulo a Prime (ECP Groups) for IKE and IKEv2 (Section 8.2, Group 20 P-384)"
+    }
+  },
+  "linked_sibling_files_count": 37,
+  "linked_sibling_files": {
+    "p384-case-study/reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "0b9163c7c046798237ed46e15a37838011ae343e32a1fc5381a6d4c9067e8acb",
+      "bytes": 2093
+    },
+    "p384-case-study/c/p384_types.h": {
+      "sha256": "9d0c5d1406af08097cc136a98e2346cfaebe2fd5cf35f966c2df58413b723a66",
+      "bytes": 8623
+    },
+    "p384-case-study/c/p384_field_spec.h": {
+      "sha256": "000151ae30ea777f0271168cec99d67efa90ac5729f82b263fe939f60d30fec0",
+      "bytes": 15154
+    },
+    "p384-case-study/c/p384_field.c": {
+      "sha256": "1ad2c95009050021d002f15ecc2ecb943b59f39b7871cb5cfea2d40a73f38837",
+      "bytes": 87373
+    },
+    "p384-case-study/c/p384_scalar.c": {
+      "sha256": "55778d167e072b4201dcd525ce241c70f4d10edccbe0ea8f4848097358fd21ad",
+      "bytes": 73104
+    },
+    "p384-case-study/c/p384_curve_spec.h": {
+      "sha256": "e5a900f8075ef75395d35f96f4782f6f9602b4b1d2d3ee3d7023ecb3f7abcb81",
+      "bytes": 22634
+    },
+    "p384-case-study/c/p384_curve.c": {
+      "sha256": "44d237e82376fb4a1dd29d0ec462abfa68a7cc82a669459278cde210af816cab",
+      "bytes": 21282
+    },
+    "p384-case-study/rocq/P384Prime.v": {
+      "sha256": "22e848cfb837428186452ededcd9c99fe841952fb512a759c71f0a35f5277d63",
+      "bytes": 55956
+    },
+    "p384-case-study/rocq/P384Field.v": {
+      "sha256": "5c2974cd05e8abc30689b8b303ddf0066a8ee39e2bd15aea8881659ae9d06fa4",
+      "bytes": 41353
+    },
+    "p384-case-study/rocq/EcGroupLaw.v": {
+      "sha256": "1928de13f7242a79e51e64ca8a95b5f4c1daee7dafb703eee6cd4c963a1a2e3d",
+      "bytes": 80397
+    },
+    "p384-case-study/rocq/EcJacobian.v": {
+      "sha256": "97be62d39fd70c7ea3ba84324a7ba683f102971cd02da4bddf32206888b217e5",
+      "bytes": 87546
+    },
+    "sha3-kdf-case-study/reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "9f92cfd088680abd71c981f88026dd55cb57a901267e81a9eeaa32d0d62453ff",
+      "bytes": 6748
+    },
+    "sha3-kdf-case-study/reference/NIST_RFC_MANIFEST.json": {
+      "sha256": "affd1f79c05d6072fa49b255655167f55b4a48643467ddd2cd936225e2880c29",
+      "bytes": 15099
+    },
+    "sha3-kdf-case-study/c/sha3_kdf_types.h": {
+      "sha256": "09f5cc7cadd49210e3b0f45935e6b301094288507fd74b842c411eca3cd55b31",
+      "bytes": 2486
+    },
+    "sha3-kdf-case-study/c/sha3_keccak_spec.h": {
+      "sha256": "d0cf39827de61c7ddc463a09e836a126fe71902412ddd6c407f66cd122fab32f",
+      "bytes": 14525
+    },
+    "sha3-kdf-case-study/c/sha3_keccak.c": {
+      "sha256": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+      "bytes": 12275
+    },
+    "sha3-kdf-case-study/c/sha384_spec.h": {
+      "sha256": "becb119ca30e90822d1de3a244cb02d23f07b6cb32338fd6c0c95ac35e8ca205",
+      "bytes": 10082
+    },
+    "sha3-kdf-case-study/c/sha384_core.c": {
+      "sha256": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1",
+      "bytes": 10405
+    },
+    "sha3-kdf-case-study/c/hmac_hkdf_spec.h": {
+      "sha256": "65b3e2d167e8687ddb7a1cd6a510ae085cc7e7365c28fc21062564a70d64d9c1",
+      "bytes": 5246
+    },
+    "sha3-kdf-case-study/c/hmac_hkdf.c": {
+      "sha256": "387f679071185c46fef93c4472fb323b13dcfea76322845946040b9cd5c89f3b",
+      "bytes": 7455
+    },
+    "sha3-kdf-case-study/rocq/KeccakSpec.v": {
+      "sha256": "5f3fee96533e58234f7bf714067b2857ff1571d4e3f0f2c8bfb98563b3c71ca7",
+      "bytes": 45975
+    },
+    "sha3-kdf-case-study/rocq/Sha384Spec.v": {
+      "sha256": "ddf7b18b4dcc1f98483107d4f8ee31cd52bc40eb6a6ea354b1e83d075b4b5b11",
+      "bytes": 18667
+    },
+    "sha3-kdf-case-study/rocq/HmacHkdfSpec.v": {
+      "sha256": "c3c5e2760186926ef7615e8a18d60a3ceadbb2672dd9a40675841506c7196656",
+      "bytes": 19611
+    },
+    "mlkem1024-case-study/reference/NIST_FIPS203_ACVP_MANIFEST.json": {
+      "sha256": "d3c72e161375fdf97128b6023e0375e0859358b43a6e3e76e298de2904fd126d",
+      "bytes": 166848
+    },
+    "mlkem1024-case-study/c/mlkem1024_types.h": {
+      "sha256": "2bd1c7483763b1fa3c73828dcec7fb037211a12c6df9ec751bcc4e7750e5a318",
+      "bytes": 1917
+    },
+    "mlkem1024-case-study/c/mlkem1024_ntt_spec.h": {
+      "sha256": "37a7a3eb387129bd312fba4e4d073acc29f19e176620a73346526cff15fcd79d",
+      "bytes": 10722
+    },
+    "mlkem1024-case-study/c/mlkem1024_ntt.c": {
+      "sha256": "e1439045eec6b522efaa2377fbdeddecaf5586a0a7b381226c6ce45a00578a0c",
+      "bytes": 13453
+    },
+    "mlkem1024-case-study/c/mlkem1024_codec_spec.h": {
+      "sha256": "e72ba1eea1ce8c6e6b04eb3c74e4deff3eb453152b0dd58dfaf01306819d3c75",
+      "bytes": 10850
+    },
+    "mlkem1024-case-study/c/mlkem1024_codec.c": {
+      "sha256": "e136ce38132f91aa0793857e1d66f90c7713dfbddd91df2761562c7f2dfdde5e",
+      "bytes": 17690
+    },
+    "mlkem1024-case-study/c/mlkem1024_pke_spec.h": {
+      "sha256": "a5d1096ca74b3b96f9ea97af55ae73dd2b3915913eb2953ae7e4f32d04fe28e0",
+      "bytes": 3286
+    },
+    "mlkem1024-case-study/c/mlkem1024_pke.c": {
+      "sha256": "c76f28f4405688a554f507a8983621e5e8084e15f7c4179f4376964a69aaa9a0",
+      "bytes": 11069
+    },
+    "mlkem1024-case-study/c/mlkem1024_kem_spec.h": {
+      "sha256": "f837a9fa56a874924f9849f9f8427b3319459a69310d61eca278fbe230e7bec7",
+      "bytes": 5125
+    },
+    "mlkem1024-case-study/c/mlkem1024_kem.c": {
+      "sha256": "e61890557f7266fb5b9ab9325a987b0423092601b217a6b4a0bd5079c7ae9af1",
+      "bytes": 8243
+    },
+    "mlkem1024-case-study/rocq/MlkemField.v": {
+      "sha256": "be5f9d1005eee2cb3326a05a97b51b54944c86bbc75db48d216229116bca18aa",
+      "bytes": 18582
+    },
+    "mlkem1024-case-study/rocq/MlkemNtt.v": {
+      "sha256": "7e4f2177fabc87d3c5c7e64886ac67fb72da42e96a1b81fc0db6b7b171d516b6",
+      "bytes": 74824
+    },
+    "mlkem1024-case-study/rocq/MlkemCodec.v": {
+      "sha256": "ad4e570b51d14b86bde8e519f8c4a99948ccf6e909b543fa1fac8d4a62199dac",
+      "bytes": 21862
+    },
+    "mlkem1024-case-study/rocq/MlkemSpec.v": {
+      "sha256": "83313dfb35a063535f18a392b6b57a4afe96d298702c8e6dece8db3a48ca2d20",
+      "bytes": 135742
+    }
+  },
+  "golden_vectors": {
+    "hybrid_rfc10024_vec0": {
+      "description": "Deterministic RFC 10024 SecP384r1MLKEM1024 client/server exchange combining NIST ACVP P-384 keypairs (ECDSA-KeyGen-FIPS186-5 tc13 & tc14) with NIST ACVP ML-KEM-1024 seeds (acvp_keygen_tc51 d/z & acvp_encap_tc51 m).",
+      "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+      "client_ec_pk": "0419f324cf1cbc7d17c1284f1d887eecafb1e11f4c9709566b3094fe3152f63fdbc937018f93918b80a84d4a9ffb8e132c75a66d983f39cca1dddebb881969adeabe03b8c84b16e9e8b1de4b79ba3c41701145762eb90cc59c5f61f568d0601c08",
+      "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+      "server_ec_pk": "04d45ed1a39a257b54137536f25a20ec87fc2572b87f477292186956634b5dad2dfa4131d2964b667289d6e8681e1693d14f6060f054371c3a1912d72ce47e1d1ee41b1a344fa2888e349af8c0e2cde6baf8638bb54ee7781ee82ff606e5af9537",
+      "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+      "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+      "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+      "client_share_bytes": 1665,
+      "client_share_sha256": "074aa3534ee63c1cc2955bc838cf4f67b96ed4acd9ca0eab9035f34ae52b5907",
+      "client_share_hex": "0419f324cf1cbc7d17c1284f1d887eecafb1e11f4c9709566b3094fe3152f63fdbc937018f93918b80a84d4a9ffb8e132c75a66d983f39cca1dddebb881969adeabe03b8c84b16e9e8b1de4b79ba3c41701145762eb90cc59c5f61f568d0601c0864a181a66902d2e288fb985f3eb5b22951977f1c2d220b07bcf94488aac1d3ea95a1e8983e8946263c09f9531997e555399952b5128c53dc68ae216f9348ca4329380a1cc03936154437597be08247bb991df9b5295278880cbd1ecb35baf62369dc751ee173e6526dfb0b62b431bc753c2ff92153f7035cad3026f2ea3af4b675fff5a13b1665c7477ccb9407ad18c7ed840a2a6b49bf64556ed18f23ea1014d5c36eebc340a4cce5e40c5aabafa7b33e4277688d96641717296e880e34805ea25b05e4d4b2c2a0112e3c5b1ca00d27d54ef5910caee6979ce4c0c1b7116500c5f840308a85172e27099c4aa153d522ccc757dd3908930c9f11847f071741b39c825ad37699c862ff050f5a5a28dc2b93a1d669112b8ce9ba3212da803329b5644710fbf9867cc32959625b34470780fca777622578043666c60e5e22842396c680628794453431fb14a5e89303663fee8789d4b61ea153a33e69b0c3dc4d3f067d995983af474dce208e1674c4f2b2ca58050a2c9057d4eaa650a1c445583dc4267a1f271ad00ba4b3c672c6b23daab51225c6b3daa1664629672f5ca2b289b864104067b18384e11e28609fce633e93e0912358aceae1cfd172c05633a4e6508316d94c852a35aa89128c280026f662643a0a832089b5a506fe697fad63747e13aea5b92edd029f65f05b4615ba271c62c53534ff90c87a8b418c037349d295c6791d6ad6baaee106d9d862a3b64f017243de805a96a59a26579aa88307586315a3e153403ac99fab0cddb5bcd4ba306e7806f2ac5c168483e19c1ec8a78e8fe88f05175bdfa7a9a2bc01460c9879a3c4ce8141b5796fcff2c9a7c9806638abaf3b5ca8963a75706b6e40c214e79b67c9cddbc15c6fb61fa154c75e9798e1b5a332f1509f329ebb722dd43b97f64994a519bc4f11a625a13d7cc56473252295c7a9f78cc0fbd2c9c9f0c0927812b7b318a1f622f2872591a0ceec73048850376adb3e85f01f460136c53a8fc8d35909995bfb265974e697da7c3e763733d7679128778aca086bb7b82165d57f3c6a9c8a9b9d144a78a39c9efbf341f6648f824999e7b200faf21b0d5a1dda59c9df5a0139d4494953b60bec897115a86a54b17c197380c5427692aa822957b2ea5c1f666508aa7963120811977481fcb21bea9c59b9cca2fca9f58c0832f844a9d145684608c56485501434eb4b824c424298458691f0a713f6c4f6a55c9bf4b450c778a57748ccd05888237376e423a3b9cd8bec7b5ab4381e6c39891628bf7248b7ea4bacab95b50c7bfae6573d5aced3b62308a268fe773882e8860380110cc25ef441b292993a3c74b6c85b996691c7600611fb6c49051324d6ba549b530cb17874a9445776535c9987b35302b84e3607fa68a68ed36a7954172fb9b4e36195ae530edc2bc8fa9154d3285040237a7e53bfefe412be2843200a6bcd47b7dfe565092612a9bc24438206bf6aa7c83825d9ba8d75f54fa30a792c341197f43d8ac09cc4c2c79e09871cf7c95207a0bad965269466f0502e60b044d7240e85d6bee03864a07a00de919e639938840b15a18c997ab1b815f67566329f177805453a41d721b7006923efab1b77e574c353b309618feb576a6ce2b5adfc1e5790bf05ba1b9d02479acb8e4edca73f13319b4bb22aea8dc9e029bc55c2e438ce87c1b5c15b9e567a365c1961fe7911a42855cd1944b92c5a1e37b3de37b9ca2887684a33b01243db435c02b83d789b20fe733833117a62483f7c967969465b4e94b6dbd0ac392bafb1a931348931f77ab3171c43ae175ae26c8b86ba9fcbca49a89c1db409ae8a95251df19f3dc0b695c05e19f745caa58e5af75683a00aa780ada1e5894654abe5db2c109c0a32f5029d6195d4356a3e26b01ce7a9f1a7618c9b94337218b5ba8a543a1b2af510841700e6a9be31bb150beba84517c48ba96d233a161e414f21a4aeb3044a4ed36618a62fb4766957141aaec0093f056283c8bfb0fa98eb01ac27ba01129c40121b97dd9c44d1a203319162621186cb719a71b8ada67b2fd7f546067c211d1a8577bc9b771581b374944a3b184a5739e762bd7213c9f9368617f77e926cabc4e4188809396eb78034ba9546591b7eba61d4432f58b49b32439757390fdc19903e5826e72743a43a64295c7afa9ae72006fb3b5da6922a91a8219e414ef42f6b86070a28f416",
+      "mlkem_dk_sha256": "f0b9dd13cd09c85eccf703eb9df8f5e9576d21a8c6e30225e18c0021384d043f",
+      "server_share_bytes": 1665,
+      "server_share_sha256": "30e594ffef23c0666f6fa6c9746654c946f32e7180bec6d16752aef2f8c29426",
+      "server_share_hex": "04d45ed1a39a257b54137536f25a20ec87fc2572b87f477292186956634b5dad2dfa4131d2964b667289d6e8681e1693d14f6060f054371c3a1912d72ce47e1d1ee41b1a344fa2888e349af8c0e2cde6baf8638bb54ee7781ee82ff606e5af9537aa0a3d159c2ca4e3346796877e86ff2fa59e811b6ecf8c3a260978b3e933af0f3ff298e5cd41737724e5d28a40ae8a421ace251c9f41fc85ce15d6bef050eeacf4185b2e20f1ad130f2affcd01e1c2694101661ba56f3cd788abdbcf45c766011282a946f418e85dd9e279a785984effcf8c314452252ae052ca0d88e1fc8e66033a97009be57531dc0f47789a82c9968555e861ac8549fc3b0a4c89af00791dfdfdcfa52f88e941d043220bc6ff370d6daaf0b29bf2f63ad84c3e75caec038cfc78a7b40e79e674c02975d9ee78817855a543cfd323bda94d368419d55ac07db164bba6886a1553a74de23cd5036fe0dee3c7d8681e8b3b8acc32d8e6d9d378415407d5b9b9e3f6b52ef9a92ec321322d01b1fd88b184bc56877882361a3eef1ad418cdb5a54b94379955dbb043897dc934265d24bffa906a0553c0b6daac7d057af7062c7a24acc90b17079ff589c212ef344e0f0ddb0fb93f4735678b0e4cccf4a919ed9a11d08ee41169de5a96e3ce9a3ff95f3c67d7dbb9490d3f2600da99368dd38d121065d1c4530e0505b187a7796bbb7a9437965503648d407732f3e6597612a5e012450ad21b6794ef778202b0c2f03e8db6e1107dd48b300a70f89c153d68624facbd2473b7b308768af5699895166a776eb2a0ce2dd05ca539a6b8e63fe56aa2702647150978b3fad8f5e10d3f0cae17d40598aa90015430f4865f3a5b5457e9ce854056f8c2f7c663a5d066208482e1bebec83ef1333037adc2d424eedb9e6ddf58bbe3a2ec2dc1bfdc92abed1483f7d4939c54e8eb8c81dcbe0ddca53ba779d665388e90a19af1c58161ce9363d53e8f135046f332a544b182f4af113eaf2e35f6cae1bb4f8b93e3a89abe80cad64b5ea4c6a08bf9fce673f5a6c9a06655ff65007dc3eca470fa77b29c53eb3351e4eca80436374a984835d5fac388558348d6d2688f7765333954750e7e8245d3435ad38425d4ccd9c799e19344359ad397da52a0b1ab6780534292021e6a4891e1f0f487ce230dc6b8ebd2c80e4f1e3a4a4503fc4975c891c7da18473bd39533b667c534c287fdea7d96375fe8a2e4c792830cc74aece0bdd520c7c26b5da533735c8a0525f17d9ae3c3f93dfc1475cff7700fff11cbeeb96c2d5fee49021c9fd6b95706ed08c6fc6c7922efb780c971262d7b35125a4734f219623e3b161b629e685358f0db98b170867d2be06178e44570f3f9fbfc34ce0e35a2db178a6e12332ce827a46a444920b91b4092655f41107ccdeea5d863f9852c8cfe96c6ad7864746d39f01e2df7c1d63c25f1a1c84d8a6912db0e41d8d005ebdf02c95961d2eda2ba8959da591037f7b1e3644fe006a4340c9170d5d6912a8c544bfe0c8ceee3d177a1c1f827ee0c6d1aae1fe2dc3cae12ff68215824b1b31e0ceb2d6d38d78a76b0cf4c98b7b361827261b7793b0839a9d6c6bd06309c8e676547f93fe50cc33268ba692597072c5973539bd568a3b4931bba5f059d20f899b679b484b64e9ac67bcbd5c70ee6a50df6483c39359045ee0799d439343e851f2006aa69c85cb4358aeb1991f96909eb037801b35e732a997f521230195ff8dacfa5cf8744de14f24392226e47e33dd8de68e849ace5f6cb20c4d35f676e759a720e1a71789cd849158bbfa885759c2956bc8452e52ab8e6618d203c6e2d4e7e83767d5260a88dcb3386fef0fa4c3047aa35a5680ca9a436742f2ab693d026b45104a3841053ab1a5d449bc8f00e05ce0844f949ecc59ca05972abae2bc7cece6ebed1172c6a0139636ee02890a62f2a25ba70a244784105e0f2e7abfe42d5c02e792b5cace052c7b0b2ebdae088ecfea85253f845c7f99d30bf20245b2823a37db608cf7b2f2007882f2df383e73355ea1b6651b852d9c920ad593bfde67c9c5759b4a76af1a500ae36655b3103d0ffc5a076f5fefe26deb708271b11aea2080afadd70c9d51c24a9fe6c612856cbe2fd6a35c46d052dee51f98bd802f9cb7a57bbeca67c7ba3e1639f28c322f31d93a73cdcef42be2087b7f3ca3b9a881c290acfc203c1d652e2226eacdd0c7559f16f11152a894421629878bd38bc8b0e43f409e1ca9c0194a9623118db42e8279b976c84d9d48c5498bfd19b9053bba908ee94a11e8576d3c09e053378f32dcc23254d0448bd7594fe5ab324da4a0edf560ebabd0e2d099744228e8597c5b93b167c",
+      "ss_ecdh": "da91fc9e1ea970fea9e7c20eb4a8d9f846d4e7e4ebc33ac157f19eae43d39cd02dba1fc90549c3d4b992d76001277674",
+      "ss_mlkem": "42bb9ba07a7732a64a4ab8dc791d5f3f43a7bb4f3edde32459df834b980e9cca",
+      "hybrid_ss": "da91fc9e1ea970fea9e7c20eb4a8d9f846d4e7e4ebc33ac157f19eae43d39cd02dba1fc90549c3d4b992d7600127767442bb9ba07a7732a64a4ab8dc791d5f3f43a7bb4f3edde32459df834b980e9cca",
+      "tampered_ct_byte0_xor_0x01": {
+        "ss_mlkem_implicit_reject": "65e7f91836533c56c957c364d64058c8cdd682e2bb7ab62d28f6a6e34ff6e1e6",
+        "hybrid_ss_tampered": "da91fc9e1ea970fea9e7c20eb4a8d9f846d4e7e4ebc33ac157f19eae43d39cd02dba1fc90549c3d4b992d7600127767465e7f91836533c56c957c364d64058c8cdd682e2bb7ab62d28f6a6e34ff6e1e6",
+        "tampered_handshake_secret": "2c898a1e3e6db9f4613e14635be12863e2a592d3b4b85e3899ec7a0cc16ecb25a0f1535fe59f9a46620e059ddf3b4cf4"
+      }
+    },
+    "tls13_rfc8446_sha384_vec0": {
+      "description": "RFC 8446 Section 7.1 / 7.3 TLS_AES_256_GCM_SHA384 key schedule fed by the 80-byte hybrid_ss from hybrid_rfc10024_vec0 (PSK = 0^48).",
+      "psk": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hybrid_ss": "da91fc9e1ea970fea9e7c20eb4a8d9f846d4e7e4ebc33ac157f19eae43d39cd02dba1fc90549c3d4b992d7600127767442bb9ba07a7732a64a4ab8dc791d5f3f43a7bb4f3edde32459df834b980e9cca",
+      "empty_sha384": "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b",
+      "ch_sh_transcript_ascii": "SecP384r1MLKEM1024-TLS13-CH-SH",
+      "ch_sh_hash": "1e36c1a8e613dd23ec3afdcc0d604d8bafbbf8afd859c2c068a312480b6d7e509a9b11a47701289638a5e7f8e6616bfc",
+      "sf_transcript_ascii": "SecP384r1MLKEM1024-TLS13-CH-SH-EE-CERT-CV-SF",
+      "sf_hash": "d4c426c421639b77c64644a2205cadce84c6dc4532aeb277c9ab13715499b5715778b9b06cb39cf4d0ed857f8b659533",
+      "early_secret": "7ee8206f5570023e6dc7519eb1073bc4e791ad37b5c382aa10ba18e2357e716971f9362f2c2fe2a76bfd78dfec4ea9b5",
+      "derived_early": "1591dac5cbbf0330a4a84de9c753330e92d01f0a88214b4464972fd668049e93e52f2b16fad922fdc0584478428f282b",
+      "handshake_secret": "3824ee8535068272b900ca333e1099753c4139bd11797fbe55d12335e526fead5b86d43abc5314166fd33f11e7043230",
+      "client_hs_traffic_secret": "46f5182d3e3d07f4db18495f88b7418d030a370fa1c223cfc9d4d7d33a789306b29cf50a1b08f2a2d8ee58d47f56b080",
+      "server_hs_traffic_secret": "423639da17ff1fc2fbe975b0a94f9f391e2442ca1c2d749dd2223975d4c814df3d6d8d04dd903eaf67838111bf3da3e5",
+      "client_hs_key": "010c9191fc711cc0d8c31858ad8c6f9b642a81142d40f3b8cd9c27c5eeb0c5f9",
+      "client_hs_iv": "f21196b2121bfdbd805f3726",
+      "server_hs_key": "74bc6965a573743c6736c9e5eed824b5689f414f0f0df94c919bab66c8cd95e0",
+      "server_hs_iv": "8562be7cc9a1e4608b9365f3",
+      "derived_hs": "dacfdfc5beef66eec1c9b8cad8000cd0dce9cfeeb424a1237ef7c7d7305bc74a2cf9ec57e76225dd9024e734f142a6b4",
+      "master_secret": "3213abe844171351b6910ec20f4de5e892eb7ca873712e2cc48ecc744c6e2b57c78dd0a4d8245a06c1fdd32c65911006",
+      "client_app_traffic_secret_0": "798077f59ce9985b88f14955b9e849be84c531443caa0fbb8f9e43760fe8923966a42cf4808e292bdefc84e5f9021a92",
+      "server_app_traffic_secret_0": "1b617fb573f77ff00422e90a501b65abab4327864f2bc042c5cdb8be89cf4d6a5eaf9621b3343c57f9ebb1924cf90aa7",
+      "client_app_key": "7d0e78af4c227d3fb2f0e1f368673e40a668937cb5c3128e2376004d082bd85d",
+      "client_app_iv": "81cd8f52c97e29f84d4690de",
+      "server_app_key": "eeed9c10231293e41eba09eb2f52f74f978bc0a7a0043dfbf0222c54ab02289f",
+      "server_app_iv": "987eac940ed5ece1f0f4fa6c"
+    },
+    "acvp_tls13_rfc8446_sha384": [
+      {
+        "id": "acvp_tls13_sha384_tg6_tc126",
+        "tgId": 6,
+        "tcId": 126,
+        "runningMode": "PSK-DHE",
+        "hmacAlg": "SHA2-384",
+        "psk": "b1b4a59d44151e67ba0bb9db08281c5a02ad54ec804c98a44e2b49b298b07f50",
+        "dhe": "feb1e6339330f5749652410448e3f1598f69b39a464e8fda8680e3d5d0bd2d60",
+        "ch_sh_hash": "af456ba72ff6d20cd099967198a152edc303e4e724fdf403bd7b9b2e5de4a9abb62d41054b650ce980ae4bc4d69ce0b2",
+        "sf_hash": "03520c2a9bd269958e62ccbc155ed63ddb3c4cfd588b121311ba183a7d77fd4779f88b2fd5d004344d9e4979c554188e",
+        "client_hs_traffic_secret": "22551b24d73a9da63e554b4a2d294f435f79a0c34a07b923388b0b83cf09318d6ee7e58a20a2b49962f77ad5871a5bc0",
+        "server_hs_traffic_secret": "27418452c8ab5ab52f132e0a9fc63bdaba50eb8f481827102e45ecb0a517fc83c758a1e58904e356bcdcb0c1fcc46cd0",
+        "client_app_traffic_secret_0": "2f486b564aab67c67bb704c6ce094284465fde38ede645caf982e37def3e5d14bc9ca95a0f18de9371c7e53f358fc748",
+        "server_app_traffic_secret_0": "4054738e270239394e925516a30d4648beb60b42bd1be9e35269192425ca6a624bfd4d5098c684486c96a22eea683576"
+      },
+      {
+        "id": "acvp_tls13_sha384_tg7_tc151",
+        "tgId": 7,
+        "tcId": 151,
+        "runningMode": "DHE",
+        "hmacAlg": "SHA2-384",
+        "psk": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "dhe": "90726f73f09f6e819a385ff1372056eb25f1182399814db302c0318b5a03fed8",
+        "ch_sh_hash": "ff4e8b246758d0678735ebbdef419e4bd5407ac47d7b6f72084bab582d34b93363d582d1e52ba90fced118a99609957f",
+        "sf_hash": "53fe3ea39ba021fdb5ceb4f79f90d212593512d22a5b4076d0a22fb253ec32dcf9767f2768b8fe9914d78d25e734e929",
+        "client_hs_traffic_secret": "994d4b6c4cbfe65bbed765ddd37829aea7359cc9a44aef4bd984b9c0f7c516b1b9a17b78570a44afb2c1e70447961951",
+        "server_hs_traffic_secret": "ac566692327804c5fbaaf4ac880f900bd6b23c9fa1f61b073a50401a5574f80035b721a89c0cecaf4a117895a8be94f6",
+        "client_app_traffic_secret_0": "2f747244c09d8b3056df955595e4da251ec92207a109eeefd0ccf111d0f1ac540e2bd03ab3fb28d8ee24bd33fc6c60c2",
+        "server_app_traffic_secret_0": "1562aed53988067c226c65eb86f0d9c5fa7ba74c17614efabc3bccca2911a6a6378c378c4b5a4058b3c440dcdeca1aa2"
+      }
+    ]
+  }
+}

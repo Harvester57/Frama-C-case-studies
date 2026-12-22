@@ -1,4 +1,4 @@
-/* BSI TR-03111 v2.0 Layer 3 pre-hashed ECGDSA routines over RFC 5639
+/* BSI TR-03111 v2.10 Layer 3 pre-hashed ECGDSA routines over RFC 5639
  * brainpoolP256r1 (Sections 4.1.3, 4.2.2, 5.2.1.2).
  *
  * Pure ISO C99 by-value structs, assigns \nothing: all field, scalar, and

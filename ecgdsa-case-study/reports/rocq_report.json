@@ -185,5 +185,5 @@
     "negative_witness_bp384_swapped_sign_plus_e",
     "negative_witness_bp384_tampered_sig_rejected"
   ],
-  "build_seconds": 673.823
+  "build_seconds": 642.331
 }

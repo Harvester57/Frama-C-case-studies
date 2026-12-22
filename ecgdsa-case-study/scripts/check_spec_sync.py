@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Independent 4-way specification-sync auditor and Python dual-curve BP256/BP384 BSI TR-03111 v2.0 ECGDSA evaluator.
+"""Independent 4-way specification-sync auditor and Python dual-curve BP256/BP384 BSI TR-03111 v2.10 ECGDSA evaluator.
 
 Audits:
-  1. BSI TR-03111 v2.0 / RFC 5639 brainpoolP256r1 manifest (reference/TR03111_RFC5639_MANIFEST.json)
+  1. BSI TR-03111 v2.10 / RFC 5639 brainpoolP256r1 manifest (reference/TR03111_RFC5639_MANIFEST.json)
      and brainpoolP384r1 manifest (reference/TR03111_RFC5639_BP384_MANIFEST.json):
      - All normative domain constants (P, PM2, N, NM2, A, B, B3, GX, GY, SQRT_EXP) and LE uint32_t limbs
        (8x32-bit for BP256, 12x32-bit for BP384)
@@ -15,7 +15,7 @@ Audits:
      - Renes-Costello-Batina (RCB) 2016 Algorithm 1 (arbitrary a) complete projective addition
        cross-checked against affine addition on all exceptional and scaled-projective cases
      - Curve generator, order [n]G = O, modular square root c^((p+1)/4) mod p
-     - BSI TR-03111 Section 3.2.1 point compression/decompression (0x02/0x03) and uncompressed (0x04)
+     - BSI TR-03111 Sections 3.2.1-3.2.2 point compression/decompression (0x02/0x03) and uncompressed (0x04)
      - BSI TR-03111 Section 4.1.3/4.2.2/5.2.1.2 ECGDSA keygen, sign, verify (SHA-256 for BP256,
        SHA-384 for BP384) on manifest KATs, edge cases, negative verification vectors, and
        12 deterministic sign/verify round-trips per curve
@@ -972,7 +972,7 @@ class _BrainpoolAcslEvaluatorBase:
                 r_hom = self.ec_rcb_add(r_hom, p2_hom)
         return r_hom
 
-    # ---- Point Encoding / Decoding (BSI TR-03111 Section 3.2.1 / SEC 1) ----
+    # ---- Point Encoding / Decoding (BSI TR-03111 Sections 3.2.1-3.2.2 / SEC 1) ----
     def compress(self, pt: tuple[int, int]) -> tuple[int, int]:
         x, y = pt
         return (2 + (y % 2), x)
@@ -1007,7 +1007,7 @@ class _BrainpoolAcslEvaluatorBase:
             return pt if self.is_point_affine(pt) else None
         return None
 
-    # ---- BSI TR-03111 v2.0 ECGDSA (Sections 4.1.3 & 4.2.2) ----
+    # ---- BSI TR-03111 v2.10 ECGDSA (Sections 4.1.3 & 4.2.2) ----
     def public_key(self, d: int, ct: bool = True) -> tuple[int, int, int] | None:
         if not (0 < d < self.n):
             return None

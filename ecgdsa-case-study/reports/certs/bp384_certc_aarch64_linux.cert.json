@@ -7,19 +7,19 @@
   "certification_mode": "full_executable",
   "status": "certified",
   "failed_gate": null,
-  "timestamp_utc": "2026-12-18T14:27:19Z",
+  "timestamp_utc": "2026-12-18T15:28:37Z",
   "target": "aarch64-linux",
   "machdep": "aarch64",
   "source": {
     "path": "bp384_certc_harness.c",
-    "sha256": "efad729ef1f3b379e5c4c0286028f62793ff0062224fea1a083280569555dca9",
+    "sha256": "8ad8314e4cdc8c1100c5a57f9d3fecadd27b888f92d71b1f838c1533b3f1d9d7",
     "preprocessed_sha256": "220726fd4d1a134a52ba698f95c969b41010d08bd61ddf162e5ba336c60a456a",
     "multi_tu": false,
     "tu_count": 1,
     "translation_units": [
       {
         "path": "bp384_certc_harness.c",
-        "sha256": "efad729ef1f3b379e5c4c0286028f62793ff0062224fea1a083280569555dca9",
+        "sha256": "8ad8314e4cdc8c1100c5a57f9d3fecadd27b888f92d71b1f838c1533b3f1d9d7",
         "preprocessed_sha256": "220726fd4d1a134a52ba698f95c969b41010d08bd61ddf162e5ba336c60a456a"
       }
     ]
@@ -821,7 +821,7 @@
     "compile_only": false,
     "compiled": true,
     "output_path": "bp384_certc_aarch64_linux",
-    "binary_sha256": "24c44320202fb2efc6c8950ee8c3e6dcabf7a94ab128240ec63823247876f424",
+    "binary_sha256": "e1cc6012f02d1e7a0cc4dfec295c4d249b4fc2a209c05245a8beb50189fe2bb1",
     "binary_size_bytes": 71304,
     "elf_machine_expected": "EM_AARCH64",
     "elf_machine_observed": "AArch64",
