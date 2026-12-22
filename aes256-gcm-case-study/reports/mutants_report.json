@@ -1,0 +1,337 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 13,
+  "wp_rejected_count": 13,
+  "kat_rejected_count": 13,
+  "elapsed_seconds": 389.699,
+  "mutants": [
+    {
+      "mutant_id": "mut_aes256_subword_i4",
+      "description": "Drops SubWord on odd AES-256 key-schedule step (i % 8 == 4) in aes256_key_step_odd_ct",
+      "target_file": "c/aes256_block.c",
+      "target_function": "aes256_key_step_odd_ct",
+      "wp_goals_total": 17,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes256_key_step_odd_ct_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 21,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.937
+    },
+    {
+      "mutant_id": "mut_aes256_sbox_ct_affine",
+      "description": "Corrupts affine constant (0x63 -> 0x62) in aes256_sbox_ct",
+      "target_file": "c/aes256_block.c",
+      "target_function": "aes256_sbox_ct",
+      "wp_goals_total": 7,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes256_sbox_ct_ensures",
+          "verdict": "unknown"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 4.543
+    },
+    {
+      "mutant_id": "mut_gf128_r_const",
+      "description": "Corrupts GF(2^128) reduction constant GCM_GF128_R_HI (0xE1.. -> 0xE0..) in gf128_step_v_ct",
+      "target_file": "c/ghash_gf128.c",
+      "target_function": "gf128_step_v_ct",
+      "wp_goals_total": 5,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_gf128_step_v_ct_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 36,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.729
+    },
+    {
+      "mutant_id": "mut_gcm_inc32_carry",
+      "description": "Allows inc32 counter wraparound to carry into upper 96-bit IV byte out[11] in gcm_inc32",
+      "target_file": "c/ghash_gf128.c",
+      "target_function": "gcm_inc32",
+      "wp_goals_total": 59,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_gcm_inc32_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_gcm_inc32_ensures_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 32,
+      "kat_rejected": true,
+      "elapsed_seconds": 9.353
+    },
+    {
+      "mutant_id": "mut_ghash_len_bytes",
+      "description": "Uses byte lengths instead of bit lengths (* 8ULL) in GHASH final length block in ghash_compute",
+      "target_file": "c/ghash_gf128.c",
+      "target_function": "ghash_compute",
+      "wp_goals_total": 35,
+      "wp_non_valid_count": 3,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ghash_compute_ensures",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_ghash_compute_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_ghash_compute_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 36,
+      "kat_rejected": true,
+      "elapsed_seconds": 6.549
+    },
+    {
+      "mutant_id": "mut_gcm_open_leak_pt",
+      "description": "Omits fail-closed plaintext zeroization on authentication tag mismatch in aes256_gcm_open",
+      "target_file": "c/aes256_gcm.c",
+      "target_function": "aes256_gcm_open",
+      "wp_goals_total": 182,
+      "wp_non_valid_count": 7,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes256_gcm_open_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_assert_14",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_assert_19",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_loop_invariant_4_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_loop_invariant_6_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 43,
+      "kat_rejected": true,
+      "elapsed_seconds": 105.039
+    },
+    {
+      "mutant_id": "mut_gcm_open_skip_tag_check",
+      "description": "Skips authentication tag verification in aes256_gcm_open (accepts forged tags)",
+      "target_file": "c/aes256_gcm.c",
+      "target_function": "aes256_gcm_open",
+      "wp_goals_total": 183,
+      "wp_non_valid_count": 10,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes256_gcm_open_loop_invariant_4_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_assert_20",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_assert_21",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_assert_24",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_open_loop_invariant_6_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 42,
+      "kat_rejected": true,
+      "elapsed_seconds": 150.131
+    },
+    {
+      "mutant_id": "mut_gcm_gctr_passthrough",
+      "description": "Omits AES-256 keystream XOR (plaintext passthrough) in aes256_gcm_gctr",
+      "target_file": "c/aes256_gcm.c",
+      "target_function": "aes256_gcm_gctr",
+      "wp_goals_total": 85,
+      "wp_non_valid_count": 8,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes256_gcm_gctr_loop_invariant_3_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_gctr_loop_invariant_4_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_gctr_loop_invariant_5_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_gctr_loop_invariant_9_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_aes256_gcm_gctr_assert_7",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 36,
+      "kat_rejected": true,
+      "elapsed_seconds": 51.096
+    },
+    {
+      "mutant_id": "mut_gcm_derive_j0_skip_ghash",
+      "description": "Skips ghash_compute for non-96-bit IVs in aes256_gcm_derive_j0",
+      "target_file": "c/aes256_gcm.c",
+      "target_function": "aes256_gcm_derive_j0",
+      "wp_goals_total": 35,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_aes256_gcm_derive_j0_ensures_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 30,
+      "kat_rejected": true,
+      "elapsed_seconds": 6.141
+    },
+    {
+      "mutant_id": "mut_tls13_nonce_offset",
+      "description": "XORs sequence number into iv[0..7] instead of iv[4..11] in tls13_build_record_nonce",
+      "target_file": "c/tls13_record_aead.c",
+      "target_function": "tls13_build_record_nonce",
+      "wp_goals_total": 50,
+      "wp_non_valid_count": 14,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_tls13_build_record_nonce_ensures",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_build_record_nonce_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_build_record_nonce_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_build_record_nonce_ensures_4",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_build_record_nonce_ensures_5",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 50,
+      "kat_rejected": true,
+      "elapsed_seconds": 11.425
+    },
+    {
+      "mutant_id": "mut_tls13_aad_version",
+      "description": "Corrupts legacy TLS 1.3 record version (0x03, 0x03 -> 0x03, 0x04) in tls13_build_record_aad",
+      "target_file": "c/tls13_record_aead.c",
+      "target_function": "tls13_build_record_aad",
+      "wp_goals_total": 15,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_tls13_build_record_aad_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 52,
+      "kat_rejected": true,
+      "elapsed_seconds": 5.594
+    },
+    {
+      "mutant_id": "mut_tls13_unprotect_skip_aad_check",
+      "description": "Skips 5-byte TLSCiphertext AAD verification in tls13_record_unprotect",
+      "target_file": "c/tls13_record_aead.c",
+      "target_function": "tls13_record_unprotect",
+      "wp_goals_total": 81,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_tls13_record_unprotect_ensures_5",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 63,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.228
+    },
+    {
+      "mutant_id": "mut_tls13_unprotect_skip_gcm_auth",
+      "description": "Skips AES-256-GCM authentication and decryption in tls13_record_unprotect",
+      "target_file": "c/tls13_record_aead.c",
+      "target_function": "tls13_record_unprotect",
+      "wp_goals_total": 92,
+      "wp_non_valid_count": 24,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_tls13_record_unprotect_terminates_part2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_record_unprotect_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_record_unprotect_ensures_4",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_record_unprotect_ensures_5",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_tls13_record_unprotect_ensures_6",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 54,
+      "kat_rejected": true,
+      "elapsed_seconds": 19.846
+    }
+  ]
+}

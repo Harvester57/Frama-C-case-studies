@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "allow_partial": false,
+  "sbox_algebraic": {
+    "sbox_algebraic_matched": 256,
+    "inv_sbox_algebraic_matched": 256,
+    "gfinv_checked": 256,
+    "bijection_verified": true
+  },
+  "gf128_equivalence": {
+    "special_pairs_checked": 121,
+    "prng_triples_checked": 64,
+    "total_gf128_mul_checks": 185,
+    "algebraic_laws_verified": [
+      "identity",
+      "zero",
+      "commutativity",
+      "associativity",
+      "distributivity"
+    ]
+  },
+  "manifest_provenance": {
+    "manifest_sha256": "aae0a3c5164c4aa0b8e3c280372f83ad594408b44337be60280be120304df534",
+    "manifest_bytes": 26242,
+    "acvp_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+    "acvp_raw_source_files_pinned": 7,
+    "sibling_manifests_verified": 2,
+    "tls13_cs6_keys_verified": true,
+    "vector_counts": {
+      "aes256_block_vectors": 8,
+      "gcm_seal_vectors": 13,
+      "gcm_open_vectors": 7,
+      "tls13_record_vectors": 6,
+      "total": 34
+    }
+  },
+  "python_evaluator": {
+    "aes256_block_vectors_passed": 8,
+    "gcm_seal_vectors_passed": 13,
+    "gcm_non96_iv_vectors_passed": 4,
+    "gcm_inc32_wraparound_verified": true,
+    "gcm_open_valid_passed": 3,
+    "gcm_open_rejections_passed": 4,
+    "tls13_valid_records_passed": 4,
+    "tls13_rejections_passed": 2
+  },
+  "four_way_sync": {
+    "status": "passed",
+    "types_header_macros_matched": {
+      "AES256_KEY_BYTES": 32,
+      "AES256_BLOCK_BYTES": 16,
+      "AES256_ROUNDS": 14,
+      "AES256_RK_WORDS": 60,
+      "GCM_IV96_BYTES": 12,
+      "GCM_TAG_BYTES": 16,
+      "GCM_MAX_AAD_BYTES": 16385,
+      "GCM_MAX_PT_BYTES": 16385,
+      "GCM_MAX_IV_BYTES": 1024,
+      "GCM_GF128_R_HI": 16212958658533785600,
+      "TLS13_RECORD_AAD_BYTES": 5,
+      "TLS13_CONTENT_TYPE_APPDATA": 23,
+      "TLS13_LEGACY_VER_HI": 3,
+      "TLS13_LEGACY_VER_LO": 3,
+      "TLS13_CIPHER_AES_256_GCM_SHA384": 4866,
+      "TLS13_MAX_PLAINTEXT_BYTES": 16384,
+      "TLS13_MAX_INNER_PLAINTEXT_BYTES": 16385,
+      "TLS13_MAX_CIPHERTEXT_BYTES": 16640
+    },
+    "types_header_typedefs_matched": [
+      "aes256_word_t",
+      "aes256_block_t",
+      "aes256_key_t",
+      "aes256_rk_t",
+      "gf128_t",
+      "tls13_aead_ctx_t"
+    ],
+    "spec_headers_audited": [
+      "c/aes256_block_spec.h",
+      "c/aes256_gcm_spec.h",
+      "c/ghash_gf128_spec.h",
+      "c/tls13_record_aead_spec.h"
+    ],
+    "c_sources_audited": [
+      "c/aes256_block.c",
+      "c/aes256_gcm.c",
+      "c/aes256_gcm_certc_harness.c",
+      "c/aes256_gcm_kat_harness.c",
+      "c/ghash_gf128.c",
+      "c/tls13_record_aead.c"
+    ],
+    "rocq_files_audited": [
+      "rocq/Aes256GcmSpec.v",
+      "rocq/Aes256Spec.v",
+      "rocq/Audit.v",
+      "rocq/Gf128Ghash.v",
+      "rocq/Gf256.v",
+      "rocq/NegativeWitnesses.v"
+    ],
+    "c_sbox_synced": [
+      "c/aes256_block.c"
+    ],
+    "c_invsbox_synced": [
+      "c/aes256_block.c"
+    ],
+    "c_rcon_synced": [
+      "c/aes256_block.c",
+      "c/aes256_gcm_certc_harness.c"
+    ],
+    "c_gf128_r_synced": [
+      "c/aes256_gcm_certc_harness.c",
+      "c/ghash_gf128.c"
+    ],
+    "acsl_sbox_synced": [
+      "c/aes256_block_spec.h:AES256_SBox"
+    ],
+    "acsl_invsbox_synced": [
+      "c/aes256_block_spec.h:AES256_InvSBox"
+    ],
+    "acsl_gfinv_synced": [
+      "c/aes256_block_spec.h:AES256_GFInv"
+    ],
+    "acsl_gf128_r_synced": [
+      "c/ghash_gf128_spec.h",
+      "c/ghash_gf128.c"
+    ],
+    "rocq_sbox_synced": [
+      "rocq/Gf256.v:aes256_sbox_bytes"
+    ],
+    "rocq_invsbox_synced": [
+      "rocq/Gf256.v:aes256_inv_sbox_bytes"
+    ],
+    "rocq_rcon_synced": [
+      "rocq/Gf256.v:aes256_rcon7"
+    ],
+    "rocq_gf128_r_synced": [
+      "rocq/Gf128Ghash.v"
+    ],
+    "rocq_tls13_limits_verified": true,
+    "harness_vectors_synced": {
+      "kat_harness_arrays_verified": 193,
+      "certc_harness_arrays_verified": 17
+    },
+    "zero_uint128_verified": true,
+    "zero_acsl_axioms_verified": true,
+    "zero_rocq_admitted_or_axioms_verified": true,
+    "zero_solver_caches_verified": true
+  },
+  "sha256sums_verified": null
+}

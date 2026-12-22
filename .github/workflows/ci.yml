@@ -28,11 +28,11 @@ jobs:
         run: python -m pip install --disable-pip-version-check "pytest>=8.0,<10.0" pytest-xdist ruff==0.17.6 mypy==2.4.1
       - name: Ruff
         run: |
-          paths="aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests mldsa87-case-study/tests"
+          paths="aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests aes256-gcm-case-study/tests mldsa87-case-study/tests"
           python -m ruff check $paths
           python -m ruff format --check $paths
       - name: Mypy
-        run: python -m mypy aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests mldsa87-case-study/tests
+        run: python -m mypy aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests aes256-gcm-case-study/tests mldsa87-case-study/tests
       - name: Host test suite
         env:
           PYTHONIOENCODING: utf-8
