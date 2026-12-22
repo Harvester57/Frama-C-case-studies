@@ -1,0 +1,522 @@
+{
+  "schema_version": "2.0",
+  "fc_certc_version": "3.0",
+  "tool": "fc-certc",
+  "parser_strict_fail_closed": true,
+  "compile_only": false,
+  "certification_mode": "full_executable",
+  "status": "certified",
+  "failed_gate": null,
+  "timestamp_utc": "2026-12-22T16:06:44Z",
+  "target": "x86_64-linux",
+  "machdep": "gcc_x86_64",
+  "source": {
+    "path": "ccsds_rs255_certc_harness.c",
+    "sha256": "fa2138f9f6963ce1f8966b688ed9b693f62e1ce051a695e7876c0555ad78c762",
+    "preprocessed_sha256": "37de3a0bd6f9dffe6392f62c10c164fbe47bea53a96c884c3a7037dbaedba5ef",
+    "multi_tu": false,
+    "tu_count": 1,
+    "translation_units": [
+      {
+        "path": "ccsds_rs255_certc_harness.c",
+        "sha256": "fa2138f9f6963ce1f8966b688ed9b693f62e1ce051a695e7876c0555ad78c762",
+        "preprocessed_sha256": "37de3a0bd6f9dffe6392f62c10c164fbe47bea53a96c884c3a7037dbaedba5ef"
+      }
+    ]
+  },
+  "framac_verification": {
+    "tool": "frama-c-verified",
+    "dropin_version": "50-Core Verified Frama-C Stack",
+    "verified_cores": 50,
+    "version": "35.0~~dev (Bromine)",
+    "wp_enabled": false,
+    "slevel": 256,
+    "eva_domains": "cvalue",
+    "use_heuristics": false,
+    "main_function": null,
+    "eva_analyzed": true,
+    "ub_and_spec_gate": {
+      "gate_passed": true,
+      "properties_checked": 2,
+      "alarms_total": 0,
+      "alarms_valid": 0,
+      "alarms_unproved": 0,
+      "acsl_total": 2,
+      "acsl_valid": 2,
+      "acsl_unproved": 0,
+      "unreached_dead_properties": 0,
+      "wp_mutual_induction_cycles": 0,
+      "wp_proofcheck_ok": true,
+      "failing_properties": []
+    },
+    "wp_proofcheck": null
+  },
+  "rocq_bridge_core": {
+    "module": "CilClightBridge_core",
+    "rocq_report_present": true,
+    "rocq_report_sha256": "5f2120bdf9bc8305df446d7f68b7f8c54b98f8703486558439b30edf54ef68a8",
+    "extracted_sha256": {
+      "extracted/cil_clight_bridge_core_rocq.ml": "4db9d7fa878ec784dfe9d4df7cb1973530ec50cbbc383818461e51433a01f6fa",
+      "extracted/cil_clight_bridge_core_rocq.mli": "dd3c22211ce4da34f5aea3ed01251ec4a4058a9cfc5932feed1866141c36ba25"
+    },
+    "key_theorems": [
+      "MachdepLockstep.check_machdep_x86_64_ok",
+      "MachdepLockstep.check_machdep_aarch64_ok",
+      "MachdepLockstep.check_machdep_riscv64_ok",
+      "MachdepLockstep.check_machdep_char_signed_agree",
+      "MachdepLockstep.check_machdep_aarch64_char_unsigned_agree",
+      "MachdepLockstep.check_machdep_riscv64_char_unsigned_agree",
+      "MachdepLockstep.check_composite_env_sizeof_agree",
+      "MachdepLockstep.check_composite_env_alignof_agree",
+      "MachdepLockstep.check_composite_env_field_offset_agree",
+      "ValidatorSoundness.validate_expr_eval_sound",
+      "ValidatorSoundness.validate_stmt_core_sound",
+      "ValidatorSoundness.validate_function_body_sound",
+      "ValidatorSoundness.full_stack_ub_freedom_handoff",
+      "ValidatorTierBSoundness.validate_indirect_call_sig_sound",
+      "ValidatorTierBSoundness.validate_call_target_eval_sound",
+      "ValidatorTierBSoundness.validate_indirect_call_exec_sound",
+      "ValidatorTierBSoundness.validate_struct_pass_param_sound",
+      "ValidatorTierBSoundness.validate_struct_return_assign_sound",
+      "ValidatorTierBSoundness.validate_sret_call_target_classify_sound",
+      "ValidatorTierBSoundness.validate_wstrlit_global_sound",
+      "ValidatorTierBSoundness.find_label_seq_skip_equiv",
+      "ValidatorTierBSoundness.check_labels_ok_sound",
+      "ValidatorTierBSoundness.validate_fam_struct_complete_sound",
+      "MultiTuLink.validate_multi_tu_checks_each_tu",
+      "MultiTuLink.validate_multi_tu_no_dup_exports",
+      "MultiTuLink.validate_multi_tu_resolves_imports",
+      "MultiTuLink.validate_multi_tu_compcert_link_list_sound",
+      "MultiTuLink.validate_multi_tu_whole_program_ub_freedom",
+      "CertifiedEvaChecker.check_cfg_fixpoint_inductive",
+      "CertifiedEvaChecker.check_cfg_fixpoint_no_bounds_alarm"
+    ],
+    "rocq_version": "The Rocq Prover, version 9.2.1",
+    "ocaml_version": "5.5.2",
+    "status": "passed",
+    "admitted_count": 0,
+    "zero_custom_axioms": true,
+    "theorem_count": 584,
+    "lemma_count": 1460,
+    "total_proved_statements": 2044,
+    "assumptions_checked": 584,
+    "closed_under_global_context_count": 367,
+    "stdlib_reals_only_count": 98,
+    "stdlib_reals_and_compcert_count": 119
+  },
+  "bridge_validation": {
+    "status": "ok",
+    "mode": "single_tu",
+    "target": "x86_64-linux",
+    "machdep_check": "ok",
+    "composite_env_check": "ok",
+    "program_validation": "ok",
+    "composites_checked": 0,
+    "globals_checked": 6,
+    "functions_checked": 25,
+    "functions": [
+      {
+        "function": "ccsds_cadu_budget",
+        "status": "ok"
+      },
+      {
+        "function": "gf_mul_u8",
+        "status": "ok"
+      },
+      {
+        "function": "gf_inv_u8",
+        "status": "ok"
+      },
+      {
+        "function": "gf_pow111_u8",
+        "status": "ok"
+      },
+      {
+        "function": "conv_to_dual_u8",
+        "status": "ok"
+      },
+      {
+        "function": "dual_to_conv_u8",
+        "status": "ok"
+      },
+      {
+        "function": "rs_encode_conv",
+        "status": "ok"
+      },
+      {
+        "function": "rs_encode_dual",
+        "status": "ok"
+      },
+      {
+        "function": "rs_syndromes_conv",
+        "status": "ok"
+      },
+      {
+        "function": "rs_copy_cw",
+        "status": "ok"
+      },
+      {
+        "function": "rs_decode_conv",
+        "status": "ok"
+      },
+      {
+        "function": "rs_decode_dual",
+        "status": "ok"
+      },
+      {
+        "function": "crc16_ccitt",
+        "status": "ok"
+      },
+      {
+        "function": "prng_step_byte",
+        "status": "ok"
+      },
+      {
+        "function": "prng_derandomize",
+        "status": "ok"
+      },
+      {
+        "function": "asm_write",
+        "status": "ok"
+      },
+      {
+        "function": "asm_check",
+        "status": "ok"
+      },
+      {
+        "function": "spp_pack",
+        "status": "ok"
+      },
+      {
+        "function": "spp_unpack",
+        "status": "ok"
+      },
+      {
+        "function": "tm_pack_frame",
+        "status": "ok"
+      },
+      {
+        "function": "tm_unpack_frame",
+        "status": "ok"
+      },
+      {
+        "function": "cadu_tx_i1",
+        "status": "ok"
+      },
+      {
+        "function": "cadu_rx_i1",
+        "status": "ok"
+      },
+      {
+        "function": "emit_hex32",
+        "status": "ok"
+      },
+      {
+        "function": "main",
+        "status": "ok"
+      }
+    ],
+    "certified_eva_enabled": true,
+    "certified_eva_functions": 25,
+    "certified_eva_results": [
+      {
+        "function": "ccsds_cadu_budget",
+        "status": "certified",
+        "cfg_nodes": 4,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 3
+      },
+      {
+        "function": "gf_mul_u8",
+        "status": "certified",
+        "cfg_nodes": 16,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 11
+      },
+      {
+        "function": "gf_inv_u8",
+        "status": "certified",
+        "cfg_nodes": 23,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 12
+      },
+      {
+        "function": "gf_pow111_u8",
+        "status": "certified",
+        "cfg_nodes": 19,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 10
+      },
+      {
+        "function": "conv_to_dual_u8",
+        "status": "certified",
+        "cfg_nodes": 15,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 8
+      },
+      {
+        "function": "dual_to_conv_u8",
+        "status": "certified",
+        "cfg_nodes": 15,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 8
+      },
+      {
+        "function": "rs_encode_conv",
+        "status": "certified",
+        "cfg_nodes": 31,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 7
+      },
+      {
+        "function": "rs_encode_dual",
+        "status": "certified",
+        "cfg_nodes": 22,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 3
+      },
+      {
+        "function": "rs_syndromes_conv",
+        "status": "certified",
+        "cfg_nodes": 21,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 7
+      },
+      {
+        "function": "rs_copy_cw",
+        "status": "certified",
+        "cfg_nodes": 9,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 3
+      },
+      {
+        "function": "rs_decode_conv",
+        "status": "certified",
+        "cfg_nodes": 308,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 33
+      },
+      {
+        "function": "rs_decode_dual",
+        "status": "certified",
+        "cfg_nodes": 26,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 4
+      },
+      {
+        "function": "crc16_ccitt",
+        "status": "certified",
+        "cfg_nodes": 20,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 6
+      },
+      {
+        "function": "prng_step_byte",
+        "status": "certified",
+        "cfg_nodes": 16,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 7
+      },
+      {
+        "function": "prng_derandomize",
+        "status": "certified",
+        "cfg_nodes": 13,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 5
+      },
+      {
+        "function": "asm_write",
+        "status": "certified",
+        "cfg_nodes": 5,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 1
+      },
+      {
+        "function": "asm_check",
+        "status": "certified",
+        "cfg_nodes": 18,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 2
+      },
+      {
+        "function": "spp_pack",
+        "status": "certified",
+        "cfg_nodes": 42,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 6
+      },
+      {
+        "function": "spp_unpack",
+        "status": "certified",
+        "cfg_nodes": 22,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 7
+      },
+      {
+        "function": "tm_pack_frame",
+        "status": "certified",
+        "cfg_nodes": 77,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 8
+      },
+      {
+        "function": "tm_unpack_frame",
+        "status": "certified",
+        "cfg_nodes": 41,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 10
+      },
+      {
+        "function": "cadu_tx_i1",
+        "status": "certified",
+        "cfg_nodes": 30,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 3
+      },
+      {
+        "function": "cadu_rx_i1",
+        "status": "certified",
+        "cfg_nodes": 49,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 7
+      },
+      {
+        "function": "emit_hex32",
+        "status": "certified",
+        "cfg_nodes": 14,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 4
+      },
+      {
+        "function": "main",
+        "status": "certified",
+        "cfg_nodes": 294,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 19
+      }
+    ],
+    "struct_passing_enabled": false
+  },
+  "compcert_compilation": {
+    "compiler": "ccomp",
+    "opam_package": "coq-compcert.3.18",
+    "banner_version": "The CompCert C verified compiler, version 3.17",
+    "flags": [
+      "-O2"
+    ],
+    "struct_passing_enabled": false,
+    "compile_only": false,
+    "compiled": true,
+    "output_path": "ccsds_rs255_certc_x86_64_linux",
+    "binary_sha256": "4287abdbdf9c98d915c93ae95325d555ac81f859a621fe2e7c21eeb9f2f2a218",
+    "binary_size_bytes": 20864,
+    "elf_machine_expected": "EM_X86_64",
+    "elf_machine_observed": "Advanced Micro Devices X86-64",
+    "elf_arch_verified": true,
+    "elf_type_expected": "ET_EXEC|ET_DYN",
+    "elf_type_observed": "DYN (Position-Independent Executable file)",
+    "elf_type_verified": true,
+    "file_description": "ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=7135a3be2ab863013ed25ccb0d05d292b385069d, for GNU/Linux 3.2.0, not stripped",
+    "qemu_execution": null
+  }
+}
