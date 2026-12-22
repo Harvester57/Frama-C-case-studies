@@ -19,6 +19,7 @@ testpaths = [
     "sha3-kdf-case-study/tests",
     "mlkem1024-case-study/tests",
     "ecgdsa-case-study/tests",
+    "secp384r1-mlkem1024-case-study/tests",
 ]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
@@ -43,6 +44,7 @@ src = [
     "sha3-kdf-case-study/tests",
     "mlkem1024-case-study/tests",
     "ecgdsa-case-study/tests",
+    "secp384r1-mlkem1024-case-study/tests",
 ]
 
 [tool.ruff.lint]

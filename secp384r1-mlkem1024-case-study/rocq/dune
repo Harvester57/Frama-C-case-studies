@@ -1,0 +1,4 @@
+(rocq.theory
+ (name SecP384r1Mlkem1024Verified)
+ (theories Stdlib Flocq compcert P384Verified Sha3KdfVerified Mlkem1024Verified)
+ (flags :standard -w +deprecated,-deprecated-transitive-library-file))

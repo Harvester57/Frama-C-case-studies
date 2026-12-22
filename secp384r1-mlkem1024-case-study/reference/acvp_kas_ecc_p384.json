@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated offline NIST SP 800-56Ar3 / FIPS 186-5 P-384 ECDH and invalid-point test vectors.",
+  "upstream_repo": "usnistgov/ACVP-Server",
+  "upstream_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+  "upstream_note": "At commit c719d09ba78c58c8a2083f0967c23fafb2e088bc, gen-val/json-files/KAS-ECC-CDH-Component-Sp800-56Ar3 contains sample groups for P-192, K-163, and B-163 only (no P-384). Its raw file SHA-256s are pinned below alongside ECDSA-KeyGen-FIPS186-5 (6 official P-384 keypairs) and ECDSA-KeyVer-FIPS186-5 (official P-384 point validation vectors) from the exact same commit, plus IETF RFC 5903 Section 8.2 Group 20 (P-384). All 5 valid P-384 CDH shared secrets Z are independently cross-verified with OpenSSL (cryptography) and pure-Python P-384 arithmetic.",
+  "source_files": {
+    "KAS-ECC-CDH-Component-Sp800-56Ar3/prompt.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KAS-ECC-CDH-Component-Sp800-56Ar3/prompt.json",
+      "sha256": "50327db5a09964edaf5fcf01b75d1727d5260160f59ee5abe94745aff810b20f",
+      "bytes": 14839
+    },
+    "KAS-ECC-CDH-Component-Sp800-56Ar3/expectedResults.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KAS-ECC-CDH-Component-Sp800-56Ar3/expectedResults.json",
+      "sha256": "2d6bd61186eb9f9c92548d7b7a6959819ea9aa5460856ccd4745270b02cba2af",
+      "bytes": 18967
+    },
+    "KAS-ECC-CDH-Component-Sp800-56Ar3/internalProjection.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KAS-ECC-CDH-Component-Sp800-56Ar3/internalProjection.json",
+      "sha256": "504eb7be10e68a67944e7f786af5af64509f59a010f59b02d6ac38d8477820dc",
+      "bytes": 45814
+    },
+    "ECDSA-KeyGen-FIPS186-5/prompt.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/prompt.json",
+      "sha256": "16b2f9e9414f5d9735796790beebba6a2be24b7b0bc4004f65a8e05fa2072222",
+      "bytes": 6782
+    },
+    "ECDSA-KeyGen-FIPS186-5/expectedResults.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/expectedResults.json",
+      "sha256": "af854273d20b17db141217061b52ce4ca9dd11eba1a17e48634eda0fdcff8c08",
+      "bytes": 28646
+    },
+    "ECDSA-KeyGen-FIPS186-5/internalProjection.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/internalProjection.json",
+      "sha256": "92ecd4c54e50dfb8f3f5a8e820d0380408727261d16e3035c2f6b5fee01827ca",
+      "bytes": 32990
+    },
+    "ECDSA-KeyVer-FIPS186-5/prompt.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/prompt.json",
+      "sha256": "066e3aef9fc8de4c4788d25759e5160fd59d70c1abc8ffcc766f1532cd2e32ab",
+      "bytes": 10964
+    },
+    "ECDSA-KeyVer-FIPS186-5/expectedResults.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/expectedResults.json",
+      "sha256": "4f989d4daa195550adff96b1d06585b81947b3eb5f06bfa46f2764197faa8d82",
+      "bytes": 3386
+    },
+    "ECDSA-KeyVer-FIPS186-5/internalProjection.json": {
+      "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/internalProjection.json",
+      "sha256": "b8c47508838e8fb9f57eac1fbfda75a4f0b7d340e3a685bc667a19fc8c8c4aaa",
+      "bytes": 17432
+    }
+  },
+  "valid_cdh_count": 5,
+  "invalid_point_count": 4,
+  "valid_cdh_vectors": [
+    {
+      "id": "rfc5903_sec8_2_group20_p384",
+      "source": "IETF RFC 5903 Section 8.2 (Group 20: 384-bit Random ECP / P-384)",
+      "curve": "P-384",
+      "d_client": "099f3c7034d4a2c699884d73a375a67f7624ef7c6b3c0f160647b67414dce655e35b538041e649ee3faef896783ab194",
+      "qx_client": "667842d7d180ac2cde6f74f37551f55755c7645c20ef73e31634fe72b4c55ee6de3ac808acb4bdb4c88732aee95f41aa",
+      "qy_client": "9482ed1fc0eeb9cafc4984625ccfc23f65032149e0e144ada024181535a0f38eeb9fcff3c2c947dae69b4c634573a81c",
+      "pk_client_uncompressed": "04667842d7d180ac2cde6f74f37551f55755c7645c20ef73e31634fe72b4c55ee6de3ac808acb4bdb4c88732aee95f41aa9482ed1fc0eeb9cafc4984625ccfc23f65032149e0e144ada024181535a0f38eeb9fcff3c2c947dae69b4c634573a81c",
+      "d_server": "41cb0779b4bdb85d47846725fbec3c9430fab46cc8dc5060855cc9bda0aa2942e0308312916b8ed2960e4bd55a7448fc",
+      "qx_server": "e558dbef53eecde3d3fccfc1aea08a89a987475d12fd950d83cfa41732bc509d0d1ac43a0336def96fda41d0774a3571",
+      "qy_server": "dcfbec7aacf3196472169e838430367f66eebe3c6e70c416dd5f0c68759dd1fff83fa40142209dff5eaad96db9e6386c",
+      "pk_server_uncompressed": "04e558dbef53eecde3d3fccfc1aea08a89a987475d12fd950d83cfa41732bc509d0d1ac43a0336def96fda41d0774a3571dcfbec7aacf3196472169e838430367f66eebe3c6e70c416dd5f0c68759dd1fff83fa40142209dff5eaad96db9e6386c",
+      "z": "11187331c279962d93d604243fd592cb9d0a926f422e47187521287e7156c5c4d603135569b9e9d09cf5d4a270f59746",
+      "testPassed": true
+    },
+    {
+      "id": "acvp_p384_cdh_tc13_tc14",
+      "source": "NIST ACVP ECDSA-KeyGen-FIPS186-5 P-384 (tg5/tc13 x tg5/tc14, CDH cross-verified with OpenSSL)",
+      "curve": "P-384",
+      "d_client": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+      "qx_client": "19f324cf1cbc7d17c1284f1d887eecafb1e11f4c9709566b3094fe3152f63fdbc937018f93918b80a84d4a9ffb8e132c",
+      "qy_client": "75a66d983f39cca1dddebb881969adeabe03b8c84b16e9e8b1de4b79ba3c41701145762eb90cc59c5f61f568d0601c08",
+      "pk_client_uncompressed": "0419f324cf1cbc7d17c1284f1d887eecafb1e11f4c9709566b3094fe3152f63fdbc937018f93918b80a84d4a9ffb8e132c75a66d983f39cca1dddebb881969adeabe03b8c84b16e9e8b1de4b79ba3c41701145762eb90cc59c5f61f568d0601c08",
+      "d_server": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+      "qx_server": "d45ed1a39a257b54137536f25a20ec87fc2572b87f477292186956634b5dad2dfa4131d2964b667289d6e8681e1693d1",
+      "qy_server": "4f6060f054371c3a1912d72ce47e1d1ee41b1a344fa2888e349af8c0e2cde6baf8638bb54ee7781ee82ff606e5af9537",
+      "pk_server_uncompressed": "04d45ed1a39a257b54137536f25a20ec87fc2572b87f477292186956634b5dad2dfa4131d2964b667289d6e8681e1693d14f6060f054371c3a1912d72ce47e1d1ee41b1a344fa2888e349af8c0e2cde6baf8638bb54ee7781ee82ff606e5af9537",
+      "z": "da91fc9e1ea970fea9e7c20eb4a8d9f846d4e7e4ebc33ac157f19eae43d39cd02dba1fc90549c3d4b992d76001277674",
+      "testPassed": true
+    },
+    {
+      "id": "acvp_p384_cdh_tc15_tc16",
+      "source": "NIST ACVP ECDSA-KeyGen-FIPS186-5 P-384 (tg5/tc15 x tg6/tc16, CDH cross-verified with OpenSSL)",
+      "curve": "P-384",
+      "d_client": "a1986fa83badf10a66a5454d7792efb3cde88a27f84764cbac839bb162a8ccdfecc53700893f2d4fd1b7ff363bee7890",
+      "qx_client": "eed75caf5d71f377b50ed301a41e46b5d019efcbd7c73f408ffd41390cad42c2e05fbea4310b164675061663df215404",
+      "qy_client": "c6bb147a805815b3dd8dbec53768f5b572a989fae7c8d1a7c4b63986384f0f107c3c7d0ca6c197fdd5b16c34918997c3",
+      "pk_client_uncompressed": "04eed75caf5d71f377b50ed301a41e46b5d019efcbd7c73f408ffd41390cad42c2e05fbea4310b164675061663df215404c6bb147a805815b3dd8dbec53768f5b572a989fae7c8d1a7c4b63986384f0f107c3c7d0ca6c197fdd5b16c34918997c3",
+      "d_server": "7d105db287345114590185f48904c6f56d6fced25a1da48067c351705a0170843fdca21be7f7bc8e7c3eab77869ecbc1",
+      "qx_server": "a3b6dcf36532a495bd5e1c3e564dfb2b3975c669710ff0110e2a700c9f4f0a07cfb6e5228a2b7eec649a811b7c14994b",
+      "qy_server": "f8d8a0d3ed18fbd0c6dd592c21efa73b5eb66e36b1d0ea64faa35f8730e7d83b3712c11d8c49e443f09b136e506fea08",
+      "pk_server_uncompressed": "04a3b6dcf36532a495bd5e1c3e564dfb2b3975c669710ff0110e2a700c9f4f0a07cfb6e5228a2b7eec649a811b7c14994bf8d8a0d3ed18fbd0c6dd592c21efa73b5eb66e36b1d0ea64faa35f8730e7d83b3712c11d8c49e443f09b136e506fea08",
+      "z": "dcb2650b94268c21014c05a1c568abb97a59221717a7815d25acb6a292cee90742f101372e5ff20af47686b808ddfa58",
+      "testPassed": true
+    },
+    {
+      "id": "acvp_p384_cdh_tc17_tc18",
+      "source": "NIST ACVP ECDSA-KeyGen-FIPS186-5 P-384 (tg6/tc17 x tg6/tc18, CDH cross-verified with OpenSSL)",
+      "curve": "P-384",
+      "d_client": "0deeb756c172790de11100950b8de76d4e61df23c78fe9f680bde84333d637b6bc4281b1b8e4174d448aad81b6a179f4",
+      "qx_client": "b47580e09ce012bf2cf45093838ed75f17bb4da2267a8ca87aa431b7228dd5bff7d81f35eaea14254111ed584b173637",
+      "qy_client": "448c167084f3e0e5d500723a4842b6aee06e18f35bf0db792f33dd735abda471038288bea44a29328df050019a560096",
+      "pk_client_uncompressed": "04b47580e09ce012bf2cf45093838ed75f17bb4da2267a8ca87aa431b7228dd5bff7d81f35eaea14254111ed584b173637448c167084f3e0e5d500723a4842b6aee06e18f35bf0db792f33dd735abda471038288bea44a29328df050019a560096",
+      "d_server": "3b0c95c9c2f5740d623406a02f6a97e4c31e4aafb175ecf2bb8734b7b31b950e54399616daf5d859c54182788da4474c",
+      "qx_server": "8d161d638bb2875da56e8b92e61f9533b32c874d8f675f49d15ee847afec1cfa2747b322e54a7fc50c4e673561509308",
+      "qy_server": "112a25f502c2e85be548d20a271802a1c38af285ed486c406be5a765aeaaf9e371fa4c33150481749a32ec3a22396ee5",
+      "pk_server_uncompressed": "048d161d638bb2875da56e8b92e61f9533b32c874d8f675f49d15ee847afec1cfa2747b322e54a7fc50c4e673561509308112a25f502c2e85be548d20a271802a1c38af285ed486c406be5a765aeaaf9e371fa4c33150481749a32ec3a22396ee5",
+      "z": "70653ae620e63b53838f5f474befdf1c5aa7775abb17b66db2b1829e772c0043ef726e29d2336f1d2cf23bc9fd523090",
+      "testPassed": true
+    },
+    {
+      "id": "acvp_p384_cdh_tc13_tc18",
+      "source": "NIST ACVP ECDSA-KeyGen-FIPS186-5 P-384 (tg5/tc13 x tg6/tc18, CDH cross-verified with OpenSSL)",
+      "curve": "P-384",
+      "d_client": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+      "qx_client": "19f324cf1cbc7d17c1284f1d887eecafb1e11f4c9709566b3094fe3152f63fdbc937018f93918b80a84d4a9ffb8e132c",
+      "qy_client": "75a66d983f39cca1dddebb881969adeabe03b8c84b16e9e8b1de4b79ba3c41701145762eb90cc59c5f61f568d0601c08",
+      "pk_client_uncompressed": "0419f324cf1cbc7d17c1284f1d887eecafb1e11f4c9709566b3094fe3152f63fdbc937018f93918b80a84d4a9ffb8e132c75a66d983f39cca1dddebb881969adeabe03b8c84b16e9e8b1de4b79ba3c41701145762eb90cc59c5f61f568d0601c08",
+      "d_server": "3b0c95c9c2f5740d623406a02f6a97e4c31e4aafb175ecf2bb8734b7b31b950e54399616daf5d859c54182788da4474c",
+      "qx_server": "8d161d638bb2875da56e8b92e61f9533b32c874d8f675f49d15ee847afec1cfa2747b322e54a7fc50c4e673561509308",
+      "qy_server": "112a25f502c2e85be548d20a271802a1c38af285ed486c406be5a765aeaaf9e371fa4c33150481749a32ec3a22396ee5",
+      "pk_server_uncompressed": "048d161d638bb2875da56e8b92e61f9533b32c874d8f675f49d15ee847afec1cfa2747b322e54a7fc50c4e673561509308112a25f502c2e85be548d20a271802a1c38af285ed486c406be5a765aeaaf9e371fa4c33150481749a32ec3a22396ee5",
+      "z": "941d653d02bd25412d16cb70aa587ed65b71963399192d3c1446d76bf3f33397457c73ad46bcaf2d1396ec7837df1dcb",
+      "testPassed": true
+    }
+  ],
+  "invalid_point_vectors": [
+    {
+      "id": "acvp_p384_keyver_tc9_off_curve",
+      "source": "NIST ACVP ECDSA-KeyVer-FIPS186-5 P-384 (tg3/tc9)",
+      "reason": "point not on curve",
+      "pk_uncompressed": "04a5723b5e82cf703e93dc73a43a3a30d76858c3dce6cde2ce75b981f04cd3e9d08c2695581c3aca21e72c0490a10b71feef24bb74c339ed8c19b2d95bbfff39bb1542426df0b6bd68bf6a3890fa858abed668a8e4eb9e838bd535e5f75d564aa1",
+      "testPassed": false
+    },
+    {
+      "id": "neg_p384_noncanonical_x_eq_p",
+      "source": "SEC 1 Section 2.3.4 / SP 800-56Ar3 canonical coordinate boundary (x = p, y = sqrt(b) mod p; (0, y) is on-curve)",
+      "reason": "non-canonical coordinate x == P384_P (reduces mod p to on-curve point (0, sqrt(b)))",
+      "pk_uncompressed": "04fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffffc306610fb0ae5a159cf45c06069f22a6c5eb3641c602d42dea2c4b4f75550793406d80d2b91ad54f9048bd487af1ade1",
+      "testPassed": false
+    },
+    {
+      "id": "neg_p384_bad_tag_0x02",
+      "source": "SEC 1 Section 2.3.4 uncompressed prefix check (0x02 instead of 0x04)",
+      "reason": "invalid uncompressed prefix tag 0x02",
+      "pk_uncompressed": "02aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab73617de4a96262c6f5d9e98bf9292dc29f8f41dbd289a147ce9da3113b5f0b8c00a60b1ce1d7e819d7a431d7c90ea0e5f",
+      "testPassed": false
+    },
+    {
+      "id": "neg_p384_off_curve_gy_plus_1",
+      "source": "P-384 curve equation check on generator perturbation (Gx, Gy + 1)",
+      "reason": "point not on curve (Gy + 1)",
+      "pk_uncompressed": "04aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab73617de4a96262c6f5d9e98bf9292dc29f8f41dbd289a147ce9da3113b5f0b8c00a60b1ce1d7e819d7a431d7c90ea0e60",
+      "testPassed": false
+    }
+  ]
+}

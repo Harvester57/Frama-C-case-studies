@@ -1,0 +1,659 @@
+{
+  "schema_version": "1.0",
+  "case_study": "secp384r1-mlkem1024-case-study",
+  "timestamp_utc": "2026-12-18T17:26:50Z",
+  "status": "passed",
+  "total_elapsed_seconds": 563.921,
+  "reference_provenance": {
+    "foundation_commit": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+    "galois_commit": "8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c",
+    "galois_files_verified": 5,
+    "galois_mlkem1024_params_verified": {
+      "n": 256,
+      "q": 3329,
+      "zeta": 17,
+      "k": 4,
+      "eta_1": 2,
+      "eta_2": 2,
+      "d_u": 11,
+      "d_v": 5
+    },
+    "acvp_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+    "acvp_raw_source_files_pinned": 12,
+    "linked_sibling_files_verified": 37
+  },
+  "pillars": {
+    "spec_sync": {
+      "status": "passed",
+      "phase0_only": false,
+      "provenance_manifest": {
+        "foundation_commit": "470fd9bf109e5d6efe4d721bc1da618d67642bc9",
+        "galois_commit": "8b74f5fc2b77fc7bbb587ba2217990b1963e9d6c",
+        "galois_files_verified": 5,
+        "galois_mlkem1024_params_verified": {
+          "n": 256,
+          "q": 3329,
+          "zeta": 17,
+          "k": 4,
+          "eta_1": 2,
+          "eta_2": 2,
+          "d_u": 11,
+          "d_v": 5
+        },
+        "acvp_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+        "acvp_raw_source_files_pinned": 12,
+        "linked_sibling_files_verified": 37
+      },
+      "python_evaluator": {
+        "p384_valid_cdh_passed": 5,
+        "p384_invalid_points_rejected": 4,
+        "p384_scalar_boundaries_rejected": true,
+        "hybrid_rfc10024_golden_passed": true,
+        "hybrid_tampered_ct_implicit_reject_passed": true,
+        "tls13_rfc8446_golden_passed": true,
+        "acvp_tls13_sha384_vectors_passed": 2
+      },
+      "four_way_sync": {
+        "status": "passed",
+        "c_macros_matched": {
+          "SECP384R1_MLKEM1024_GROUP_ID": 4589,
+          "TLS13_CIPHER_SUITE_ID": 4866,
+          "P384_COORD_BYTES": 48,
+          "P384_SCALAR_BYTES": 48,
+          "P384_UNCOMPRESSED_TAG": 4,
+          "P384_UNCOMPRESSED_BYTES": 97,
+          "P384_ECDH_SS_BYTES": 48,
+          "HYBRID_CLIENT_SHARE_BYTES": 1665,
+          "HYBRID_SERVER_SHARE_BYTES": 1665,
+          "HYBRID_SS_BYTES": 80,
+          "TLS13_SHA384_HASH_LEN": 48,
+          "TLS13_AES256_GCM_KEY_LEN": 32,
+          "TLS13_AES256_GCM_IV_LEN": 12,
+          "TLS13_LABEL_PREFIX_LEN": 6,
+          "TLS13_MAX_LABEL_LEN": 249,
+          "TLS13_MAX_CONTEXT_LEN": 255,
+          "TLS13_HKDF_LABEL_MAX_BYTES": 520
+        },
+        "rocq_scalars_matched": {
+          "p384_coord_bytes": 48,
+          "p384_scalar_bytes": 48,
+          "p384_uncompressed_tag": 4,
+          "p384_uncompressed_bytes": 97,
+          "p384_ecdh_ss_bytes": 48,
+          "secp384r1_mlkem1024_group_id": 4589,
+          "mlkem1024_ek_bytes": 1568,
+          "mlkem1024_dk_bytes": 3168,
+          "mlkem1024_ct_bytes": 1568,
+          "mlkem1024_ss_bytes": 32,
+          "tls13_cipher_suite_id": 4866,
+          "tls13_sha384_hash_len": 48,
+          "tls13_aes256_gcm_key_len": 32,
+          "tls13_aes256_gcm_iv_len": 12,
+          "tls13_label_prefix_len": 6,
+          "tls13_max_label_len": 249,
+          "tls13_max_context_len": 255,
+          "tls13_hkdf_label_max_bytes": 520
+        },
+        "p384_p_be_matched": 48,
+        "p384_n_be_matched": 48,
+        "tls13_label_prefix_matched": 6,
+        "tls13_empty_sha384_matched": 48,
+        "tls13_labels_matched": [
+          "derived",
+          "c hs traffic",
+          "s hs traffic",
+          "c ap traffic",
+          "s ap traffic",
+          "key",
+          "iv"
+        ],
+        "c_kat_harness_synced": true,
+        "c_kat_arrays_verified": 78,
+        "sources_synced": [
+          "c/secp384r1_mlkem1024_types.h",
+          "c/p384_ecdh_spec.h",
+          "c/p384_ecdh.c",
+          "c/secp384r1_mlkem1024_spec.h",
+          "c/secp384r1_mlkem1024.c",
+          "c/tls13_hkdf_sha384_spec.h",
+          "c/tls13_hkdf_sha384.c",
+          "c/secp384r1_mlkem1024_kat_harness.c",
+          "rocq/P384EcdhSpec.v",
+          "rocq/HybridKemSpec.v",
+          "rocq/Tls13HkdfSpec.v"
+        ]
+      },
+      "sha256sums_verified": null
+    },
+    "rocq": {
+      "track": "B",
+      "tool": "rocq",
+      "rocq_version": "The Rocq Prover, version 9.2.1",
+      "theory": "SecP384r1Mlkem1024Verified",
+      "status": "passed",
+      "admitted_count": 0,
+      "custom_axiom_count": 0,
+      "all_closed_under_global_context": true,
+      "theorems_audited": 36,
+      "negative_witness_count": 8,
+      "theorems": [
+        "p384_p_n_be_spec",
+        "bytes48_be_roundtrip",
+        "p384_uncompressed_roundtrip",
+        "p384_uncompressed_rejects_bad_tag",
+        "p384_uncompressed_rejects_noncanonical",
+        "p384_uncompressed_rejects_off_curve",
+        "p384_gen_mul_nonzero",
+        "p384_ecdh_ct_equiv",
+        "p384_ecdh_commutativity",
+        "p384_ecdh_acvp_kat",
+        "hybrid_client_share_len_1665",
+        "hybrid_server_share_len_1665",
+        "hybrid_ss_len_80",
+        "hybrid_ss_sp800_56cr2_order",
+        "hybrid_client_server_agree",
+        "hybrid_mlkem_tamper_implicit_reject",
+        "hybrid_rejects_invalid_peer_point",
+        "hybrid_rejects_invalid_ek",
+        "hybrid_secp384r1_mlkem1024_kat",
+        "tls13_empty_sha384_hash_kat",
+        "tls13_hkdf_label_len",
+        "tls13_hkdf_label_injective",
+        "tls13_hkdf_expand_label_len",
+        "tls13_derive_secret_len_48",
+        "tls13_traffic_keys_len_32_12",
+        "tls13_handshake_keys_client_server_agree",
+        "tls13_secp384r1_mlkem1024_schedule_kat",
+        "tls13_acvp_rfc8446_sha384_kat",
+        "negative_witness_bad_uncompressed_tag",
+        "negative_witness_noncanonical_x_coord",
+        "negative_witness_off_curve_point",
+        "negative_witness_zero_scalar",
+        "negative_witness_swapped_hybrid_ss_order",
+        "negative_witness_wrong_tls13_prefix",
+        "negative_witness_zero_context_vs_empty_hash",
+        "negative_witness_swapped_hs_traffic_labels"
+      ],
+      "build_seconds": 330.353
+    },
+    "wp_replay": {
+      "tool": "frama-c-verified",
+      "frama_c_version": "35.0~~dev (Bromine)",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "translation_units_total": 3,
+      "translation_units_passed": 3,
+      "goals_total_json": 1222,
+      "goals_valid_json": 1222,
+      "goals_non_valid_json": 0,
+      "log_proved": 1244,
+      "log_total": 1244,
+      "verdict_counts": {
+        "valid": 1222
+      },
+      "prover_counts": {
+        "Terminating": 11,
+        "Unreachable": 11,
+        "Qed": 820,
+        "Alt-Ergo 2.6.4": 328,
+        "CVC5 1.1.2": 36,
+        "Z3 4.13.3": 38
+      },
+      "non_valid_goals": [],
+      "unsound_diagnostic_count": 0,
+      "unsound_diagnostics": [],
+      "smoke_tests": {
+        "enabled": true,
+        "status": "passed",
+        "smoke_goals_total": 364,
+        "smoke_goals_passed": 364,
+        "smoke_goals_failed": 0,
+        "failed_goals": [],
+        "elapsed_seconds": 54.568
+      },
+      "hardening_audit": {
+        "strict_mode": true,
+        "diagnostics_clean": true,
+        "smoke_clean": true
+      },
+      "elapsed_seconds": 106.295,
+      "translation_units": [
+        {
+          "file": "c/p384_ecdh.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 396,
+          "goals_valid_json": 396,
+          "goals_non_valid_json": 0,
+          "log_proved": 410,
+          "log_total": 410,
+          "verdict_counts": {
+            "valid": 396
+          },
+          "prover_counts": {
+            "Terminating": 7,
+            "Unreachable": 7,
+            "Qed": 252,
+            "Alt-Ergo 2.6.4": 129,
+            "CVC5 1.1.2": 1,
+            "Z3 4.13.3": 14
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 136,
+            "smoke_goals_passed": 136,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 20.294
+          },
+          "elapsed_seconds": 13.908
+        },
+        {
+          "file": "c/secp384r1_mlkem1024.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 422,
+          "goals_valid_json": 422,
+          "goals_non_valid_json": 0,
+          "log_proved": 426,
+          "log_total": 426,
+          "verdict_counts": {
+            "valid": 422
+          },
+          "prover_counts": {
+            "Terminating": 2,
+            "Unreachable": 2,
+            "Qed": 272,
+            "Alt-Ergo 2.6.4": 101,
+            "CVC5 1.1.2": 35,
+            "Z3 4.13.3": 14
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 125,
+            "smoke_goals_passed": 125,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 20.923
+          },
+          "elapsed_seconds": 24.131
+        },
+        {
+          "file": "c/tls13_hkdf_sha384.c",
+          "script_mode": "smt_direct",
+          "status": "passed",
+          "goals_total_json": 404,
+          "goals_valid_json": 404,
+          "goals_non_valid_json": 0,
+          "log_proved": 408,
+          "log_total": 408,
+          "verdict_counts": {
+            "valid": 404
+          },
+          "prover_counts": {
+            "Terminating": 2,
+            "Unreachable": 2,
+            "Qed": 296,
+            "Alt-Ergo 2.6.4": 98,
+            "Z3 4.13.3": 10
+          },
+          "non_valid_goals": [],
+          "unsound_diagnostic_count": 0,
+          "unsound_diagnostics": [],
+          "smoke_tests": {
+            "enabled": true,
+            "status": "passed",
+            "smoke_goals_total": 103,
+            "smoke_goals_passed": 103,
+            "smoke_goals_failed": 0,
+            "failed_goals": [],
+            "elapsed_seconds": 13.351
+          },
+          "elapsed_seconds": 13.615
+        }
+      ]
+    },
+    "mutants": {
+      "tool": "frama-c-verified",
+      "canonical_mlw_overlaid": 12,
+      "status": "passed",
+      "mutants_total": 8,
+      "wp_rejected_count": 8,
+      "kat_rejected_count": 8,
+      "elapsed_seconds": 75.028,
+      "mutants": [
+        {
+          "mutant_id": "mut_ecdh_uncompressed_tag",
+          "description": "Accepts compressed tag 0x02 instead of strictly 0x04 in p384_uncompressed_decode",
+          "target_file": "c/p384_ecdh.c",
+          "target_function": "p384_uncompressed_decode",
+          "wp_goals_total": 43,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_uncompressed_decode_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 32,
+          "kat_rejected": true,
+          "elapsed_seconds": 9.185
+        },
+        {
+          "mutant_id": "mut_ecdh_skip_lt_p",
+          "description": "Skips strict x < P384_MOD canonical coordinate check in p384_uncompressed_decode",
+          "target_file": "c/p384_ecdh.c",
+          "target_function": "p384_uncompressed_decode",
+          "wp_goals_total": 38,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_uncompressed_decode_assert",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 31,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.427
+        },
+        {
+          "mutant_id": "mut_ecdh_skip_on_curve",
+          "description": "Skips on-curve affine equation check p384_ec_is_point_affine in p384_uncompressed_decode",
+          "target_file": "c/p384_ecdh.c",
+          "target_function": "p384_uncompressed_decode",
+          "wp_goals_total": 38,
+          "wp_non_valid_count": 2,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_uncompressed_decode_ensures",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_p384_uncompressed_decode_ensures_3",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 30,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.662
+        },
+        {
+          "mutant_id": "mut_ecdh_allow_zero_sk",
+          "description": "Allows all-zero scalar sk == 0 in p384_bytes48_is_valid_sk",
+          "target_file": "c/p384_ecdh.c",
+          "target_function": "p384_bytes48_is_valid_sk",
+          "wp_goals_total": 37,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_p384_bytes48_is_valid_sk_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 47,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.498
+        },
+        {
+          "mutant_id": "mut_hybrid_ss_swap",
+          "description": "Swaps shared_secret combiner order to ss_mlkem || ss_ecdh in secp384r1_mlkem1024_server_encaps",
+          "target_file": "c/secp384r1_mlkem1024.c",
+          "target_function": "secp384r1_mlkem1024_server_encaps",
+          "wp_goals_total": 94,
+          "wp_non_valid_count": 2,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_secp384r1_mlkem1024_server_encaps_ensures_4",
+              "verdict": "timeout"
+            },
+            {
+              "goal": "typed_secp384r1_mlkem1024_server_encaps_assert",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 66,
+          "kat_rejected": true,
+          "elapsed_seconds": 11.211
+        },
+        {
+          "mutant_id": "mut_hybrid_skip_ek_check",
+          "description": "Skips ML-KEM-1024 ek strict modulus rejection in secp384r1_mlkem1024_validate_client_share",
+          "target_file": "c/secp384r1_mlkem1024.c",
+          "target_function": "secp384r1_mlkem1024_validate_client_share",
+          "wp_goals_total": 30,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_secp384r1_mlkem1024_validate_client_share_ensures",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 71,
+          "kat_rejected": true,
+          "elapsed_seconds": 8.429
+        },
+        {
+          "mutant_id": "mut_tls13_label_prefix",
+          "description": "Corrupts RFC 8446 'tls13 ' label prefix byte (' ' -> '_') in tls13_build_hkdf_label",
+          "target_file": "c/tls13_hkdf_sha384.c",
+          "target_function": "tls13_build_hkdf_label",
+          "wp_goals_total": 74,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_tls13_build_hkdf_label_loop_invariant_5_established",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 89,
+          "kat_rejected": true,
+          "elapsed_seconds": 10.754
+        },
+        {
+          "mutant_id": "mut_tls13_label_len_be16",
+          "description": "Swaps big-endian uint16 length bytes in tls13_build_hkdf_label",
+          "target_file": "c/tls13_hkdf_sha384.c",
+          "target_function": "tls13_build_hkdf_label",
+          "wp_goals_total": 74,
+          "wp_non_valid_count": 1,
+          "wp_non_valid_goals": [
+            {
+              "goal": "typed_tls13_build_hkdf_label_loop_invariant_2_established",
+              "verdict": "timeout"
+            }
+          ],
+          "wp_rejected": true,
+          "kat_exit_code": 88,
+          "kat_rejected": true,
+          "elapsed_seconds": 9.804
+        }
+      ]
+    },
+    "compcert_cert": {
+      "status": "passed",
+      "kat_matrix_total": 7,
+      "kat_matrix_passed": 7,
+      "kat_digest_parity": true,
+      "kat_reference_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+      "kat_builds": [
+        {
+          "id": "x86_64_ccomp",
+          "target": "x86_64-linux",
+          "compiler": "ccomp",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+          "binary_sha256": "0663ada774d329d80d8d50e5f67b3b6fa0738e325deb1327c590e4b64f9bf0d6",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 4.02
+        },
+        {
+          "id": "x86_64_gcc",
+          "target": "x86_64-linux",
+          "compiler": "gcc",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+          "binary_sha256": "26ac184e02b738b7d5ada75cad9240123913d169a15198a8af49440ce42fbd9d",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.178
+        },
+        {
+          "id": "x86_64_clang",
+          "target": "x86_64-linux",
+          "compiler": "clang",
+          "compiled": true,
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+          "binary_sha256": "e00ee04cb1c9130afcb519ade6605f79b8734675ca0005802db55c34e4c42301",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 1.512
+        },
+        {
+          "id": "aarch64_ccomp",
+          "target": "aarch64-linux",
+          "compiler": "ccomp-aarch64",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+          "binary_sha256": "1093be2b4d1c43f6997c3134d245a93c432d88773d344ef0bf8fa68ffdf9218b",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 4.685
+        },
+        {
+          "id": "aarch64_gcc",
+          "target": "aarch64-linux",
+          "compiler": "aarch64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+          "binary_sha256": "842f89d23fc84dc86ff834a7d9ff1ab71413ec5d3050a39f914f90757e02f1ca",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 2.209
+        },
+        {
+          "id": "riscv64_ccomp",
+          "target": "riscv64-linux",
+          "compiler": "ccomp-riscv64",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+          "binary_sha256": "d24e1ade54af15270f982bf5035b0c9f7e97483b3188bb0b8ec2774044b132ed",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 6.369
+        },
+        {
+          "id": "riscv64_gcc",
+          "target": "riscv64-linux",
+          "compiler": "riscv64-linux-gnu-gcc",
+          "compiled": true,
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "exit_code": 0,
+          "kat_digest": "0905acc7bcf25cd8e0417620798315dc1ecf00607a53b8a7133d8f999da6dd33",
+          "binary_sha256": "7a4603da0554580aac5e35d2637293203f77a87a773f52a4618cfa8cbf3a3a89",
+          "passed": true,
+          "error": null,
+          "elapsed_seconds": 2.128
+        }
+      ],
+      "fc_certc_total": 3,
+      "fc_certc_passed": 3,
+      "fc_certc_parity": true,
+      "fc_certc_runs": [
+        {
+          "target": "x86_64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/secp384r1_mlkem1024_certc_x86_64_linux.cert.json",
+          "cert_html": "reports/certs/secp384r1_mlkem1024_certc_x86_64_linux.cert.html",
+          "elf_machine": "EM_X86_64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 17,
+          "functions_checked": 21,
+          "digest": "f3c77f31",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 5.351
+        },
+        {
+          "target": "aarch64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/secp384r1_mlkem1024_certc_aarch64_linux.cert.json",
+          "cert_html": "reports/certs/secp384r1_mlkem1024_certc_aarch64_linux.cert.html",
+          "elf_machine": "EM_AARCH64",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 17,
+          "functions_checked": 21,
+          "digest": "f3c77f31",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 5.363
+        },
+        {
+          "target": "riscv64-linux",
+          "status": "certified",
+          "exit_code": 0,
+          "cert_json": "reports/certs/secp384r1_mlkem1024_certc_riscv64_linux.cert.json",
+          "cert_html": "reports/certs/secp384r1_mlkem1024_certc_riscv64_linux.cert.html",
+          "elf_machine": "EM_RISCV",
+          "alarms_valid": null,
+          "alarms_total": null,
+          "bridge_status": "ok",
+          "certified_eva_functions": 17,
+          "functions_checked": 21,
+          "digest": "f3c77f31",
+          "passed": true,
+          "stderr_tail": null,
+          "elapsed_seconds": 5.496
+        }
+      ],
+      "elapsed_seconds": 43.629
+    }
+  }
+}

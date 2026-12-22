@@ -1,0 +1,163 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 8,
+  "wp_rejected_count": 8,
+  "kat_rejected_count": 8,
+  "elapsed_seconds": 75.028,
+  "mutants": [
+    {
+      "mutant_id": "mut_ecdh_uncompressed_tag",
+      "description": "Accepts compressed tag 0x02 instead of strictly 0x04 in p384_uncompressed_decode",
+      "target_file": "c/p384_ecdh.c",
+      "target_function": "p384_uncompressed_decode",
+      "wp_goals_total": 43,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_uncompressed_decode_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 32,
+      "kat_rejected": true,
+      "elapsed_seconds": 9.185
+    },
+    {
+      "mutant_id": "mut_ecdh_skip_lt_p",
+      "description": "Skips strict x < P384_MOD canonical coordinate check in p384_uncompressed_decode",
+      "target_file": "c/p384_ecdh.c",
+      "target_function": "p384_uncompressed_decode",
+      "wp_goals_total": 38,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_uncompressed_decode_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 31,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.427
+    },
+    {
+      "mutant_id": "mut_ecdh_skip_on_curve",
+      "description": "Skips on-curve affine equation check p384_ec_is_point_affine in p384_uncompressed_decode",
+      "target_file": "c/p384_ecdh.c",
+      "target_function": "p384_uncompressed_decode",
+      "wp_goals_total": 38,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_uncompressed_decode_ensures",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_p384_uncompressed_decode_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 30,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.662
+    },
+    {
+      "mutant_id": "mut_ecdh_allow_zero_sk",
+      "description": "Allows all-zero scalar sk == 0 in p384_bytes48_is_valid_sk",
+      "target_file": "c/p384_ecdh.c",
+      "target_function": "p384_bytes48_is_valid_sk",
+      "wp_goals_total": 37,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_p384_bytes48_is_valid_sk_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 47,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.498
+    },
+    {
+      "mutant_id": "mut_hybrid_ss_swap",
+      "description": "Swaps shared_secret combiner order to ss_mlkem || ss_ecdh in secp384r1_mlkem1024_server_encaps",
+      "target_file": "c/secp384r1_mlkem1024.c",
+      "target_function": "secp384r1_mlkem1024_server_encaps",
+      "wp_goals_total": 94,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_secp384r1_mlkem1024_server_encaps_ensures_4",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_secp384r1_mlkem1024_server_encaps_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 66,
+      "kat_rejected": true,
+      "elapsed_seconds": 11.211
+    },
+    {
+      "mutant_id": "mut_hybrid_skip_ek_check",
+      "description": "Skips ML-KEM-1024 ek strict modulus rejection in secp384r1_mlkem1024_validate_client_share",
+      "target_file": "c/secp384r1_mlkem1024.c",
+      "target_function": "secp384r1_mlkem1024_validate_client_share",
+      "wp_goals_total": 30,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_secp384r1_mlkem1024_validate_client_share_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 71,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.429
+    },
+    {
+      "mutant_id": "mut_tls13_label_prefix",
+      "description": "Corrupts RFC 8446 'tls13 ' label prefix byte (' ' -> '_') in tls13_build_hkdf_label",
+      "target_file": "c/tls13_hkdf_sha384.c",
+      "target_function": "tls13_build_hkdf_label",
+      "wp_goals_total": 74,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_tls13_build_hkdf_label_loop_invariant_5_established",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 89,
+      "kat_rejected": true,
+      "elapsed_seconds": 10.754
+    },
+    {
+      "mutant_id": "mut_tls13_label_len_be16",
+      "description": "Swaps big-endian uint16 length bytes in tls13_build_hkdf_label",
+      "target_file": "c/tls13_hkdf_sha384.c",
+      "target_function": "tls13_build_hkdf_label",
+      "wp_goals_total": 74,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_tls13_build_hkdf_label_loop_invariant_2_established",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 88,
+      "kat_rejected": true,
+      "elapsed_seconds": 9.804
+    }
+  ]
+}
