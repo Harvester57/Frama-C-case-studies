@@ -1,0 +1,253 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 13,
+  "wp_rejected_count": 13,
+  "kat_rejected_count": 13,
+  "elapsed_seconds": 137.477,
+  "mutants": [
+    {
+      "mutant_id": "mut_gf256_poly",
+      "description": "Wrong GF(2^8) reduction polynomial (0x87 -> 0x1B AES poly) in ccsds_gf_xtime",
+      "target_file": "c/ccsds_gf256.c",
+      "target_function": "ccsds_gf_xtime",
+      "wp_goals_total": 4,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_gf_xtime_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 2,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.848
+    },
+    {
+      "mutant_id": "mut_dual_basis_col",
+      "description": "Single bit flip in Berlekamp dual-basis column 0 (0x8D -> 0x8C) in ccsds_conv_to_dual_raw",
+      "target_file": "c/ccsds_gf256.c",
+      "target_function": "ccsds_conv_to_dual_raw",
+      "wp_goals_total": 30,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_conv_to_dual_raw_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 16,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.881
+    },
+    {
+      "mutant_id": "mut_rs_gen_coeff",
+      "description": "Corrupted RS(255,223) generator polynomial coefficient g_1 (0x5B -> 0x5A) in ccsds_rs_gen_poly_at",
+      "target_file": "c/ccsds_rs255.c",
+      "target_function": "ccsds_rs_gen_poly_at",
+      "wp_goals_total": 3,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_rs_gen_poly_at_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 30,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.444
+    },
+    {
+      "mutant_id": "mut_forney_fcr_exp",
+      "description": "Off-by-one Forney FCR exponent (CCSDS_RS_FCR - 1 -> CCSDS_RS_FCR) in ccsds_rs_forney_mag",
+      "target_file": "c/ccsds_rs255.c",
+      "target_function": "ccsds_rs_forney_mag",
+      "wp_goals_total": 10,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_rs_forney_mag_ensures",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 33,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.478
+    },
+    {
+      "mutant_id": "mut_bm_degree_guard",
+      "description": "Weakened Berlekamp-Massey degree/LFSR guard (CCSDS_RS_T -> CCSDS_RS_PARITY) in ccsds_rs_berlekamp_massey",
+      "target_file": "c/ccsds_rs255.c",
+      "target_function": "ccsds_rs_berlekamp_massey",
+      "wp_goals_total": 148,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_rs_berlekamp_massey_ensures",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_ccsds_rs_berlekamp_massey_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 72,
+      "kat_rejected": true,
+      "elapsed_seconds": 19.62
+    },
+    {
+      "mutant_id": "mut_rs_encode_conv_noop",
+      "description": "No-op / zero-parity sabotage skipping LFSR step in ccsds_rs_encode_conv",
+      "target_file": "c/ccsds_rs255.c",
+      "target_function": "ccsds_rs_encode_conv",
+      "wp_goals_total": 36,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_rs_encode_conv_loop_invariant_4_preserved",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_ccsds_rs_encode_conv_assert_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 30,
+      "kat_rejected": true,
+      "elapsed_seconds": 9.224
+    },
+    {
+      "mutant_id": "mut_rs_syndromes_zero",
+      "description": "Zeroed syndrome accumulation output in ccsds_rs_syndromes_conv",
+      "target_file": "c/ccsds_rs255.c",
+      "target_function": "ccsds_rs_syndromes_conv",
+      "wp_goals_total": 55,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_rs_syndromes_conv_loop_invariant_3_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 33,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.702
+    },
+    {
+      "mutant_id": "mut_rs_postcheck_disabled",
+      "description": "Disabled post-correction zero-syndrome re-check in ccsds_rs_decode_conv_padded",
+      "target_file": "c/ccsds_rs255.c",
+      "target_function": "ccsds_rs_decode_conv_padded",
+      "wp_goals_total": 133,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_rs_decode_conv_padded_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 90,
+      "kat_rejected": true,
+      "elapsed_seconds": 23.23
+    },
+    {
+      "mutant_id": "mut_rs_virtual_fill_guard",
+      "description": "Disabled virtual-fill err_pos[0] < pad guard in ccsds_rs_decode_conv_padded",
+      "target_file": "c/ccsds_rs255.c",
+      "target_function": "ccsds_rs_decode_conv_padded",
+      "wp_goals_total": 133,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_rs_decode_conv_padded_loop_invariant_6_established",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 93,
+      "kat_rejected": true,
+      "elapsed_seconds": 15.883
+    },
+    {
+      "mutant_id": "mut_crc16_init",
+      "description": "Wrong CRC-16-CCITT initial seed (0xFFFF -> 0x0000) in ccsds_crc16_ccitt",
+      "target_file": "c/ccsds_sync_crc.c",
+      "target_function": "ccsds_crc16_ccitt",
+      "wp_goals_total": 20,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_crc16_ccitt_loop_invariant_2_established",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 20,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.583
+    },
+    {
+      "mutant_id": "mut_prng_tap",
+      "description": "Corrupted Section 10 LFSR feedback tap (s >> 3 -> s >> 2) in ccsds_prng_byte",
+      "target_file": "c/ccsds_sync_crc.c",
+      "target_function": "ccsds_prng_byte",
+      "wp_goals_total": 16,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_prng_byte_loop_invariant_2_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 23,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.407
+    },
+    {
+      "mutant_id": "mut_spp_version_check",
+      "description": "Bypassed Space Packet Version==0 fail-closed guard (ver != 0 -> ver > 7) in ccsds_spp_decode_header",
+      "target_file": "c/ccsds_packet.c",
+      "target_function": "ccsds_spp_decode_header",
+      "wp_goals_total": 32,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_spp_decode_header_ensures_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 75,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.199
+    },
+    {
+      "mutant_id": "mut_cadu_tx_skip_prng",
+      "description": "Skipped Section 10 PRNG randomization in ccsds_cadu_tx_packet",
+      "target_file": "c/ccsds_packet.c",
+      "target_function": "ccsds_cadu_tx_packet",
+      "wp_goals_total": 47,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_ccsds_cadu_tx_packet_ensures_6",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 58,
+      "kat_rejected": true,
+      "elapsed_seconds": 7.892
+    }
+  ]
+}

@@ -1,13 +1,13 @@
-# Formally Verified C99 Cryptographic Case Studies (`Frama-C-case-studies`)
+# Formally Verified C99 Cryptographic & Safety-Critical Case Studies (`Frama-C-case-studies`)
 
-End-to-end formally verified ISO C99 cryptographic implementations proved with closed, zero-axiom ACSL, Rocq `9.2` (Track B), Frama-C `35.0` WP + RTE over all 12 canonical Rocq-proved `.mlw` theories, adversarial mutation rejection suites, CompCert `3.18` 3-architecture parity (`x86_64`, `aarch64`, `riscv64`), and `fc-certc` translation validation.
+End-to-end formally verified ISO C99 cryptographic and safety-critical/aerospace implementations proved with closed, zero-axiom ACSL, Rocq `9.2` (Track B), Frama-C `35.0` WP + RTE over all 12 canonical Rocq-proved `.mlw` theories, adversarial mutation rejection suites, CompCert `3.18` 3-architecture parity (`x86_64`, `aarch64`, `riscv64`), and `fc-certc` translation validation.
 
 This repository is the companion case-study corpus to:
 
 - **[Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification)**: Rocq `9.2` models of Frama-C, the 12 canonical Rocq-proved `.mlw` WP background theories (`wp-why3-proofcheck/mlw_sync/canonical_mlw`), and the `fc-certc` CompCert `3.18` translation validator (`cil-clight-bridge`).
 - **[Harvester57/Frama-C-verified-fork](https://github.com/Harvester57/Frama-C-verified-fork)**: directly compilable verified Frama-C `35.0` fork and Docker images.
 
-All five case studies were migrated here with full commit history from `Harvester57/Frama-C-verification`.
+The initial five case studies were migrated here with full commit history from `Harvester57/Frama-C-verification`.
 
 ---
 
@@ -23,6 +23,7 @@ Every figure below is relayed from the committed JSON certification reports insi
 | **`mlkem1024-case-study`** | NIST FIPS 203 ML-KEM-1024 (composing `sha3-kdf-case-study` Keccak sponge; NIST ACVP) | `44` (`0`) | `1,934 / 1,934` (`1,984 / 1,984`) | `1,934 / 1,934` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./mlkem1024-case-study/README.md) |
 | **`ecgdsa-case-study`** | BSI TR-03111 / RFC 5639 `brainpoolP256r1` + `brainpoolP384r1` EC-GDSA (general-`a` Jacobian/RCB CT curves) | `170` (`0`) | `9,969 / 9,969` (`10,053 / 10,053`) | `9,969 / 9,969` | `16 / 16` (`16 / 16`) | `14 / 14` | `6 / 6` | [README](./ecgdsa-case-study/README.md) |
 | **`secp384r1-mlkem1024-case-study`** | RFC 10024 `SecP384r1MLKEM1024` (`0x11ED`) + RFC 8446 TLS 1.3 HKDF-SHA-384 (`0x1302`, composing `p384`, `sha3-kdf`, `mlkem1024`) | `36` (`0`) | `1,222 / 1,222` (`1,244 / 1,244`) | `1,222 / 1,222` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./secp384r1-mlkem1024-case-study/README.md) |
+| **`ccsds-rs255-case-study`** | CCSDS 131.0-B-5 RS(255,223) (conv + Berlekamp dual-basis, fill, `I=1..5`, PRNG, ASM), 132.0-B-3 TM Frame/CRC-16 & 133.0-B-2 SPP (`ka9q/libfec` + `nasa/cFE` oracle) | `57` (`0`) | `1,915 / 1,915` (`1,939 / 1,939`) | `1,915 / 1,915` | `13 / 13` (`13 / 13`) | `7 / 7` | `3 / 3` | [README](./ccsds-rs255-case-study/README.md) |
 
 ---
 
@@ -43,7 +44,7 @@ Every case study follows the same six-pillar offline verification pipeline (docu
 
 ### 1. Host Verification Suite & Linters
 
-Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all six case studies:
+Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all seven case studies:
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"

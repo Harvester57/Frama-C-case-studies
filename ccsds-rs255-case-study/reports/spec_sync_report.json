@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "eval_only": false,
+  "algebraic_checks": {
+    "gf_mul_pairs_checked": 65536,
+    "gf_inv_checked": 256,
+    "trace_orthogonality_pairs_checked": 64,
+    "dual_basis_bijection_checked": 256,
+    "gen_poly_roots_checked": 32,
+    "gen_poly_palindromic": true,
+    "crc16_check_value": "0x29B1",
+    "prng_first8_hex": "FF480EC09A0D70BC",
+    "prng_period": 255
+  },
+  "types_header_sync": {
+    "macros_verified": 25
+  },
+  "manifest_evaluation": {
+    "manifest_version": "1.0",
+    "libfec_commit": "7c6706fb969c3f8fe6ec7778b2472762e0d88acc",
+    "cfe_commit": "d69c5adb21b55c78f8e307f5b62dfff61ed4d877",
+    "differential_cases_tested": 170,
+    "differential_mismatches": 0,
+    "vectors_passed": 24
+  },
+  "four_way_sync": {
+    "tal_entries_matched": 8,
+    "tal1_entries_matched": 8,
+    "gen_poly_entries_matched": 33,
+    "gen_leaves_entries_matched": 17,
+    "certc_tables_verified": true,
+    "sources_synced": [
+      "reference/CCSDS_131_133_MANIFEST.json",
+      "c/ccsds_rs255_types.h",
+      "c/ccsds_gf256.c",
+      "c/ccsds_gf256_spec.h",
+      "c/ccsds_rs255.c",
+      "c/ccsds_rs255_certc_harness.c",
+      "rocq/CcsdsGf256.v",
+      "rocq/CcsdsRsPoly.v"
+    ]
+  },
+  "sha256sums_verified": {
+    "verified_files": 40,
+    "status": "passed"
+  }
+}
