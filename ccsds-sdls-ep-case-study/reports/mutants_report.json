@@ -1,0 +1,309 @@
+{
+  "tool": "frama-c-verified",
+  "canonical_mlw_overlaid": 12,
+  "status": "passed",
+  "mutants_total": 11,
+  "wp_rejected_count": 11,
+  "kat_rejected_count": 11,
+  "elapsed_seconds": 533.736,
+  "mutants": [
+    {
+      "mutant_id": "mut_arsn_allow_replay",
+      "description": "Allows exact ARSN replay (delta == 0) in sdls_arsn_check_window",
+      "target_file": "c/sdls_sa.c",
+      "target_function": "sdls_arsn_check_window",
+      "wp_goals_total": 8,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_arsn_check_window_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_arsn_check_window_ensures_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 4,
+      "kat_rejected": true,
+      "elapsed_seconds": 8.216
+    },
+    {
+      "mutant_id": "mut_sa_start_skip_gvcid",
+      "description": "Skips duplicate active GVCID collision check in sdls_ep_sa_start",
+      "target_file": "c/sdls_ep.c",
+      "target_function": "sdls_ep_sa_start",
+      "wp_goals_total": 84,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_ep_sa_start_loop_invariant_2_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 17,
+      "kat_rejected": true,
+      "elapsed_seconds": 16.036
+    },
+    {
+      "mutant_id": "mut_sa_skip_operational",
+      "description": "Skips SA_OPERATIONAL state check in sdls_tc_process_security",
+      "target_file": "c/sdls_frame.c",
+      "target_function": "sdls_tc_process_security",
+      "wp_goals_total": 191,
+      "wp_non_valid_count": 2,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_tc_process_security_ensures_9",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_assert_2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 39,
+      "kat_rejected": true,
+      "elapsed_seconds": 41.036
+    },
+    {
+      "mutant_id": "mut_tc_len_underflow",
+      "description": "Weakens TC frame length underflow guard in sdls_tc_process_security",
+      "target_file": "c/sdls_frame.c",
+      "target_function": "sdls_tc_process_security",
+      "wp_goals_total": 197,
+      "wp_non_valid_count": 5,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_tc_process_security_ensures_9",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_assert_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_call_sdls_tc_process_crypto_requires_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_call_sdls_tc_process_crypto_requires_7",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_call_sdls_tc_process_crypto_requires_9",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 15,
+      "kat_rejected": true,
+      "elapsed_seconds": 42.91
+    },
+    {
+      "mutant_id": "mut_tm_arsn_mutate_on_fail",
+      "description": "Mutates SA ARSN on authentication failure in sdls_tm_process_security",
+      "target_file": "c/sdls_frame.c",
+      "target_function": "sdls_tm_process_security",
+      "wp_goals_total": 234,
+      "wp_non_valid_count": 4,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_tm_process_security_ensures_7",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tm_process_security_assert_7",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tm_process_security_assert_8",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tm_process_security_assert_10",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 9,
+      "kat_rejected": true,
+      "elapsed_seconds": 103.121
+    },
+    {
+      "mutant_id": "mut_otar_allow_session_mkid",
+      "description": "Skips KEY_TYPE_MASTER guard on OTAR master key in sdls_ep_key_otar",
+      "target_file": "c/sdls_ep.c",
+      "target_function": "sdls_ep_key_otar",
+      "wp_goals_total": 232,
+      "wp_non_valid_count": 6,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_4",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_assert_19",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_assert_24",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 22,
+      "kat_rejected": true,
+      "elapsed_seconds": 64.133
+    },
+    {
+      "mutant_id": "mut_otar_install_active",
+      "description": "Installs OTAR keys directly as KEY_ACTIVE instead of KEY_PREACTIVE in sdls_ep_key_otar",
+      "target_file": "c/sdls_ep.c",
+      "target_function": "sdls_ep_key_otar",
+      "wp_goals_total": 239,
+      "wp_non_valid_count": 4,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_assert_14",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_assert_34",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 21,
+      "kat_rejected": true,
+      "elapsed_seconds": 62.223
+    },
+    {
+      "mutant_id": "mut_key_deactivate_in_use",
+      "description": "Skips operational/keyed SA key-in-use guard in sdls_ep_key_deactivate",
+      "target_file": "c/sdls_ep.c",
+      "target_function": "sdls_ep_key_deactivate",
+      "wp_goals_total": 107,
+      "wp_non_valid_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_ep_key_deactivate_loop_invariant_8_preserved",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 28,
+      "kat_rejected": true,
+      "elapsed_seconds": 13.137
+    },
+    {
+      "mutant_id": "mut_otar_inactive_mkid",
+      "description": "CEX A: skips KEY_ACTIVE state guard on OTAR master key in sdls_ep_key_otar",
+      "target_file": "c/sdls_ep.c",
+      "target_function": "sdls_ep_key_otar",
+      "wp_goals_total": 232,
+      "wp_non_valid_count": 5,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_5",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_ensures_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_assert_24",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_ep_key_otar_assert_31",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 25,
+      "kat_rejected": true,
+      "elapsed_seconds": 68.718
+    },
+    {
+      "mutant_id": "mut_tm_skip_fecf_verify",
+      "description": "CEX B: skips CRC-16 FECF verification in sdls_tm_process_security",
+      "target_file": "c/sdls_frame.c",
+      "target_function": "sdls_tm_process_security",
+      "wp_goals_total": 212,
+      "wp_non_valid_count": 3,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_tm_process_security_ensures_8",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tm_process_security_assert_9",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tm_process_security_assert_10",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 10,
+      "kat_rejected": true,
+      "elapsed_seconds": 78.685
+    },
+    {
+      "mutant_id": "mut_tc_skip_crypto_verify",
+      "description": "CEX C: replaces sdls_tc_process_crypto call with crypto_rc = SDLS_OK in sdls_tc_process_security",
+      "target_file": "c/sdls_frame.c",
+      "target_function": "sdls_tc_process_security",
+      "wp_goals_total": 196,
+      "wp_non_valid_count": 4,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_sdls_tc_process_security_assert_5",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_assert_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_assert_7",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_sdls_tc_process_security_assert_8",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_rejected": true,
+      "kat_exit_code": 1,
+      "kat_rejected": true,
+      "elapsed_seconds": 35.454
+    }
+  ]
+}

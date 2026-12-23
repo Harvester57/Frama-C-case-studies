@@ -1,0 +1,93 @@
+(** * Exhaustive Print Assumptions Audit for CcsdsSdlsEpVerified
+ *
+ * Every Theorem declaration across all 5 specification/witness modules (74/74)
+ * must report "Closed under the global context" (zero Admitted, zero custom
+ * axioms, zero classical/extensionality axioms).
+ *)
+
+From CcsdsSdlsEpVerified Require Import
+  SdlsSaSpec SdlsFrameSpec SdlsEpSpec SdlsLinkSpec NegativeWitnesses.
+
+(* SdlsSaSpec: 19 universal theorems *)
+Print Assumptions init_ctx_valid.
+Print Assumptions arsn_replay_rejected.
+Print Assumptions arsn_forward_accepted.
+Print Assumptions arsn_stale_rejected.
+Print Assumptions arsn_wraparound_sequence.
+Print Assumptions sa_start_preserves_unique_active_gvcid.
+Print Assumptions sa_start_rejects_duplicate_gvcid.
+Print Assumptions sa_start_rejects_unkeyed.
+Print Assumptions sa_start_preserves_ctx_valid.
+Print Assumptions sa_create_preserves_ctx_valid.
+Print Assumptions sa_rekey_preserves_ctx_valid.
+Print Assumptions sa_stop_preserves_ctx_valid.
+Print Assumptions sa_expire_preserves_ctx_valid.
+Print Assumptions sa_delete_preserves_ctx_valid.
+Print Assumptions sa_set_arsn_preserves_ctx_valid.
+Print Assumptions sa_set_arsnw_preserves_ctx_valid.
+Print Assumptions sa_rekey_rejects_reserved_keyv_iv.
+Print Assumptions sa_rekey_rejects_duplicate_iv.
+Print Assumptions sa_set_arsn_rejects_operational_or_nonmonotonic.
+
+(* SdlsFrameSpec: 17 universal theorems *)
+Print Assumptions tc_hdr_roundtrip.
+Print Assumptions tm_abm_mcfc_ocf_invariant.
+Print Assumptions tc_apply_rejects_arsn_exhausted.
+Print Assumptions tm_apply_rejects_arsn_exhausted.
+Print Assumptions tc_aead_roundtrip.
+Print Assumptions tc_clear_roundtrip.
+Print Assumptions tc_auth_roundtrip.
+Print Assumptions tc_enc_roundtrip.
+Print Assumptions tm_aead_roundtrip_mcfc_mutable.
+Print Assumptions tm_auth_roundtrip_mcfc_mutable.
+Print Assumptions tm_enc_roundtrip.
+Print Assumptions tm_aead_roundtrip_with_sec_hdr.
+Print Assumptions tc_forged_tag_preserves_arsn.
+Print Assumptions tm_forged_tag_preserves_arsn.
+Print Assumptions tc_process_rejects_replay.
+Print Assumptions tc_process_rejects_underflow_cve.
+Print Assumptions tm_process_rejects_oversized_sec_hdr_cve.
+
+(* SdlsEpSpec: 9 universal theorems *)
+Print Assumptions ep_hdr_roundtrip.
+Print Assumptions otar_requires_master_active_key.
+Print Assumptions otar_installs_preactive.
+Print Assumptions otar_forged_tag_preserves_keyring.
+Print Assumptions otar_blocks_active_or_in_use_key.
+Print Assumptions key_deactivate_blocks_in_use.
+Print Assumptions key_destroy_blocks_in_use.
+Print Assumptions key_verify_monotonic_and_fail_closed.
+Print Assumptions dispatch_preserves_ctx_valid.
+
+(* SdlsLinkSpec: 2 universal link theorems + 9 ground vm_compute KATs *)
+Print Assumptions sdls_link_tx_rx_roundtrip.
+Print Assumptions sdls_link_rx_fail_closed.
+Print Assumptions kat_cryptolib_otar_0_140_142.
+Print Assumptions kat_cryptolib_verify_132_134.
+Print Assumptions kat_tc_01_aead_roundtrip.
+Print Assumptions kat_tm_01_aead_mcfc_mutable.
+Print Assumptions kat_ep_km_01_otar_preactive.
+Print Assumptions kat_e2e_01_otar_cadu_16err_rx.
+Print Assumptions kat_e2e_02_cadu_17err_rejected.
+Print Assumptions kat_e2e_03_replayed_cadu_rejected.
+Print Assumptions kat_e2e_04_forged_tag_cadu_rejected.
+
+(* NegativeWitnesses: 18 concrete single-defect refutation witnesses *)
+Print Assumptions negative_witness_tc_replay_arsn_rejected.
+Print Assumptions negative_witness_tc_stale_wrapped_arsn_rejected.
+Print Assumptions negative_witness_tm_wraparound_replay_and_stale_rejected.
+Print Assumptions negative_witness_tc_underflow_cve_rejected.
+Print Assumptions negative_witness_tm_oversized_sec_hdr_cve_rejected.
+Print Assumptions negative_witness_duplicate_active_gvcid_sa_start_rejected.
+Print Assumptions negative_witness_sa_start_from_unkeyed_rejected.
+Print Assumptions negative_witness_otar_under_session_key_rejected.
+Print Assumptions negative_witness_otar_forged_tag_preserves_keyring.
+Print Assumptions negative_witness_key_in_use_deactivation_rejected.
+Print Assumptions negative_witness_tm_forged_tag_preserves_arsn.
+Print Assumptions negative_witness_tm_bad_fecf_rejected.
+Print Assumptions negative_witness_keyv_active_key_and_exhausted_rejected.
+Print Assumptions negative_witness_tx_arsn_exhausted_rejected.
+Print Assumptions negative_witness_rekey_reserved_and_duplicate_iv_rejected.
+Print Assumptions negative_witness_otar_and_destroy_in_use_rejected.
+Print Assumptions negative_witness_sa_set_arsn_operational_and_rollback_rejected.
+Print Assumptions negative_witness_dup_kid_and_dir_mismatch_rejected.

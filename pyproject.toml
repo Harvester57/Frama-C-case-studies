@@ -23,6 +23,7 @@ testpaths = [
     "ccsds-rs255-case-study/tests",
     "aes256-gcm-case-study/tests",
     "mldsa87-case-study/tests",
+    "ccsds-sdls-ep-case-study/tests",
 ]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
@@ -51,6 +52,7 @@ src = [
     "ccsds-rs255-case-study/tests",
     "aes256-gcm-case-study/tests",
     "mldsa87-case-study/tests",
+    "ccsds-sdls-ep-case-study/tests",
 ]
 
 [tool.ruff.lint]
