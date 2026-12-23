@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "eval_only": false,
+  "primitives_selftest": {
+    "aes256_gcm_tc13": "ok",
+    "crc16_ccitt": "0x29B1",
+    "ccsds_prng_first8": "FF480EC09A0D70BC"
+  },
+  "types_header_sync": {
+    "macros_verified": 128,
+    "typedefs_verified": 7
+  },
+  "manifest_evaluation": {
+    "manifest_sha256": "dfb55cc6fdfe1faedf603e619c7a4c782f7c0e9f5e63499dcbd060ee509c732d",
+    "cryptolib_commit": "32a1f536267adff22cf107b346f2b8a87c6bd06c",
+    "cryptolib_files_pinned": 18,
+    "cryptolib_fixtures_verified": {
+      "otar_keys_verified": 3,
+      "keyv_blocks_verified": 2
+    },
+    "linked_sibling_files_verified": 40,
+    "vector_counts": {
+      "tc_apply_process": 7,
+      "tm_apply_process": 7,
+      "cve_regressions": 6,
+      "sdls_ep_key_mgmt": 8,
+      "sdls_ep_sa_mc": 5,
+      "e2e_protected_link": 4
+    },
+    "vectors_passed": 37
+  },
+  "four_way_sync": {
+    "acsl_spec_headers_checked": 4,
+    "c_sources_checked": 6,
+    "rocq_files_checked": 6,
+    "rocq_constants_matched": 109,
+    "zero_axioms_verified": true,
+    "zero_admitted_verified": true
+  },
+  "sha256sums_verified": {
+    "verified_files": 40,
+    "status": "passed"
+  }
+}

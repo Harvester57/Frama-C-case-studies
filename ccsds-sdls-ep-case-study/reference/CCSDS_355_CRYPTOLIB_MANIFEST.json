@@ -1,0 +1,2131 @@
+{
+  "schema_version": "1.0",
+  "case_study": "ccsds-sdls-ep-case-study",
+  "description": "Offline provenance manifest and 37 curated cross-model test vectors for Case Study #9: a CCSDS 355.0-B-2 SDLS and CCSDS 355.1-B-1 SDLS-EP-aligned profile over AES-256-GCM (Case Study #8) and CCSDS 131/132/133 RS(255,223) Dual-Basis CADU (Case Study #7). All 37 protocol vectors are self-generated 3-way (Python / Rocq / C) cross-model vectors; 2 pinned upstream nasa/CryptoLib (32a1f536) raw AES-256-GCM OTAR/KeyVerification KAT fixtures are verified directly against aes256_gcm_{open,seal} because upstream key IDs 132..142 exceed the bounded profile capacity SDLS_MAX_KEYS = 32.",
+  "upstream_sources": {
+    "nasa_cryptolib": {
+      "repo": "nasa/CryptoLib",
+      "url": "https://github.com/nasa/CryptoLib",
+      "commit_sha": "32a1f536267adff22cf107b346f2b8a87c6bd06c",
+      "license": "NASA Open Source Agreement / Apache-2.0 (see upstream LICENSE)",
+      "oracle_verification_method": "CCSDS 355.0-B-2 / 355.1-B-1-aligned clean-room ISO C99 profile informed by nasa/CryptoLib@32a1f536 protocol constants and error semantics (with documented wire-format and bounded-capacity profile divergences in README.md). All 37 protocol vectors below are self-generated 3-way (Python / Rocq / C) cross-model vectors. Independent cryptographic parity against upstream nasa/CryptoLib@32a1f536 is verified directly against 2 pinned raw AES-256-GCM fixtures from test/unit/ut_ep_key_mgmt.c (OTAR_0_140_142 decrypting keys 141/140/142 under Master Key 0 and VERIFY_132_134 encrypting challenges for keys 132 and 134) via aes256_gcm_{open,seal} because upstream key IDs 132..142 exceed SDLS_MAX_KEYS = 32. All 18 referenced CryptoLib headers/sources/tests are SHA-256 pinned below without vendoring any upstream C code.",
+      "pinned_files_count": 18,
+      "pinned_files": {
+        "include/crypto_structs.h": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/include/crypto_structs.h",
+          "sha256": "8ae1615aa449e5aab887396027301ea6daf9bbf4d054eaff3f00b479e5906702",
+          "bytes": 22867
+        },
+        "include/crypto_config.h": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/include/crypto_config.h",
+          "sha256": "da010962982b40b674d1103050ba6f89d00924fe83d22d699a866313d5bbc531",
+          "bytes": 8662
+        },
+        "include/crypto_error.h": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/include/crypto_error.h",
+          "sha256": "634da54ed7c5b60c93e3b5305e943700af0a2af1e77506280cd184e3ca0713c6",
+          "bytes": 14714
+        },
+        "include/crypto_events.h": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/include/crypto_events.h",
+          "sha256": "3371c10da26a16960a4ef62fed4c19327b990886e2bcacec612046814ffbb5ca",
+          "bytes": 1498
+        },
+        "src/core/crypto.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/src/core/crypto.c",
+          "sha256": "cde1f049da12498b53dfc15c9ff6e73e45a790c295ee46cbfa83b3bdaee1ac3a",
+          "bytes": 57912
+        },
+        "src/core/crypto_tc.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/src/core/crypto_tc.c",
+          "sha256": "b5dd747f5d26e2f2000b87c28a384d5ae1abcaf2d00f8836d996eb6d12190641",
+          "bytes": 92296
+        },
+        "src/core/crypto_tm.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/src/core/crypto_tm.c",
+          "sha256": "22cac4ec95dcc40d16ff1fbc1372283ea94c3b55f2e1e613891e5fbf98eb7b55",
+          "bytes": 100273
+        },
+        "src/core/crypto_key_mgmt.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/src/core/crypto_key_mgmt.c",
+          "sha256": "f6d712589d3f987f3c2b8e13694ab93e7c22c7ceb652df275a05ef62d7deb67a",
+          "bytes": 23234
+        },
+        "src/core/crypto_mc.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/src/core/crypto_mc.c",
+          "sha256": "97ebfedf249dcfe9c3f0a9d085106eea6b06383dd1efc0fc5066c091a76a8c58",
+          "bytes": 12123
+        },
+        "src/sa/internal/sa_interface_inmemory.template.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/src/sa/internal/sa_interface_inmemory.template.c",
+          "sha256": "89f4f72339229554560eb4b17274060dc8d5ec254c7a5e810cab6455be5d769c",
+          "bytes": 61895
+        },
+        "src/key/internal/key_interface_internal.template.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/src/key/internal/key_interface_internal.template.c",
+          "sha256": "d6328bf17f0d87ac0a31c9168a9b7a4c5838555f0bb39cda4f7f0a14bf2e2f01",
+          "bytes": 22250
+        },
+        "test/unit/ut_ep_key_mgmt.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/test/unit/ut_ep_key_mgmt.c",
+          "sha256": "d856f770bc291bf325df7b4d438a758fe99a5d39bf7c1ff777d1ed7adad6b8ca",
+          "bytes": 65384
+        },
+        "test/unit/ut_ep_sa_mgmt.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/test/unit/ut_ep_sa_mgmt.c",
+          "sha256": "e7ad9927005500405a6a67e464fd378c72d1dec85a7c97c8e139bb8ca1a2a26f",
+          "bytes": 29114
+        },
+        "test/unit/ut_ep_mc.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/test/unit/ut_ep_mc.c",
+          "sha256": "12caa258e11c7fb6ee74af381e0d8e1bc6f852edd8e0c529aee7338930e9d63b",
+          "bytes": 18295
+        },
+        "test/unit/ut_tc_apply.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/test/unit/ut_tc_apply.c",
+          "sha256": "e1191a73a364b054c3c8f8db520bd4b86b8c6b76a466a484995b0ca1e354719d",
+          "bytes": 77440
+        },
+        "test/unit/ut_tc_process.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/test/unit/ut_tc_process.c",
+          "sha256": "52d2a4fdc1481fce2b09d5295100c67923b39b3e970d3d15d639d0b136499028",
+          "bytes": 92793
+        },
+        "test/unit/ut_tm_apply.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/test/unit/ut_tm_apply.c",
+          "sha256": "3fafb3c1e301267cf5adc4080f21657c1d43ee822031736e265a5bb6ae6f41b6",
+          "bytes": 224286
+        },
+        "test/unit/ut_tm_process.c": {
+          "url": "https://raw.githubusercontent.com/nasa/CryptoLib/32a1f536267adff22cf107b346f2b8a87c6bd06c/test/unit/ut_tm_process.c",
+          "sha256": "13294006749167a7ab3f673d2001b2920226b6e2b0e219e51ef1081b60997d14",
+          "bytes": 206317
+        }
+      },
+      "verified_test_fixtures": {
+        "OTAR_0_140_142": {
+          "source": "test/unit/ut_ep_key_mgmt.c (UTEST EP_KEY_MGMT, OTAR_0_140_142)",
+          "master_key_id": 0,
+          "master_key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+          "iv_hex": "344892bbc54f5395297d4c37",
+          "ciphertext_hex": "172f2a3c46f6a81c1349e9e26ac80985d8bbd55a5814c662e49fba52f99ba09558cd21cf268b8e50b2184137e80f76122034c580464e2f06d2659a50508bdfe9e9a55990ba4148af896d8a6eebe8b5d2258685d4ce217a20174fdd4f0efac62758c51b04e557",
+          "tag_hex": "10a47209c923b641d19a39001f9e9861",
+          "decrypted_keys": [
+            {
+              "kid": 141,
+              "key_hex": "2ceecd328ee02d4282ad808c50cdb9052d7cab3e0c47f4b915eb666fd1502335"
+            },
+            {
+              "kid": 140,
+              "key_hex": "fd4075b5b4a71b3df64261206b116a2ca4cee2bd8e326b7877d2ba6f5a718de2"
+            },
+            {
+              "kid": 142,
+              "key_hex": "8e77b433f415f67bd1bb07d872c6fc42ef63f4b1e5f1f08ce860171984fda0a3"
+            }
+          ]
+        },
+        "VERIFY_132_134": {
+          "source": "test/unit/ut_ep_key_mgmt.c (UTEST EP_KEY_MGMT, VERIFY_132_134)",
+          "challenges": [
+            {
+              "kid": 132,
+              "key_hex": "0123456789abcdefabcdef01234567890123456789abcdefabcdef0123456789",
+              "iv_hex": "000000000000000000000001",
+              "challenge_hex": "71fc3ad5b1c36ad56bd5a5432315cdab",
+              "expected_ct_plus_tag_hex": "d8eaa795affaa0e951bb6cf0116192e16b1977d6723e92e01123ccef548e2885"
+            },
+            {
+              "kid": 134,
+              "key_hex": "abcdef0123456789fedcba9876543210abcdef0123456789fedcba9876543210",
+              "iv_hex": "000000000000000000000002",
+              "challenge_hex": "75c06302465bc6d5091a29957eebed35",
+              "expected_ct_plus_tag_hex": "75c47f30ca26e64af30c19ebffe0b314849133e138ac65bc2806e520a90c96a8"
+            }
+          ]
+        }
+      }
+    },
+    "ccsds_standards": {
+      "ccsds_355_0_b_2": "Space Data Link Security Protocol (Issue 2, July 2022)",
+      "ccsds_355_1_b_1": "Space Data Link Security Protocol - Extended Procedures (Issue 1, May 2020)",
+      "ccsds_232_0_b_4": "TC Space Data Link Protocol (Issue 4, October 2021)",
+      "ccsds_132_0_b_3": "TM Space Data Link Protocol (Issue 3, October 2021)",
+      "ccsds_133_0_b_2": "Space Packet Protocol (Issue 2, June 2020)",
+      "ccsds_131_0_b_5": "TM Synchronization and Channel Coding (Issue 5, September 2023)"
+    }
+  },
+  "linked_sibling_files_count": 40,
+  "linked_sibling_files": {
+    "aes256-gcm-case-study/c/aes256_block.c": {
+      "sha256": "ddcdcb1b4bf219684232db9f4ca687ad26b37817e2c75eac448f18a4d8f97799",
+      "bytes": 42764
+    },
+    "aes256-gcm-case-study/c/aes256_block_spec.h": {
+      "sha256": "4fe4bd884c8e56916893221dad45f3f0694dbe52199770f6fbd264e73e782a70",
+      "bytes": 41225
+    },
+    "aes256-gcm-case-study/c/aes256_gcm.c": {
+      "sha256": "dc910c0a52fdaa12dbcdabf9f7840be39c290e28a6479f8673aad3c9301977fe",
+      "bytes": 63639
+    },
+    "aes256-gcm-case-study/c/aes256_gcm_certc_harness.c": {
+      "sha256": "c1498bb8e00ece4e1709ecfe872768f04f621a9b721eec8beb4024b40278f265",
+      "bytes": 32591
+    },
+    "aes256-gcm-case-study/c/aes256_gcm_kat_harness.c": {
+      "sha256": "e02f9a42bdac6cde9cee654d3205dd55ec11ab29428d6e87e49123d39a7094fd",
+      "bytes": 67354
+    },
+    "aes256-gcm-case-study/c/aes256_gcm_spec.h": {
+      "sha256": "e7c4f7f068f303281b7f7e3e103176e232c13c6c2c5edca626f788e70593075b",
+      "bytes": 14814
+    },
+    "aes256-gcm-case-study/c/aes256_gcm_types.h": {
+      "sha256": "e3a4dce1d100ef2d672cabd6738efb5b9b4c11405e87d18ca2bfbe11be564647",
+      "bytes": 2432
+    },
+    "aes256-gcm-case-study/c/ghash_gf128.c": {
+      "sha256": "ce82d0ab5b88163d68bfb417b510bea375e5b3f174b6412bc8d9fe4a9dd8633c",
+      "bytes": 9740
+    },
+    "aes256-gcm-case-study/c/ghash_gf128_spec.h": {
+      "sha256": "fa8f7f52dc977f71388334382ccd44e53732fbe887de2366958d1ac87b3d05f6",
+      "bytes": 11865
+    },
+    "aes256-gcm-case-study/c/tls13_record_aead.c": {
+      "sha256": "e47488e496b0699b5f8991477316a61c5bf5341d37e1280daed1ebbbf62dd645",
+      "bytes": 42140
+    },
+    "aes256-gcm-case-study/c/tls13_record_aead_spec.h": {
+      "sha256": "425ec0e232dc6b11542e1fb2494f218d882edba5a3369c1cb7a626067c0360ea",
+      "bytes": 14764
+    },
+    "aes256-gcm-case-study/rocq/Aes256GcmSpec.v": {
+      "sha256": "82b837451886a2bdbf818a4b1f895345c1343007ffebd5f21f80f037c12c2cdb",
+      "bytes": 35138
+    },
+    "aes256-gcm-case-study/rocq/Aes256Spec.v": {
+      "sha256": "947e840968594626703ead7f899744b5ac0782372e8f73e7baa2c10ff4d8a1cb",
+      "bytes": 31931
+    },
+    "aes256-gcm-case-study/rocq/Audit.v": {
+      "sha256": "f3142287aa91fb3d55cf2c5b031a3a5d5abaa4a9f22e66162252d0200a4fb571",
+      "bytes": 3935
+    },
+    "aes256-gcm-case-study/rocq/dune": {
+      "sha256": "d7105dc33516b4b8780c99d0159c812d3e1ea1f38609c793104c1106163aa9a3",
+      "bytes": 59
+    },
+    "aes256-gcm-case-study/rocq/dune-project": {
+      "sha256": "e7aaecaee57119d6aca893ab4344190971e3d8be00553a41bf0a56c720b04723",
+      "bytes": 35
+    },
+    "aes256-gcm-case-study/rocq/Gf128Ghash.v": {
+      "sha256": "f14423ac2d92740cdb28fd308c114a1d922cf7ab1d13b2297006bc96add0986a",
+      "bytes": 52386
+    },
+    "aes256-gcm-case-study/rocq/Gf256.v": {
+      "sha256": "ead5c111d143315ff00e1034631cdabed7ccce7ed9bd408aad4baca818d83abb",
+      "bytes": 48167
+    },
+    "aes256-gcm-case-study/rocq/NegativeWitnesses.v": {
+      "sha256": "c08386619d00c22463db01fdfc3dece062ea42536dc84584ea60fa5ded04960c",
+      "bytes": 7415
+    },
+    "aes256-gcm-case-study/rocq/verify.sh": {
+      "sha256": "56ad3f3cb01a4f42be4efa07e695ad28aa768be5d5bc5b952b9f0b46dc1143c1",
+      "bytes": 6964
+    },
+    "ccsds-rs255-case-study/c/ccsds_gf256.c": {
+      "sha256": "6422bd6fa05de7ade52e92bf11bc50d5d3ccb82d84e68ff6b9600070ac1fe809",
+      "bytes": 8743
+    },
+    "ccsds-rs255-case-study/c/ccsds_gf256_spec.h": {
+      "sha256": "8998a018fc88cab375cdf808741ff290c47bcf6576369f57b6eee0d986967b0b",
+      "bytes": 11249
+    },
+    "ccsds-rs255-case-study/c/ccsds_packet.c": {
+      "sha256": "89f56ef9862d96847711c96df179c2deeab6056e89efc0997b7f142e7021df63",
+      "bytes": 13470
+    },
+    "ccsds-rs255-case-study/c/ccsds_packet_spec.h": {
+      "sha256": "f371e2b578c75160f270ca45a4dd5045c40136cfb9344aa77960b9029eb3a3cd",
+      "bytes": 16906
+    },
+    "ccsds-rs255-case-study/c/ccsds_rs255.c": {
+      "sha256": "86639d3b8570a8f49957a612729e40303f00c1080d5eb2d2f95eaead144d8e32",
+      "bytes": 40405
+    },
+    "ccsds-rs255-case-study/c/ccsds_rs255_certc_harness.c": {
+      "sha256": "fa2138f9f6963ce1f8966b688ed9b693f62e1ce051a695e7876c0555ad78c762",
+      "bytes": 22387
+    },
+    "ccsds-rs255-case-study/c/ccsds_rs255_kat_harness.c": {
+      "sha256": "2ad9eecd4de13a0fc566ac3d22938a7d296abd0e60bc15c98e90f1a57903ad67",
+      "bytes": 178256
+    },
+    "ccsds-rs255-case-study/c/ccsds_rs255_spec.h": {
+      "sha256": "3c8a07e53802bdaede1241cb46cfd8767e285521b2830ba836795ed351e677c2",
+      "bytes": 15771
+    },
+    "ccsds-rs255-case-study/c/ccsds_rs255_types.h": {
+      "sha256": "8f1e65c4b55bbbf9c4e7856362f8b528acf27a011842bf18e48e03bfba2917be",
+      "bytes": 5683
+    },
+    "ccsds-rs255-case-study/c/ccsds_sync_crc.c": {
+      "sha256": "c4695a5707269e1a84b90e7899470a26883fc33b9f435d941efee4406ef82920",
+      "bytes": 3482
+    },
+    "ccsds-rs255-case-study/c/ccsds_sync_crc_spec.h": {
+      "sha256": "83c3e6cce09ec2aa22c39a285dd3264ef127e2c229a07c07e7b3cdc10208f4f1",
+      "bytes": 4663
+    },
+    "ccsds-rs255-case-study/rocq/Audit.v": {
+      "sha256": "a5cc72ff54681d7bd00e02f708b2a0ea7bd20011bb0fc162163adcb7c38ddda1",
+      "bytes": 2849
+    },
+    "ccsds-rs255-case-study/rocq/CcsdsFrameSpec.v": {
+      "sha256": "8836d01a0a1ed5e3965f7a0d44a65fb1face89a700906a53a90f5d7af9635ff0",
+      "bytes": 53474
+    },
+    "ccsds-rs255-case-study/rocq/CcsdsGf256.v": {
+      "sha256": "671587e460e69ea6b56b1241f31fd7bd705893b3566adb9b4a04df1f3dea26fb",
+      "bytes": 34904
+    },
+    "ccsds-rs255-case-study/rocq/CcsdsRsDecode.v": {
+      "sha256": "8ea5b969f08139e4dde6ab3681d45208943bc01ea761ddaee0f71876672aa882",
+      "bytes": 106093
+    },
+    "ccsds-rs255-case-study/rocq/CcsdsRsPoly.v": {
+      "sha256": "8c5d9c5f8dc2dd8100f8849803edb51de13357a952b7501e4f9dc0dd700ffb0c",
+      "bytes": 23156
+    },
+    "ccsds-rs255-case-study/rocq/dune": {
+      "sha256": "da0c58238db2cbc09befac0143240296e252451ca119c97a12e4efc96db4268a",
+      "bytes": 60
+    },
+    "ccsds-rs255-case-study/rocq/dune-project": {
+      "sha256": "e7aaecaee57119d6aca893ab4344190971e3d8be00553a41bf0a56c720b04723",
+      "bytes": 35
+    },
+    "ccsds-rs255-case-study/rocq/NegativeWitnesses.v": {
+      "sha256": "94ed15b4ea3ddcb0b43b8516603e891f48542c890e56bc7baefb9179e77f2453",
+      "bytes": 6767
+    },
+    "ccsds-rs255-case-study/rocq/verify.sh": {
+      "sha256": "726dc83e2c46bc7b6be5fd81b39c32ff11a88d85f481e12a9a141f6f001520dd",
+      "bytes": 6498
+    }
+  },
+  "vector_counts": {
+    "tc_apply_process": 7,
+    "tm_apply_process": 7,
+    "cve_regressions": 6,
+    "sdls_ep_key_mgmt": 8,
+    "sdls_ep_sa_mc": 5,
+    "e2e_protected_link": 4,
+    "total": 37
+  },
+  "vectors": {
+    "tc_apply_process": [
+      {
+        "id": "tc_01_aead_roundtrip",
+        "kind": "aead_roundtrip",
+        "description": "CCSDS 355.0-B-2 TC AEAD (AES-256-GCM) ApplySecurity -> ProcessSecurity round-trip.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "plain_frame_hex": "0003041401cafebabe0102030405060708090a0b0c",
+        "protected_frame_hex": "0003042a010001000000013de44c0fc069980e00cb5049e0ca2b35b34dcf4d26b7e86b784a34825a775fc8",
+        "expected_spi": 1,
+        "expected_arsn_after": 1
+      },
+      {
+        "id": "tc_02_clear_mode",
+        "kind": "clear_roundtrip",
+        "description": "CCSDS 355.0-B-2 TC Clear Mode (SDLS_SVC_CLEAR) ApplySecurity -> ProcessSecurity round-trip.",
+        "setup": {
+          "keys": [],
+          "sas": [
+            {
+              "spi": 2,
+              "sa_state": 3,
+              "service_type": 0,
+              "ekid": 0,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 2
+              },
+              "iv_prefix_hex": "0000000000000000",
+              "arsn": 10,
+              "arsnw": 5
+            }
+          ]
+        },
+        "plain_frame_hex": "2003080c00deadbeef11223344",
+        "protected_frame_hex": "200308120000020000000bdeadbeef11223344",
+        "expected_spi": 2,
+        "expected_arsn_after": 11
+      },
+      {
+        "id": "tc_03_forged_tag_no_arsn_mutation",
+        "kind": "forged_tag",
+        "description": "1-bit flipped GCM tag in TC AEAD frame fails closed with SDLS_ERR_AUTH_FAILED and preserves SA ARSN.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "spi": 1,
+        "tampered_frame_hex": "0003042a010001000000013de44c0fc069980e00cb5049e0ca2b35b34dcf4d26b7e86b784a34825a775fc9",
+        "expected_rc": -17
+      },
+      {
+        "id": "tc_04_replay_stale_arsn_reject",
+        "kind": "replay_and_stale",
+        "description": "Accepts fresh TC AEAD frame (ARSN=1), then rejects exact replay (delta=0) and stale ARSN (0xFFFFFFFF) with SDLS_ERR_REPLAY.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "spi": 1,
+        "valid_frame_hex": "0003042a010001000000013de44c0fc069980e00cb5049e0ca2b35b34dcf4d26b7e86b784a34825a775fc8",
+        "stale_frame_hex": "0003042a010001ffffffff69ec3b12c04a68439cba7da18dadbb3bba38f066e34f228051ec46d43b710b1f"
+      },
+      {
+        "id": "tc_05_auth_roundtrip_and_forged_tag",
+        "kind": "auth_roundtrip_and_forged_tag",
+        "description": "CCSDS 355.0-B-2 TC Authentication-Only (SDLS_SVC_AUTH) round-trip plus 1-bit forged GCM tag rejection with ARSN preserved.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 4,
+              "sa_state": 3,
+              "service_type": 1,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 4
+              },
+              "iv_prefix_hex": "1112131415161718",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "plain_frame_hex": "000310140755aa11223344556677889900aabbccdd",
+        "protected_frame_hex": "0003102a0700040000000155aa11223344556677889900aabbccdd69bad2bb4debb080af3cc748fa2061d1",
+        "tampered_frame_hex": "0003102a0700040000000155aa11223344556677889900aabbccdd69bad2bb4debb080af3cc748fa2061d0",
+        "expected_spi": 4,
+        "expected_arsn_after": 1,
+        "expected_tampered_rc": -17
+      },
+      {
+        "id": "tc_06_enc_roundtrip",
+        "kind": "enc_roundtrip",
+        "description": "CCSDS 355.0-B-2 TC Encryption-Only (SDLS_SVC_ENC) ApplySecurity -> ProcessSecurity round-trip.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 5,
+              "sa_state": 3,
+              "service_type": 2,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 5
+              },
+              "iv_prefix_hex": "2122232425262728",
+              "arsn": 2,
+              "arsnw": 5
+            }
+          ]
+        },
+        "plain_frame_hex": "00031414080123456789abcdef0011223344556677",
+        "protected_frame_hex": "0003141a08000500000003642a14257a5bda39575f17eeae4bfc08",
+        "expected_spi": 5,
+        "expected_arsn_after": 3
+      },
+      {
+        "id": "tc_07_ctrl_cmd_frame_reject",
+        "kind": "ctrl_cmd_reject",
+        "description": "CCSDS 232.0-B-4 Type-C control command frame (ctrl_cmd=1) fails closed with SDLS_ERR_CTRL_CMD_FRAME on both ApplySecurity and ProcessSecurity.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "plain_frame_hex": "300304080000000001",
+        "sec_frame_hex": "3003041a0000010000000100000000000000000000000000000000",
+        "expected_rc": -7
+      }
+    ],
+    "tm_apply_process": [
+      {
+        "id": "tm_01_aead_223b_fecf",
+        "kind": "aead_roundtrip_mcfc_mutable",
+        "description": "223-byte TM AEAD + CRC-16 FECF round-trip; also verifies MCFC byte-2 mutation still authenticates under TM ABM mask 0x00.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 3,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "tm_hdr": {
+          "tf_version": 0,
+          "scid": 3,
+          "vcid": 1,
+          "ocf_flag": 0,
+          "mc_frame_cnt": 10,
+          "vc_frame_cnt": 1,
+          "sec_hdr_flag": 0,
+          "sync_flag": 0,
+          "pkt_order_flag": 0,
+          "seg_len_id": 3,
+          "fhp": 0
+        },
+        "payload_hex": "0714212e3b4855626f7c8996a3b0bdcad7e4f1fe0b1825323f4c596673808d9aa7b4c1cedbe8f5020f1c293643505d6a7784919eabb8c5d2dfecf90613202d3a4754616e7b8895a2afbcc9d6e3f0fd0a1724313e4b5865727f8c99a6b3c0cddae7f4010e1b2835424f5c697683909daab7c4d1deebf805121f2c394653606d7a8794a1aebbc8d5e2effc091623303d4a5764717e8b98a5b2bfccd9e6f3000d1a2734414e5b6875828f9ca9b6c3d0ddeaf704111e2b3845525f6c798693a0adbac7",
+        "protected_frame_hex": "00320a01180000030000000159794d1441f37643a9d9150531ddf56184afde7c08431424bdf1debceeddadef3fba37626ede3efae92eba603df204b6c23b4beef2826c094521792c19e4d44ebcd62bf7fb49d234a103adccf1ce5ba889b082ed2146d9fd0309221dfaa7ce771a964f8433b768be930b6f575ee85de754b315e71e5889203e33e33d5d95f1741cf69eeaedbecaf2144673f2300c5e1d34cdfac842b97c4403f3afdaae67fc5145306b239357e7294ebcdd612213b922f419edd9fa5987905de0361f2c8eb2bc99d30d8cfbb33d03a7013929704e0c47b00cc7",
+        "mcfc_mutated_frame_hex": "00321101180000030000000159794d1441f37643a9d9150531ddf56184afde7c08431424bdf1debceeddadef3fba37626ede3efae92eba603df204b6c23b4beef2826c094521792c19e4d44ebcd62bf7fb49d234a103adccf1ce5ba889b082ed2146d9fd0309221dfaa7ce771a964f8433b768be930b6f575ee85de754b315e71e5889203e33e33d5d95f1741cf69eeaedbecaf2144673f2300c5e1d34cdfac842b97c4403f3afdaae67fc5145306b239357e7294ebcdd612213b922f419edd9fa5987905de0361f2c8eb2bc99d30d8cfbb33d03a7013929704e0c47b0a85f",
+        "expected_spi": 3
+      },
+      {
+        "id": "tm_02_forged_tag",
+        "kind": "forged_tag",
+        "description": "223-byte TM frame with valid FECF and 1-bit flipped GCM tag fails closed with SDLS_ERR_AUTH_FAILED and preserves ARSN.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 3,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "spi": 3,
+        "tampered_frame_hex": "00320a01180000030000000159794d1441f37643a9d9150531ddf56184afde7c08431424bdf1debceeddadef3fba37626ede3efae92eba603df204b6c23b4beef2826c094521792c19e4d44ebcd62bf7fb49d234a103adccf1ce5ba889b082ed2146d9fd0309221dfaa7ce771a964f8433b768be930b6f575ee85de754b315e71e5889203e33e33d5d95f1741cf69eeaedbecaf2144673f2300c5e1d34cdfac842b97c4403f3afdaae67fc5145306b239357e7294ebcdd612213b922f419edd9fa5987905de0361f2c8eb2bc99d30d8cfbb33d03a7013929704e0c47309d4f",
+        "expected_rc": -17
+      },
+      {
+        "id": "tm_03_bad_fecf",
+        "kind": "bad_fecf",
+        "description": "223-byte TM frame with 1-bit flipped CRC-16 FECF fails closed with SDLS_ERR_BAD_FECF before decryption.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 3,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "spi": 3,
+        "tampered_frame_hex": "00320a01180000030000000159794d1441f37643a9d9150531ddf56184afde7c08431424bdf1debceeddadef3fba37626ede3efae92eba603df204b6c23b4beef2826c094521792c19e4d44ebcd62bf7fb49d234a103adccf1ce5ba889b082ed2146d9fd0309221dfaa7ce771a964f8433b768be930b6f575ee85de754b315e71e5889203e33e33d5d95f1741cf69eeaedbecaf2144673f2300c5e1d34cdfac842b97c4403f3afdaae67fc5145306b239357e7294ebcdd612213b922f419edd9fa5987905de0361f2c8eb2bc99d30d8cfbb33d03a7013929704e0c47b00cc6",
+        "expected_rc": -8
+      },
+      {
+        "id": "tm_04_arsn_wraparound",
+        "kind": "arsn_wraparound",
+        "description": "TM AEAD near-max ARSN (0xFFFFFFFE, 0xFFFFFFFF): TX fails closed at UINT32_MAX with SDLS_ERR_ARSN_EXHAUSTED (F-02), while RX retains wrap-safe mod-2^32 window acceptance (0xFFFFFFFF -> 0x00000000) and rejects replayed 0x00000000 and stale 0xFFFFFFFF.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 3,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 4294967293,
+              "arsnw": 5
+            }
+          ]
+        },
+        "spi": 3,
+        "tx_steps": [
+          {
+            "tm_hdr": {
+              "tf_version": 0,
+              "scid": 3,
+              "vcid": 1,
+              "ocf_flag": 0,
+              "mc_frame_cnt": 20,
+              "vc_frame_cnt": 10,
+              "sec_hdr_flag": 0,
+              "sync_flag": 0,
+              "pkt_order_flag": 0,
+              "seg_len_id": 3,
+              "fhp": 0
+            },
+            "payload_hex": "03080d12171c21262b30353a3f44494e53585d62676c71767b80858a8f94999ea3a8adb2b7bcc1c6cbd0d5dadfe4e9eef3f8fd02070c11161b20252a2f34393e43484d52575c61666b70757a7f84898e93989da2a7acb1b6bbc0c5cacfd4d9dee3e8edf2f7fc01060b10151a1f24292e33383d42474c51565b60656a6f74797e83888d92979ca1a6abb0b5babfc4c9ced3d8dde2e7ecf1f6fb00050a0f14191e23282d32373c41464b50555a5f64696e73787d82878c91969ba0a5aaafb4b9bec3",
+            "protected_frame_hex": "0032140a18000003fffffffeaf1cc7d2f548ce94d76036485ff256eb6a03a17590b99e851ad22f9186a79add834a1716895f6252970a6e3c0ba17840730319f046bf1cc066716416e52ff1562b0312311c77aa2419c5fffa5659fd1fa446882545608401712f6384742a8d6d9071d34826d3443e49fc8e7a59baa595ff70eefa96de2c7bb293d21b2558e12554a0d485c12ae4f94bba8c2da6591bb6544b89e05adafaadd17db9ffbde7d56a60c8e215e5a9c0d441cade1cfca6b2db8d51037c452bdd66b33a7b53a6bf0b7d1e06038235069eba0aa402536b3efd9eaaedcd",
+            "expected_arsn": 4294967294
+          },
+          {
+            "tm_hdr": {
+              "tf_version": 0,
+              "scid": 3,
+              "vcid": 1,
+              "ocf_flag": 0,
+              "mc_frame_cnt": 21,
+              "vc_frame_cnt": 11,
+              "sec_hdr_flag": 0,
+              "sync_flag": 0,
+              "pkt_order_flag": 0,
+              "seg_len_id": 3,
+              "fhp": 0
+            },
+            "payload_hex": "9ea3a8adb2b7bcc1c6cbd0d5dadfe4e9eef3f8fd02070c11161b20252a2f34393e43484d52575c61666b70757a7f84898e93989da2a7acb1b6bbc0c5cacfd4d9dee3e8edf2f7fc01060b10151a1f24292e33383d42474c51565b60656a6f74797e83888d92979ca1a6abb0b5babfc4c9ced3d8dde2e7ecf1f6fb00050a0f14191e23282d32373c41464b50555a5f64696e73787d82878c91969ba0a5aaafb4b9bec3c8cdd2d7dce1e6ebf0f5faff04090e13181d22272c31363b40454a4f54595e",
+            "protected_frame_hex": "0032150b18000003ffffffff67a4ed56db383bfa862ad6154b37980b1b0e2cc1019d8e6226577f744f7c6d8736f99d74a2ef35391cf12b23ddee1e881f07724bb61857b079f07884d19409f402b60cd92af4f14e1306a01e849c0d7b2b530ecfdb70c715dc6b8a899468951f7235677a5ebdc073c3ce263a339ff84f9655b1e2c8859f5dbf9356fe83fa8d9ee9ed50fa9508847d4b28680beec6e9db0b28825f60d8454af91ba5ed2bcc6f45efc5f4a25c1a030e14fb448412d165c395543965233e9462e21a3cc2804b67e725968a0b851d88a21d06a8c272fccc0edcbcc9",
+            "expected_arsn": 4294967295
+          }
+        ],
+        "exhausted_step": {
+          "tm_hdr": {
+            "tf_version": 0,
+            "scid": 3,
+            "vcid": 1,
+            "ocf_flag": 0,
+            "mc_frame_cnt": 22,
+            "vc_frame_cnt": 12,
+            "sec_hdr_flag": 0,
+            "sync_flag": 0,
+            "pkt_order_flag": 0,
+            "seg_len_id": 3,
+            "fhp": 0
+          },
+          "payload_hex": "393e43484d52575c61666b70757a7f84898e93989da2a7acb1b6bbc0c5cacfd4d9dee3e8edf2f7fc01060b10151a1f24292e33383d42474c51565b60656a6f74797e83888d92979ca1a6abb0b5babfc4c9ced3d8dde2e7ecf1f6fb00050a0f14191e23282d32373c41464b50555a5f64696e73787d82878c91969ba0a5aaafb4b9bec3c8cdd2d7dce1e6ebf0f5faff04090e13181d22272c31363b40454a4f54595e63686d72777c81868b90959a9fa4a9aeb3b8bdc2c7ccd1d6dbe0e5eaeff4f9",
+          "expected_tx_rc": -22
+        },
+        "rx_wrap_step": {
+          "payload_hex": "393e43484d52575c61666b70757a7f84898e93989da2a7acb1b6bbc0c5cacfd4d9dee3e8edf2f7fc01060b10151a1f24292e33383d42474c51565b60656a6f74797e83888d92979ca1a6abb0b5babfc4c9ced3d8dde2e7ecf1f6fb00050a0f14191e23282d32373c41464b50555a5f64696e73787d82878c91969ba0a5aaafb4b9bec3c8cdd2d7dce1e6ebf0f5faff04090e13181d22272c31363b40454a4f54595e63686d72777c81868b90959a9fa4a9aeb3b8bdc2c7ccd1d6dbe0e5eaeff4f9",
+          "protected_frame_hex": "0032160c180000030000000083eff368186397e5f2a9e8c7c4d471290e9cecdcba0a6f27d7d1e63734749083f3f9ae05c9d24816c0cdff15851a290f315eca09794392e8e0a2cf07f2b3ce6f081aa312a6fdf68470ff21bf7e4e7f8907058188c2d78c2951e04fbbe730fbafd7ee85d71cc97d49f4a6cff1b29823c96e13f8d1a78c42688908a66627d9748fb1390afc05aac7b005a35a83ab427e536a0695044407e6f4ead0d5b682e6adb82186ad6cb8494dd6792e722d9dbf199acadf7a0e2813e9918edb96336c8b748ea6c1c996c1782a342445d84bee9d534f716f7d",
+          "expected_arsn": 0
+        }
+      },
+      {
+        "id": "tm_05_auth_roundtrip_and_forged_tag",
+        "kind": "auth_roundtrip_and_forged_tag",
+        "description": "223-byte TM Authentication-Only (SDLS_SVC_AUTH) round-trip plus forged GCM tag (with valid FECF) rejection.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 7,
+              "sa_state": 3,
+              "service_type": 1,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 3
+              },
+              "iv_prefix_hex": "b1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "tm_hdr": {
+          "tf_version": 0,
+          "scid": 3,
+          "vcid": 3,
+          "ocf_flag": 0,
+          "mc_frame_cnt": 30,
+          "vc_frame_cnt": 5,
+          "sec_hdr_flag": 0,
+          "sync_flag": 0,
+          "pkt_order_flag": 0,
+          "seg_len_id": 3,
+          "fhp": 0
+        },
+        "payload_hex": "0b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacb",
+        "protected_frame_hex": "00361e0518000007000000010b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbe0cda4d5e83ac33f18cb7646f9d8222d3d05",
+        "tampered_frame_hex": "00361e0518000007000000010b1c2d3e4f60718293a4b5c6d7e8f90a1b2c3d4e5f708192a3b4c5d6e7f8091a2b3c4d5e6f8091a2b3c4d5e6f708192a3b4c5d6e7f90a1b2c3d4e5f60718293a4b5c6d7e8fa0b1c2d3e4f5061728394a5b6c7d8e9fb0c1d2e3f405162738495a6b7c8d9eafc0d1e2f30415263748596a7b8c9daebfd0e1f2031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbe0cda4d5e83ac33f18cb7646f9d822adac8d",
+        "expected_spi": 7,
+        "expected_tampered_rc": -17
+      },
+      {
+        "id": "tm_06_enc_roundtrip",
+        "kind": "enc_roundtrip",
+        "description": "223-byte TM Encryption-Only (SDLS_SVC_ENC, 209B payload, 0B GCM tag) ApplySecurity -> ProcessSecurity round-trip.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 8,
+              "sa_state": 3,
+              "service_type": 2,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 4
+              },
+              "iv_prefix_hex": "c1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "tm_hdr": {
+          "tf_version": 0,
+          "scid": 3,
+          "vcid": 4,
+          "ocf_flag": 0,
+          "mc_frame_cnt": 31,
+          "vc_frame_cnt": 6,
+          "sec_hdr_flag": 0,
+          "sync_flag": 0,
+          "pkt_order_flag": 0,
+          "seg_len_id": 3,
+          "fhp": 0
+        },
+        "payload_hex": "132a41586f869db4cbe2f910273e556c839ab1c8dff60d243b52698097aec5dcf30a21384f667d94abc2d9f0071e354c637a91a8bfd6ed041b324960778ea5bcd3ea01182f465d748ba2b9d0e7fe152c435a71889fb6cde4fb122940576e859cb3cae1f80f263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93aac1d8ef061d344b627990a7bed5ec031a31485f768da4bbd2e900172e455c738aa1b8cfe6fd142b425970879eb5cce3fa11283f566d849bb2c9e0f70e253c536a8198afc6ddf40b223950677e95acc3",
+        "protected_frame_hex": "00381f06180000080000000113177a6c07535cd90300e795f1e0a2dc54fda2c696e9c807b9397bcf4f742f0377717dc466a69ed626b740da23068614119982d45bb2a30834af300bd5bcbc760ac8d2722a4d2bf752e6c388cfa69cdb5b33c0f2a11d7bb56255fc0d80d6b7a78dee6b4332697f26dde4afa19b5d73aba02cf0c0630d0c551a2d10bc60b245b706ce4da9cb0ada4d81208a973989a8c6de3db9859a2aeda3ff7c63a9b5c7234b3f4ae5dde21d0cf1e3e9e9883765782ca38033125ce1b9246261df112ca0a2a1d79005d79d188dd73afe57b602ba32bca80bec",
+        "expected_spi": 8
+      },
+      {
+        "id": "tm_07_valid_sec_hdr_roundtrip",
+        "kind": "valid_sec_hdr_roundtrip",
+        "description": "223-byte TM AEAD with valid 4-byte secondary header (sec_hdr_flag=1, shvn=0, sh_len=4, 189B payload) round-trip.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 9,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 5
+              },
+              "iv_prefix_hex": "d1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "tm_hdr": {
+          "tf_version": 0,
+          "scid": 3,
+          "vcid": 5,
+          "ocf_flag": 0,
+          "mc_frame_cnt": 32,
+          "vc_frame_cnt": 7,
+          "sec_hdr_flag": 1,
+          "sync_flag": 0,
+          "pkt_order_flag": 0,
+          "seg_len_id": 3,
+          "fhp": 0
+        },
+        "sec_hdr_hex": "03112233",
+        "payload_hex": "25303b46515c67727d88939ea9b4bfcad5e0ebf6010c17222d38434e59646f7a85909ba6b1bcc7d2dde8f3fe09141f2a35404b56616c77828d98a3aeb9c4cfdae5f0fb06111c27323d48535e69747f8a95a0abb6c1ccd7e2edf8030e19242f3a45505b66717c87929da8b3bec9d4dfeaf5000b16212c37424d58636e79848f9aa5b0bbc6d1dce7f2fd08131e29343f4a55606b76818c97a2adb8c3ced9e4effa05101b26313c47525d68737e89949faab5c0cbd6e1ecf7020d18232e39",
+        "protected_frame_hex": "003a20079800031122330009000000010099f204935eae476a58deafd6aec0efe283aa21ba06c8c15051eb25a19b5e9cbd9db0ad9d1792ef4f2d39fd6e79a72296108b2b2d50e68942090d20ebbd8c2a554d5eab56458d8fdc1ba40262a3da6dd9836d2b30d427f3c92aadaea30d8ef8735123da1d0c698f21ff42984d4975e67a65dfc1590ce9f8251b50d475aa855baf1d8dffcfd38d82f30df5403021ceb161370c106b0098fe57e5fa55efb4e168a084e14900c6ced18fe8f65f84cda1fb420d81085bf631a6b9b4570e8ef9d6a1591194169581a5442b6519d46048f4",
+        "expected_spi": 9
+      }
+    ],
+    "cve_regressions": [
+      {
+        "id": "cve_01_tc_frame_length_underflow",
+        "kind": "tc_underflow",
+        "description": "Regression for Crypto_TC payload length underflow when frame_len+1 < TC_HDR + SEC_HDR + GCM_TAG (16 < 27).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "frame_hex": "0003040f01000100000001aaaaaaaaaa",
+        "expected_rc": -5
+      },
+      {
+        "id": "cve_02_tm_oversized_sec_hdr",
+        "kind": "tm_oversized_sec_hdr",
+        "description": "Regression for Crypto_TM secondary header length overflow (sh_len=64 > frame_len=40) and invalid SHVN=1 (0x40).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 3,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "subcases": [
+          {
+            "name": "sh_len_exceeds_frame",
+            "frame_hex": "00320a0198003f000000000000000000000000000000000000000000000000000000000000000000",
+            "expected_rc": -9
+          },
+          {
+            "name": "shvn_nonzero",
+            "frame_hex": "00320a01980040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006c60",
+            "expected_rc": -9
+          }
+        ]
+      },
+      {
+        "id": "cve_03_duplicate_active_gvcid_sa_start",
+        "kind": "duplicate_gvcid_sa_start",
+        "description": "Regression preventing two SAs from becoming SA_OPERATIONAL on the same GVCID (TC, 0, SCID=3, VCID=1).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            },
+            {
+              "spi": 2,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 2
+              },
+              "iv_prefix_hex": "0202030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "control_spi": 0,
+        "target_spi": 2,
+        "ep_pdu_hex": "1b0000300002000000c1",
+        "expected_rc": -13
+      },
+      {
+        "id": "cve_04_sa_start_from_unkeyed",
+        "kind": "sa_start_unkeyed",
+        "description": "Regression preventing SA_Start on an SA in SA_UNKEYED state.",
+        "setup": {
+          "keys": [],
+          "sas": [
+            {
+              "spi": 3,
+              "sa_state": 1,
+              "service_type": 3,
+              "ekid": 0,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 3
+              },
+              "iv_prefix_hex": "0000000000000000",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "control_spi": 0,
+        "target_spi": 3,
+        "ep_pdu_hex": "1b0000300003000000c3",
+        "expected_rc": -11
+      },
+      {
+        "id": "cve_05_arsn_exhaustion_and_set_arsn_guards",
+        "kind": "arsn_exhaustion_and_set_arsn",
+        "description": "F-02 regression: TC/TM ApplySecurity reject arsn==UINT32_MAX with SDLS_ERR_ARSN_EXHAUSTED (-22); SA_SetARSN rejects SA_OPERATIONAL (-11) and non-increasing new_arsn <= old_arsn on SA_KEYED (-1).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            },
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 4294967295,
+              "arsnw": 5
+            },
+            {
+              "spi": 3,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 4294967295,
+              "arsnw": 5
+            },
+            {
+              "spi": 4,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 4
+              },
+              "iv_prefix_hex": "0402030405060708",
+              "arsn": 100,
+              "arsnw": 5
+            }
+          ]
+        },
+        "tc_spi": 1,
+        "tc_plain_frame_hex": "0003041401cafebabe0102030405060708090a0b0c",
+        "expected_tc_rc": -22,
+        "tm_spi": 3,
+        "tm_hdr": {
+          "tf_version": 0,
+          "scid": 3,
+          "vcid": 1,
+          "ocf_flag": 0,
+          "mc_frame_cnt": 10,
+          "vc_frame_cnt": 1,
+          "sec_hdr_flag": 0,
+          "sync_flag": 0,
+          "pkt_order_flag": 0,
+          "seg_len_id": 3,
+          "fhp": 0
+        },
+        "tm_payload_hex": "0714212e3b4855626f7c8996a3b0bdcad7e4f1fe0b1825323f4c596673808d9aa7b4c1cedbe8f5020f1c293643505d6a7784919eabb8c5d2dfecf90613202d3a4754616e7b8895a2afbcc9d6e3f0fd0a1724313e4b5865727f8c99a6b3c0cddae7f4010e1b2835424f5c697683909daab7c4d1deebf805121f2c394653606d7a8794a1aebbc8d5e2effc091623303d4a5764717e8b98a5b2bfccd9e6f3000d1a2734414e5b6875828f9ca9b6c3d0ddeaf704111e2b3845525f6c798693a0adbac7",
+        "expected_tm_rc": -22,
+        "set_arsn_cases": [
+          {
+            "name": "reject_operational_sa",
+            "control_spi": 0,
+            "target_spi": 1,
+            "ep_pdu_hex": "1a000030000100000000",
+            "expected_rc": -11
+          },
+          {
+            "name": "reject_equal_arsn_keyed",
+            "control_spi": 0,
+            "target_spi": 4,
+            "ep_pdu_hex": "1a000030000400000064",
+            "expected_rc": -1
+          },
+          {
+            "name": "reject_backward_arsn_keyed",
+            "control_spi": 0,
+            "target_spi": 4,
+            "ep_pdu_hex": "1a000030000400000032",
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "cve_06_sa_rekey_iv_collision_and_reserved_prefix",
+        "kind": "sa_rekey_iv_guards",
+        "description": "F-02 regression: SA_Rekey rejects reserved KeyVerification prefix fffe000000000000 and colliding (ekid, iv_prefix) against SA_OPERATIONAL or SA_KEYED SAs with SDLS_ERR_DUPLICATE_IV (-24).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            },
+            {
+              "spi": 2,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 2
+              },
+              "iv_prefix_hex": "0202030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            },
+            {
+              "spi": 3,
+              "sa_state": 1,
+              "service_type": 3,
+              "ekid": 0,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 3
+              },
+              "iv_prefix_hex": "0000000000000000",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "subcases": [
+          {
+            "name": "reserved_keyv_prefix",
+            "control_spi": 0,
+            "target_spi": 3,
+            "ep_pdu_hex": "1600008000030004fffe00000000000000000000",
+            "expected_rc": -24
+          },
+          {
+            "name": "collide_with_operational_sa",
+            "control_spi": 0,
+            "target_spi": 3,
+            "ep_pdu_hex": "1600008000030004010203040506070800000000",
+            "expected_rc": -24
+          },
+          {
+            "name": "collide_with_keyed_sa",
+            "control_spi": 0,
+            "target_spi": 3,
+            "ep_pdu_hex": "1600008000030004020203040506070800000000",
+            "expected_rc": -24
+          }
+        ]
+      }
+    ],
+    "sdls_ep_key_mgmt": [
+      {
+        "id": "ep_km_01_otar_to_preactive",
+        "kind": "otar_preactive",
+        "description": "CCSDS 355.1-B-1 OTAR under Master Key 0 installs session keys 4 & 5 into KEY_PREACTIVE.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "ep_pdu_hex": "010003100000344892bbc54f5395297d4c3717a616c399d732e9281c7356f05f45557fa1d807d109ee0036018790b5df5de855d721467b6a5946a21afcadb6e4bd99e788010352317f08e8e2479f9fe0df3d0f696acdc2e36fb6e65ca0f50bebc17a05f46b69",
+        "expected_keys": [
+          {
+            "kid": 4,
+            "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f"
+          },
+          {
+            "kid": 5,
+            "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf"
+          }
+        ]
+      },
+      {
+        "id": "ep_km_02_otar_non_master_rejected",
+        "kind": "otar_non_master",
+        "description": "OTAR specifying active session key (kid=4) as master key fails closed with SDLS_ERR_KEY_TYPE.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            },
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "ep_pdu_hex": "010002000004344892bbc54f5395297d4c37fe8c2e358914334d510f3ba67012f10500e91c81e716ed4455264e4e78be7fca971210186adba89c59b54f83839e204df6c2",
+        "expected_rc": -16
+      },
+      {
+        "id": "ep_km_03_otar_forged_tag_preserves_keyring",
+        "kind": "otar_forged_tag",
+        "description": "OTAR with 1-bit flipped GCM tag fails closed with SDLS_ERR_AUTH_FAILED and leaves key ring untouched.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "ep_pdu_hex": "010003100000344892bbc54f5395297d4c3717a616c399d732e9281c7356f05f45557fa1d807d109ee0036018790b5df5de855d721467b6a5946a21afcadb6e4bd99e788010352317f08e8e2479f9fe0df3d0f696acdc2e36fb6e65ca0f50bebc17a05f46b68",
+        "expected_rc": -17
+      },
+      {
+        "id": "ep_km_04_key_lifecycle_verify_activate_deactivate_destroy",
+        "kind": "key_lifecycle",
+        "description": "Full CCSDS 355.1-B-1 key lifecycle on kid=4: Verify (in KEY_PREACTIVE with domain-separated monotonic IV fffe00000000000000000001) -> Activate -> Deactivate -> Destroy (zeroized).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            },
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 0
+            }
+          ],
+          "sas": []
+        },
+        "steps": [
+          {
+            "name": "verify",
+            "ep_pdu_hex": "04000090000471fc3ad5b1c36ad56bd5a5432315cdab",
+            "expected_reply_hex": "840001700004fffe00000000000000000001803af8f722c5244908eedcd8079054e2ebd7ae206836704216704c12ec3a3306",
+            "check_kid": 4,
+            "expected_state": 0
+          },
+          {
+            "name": "activate",
+            "ep_pdu_hex": "020000100004",
+            "expected_reply_hex": "",
+            "check_kid": 4,
+            "expected_state": 1
+          },
+          {
+            "name": "deactivate",
+            "ep_pdu_hex": "030000100004",
+            "expected_reply_hex": "",
+            "check_kid": 4,
+            "expected_state": 2
+          },
+          {
+            "name": "destroy",
+            "ep_pdu_hex": "060000100004",
+            "expected_reply_hex": "",
+            "check_kid": 4,
+            "expected_state": 3,
+            "expect_zeroized": true
+          }
+        ]
+      },
+      {
+        "id": "ep_km_05_otar_inactive_mkid_rejected",
+        "kind": "otar_inactive_mkid",
+        "description": "OTAR specifying an inactive (KEY_PREACTIVE) master key fails closed with SDLS_ERR_KEY_STATE (-15), raises alarm, and preserves key ring (kills CEX A).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 1,
+              "key_hex": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff0102030405060708090a0b0c0d0e0f10",
+              "key_type": 0,
+              "key_state": 0
+            }
+          ],
+          "sas": []
+        },
+        "ep_pdu_hex": "010002000001123456789abcdef01122334443915b4d52293b416b3b5f1d98b24230782ab0138c0f0941971bffc6511f0bdb82751548e8700584219306c7ede560b26cb6",
+        "expected_rc": -15
+      },
+      {
+        "id": "ep_km_06_otar_atomic_rollback_and_guards",
+        "kind": "otar_rollback_and_guards",
+        "description": "OTAR Phase-1 atomic validation: rejects multi-key batch when key #2 is invalid (key #1 NOT written), duplicate ekid, master-key overwrite, active session-key overwrite, and SA_KEYED in-use key overwrite.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            },
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            },
+            {
+              "kid": 6,
+              "key_hex": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+              "key_type": 1,
+              "key_state": 0
+            }
+          ],
+          "sas": [
+            {
+              "spi": 4,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 6,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 4
+              },
+              "iv_prefix_hex": "4444444444444444",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "subcases": [
+          {
+            "name": "multi_key_rollback_master_second",
+            "ep_pdu_hex": "010003100000aa0102030405060708090a0b47d8937428d7920f2825a50231a410ac20a544d85c32ce710b2c8254069da678efe24ce09b5692f143ebb63f603c83fffb690ea7d7df21d67f5eb9a6aaac0928974b1305c18e4db2f4867be0989e3431040f42b6",
+            "expected_rc": -16
+          },
+          {
+            "name": "duplicate_ekid",
+            "ep_pdu_hex": "010003100000bb0102030405060708090a0bbf17944f945be3eac9b6b85836f6e1b58f4a446dd74f93c01477e5592c4cd4bdc67b3b2534664870f1b259c243bba846c6a4f1d15593abb1f95b6401afcd3c04f71de0756ef157a2f541c6117a1b6b0e801516d3",
+            "expected_rc": -14
+          },
+          {
+            "name": "master_key_overwrite",
+            "ep_pdu_hex": "010002000000cc0102030405060708090a0b3a281c47625cc9b688cf66b04a3aba8b756f0ad74af831c61c2d7d70bb0e62a97f10fd6b73291adfd36ca5ee0da3e1423e27",
+            "expected_rc": -16
+          },
+          {
+            "name": "active_session_key_overwrite",
+            "ep_pdu_hex": "010002000000dd0102030405060708090a0bf408dac1066cb8099324c197f912747b9933e53a6c43d3a92c78adc23f945c699295a3b86435abadef63c776fa897d3e7bca",
+            "expected_rc": -15
+          },
+          {
+            "name": "in_use_preactive_key_overwrite",
+            "ep_pdu_hex": "010002000000ee0102030405060708090a0baac1e7678f227a2c5fb3dffe72819b68e19c26421ebe98860c1c599a0eb7d1562b2336c9122a076fd9c457a4fd3c27b68907",
+            "expected_rc": -15
+          }
+        ]
+      },
+      {
+        "id": "ep_km_07_keyv_distinct_iv_and_preactive_only",
+        "kind": "keyv_distinct_iv_and_preactive_only",
+        "description": "F-01 verification: repeated KeyVerification calls on KEY_PREACTIVE kid=4 emit distinct domain-separated IVs (ctr 1 then 2); active key is rejected with SDLS_ERR_KEY_STATE (-15); verify_ctr==UINT32_MAX fails closed with SDLS_ERR_KEYV_EXHAUSTED (-23).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 0
+            },
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 0
+            }
+          ],
+          "sas": []
+        },
+        "steps": [
+          {
+            "name": "verify_call_1",
+            "ep_pdu_hex": "04000090000471fc3ad5b1c36ad56bd5a5432315cdab",
+            "expected_rc": 0,
+            "expected_reply_hex": "840001700004fffe00000000000000000001803af8f722c5244908eedcd8079054e2ebd7ae206836704216704c12ec3a3306",
+            "expected_verify_ctr": 1,
+            "collect_iv": true
+          },
+          {
+            "name": "verify_call_2_distinct_iv",
+            "ep_pdu_hex": "04000090000471fc3ad5b1c36ad56bd5a5432315cdab",
+            "expected_rc": 0,
+            "expected_reply_hex": "840001700004fffe0000000000000000000292e5a220b4e780dac1f06f4f91c9cd876f5a95792e38303781d7ddbe86c10f2c",
+            "expected_verify_ctr": 2,
+            "collect_iv": true
+          },
+          {
+            "name": "activate_kid4",
+            "ep_pdu_hex": "020000100004",
+            "expected_rc": 0,
+            "expected_reply_hex": "",
+            "expected_verify_ctr": 2
+          },
+          {
+            "name": "reject_active_key_verify",
+            "ep_pdu_hex": "04000090000471fc3ad5b1c36ad56bd5a5432315cdab",
+            "expected_rc": -15,
+            "expected_reply_hex": "",
+            "expected_verify_ctr": 2
+          },
+          {
+            "name": "reject_verify_ctr_exhausted",
+            "set_verify_ctr": 4294967295,
+            "ep_pdu_hex": "04000090000571fc3ad5b1c36ad56bd5a5432315cdab",
+            "expected_rc": -23,
+            "expected_reply_hex": "",
+            "expected_verify_ctr": 4294967295
+          }
+        ]
+      },
+      {
+        "id": "ep_km_08_key_in_use_and_dup_kid_guards",
+        "kind": "key_in_use_and_dup_kid",
+        "description": "F-03/F-04/F-13 guards: rejects KeyDestroy and KeyDeactivate on keys bound to SA_KEYED SAs (-15), and rejects duplicate kid lists in KeyActivate, KeyDeactivate, and KeyDestroy (-1).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 0
+            },
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            },
+            {
+              "kid": 6,
+              "key_hex": "303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f",
+              "key_type": 1,
+              "key_state": 0
+            },
+            {
+              "kid": 7,
+              "key_hex": "505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 2,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 2
+              },
+              "iv_prefix_hex": "5555555555555555",
+              "arsn": 0,
+              "arsnw": 5
+            },
+            {
+              "spi": 3,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 6,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 3
+              },
+              "iv_prefix_hex": "6666666666666666",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "subcases": [
+          {
+            "name": "destroy_in_use_sa_keyed",
+            "ep_pdu_hex": "060000100006",
+            "expected_rc": -15
+          },
+          {
+            "name": "deactivate_in_use_sa_keyed",
+            "ep_pdu_hex": "030000100005",
+            "expected_rc": -15
+          },
+          {
+            "name": "dup_kid_activate",
+            "ep_pdu_hex": "0200002000040004",
+            "expected_rc": -1
+          },
+          {
+            "name": "dup_kid_deactivate",
+            "ep_pdu_hex": "0300002000070007",
+            "expected_rc": -1
+          },
+          {
+            "name": "dup_kid_destroy",
+            "ep_pdu_hex": "0600002000040004",
+            "expected_rc": -1
+          }
+        ]
+      }
+    ],
+    "sdls_ep_sa_mc": [
+      {
+        "id": "ep_samc_01_sa_full_lifecycle",
+        "kind": "sa_lifecycle",
+        "description": "Complete SA FSM via EP-PDUs: Create -> Rekey -> Start -> Stop -> Expire -> Delete.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "control_spi": 0,
+        "steps": [
+          {
+            "name": "create",
+            "ep_pdu_hex": "110000580005030200000302000a00",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_state": 1,
+            "expected_lpid": 17
+          },
+          {
+            "name": "rekey",
+            "ep_pdu_hex": "1600008000050005a1b2c3d4e5f6070800000000",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_state": 2,
+            "expected_lpid": 22
+          },
+          {
+            "name": "start",
+            "ep_pdu_hex": "1b0000300005020000c2",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_state": 3,
+            "expected_lpid": 27
+          },
+          {
+            "name": "stop",
+            "ep_pdu_hex": "1e0000100005",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_state": 2,
+            "expected_lpid": 30
+          },
+          {
+            "name": "expire",
+            "ep_pdu_hex": "190000100005",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_state": 4,
+            "expected_lpid": 25
+          },
+          {
+            "name": "delete",
+            "ep_pdu_hex": "140000100005",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_state": 0,
+            "expected_lpid": 20
+          }
+        ]
+      },
+      {
+        "id": "ep_samc_02_set_arsn_and_arsnw",
+        "kind": "set_arsn_arsnw",
+        "description": "SA SetARSN (0xDEADBEEF), SetARSNW (12), and ReadARSN reply verification.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 5,
+              "sa_state": 2,
+              "service_type": 3,
+              "lpid": 22,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 2
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "control_spi": 0,
+        "steps": [
+          {
+            "name": "set_arsn",
+            "ep_pdu_hex": "1a0000300005deadbeef",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_arsn": 3735928559
+          },
+          {
+            "name": "set_arsnw",
+            "ep_pdu_hex": "150000200005000c",
+            "expected_reply_hex": "",
+            "check_spi": 5,
+            "expected_arsnw": 12
+          },
+          {
+            "name": "read_arsn",
+            "ep_pdu_hex": "100000100005",
+            "expected_reply_hex": "900000300005deadbeef"
+          }
+        ]
+      },
+      {
+        "id": "ep_samc_03_sa_status_reply",
+        "kind": "sa_status",
+        "description": "SA_Status reply PDU encoding SPI(2B) || SA_State(1B) || LPID(1B).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 5,
+              "sa_state": 2,
+              "service_type": 3,
+              "lpid": 22,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 2
+              },
+              "iv_prefix_hex": "a1b2c3d4e5f60708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "control_spi": 0,
+        "steps": [
+          {
+            "name": "sa_status",
+            "ep_pdu_hex": "1f0000100005",
+            "expected_reply_hex": "9f00002000050216",
+            "check_spi": 5,
+            "expected_state": 2,
+            "expected_lpid": 22
+          }
+        ]
+      },
+      {
+        "id": "ep_samc_04_mc_ping_log_status_selftest",
+        "kind": "mc_suite",
+        "description": "MC_Ping, auth-failure event logging, MC_LogStatus, MC_DumpLog, MC_SelfTest (0x00), and MC_EraseLog.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 1,
+              "sa_state": 3,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 1
+              },
+              "iv_prefix_hex": "0102030405060708",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "steps": [
+          {
+            "name": "ping",
+            "op": "ep",
+            "ep_pdu_hex": "31000000",
+            "expected_rc": 0,
+            "expected_reply_hex": "b1000000"
+          },
+          {
+            "name": "trigger_auth_fail",
+            "op": "trigger_bad_tc",
+            "frame_hex": "0003042a010001000000013de44c0fc069980e00cb5049e0ca2b35b34dcf4d26b7e86b784a34825a775fc9",
+            "expected_rc": -17
+          },
+          {
+            "name": "log_status",
+            "op": "ep",
+            "ep_pdu_hex": "32000000",
+            "expected_rc": 0,
+            "expected_reply_hex": "b20000200001000f"
+          },
+          {
+            "name": "dump_log",
+            "op": "ep",
+            "ep_pdu_hex": "33000000",
+            "expected_rc": 0,
+            "expected_reply_hex": "b3000038080001ffffffef"
+          },
+          {
+            "name": "self_test",
+            "op": "ep",
+            "ep_pdu_hex": "35000000",
+            "expected_rc": 0,
+            "expected_reply_hex": "b500000800"
+          },
+          {
+            "name": "erase_log",
+            "op": "ep",
+            "ep_pdu_hex": "34000000",
+            "expected_rc": 0,
+            "expected_reply_hex": "b400002000000010"
+          }
+        ]
+      },
+      {
+        "id": "ep_samc_05_sa_clear_rekey_and_start_guards",
+        "kind": "sa_clear_rekey_and_start_guards",
+        "description": "F-08/F-13 parity: SA_Rekey on SDLS_SVC_CLEAR zeroes ekid and iv_prefix unconditionally; SA_Start rejects control_spi (-20), direction mismatch (-12), and non-ACTIVE key (-15).",
+        "setup": {
+          "keys": [
+            {
+              "kid": 4,
+              "key_hex": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f",
+              "key_type": 1,
+              "key_state": 0
+            },
+            {
+              "kid": 5,
+              "key_hex": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "key_type": 1,
+              "key_state": 1
+            }
+          ],
+          "sas": [
+            {
+              "spi": 2,
+              "sa_state": 1,
+              "service_type": 0,
+              "ekid": 0,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 2
+              },
+              "iv_prefix_hex": "0000000000000000",
+              "arsn": 0,
+              "arsnw": 5
+            },
+            {
+              "spi": 3,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 4,
+              "gvcid": {
+                "dir": 0,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 3
+              },
+              "iv_prefix_hex": "3333333333333333",
+              "arsn": 0,
+              "arsnw": 5
+            },
+            {
+              "spi": 4,
+              "sa_state": 2,
+              "service_type": 3,
+              "ekid": 5,
+              "gvcid": {
+                "dir": 2,
+                "tfvn": 0,
+                "scid": 3,
+                "vcid": 4
+              },
+              "iv_prefix_hex": "4444444444444444",
+              "arsn": 0,
+              "arsnw": 5
+            }
+          ]
+        },
+        "control_spi": 0,
+        "clear_rekey": {
+          "ep_pdu_hex": "1600008000020063fffe1122334455660000002a",
+          "check_spi": 2,
+          "expected_state": 2,
+          "expected_ekid": 0,
+          "expected_iv_prefix_hex": "0000000000000000",
+          "expected_arsn": 42
+        },
+        "start_reject_cases": [
+          {
+            "name": "start_control_spi_locked",
+            "control_spi": 4,
+            "target_spi": 4,
+            "ep_pdu_hex": "1b0000300004020000c4",
+            "expected_rc": -20
+          },
+          {
+            "name": "start_dir_mismatch",
+            "control_spi": 0,
+            "target_spi": 4,
+            "ep_pdu_hex": "1b0000300004000000c4",
+            "expected_rc": -12
+          },
+          {
+            "name": "start_preactive_key_rejected",
+            "control_spi": 0,
+            "target_spi": 3,
+            "ep_pdu_hex": "1b0000300003000000c3",
+            "expected_rc": -15
+          }
+        ]
+      }
+    ],
+    "e2e_protected_link": [
+      {
+        "id": "e2e_01_otar_to_cadu_16err_rx",
+        "kind": "otar_cadu_16err_rx",
+        "description": "Full E2E link: OTAR -> Key Activate -> SA Start -> SPP -> SDLS AEAD TM -> RS(255,223) Dual-Basis -> PRNG -> ASM -> 16 symbol errors -> Ground RX recovers SPP.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "bootstrap_ep_pdus": [
+          "010002000000112233445566778899aabbcc98737d9a606679072a18bfa48b139a7d2f70a73c663855b7efbd12bf91ca499045ec5c9bdc87d3d95bc068d5805362143def",
+          "020000100006",
+          "110000580006030200000302000800",
+          "1600008000060006a1b2c3d4e5f6070800000000",
+          "1b0000300006020000c2"
+        ],
+        "spp_hdr": {
+          "version": 0,
+          "type": 0,
+          "sec_hdr_flag": 0,
+          "apid": 291,
+          "seq_flags": 3,
+          "seq_count": 7,
+          "data_len": 31
+        },
+        "spp_payload_hex": "43435344532d53444c532d45502d54454c454d455452592d4652414d452d3031",
+        "tm_hdr": {
+          "tf_version": 0,
+          "scid": 3,
+          "vcid": 2,
+          "ocf_flag": 0,
+          "mc_frame_cnt": 1,
+          "vc_frame_cnt": 1,
+          "sec_hdr_flag": 0,
+          "sync_flag": 0,
+          "pkt_order_flag": 0,
+          "seg_len_id": 3,
+          "fhp": 0
+        },
+        "tm_frame_hex": "0034010118000006000000013f38741781073af05c4388b85e3d3d102a0b34daacb5d7d3bd14b33a90f0a74147d3747451ba537fde90b8d656a4d0ded46ff6699bce3d65b2c56821751be24195a48cc07ca269eb6fcb4a8e81a15663304eafba162e656c2cae5ad248d5dc51e707d2a2eae646d53f419e0bb47ae2224aed9c6df28e0f614beaa67f88926be68fadcede114c701d42c5f3be9d888f8779460374edc8663ed9c541043f7f630d487b4027fe16174b9bbdd28ec06e57822271449ea1dd835e8e77d68484af92061e564b1ca8e04cf2ce8e1e6e5d321d0bb8a528",
+        "cadu_hex": "1acffc1dff7c0fc1820d70ba8e2c93ac988f32d9db90473c6ee13786542dcc98bec6de6b5225ca52890e52438ca9801a08bdf9e8e494a8e7bbd5c6aa428533cffdf4230a66ee0667daf0aad34da9acf70b7997f916ff9edba541b676a9e290416379057dec6e1368fcc5df3639b1413cdabde4d03e5da8b4aa5467fbe4fd6e66ec82c9e2060ee368eb3dadb76a5b513cf4d9a23bb83bacde68ee005e3c87970e3598a86b04c9be2d986b5695faed16b9be9399ecacf9aecdcfea354f82706690bbcc12a173de33780d2bf9a70f8b796ff387f88a0d3f3ffe6621d1ecd90e7f2e8bdf841922c8764486cfb34692c57844f0967b77098b501d7a8abe26bb647dabafd484",
+        "corrupted_cadu_hex": "1acffc1d5a7c0fc1820d70ba8e2c93ac988f327ddb90473c6ee13786542dcc98bec6796b5225ca52890e52438ca9801a081bf9e8e494a8e7bbd5c6aa428533cf5cf4230a66ee0667daf0aad34da9ac570b7997f916ff9edba541b676a9e233416379057dec6e1368fcc5df363913413cdabde4d03e5da8b4aa5467fb49fd6e66ec82c9e2060ee368eb3dad1b6a5b513cf4d9a23bb83bacde68eeaf5e3c87970e3598a86b04c9be2d98c55695faed16b9be9399ecacf9aecd66ea354f82706690bbcc12a173de33d00d2bf9a70f8b796ff387f88a0d3f94fe6621d1ecd90e7f2e8bdf84192262764486cfb34692c57844f0967b77098b501d7a8abe26bb647dabafd484",
+        "expected_rs_errors": 16,
+        "expected_spi": 6
+      },
+      {
+        "id": "e2e_02_cadu_17err_rejected",
+        "kind": "cadu_17err_reject",
+        "description": "17 symbol errors in 259-byte CADU exceed RS(255,223) t=16 bound and fail closed before SDLS processing.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "bootstrap_ep_pdus": [
+          "010002000000112233445566778899aabbcc98737d9a606679072a18bfa48b139a7d2f70a73c663855b7efbd12bf91ca499045ec5c9bdc87d3d95bc068d5805362143def",
+          "020000100006",
+          "110000580006030200000302000800",
+          "1600008000060006a1b2c3d4e5f6070800000000",
+          "1b0000300006020000c2"
+        ],
+        "corrupted_cadu_hex": "1acffc1d5a7c0fc1820d70ba8e2c93ac988f327ddb90473c6ee13786542dcc98bec6796b5225ca52890e52438ca9801a081bf9e8e494a8e7bbd5c6aa428533cf5cf4230a66ee0667daf0aad34da9ac570b7997f916ff9edba541b676a9e233416379057dec6e1368fcc5df363913413cdabde4d03e5da8b4aa5467fb49fd6e66ec82c9e2060ee368eb3dad1b6a5b513cf4d9a23bb83bacde68eeaf5e3c87970e3598a86b04c9be2d98c55695faed16b9be9399ecacf9aecd66ea354f82706690bbcc12a173de33d00d2bf9a70f8b796ff387f88a0d3f94fe6621d1ecd90e7f2e8bdf84192262764486cfb34692c57844f0967b77098b501d7a8abe26bb6427abafd484"
+      },
+      {
+        "id": "e2e_03_replayed_cadu_rejected",
+        "kind": "replayed_cadu_reject",
+        "description": "Replayed valid 259-byte CADU passes RS+FECF but is rejected by SDLS anti-replay with SDLS_ERR_REPLAY.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "bootstrap_ep_pdus": [
+          "010002000000112233445566778899aabbcc98737d9a606679072a18bfa48b139a7d2f70a73c663855b7efbd12bf91ca499045ec5c9bdc87d3d95bc068d5805362143def",
+          "020000100006",
+          "110000580006030200000302000800",
+          "1600008000060006a1b2c3d4e5f6070800000000",
+          "1b0000300006020000c2"
+        ],
+        "spi": 6,
+        "cadu_hex": "1acffc1dff7c0fc1820d70ba8e2c93ac988f32d9db90473c6ee13786542dcc98bec6de6b5225ca52890e52438ca9801a08bdf9e8e494a8e7bbd5c6aa428533cffdf4230a66ee0667daf0aad34da9acf70b7997f916ff9edba541b676a9e290416379057dec6e1368fcc5df3639b1413cdabde4d03e5da8b4aa5467fbe4fd6e66ec82c9e2060ee368eb3dadb76a5b513cf4d9a23bb83bacde68ee005e3c87970e3598a86b04c9be2d986b5695faed16b9be9399ecacf9aecdcfea354f82706690bbcc12a173de33780d2bf9a70f8b796ff387f88a0d3f3ffe6621d1ecd90e7f2e8bdf841922c8764486cfb34692c57844f0967b77098b501d7a8abe26bb647dabafd484"
+      },
+      {
+        "id": "e2e_04_forged_tag_cadu_rejected",
+        "kind": "forged_tag_cadu_reject",
+        "description": "Valid RS+FECF CADU carrying a 1-bit-forged GCM tag passes link decoding but is rejected by SDLS with SDLS_ERR_AUTH_FAILED.",
+        "setup": {
+          "keys": [
+            {
+              "kid": 0,
+              "key_hex": "000102030405060708090a0b0c0d0e0f000102030405060708090a0b0c0d0e0f",
+              "key_type": 0,
+              "key_state": 1
+            }
+          ],
+          "sas": []
+        },
+        "bootstrap_ep_pdus": [
+          "010002000000112233445566778899aabbcc98737d9a606679072a18bfa48b139a7d2f70a73c663855b7efbd12bf91ca499045ec5c9bdc87d3d95bc068d5805362143def",
+          "020000100006",
+          "110000580006030200000302000800",
+          "1600008000060006a1b2c3d4e5f6070800000000",
+          "1b0000300006020000c2"
+        ],
+        "spi": 6,
+        "forged_cadu_hex": "1acffc1dff7c0fc1820d70ba8e2c93ac988f32d9db90473c6ee13786542dcc98bec6de6b5225ca52890e52438ca9801a08bdf9e8e494a8e7bbd5c6aa428533cffdf4230a66ee0667daf0aad34da9acf70b7997f916ff9edba541b676a9e290416379057dec6e1368fcc5df3639b1413cdabde4d03e5da8b4aa5467fbe4fd6e66ec82c9e2060ee368eb3dadb76a5b513cf4d9a23bb83bacde68ee005e3c87970e3598a86b04c9be2d986b5695faed16b9be9399ecacf9aecdcfea354f82706690bbcc12a173de33780d2bf9a70f8b796ff387f88a0d3f3ffe6621d1ecd90e7f2e8acfa5e987043193ad58af671b0ed1ae6e46479bbc1e2efa0cf1e8746959afed291c76"
+      }
+    ]
+  }
+}

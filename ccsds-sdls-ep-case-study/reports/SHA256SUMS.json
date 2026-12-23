@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "file_count": 40,
+  "files": {
+    "c/sdls_ep.c": {
+      "sha256": "8160643fe9d37ccb2713b799453b762d8679873f74a951d2a86e5630273f143b",
+      "bytes": 134610
+    },
+    "c/sdls_ep_certc_harness.c": {
+      "sha256": "a8e11fbbb0a38b6e8449aa2b0991284c60319e3916ecb4fb2ebc21d7daa95715",
+      "bytes": 55140
+    },
+    "c/sdls_ep_kat_harness.c": {
+      "sha256": "98c0be5ad1cfe249a9aaf6e04b389cc04ca15db69c3208b6ebad7917c1b6fe19",
+      "bytes": 173318
+    },
+    "c/sdls_ep_spec.h": {
+      "sha256": "754328fff3243660a95abb2bb934ac1e09fdbc6c4768f37968786a49a83fa60f",
+      "bytes": 36349
+    },
+    "c/sdls_ep_types.h": {
+      "sha256": "863cee473858977b8169804a3f39c5e6038565d1e8c70cb220800e1b2e35aab3",
+      "bytes": 19858
+    },
+    "c/sdls_frame.c": {
+      "sha256": "b6bee0264d4c3e1dc046a23317c33940a1d8fe518f5f0bff4e40097b086df196",
+      "bytes": 140696
+    },
+    "c/sdls_frame_spec.h": {
+      "sha256": "7af0f4cc0c45fc386e44f37ca8505cc420e44e2445f3b05a1558f9fa68bb0b92",
+      "bytes": 28556
+    },
+    "c/sdls_link.c": {
+      "sha256": "049d0620897341d3c2096256d9945f18ba7018d10713f00397535ff072dfa6d0",
+      "bytes": 27029
+    },
+    "c/sdls_link_spec.h": {
+      "sha256": "8048c0410edc5967333661d057de0a117c72fd7bada9c957f6a91f488ed397ed",
+      "bytes": 4303
+    },
+    "c/sdls_sa.c": {
+      "sha256": "ced36225992a18d7292a8bb9e6644b610c4e06cb313712a9cc1bc71937a3c71d",
+      "bytes": 10388
+    },
+    "c/sdls_sa_spec.h": {
+      "sha256": "778ca79b456ce54ed130a354d514f47314f5a4e3169361c84a06757419dbfa62",
+      "bytes": 17821
+    },
+    "reference/CCSDS_355_CRYPTOLIB_MANIFEST.json": {
+      "sha256": "dfb55cc6fdfe1faedf603e619c7a4c782f7c0e9f5e63499dcbd060ee509c732d",
+      "bytes": 84717
+    },
+    "reports/ccsds_sdls_ep_case_study_report.json": {
+      "sha256": "dd838cfa4ae1d22286f8069d6e66e14bf56a1a0c1604ed8f09796ce79999cc0b",
+      "bytes": 30748
+    },
+    "reports/certs/sdls_ep_certc_aarch64_linux.cert.html": {
+      "sha256": "f3eea990a89bdf4cf59ed1d708159ab80046202a5d4b40e078eafd0985c9e650",
+      "bytes": 18844
+    },
+    "reports/certs/sdls_ep_certc_aarch64_linux.cert.json": {
+      "sha256": "08b952e2a1529e9483e40415858fd42f6619bb2c6defb9351bce267d3f582a16",
+      "bytes": 23830
+    },
+    "reports/certs/sdls_ep_certc_riscv64_linux.cert.html": {
+      "sha256": "38abdcf3a0aca8ce8930e7afc8f59101e3f87d8fbf0275814461433957f997a5",
+      "bytes": 18870
+    },
+    "reports/certs/sdls_ep_certc_riscv64_linux.cert.json": {
+      "sha256": "673b15e2ecf41599ba22a38885263a6251070d63d8fc9133f49a8db61362d8eb",
+      "bytes": 23856
+    },
+    "reports/certs/sdls_ep_certc_x86_64_linux.cert.html": {
+      "sha256": "71e35ca5daa1192dcb9a9382832b81de3d2534ea80aa96ae6dfd0ee655fd7e2c",
+      "bytes": 18725
+    },
+    "reports/certs/sdls_ep_certc_x86_64_linux.cert.json": {
+      "sha256": "2591c5f4a5a61ed8e6c9a6c81607b4f058785230529b9d3c602e864c547503ae",
+      "bytes": 23716
+    },
+    "reports/compcert_cert_report.json": {
+      "sha256": "7d7126e57226619ef7c51d4580fa7e7dfee5b63b88e2867028b9639e15505389",
+      "bytes": 7384
+    },
+    "reports/mutants_report.json": {
+      "sha256": "0619ddceec5f0c95598d655f952fb6297396aaaf8a1a72b12ede0510dd183894",
+      "bytes": 9295
+    },
+    "reports/rocq_report.json": {
+      "sha256": "6453eca1f1d6458abf15ce72b14211d58777f1d44673f1777e21d3187bb55e1c",
+      "bytes": 4023
+    },
+    "reports/spec_sync_report.json": {
+      "sha256": "161003290a89b32f9b8c87c3997833bedb3db798e2866cd9239642102c7934b7",
+      "bytes": 1169
+    },
+    "reports/wp_replay_report.json": {
+      "sha256": "55d65b88d62605fb9f7a89cd6ae5619e5d7ceb72c8cb15f748a36e4cca8d92d2",
+      "bytes": 4503
+    },
+    "reports/wp_upstream_cross_replay_report.json": {
+      "sha256": "0258988fb3fcb9e61d5172d10e1ffca7748b2486bbc549fb04feee759feac418",
+      "bytes": 4496
+    },
+    "rocq/Audit.v": {
+      "sha256": "4d4b3678f62466edb1322aa846dcce76db23d8473279e4e3ccdf946598ee9906",
+      "bytes": 4552
+    },
+    "rocq/NegativeWitnesses.v": {
+      "sha256": "a63ed915d278ce20f7f7f2f64ab82d3ec57ef65c0d3d16932eb2951c31cfa101",
+      "bytes": 21742
+    },
+    "rocq/SdlsEpSpec.v": {
+      "sha256": "14e931b2b49ff9812835f37996d16f12a221db2ab3182547e750aac80b1ae8dc",
+      "bytes": 76178
+    },
+    "rocq/SdlsFrameSpec.v": {
+      "sha256": "83de3fb4948ad1791e71b20a39d2d9c38e51c27ae9341a0f478c39f8a56a325f",
+      "bytes": 133636
+    },
+    "rocq/SdlsLinkSpec.v": {
+      "sha256": "ea4bc168531ee9086767d41c24a5ca35b661c5ee62ba4a0ecf609565b666b888",
+      "bytes": 42864
+    },
+    "rocq/SdlsSaSpec.v": {
+      "sha256": "2df147576c8500c2175f1fb64977ce8080bdd2263ea2e0cc27c05507b19bffa3",
+      "bytes": 84736
+    },
+    "rocq/dune": {
+      "sha256": "c347960f994f67f47992ebfa5b31022e31b3cfd4bb8b6cce0b7155b73781cf46",
+      "bytes": 168
+    },
+    "rocq/dune-project": {
+      "sha256": "e7aaecaee57119d6aca893ab4344190971e3d8be00553a41bf0a56c720b04723",
+      "bytes": 35
+    },
+    "rocq/verify.sh": {
+      "sha256": "a30aca319d421402034c609bfbf322741a3b05fb483d1c6119d2a63000640953",
+      "bytes": 11833
+    },
+    "scripts/check_spec_sync.py": {
+      "sha256": "4f0c437b8063b7e396a21b82146d36b299be9d423a0865aafaf4e2ceafba2a3d",
+      "bytes": 106369
+    },
+    "scripts/run_all_offline.sh": {
+      "sha256": "8f32f71382daf2f0c833cf949bad510b307f78006448c7cde23c62dbc15d9d61",
+      "bytes": 3720
+    },
+    "scripts/run_compcert_cert.py": {
+      "sha256": "9097c3cc5db4bfb850396931bc5482564023311f58ad9ae46e3ee4e8e8109bfd",
+      "bytes": 18756
+    },
+    "scripts/run_mutants.py": {
+      "sha256": "7d62795f150539b10a920182656d5f8abbffa92454242e3cb01af61767eb8293",
+      "bytes": 21774
+    },
+    "scripts/run_wp_replay.sh": {
+      "sha256": "b5ae6bdfaeaac9eb373ec3ad81d9a87cc3773c9d8aca955510054771144a2042",
+      "bytes": 22121
+    },
+    "wp_scripts/README.md": {
+      "sha256": "a2fb19d0b12c4f41615c603bccc6cd7eded51729b05a80371a94f51a8c5578dc",
+      "bytes": 1612
+    }
+  }
+}
