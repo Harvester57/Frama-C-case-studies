@@ -1,0 +1,1038 @@
+{
+  "schema_version": "1.0",
+  "case_study": "anssi-x509-case-study",
+  "description": "Offline provenance manifest, pinned read-only sibling cryptographic references, and ANSSI-C-verified DER/X.509v3/CRLv2 test vectors.",
+  "upstream": {
+    "repository": "https://github.com/ANSSI-FR/x509-parser",
+    "commit": "6f3bae3c52989180df6af46da1acb0329315b82a",
+    "license": "Dual GPLv2/BSD",
+    "staged_src_file_count": 11,
+    "staged_src_total_lines": 19953,
+    "staged_src_total_bytes": 590812,
+    "files": {
+      "LICENSE": {
+        "staged_path": "reference/LICENSE",
+        "sha256_lf": "59b276625ffd1e2f0c270341a6b66bd84643e0bbc6d48d867f6f4bf6f821e7af",
+        "sha256_raw_upstream": "59b276625ffd1e2f0c270341a6b66bd84643e0bbc6d48d867f6f4bf6f821e7af",
+        "raw_equals_lf": true,
+        "bytes_lf": 2232,
+        "bytes_raw_upstream": 2232,
+        "lines": 50
+      },
+      "Makefile": {
+        "staged_path": null,
+        "sha256_lf": "d9dcc6eeca1ccea1cce34ec3b984d0077a05c5c838b920ef681f4ee41f8a423e",
+        "sha256_raw_upstream": "d9dcc6eeca1ccea1cce34ec3b984d0077a05c5c838b920ef681f4ee41f8a423e",
+        "raw_equals_lf": true,
+        "bytes_lf": 3050,
+        "bytes_raw_upstream": 3050,
+        "lines": 118
+      },
+      "src/x509-cert-parser.c": {
+        "staged_path": "c/x509-cert-parser.c",
+        "sha256_lf": "27bfa6a58dc77071eae0cbf256ced165fa478d76a31411ffadbdbc095ca3bdb1",
+        "sha256_raw_upstream": "27bfa6a58dc77071eae0cbf256ced165fa478d76a31411ffadbdbc095ca3bdb1",
+        "raw_equals_lf": true,
+        "bytes_lf": 214081,
+        "bytes_raw_upstream": 214081,
+        "lines": 7248
+      },
+      "src/x509-cert-parser.h": {
+        "staged_path": "c/x509-cert-parser.h",
+        "sha256_lf": "d6547e9e90a2c62db7f1f26eaeab016cae146094f3f270f5a75e2938d66e789b",
+        "sha256_raw_upstream": "d6547e9e90a2c62db7f1f26eaeab016cae146094f3f270f5a75e2938d66e789b",
+        "raw_equals_lf": true,
+        "bytes_lf": 2784,
+        "bytes_raw_upstream": 2784,
+        "lines": 127
+      },
+      "src/x509-common.c": {
+        "staged_path": "c/x509-common.c",
+        "sha256_lf": "c28964053004729328c7ad1d74cf670d4939109c014332bf8142bfe63956d95b",
+        "sha256_raw_upstream": "c28964053004729328c7ad1d74cf670d4939109c014332bf8142bfe63956d95b",
+        "raw_equals_lf": true,
+        "bytes_lf": 227676,
+        "bytes_raw_upstream": 227676,
+        "lines": 7425
+      },
+      "src/x509-common.h": {
+        "staged_path": "c/x509-common.h",
+        "sha256_lf": "e4121246253f33620140c5b12a6d1cbb97cfd042a692086b91b7833bc33f64b1",
+        "sha256_raw_upstream": "e4121246253f33620140c5b12a6d1cbb97cfd042a692086b91b7833bc33f64b1",
+        "raw_equals_lf": true,
+        "bytes_lf": 20823,
+        "bytes_raw_upstream": 20823,
+        "lines": 651
+      },
+      "src/x509-config.h": {
+        "staged_path": "c/x509-config.h",
+        "sha256_lf": "f5c4dfcb8d6507b918c5582c754cf926510833af51a05ae85feb0a1aa3670d66",
+        "sha256_raw_upstream": "f5c4dfcb8d6507b918c5582c754cf926510833af51a05ae85feb0a1aa3670d66",
+        "raw_equals_lf": true,
+        "bytes_lf": 6517,
+        "bytes_raw_upstream": 6517,
+        "lines": 189
+      },
+      "src/x509-crl-parser.c": {
+        "staged_path": "c/x509-crl-parser.c",
+        "sha256_lf": "8d1d5fd75c63594d8772246727dc6cb4a2e235efef5b746a17b4074a8bb17c3b",
+        "sha256_raw_upstream": "8d1d5fd75c63594d8772246727dc6cb4a2e235efef5b746a17b4074a8bb17c3b",
+        "raw_equals_lf": true,
+        "bytes_lf": 97617,
+        "bytes_raw_upstream": 97617,
+        "lines": 3513
+      },
+      "src/x509-crl-parser.h": {
+        "staged_path": "c/x509-crl-parser.h",
+        "sha256_lf": "3ad100441e7a0bcb7d8962df0730b79b656a42e91964e9794a6c4a83de920ac1",
+        "sha256_raw_upstream": "3ad100441e7a0bcb7d8962df0730b79b656a42e91964e9794a6c4a83de920ac1",
+        "raw_equals_lf": true,
+        "bytes_lf": 2080,
+        "bytes_raw_upstream": 2080,
+        "lines": 86
+      },
+      "src/x509-parser.c": {
+        "staged_path": "c/x509-parser.c",
+        "sha256_lf": "8ae741587c93b4f7de57e11d1c47c3b56a3a61f389b3875f3776643757034712",
+        "sha256_raw_upstream": "8ae741587c93b4f7de57e11d1c47c3b56a3a61f389b3875f3776643757034712",
+        "raw_equals_lf": true,
+        "bytes_lf": 15279,
+        "bytes_raw_upstream": 15279,
+        "lines": 567
+      },
+      "src/x509-parser.h": {
+        "staged_path": "c/x509-parser.h",
+        "sha256_lf": "72e3a70d3bbaa4403bdbd298bd7e7a5316092a4a0e572d39f6030e844074280b",
+        "sha256_raw_upstream": "72e3a70d3bbaa4403bdbd298bd7e7a5316092a4a0e572d39f6030e844074280b",
+        "raw_equals_lf": true,
+        "bytes_lf": 1520,
+        "bytes_raw_upstream": 1520,
+        "lines": 43
+      },
+      "src/x509-utils.c": {
+        "staged_path": "c/x509-utils.c",
+        "sha256_lf": "b3b668f4f73cad918e7976dbbdd4a7ad77e0fd9ada0f28f2a0d22c89192a8080",
+        "sha256_raw_upstream": "b3b668f4f73cad918e7976dbbdd4a7ad77e0fd9ada0f28f2a0d22c89192a8080",
+        "raw_equals_lf": true,
+        "bytes_lf": 970,
+        "bytes_raw_upstream": 970,
+        "lines": 48
+      },
+      "src/x509-utils.h": {
+        "staged_path": "c/x509-utils.h",
+        "sha256_lf": "8f50a146b516aae053e586be734fdcad04b9237a22eb90c49964e10d96d310f1",
+        "sha256_raw_upstream": "8f50a146b516aae053e586be734fdcad04b9237a22eb90c49964e10d96d310f1",
+        "raw_equals_lf": true,
+        "bytes_lf": 1465,
+        "bytes_raw_upstream": 1465,
+        "lines": 56
+      }
+    }
+  },
+  "linked_sibling_manifests": {
+    "p384-case-study/reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "0b9163c7c046798237ed46e15a37838011ae343e32a1fc5381a6d4c9067e8acb",
+      "bytes": 2093
+    },
+    "sha3-kdf-case-study/reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "9f92cfd088680abd71c981f88026dd55cb57a901267e81a9eeaa32d0d62453ff",
+      "bytes": 6748
+    },
+    "sha3-kdf-case-study/reference/NIST_RFC_MANIFEST.json": {
+      "sha256": "affd1f79c05d6072fa49b255655167f55b4a48643467ddd2cd936225e2880c29",
+      "bytes": 15099
+    }
+  },
+  "linked_sibling_files_count": 19,
+  "linked_sibling_files": {
+    "p384-case-study/c/p384_certc_harness.c": {
+      "sha256": "a375bfa4c561bf8d27635d274ddf716969cd786306cf54bd8a1d5792259d45d6",
+      "bytes": 26133
+    },
+    "p384-case-study/c/p384_curve.c": {
+      "sha256": "44d237e82376fb4a1dd29d0ec462abfa68a7cc82a669459278cde210af816cab",
+      "bytes": 21282
+    },
+    "p384-case-study/c/p384_curve_spec.h": {
+      "sha256": "e5a900f8075ef75395d35f96f4782f6f9602b4b1d2d3ee3d7023ecb3f7abcb81",
+      "bytes": 22634
+    },
+    "p384-case-study/c/p384_ecdsa.c": {
+      "sha256": "14ead5011451d16fc954ef07a7be0d27d9836a8bc16bf3f7bfd2c478f0b8e8b8",
+      "bytes": 6189
+    },
+    "p384-case-study/c/p384_ecdsa_spec.h": {
+      "sha256": "b9c28936c579813381a0f9ea1de6925b36b02bb04aa2893908e7cff5fc7cedb0",
+      "bytes": 5417
+    },
+    "p384-case-study/c/p384_field.c": {
+      "sha256": "1ad2c95009050021d002f15ecc2ecb943b59f39b7871cb5cfea2d40a73f38837",
+      "bytes": 87373
+    },
+    "p384-case-study/c/p384_field_spec.h": {
+      "sha256": "000151ae30ea777f0271168cec99d67efa90ac5729f82b263fe939f60d30fec0",
+      "bytes": 15154
+    },
+    "p384-case-study/c/p384_kat_harness.c": {
+      "sha256": "6c8845f65e240d21466d11572fb3548be8db9e5a6e5bce0b1f8bf90b0916f479",
+      "bytes": 17930
+    },
+    "p384-case-study/c/p384_scalar.c": {
+      "sha256": "55778d167e072b4201dcd525ce241c70f4d10edccbe0ea8f4848097358fd21ad",
+      "bytes": 73104
+    },
+    "p384-case-study/c/p384_types.h": {
+      "sha256": "9d0c5d1406af08097cc136a98e2346cfaebe2fd5cf35f966c2df58413b723a66",
+      "bytes": 8623
+    },
+    "sha3-kdf-case-study/c/hmac_hkdf.c": {
+      "sha256": "387f679071185c46fef93c4472fb323b13dcfea76322845946040b9cd5c89f3b",
+      "bytes": 7455
+    },
+    "sha3-kdf-case-study/c/hmac_hkdf_spec.h": {
+      "sha256": "65b3e2d167e8687ddb7a1cd6a510ae085cc7e7365c28fc21062564a70d64d9c1",
+      "bytes": 5246
+    },
+    "sha3-kdf-case-study/c/sha384_core.c": {
+      "sha256": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1",
+      "bytes": 10405
+    },
+    "sha3-kdf-case-study/c/sha384_spec.h": {
+      "sha256": "becb119ca30e90822d1de3a244cb02d23f07b6cb32338fd6c0c95ac35e8ca205",
+      "bytes": 10082
+    },
+    "sha3-kdf-case-study/c/sha3_kdf_certc_harness.c": {
+      "sha256": "de31d0bfef3dc8e58316e9f10ac270996c2ec45f56b76798adb5382d933f9521",
+      "bytes": 20709
+    },
+    "sha3-kdf-case-study/c/sha3_kdf_kat_harness.c": {
+      "sha256": "c696f84a188458333926089c90f0f0d29d35a158de9904d0a19f6047eb5e7ead",
+      "bytes": 24523
+    },
+    "sha3-kdf-case-study/c/sha3_kdf_types.h": {
+      "sha256": "09f5cc7cadd49210e3b0f45935e6b301094288507fd74b842c411eca3cd55b31",
+      "bytes": 2486
+    },
+    "sha3-kdf-case-study/c/sha3_keccak.c": {
+      "sha256": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+      "bytes": 12275
+    },
+    "sha3-kdf-case-study/c/sha3_keccak_spec.h": {
+      "sha256": "d0cf39827de61c7ddc463a09e836a126fe71902412ddd6c407f66cd122fab32f",
+      "bytes": 14525
+    }
+  },
+  "vector_counts": {
+    "der_primitives": 12,
+    "x509_certs_valid": 4,
+    "x509_certs_invalid": 8,
+    "x509_crls": 5,
+    "relaxed_stream_and_null": 4
+  },
+  "total_vectors": 33,
+  "vectors": {
+    "der_primitives": [
+      {
+        "id": "der_len_short_canonical",
+        "kind": "get_length",
+        "description": "Canonical short-form DER lengths (0, 5, 127)",
+        "cases": [
+          {
+            "hex": "00",
+            "expected_rc": 0,
+            "expected_adv_len": 0,
+            "expected_eaten": 1
+          },
+          {
+            "hex": "050102030405",
+            "expected_rc": 0,
+            "expected_adv_len": 5,
+            "expected_eaten": 1
+          },
+          {
+            "hex": "7faaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected_rc": 0,
+            "expected_adv_len": 127,
+            "expected_eaten": 1
+          }
+        ]
+      },
+      {
+        "id": "der_len_long_1b_2b_canonical",
+        "kind": "get_length",
+        "description": "Canonical long-form 1-byte (128) and 2-byte (256) DER lengths",
+        "cases": [
+          {
+            "hex": "8180bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "expected_rc": 0,
+            "expected_adv_len": 128,
+            "expected_eaten": 2
+          },
+          {
+            "hex": "820100cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "expected_rc": 0,
+            "expected_adv_len": 256,
+            "expected_eaten": 3
+          }
+        ]
+      },
+      {
+        "id": "der_len_indefinite_rejected",
+        "kind": "get_length",
+        "description": "BER indefinite length 0x80 rejected by strict DER",
+        "cases": [
+          {
+            "hex": "800000",
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "der_len_nonminimal_1b_2b_3b_4b_rejected",
+        "kind": "get_length",
+        "description": "Non-minimal 1/2/3/4-byte long-form DER lengths rejected",
+        "cases": [
+          {
+            "hex": "817f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "expected_rc": -1
+          },
+          {
+            "hex": "8200ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "expected_rc": -1
+          },
+          {
+            "hex": "8300ffff000000000000",
+            "expected_rc": -1
+          },
+          {
+            "hex": "8400ffffff0000000000",
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "der_len_overflow_and_5b_rejected",
+        "kind": "get_length",
+        "description": "Length > 4 bytes (0x85) and advertised length exceeding remaining buffer rejected",
+        "cases": [
+          {
+            "hex": "850100000000",
+            "expected_rc": -1
+          },
+          {
+            "hex": "8180bbbbbbbbbbbbbbbb",
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "der_id_len_valid_and_mismatch",
+        "kind": "parse_id_len",
+        "description": "Universal SEQUENCE and context-specific [0] TLV headers plus class/tag/truncation rejections",
+        "cases": [
+          {
+            "hex": "30030101ff",
+            "exp_class": 0,
+            "exp_type": 16,
+            "expected_rc": 0,
+            "expected_parsed": 2,
+            "expected_content_len": 3
+          },
+          {
+            "hex": "a003020102",
+            "exp_class": 2,
+            "exp_type": 0,
+            "expected_rc": 0,
+            "expected_parsed": 2,
+            "expected_content_len": 3
+          },
+          {
+            "hex": "30030101ff",
+            "exp_class": 0,
+            "exp_type": 17,
+            "expected_rc": -1
+          },
+          {
+            "hex": "30030101ff",
+            "exp_class": 2,
+            "exp_type": 16,
+            "expected_rc": -1
+          },
+          {
+            "hex": "30030101",
+            "exp_class": 0,
+            "exp_type": 16,
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "der_integer_canonical_and_negative",
+        "kind": "parse_integer",
+        "description": "Canonical DER INTEGERs (0, 127, +128 with leading 0x00, -128 signed vs non-negative)",
+        "cases": [
+          {
+            "hex": "020100",
+            "non_negative": false,
+            "expected_rc": 0,
+            "expected_hdr_len": 2,
+            "expected_data_len": 1
+          },
+          {
+            "hex": "02017f",
+            "non_negative": false,
+            "expected_rc": 0,
+            "expected_hdr_len": 2,
+            "expected_data_len": 1
+          },
+          {
+            "hex": "02020080",
+            "non_negative": true,
+            "expected_rc": 0,
+            "expected_hdr_len": 2,
+            "expected_data_len": 2
+          },
+          {
+            "hex": "020180",
+            "non_negative": false,
+            "expected_rc": 0,
+            "expected_hdr_len": 2,
+            "expected_data_len": 1
+          },
+          {
+            "hex": "020180",
+            "non_negative": true,
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "der_integer_nonminimal_and_empty_rejected",
+        "kind": "parse_integer",
+        "description": "Empty DER INTEGER and non-minimal leading 0x00 / 0xFF octets rejected (X.690 8.3.2)",
+        "cases": [
+          {
+            "hex": "0200",
+            "non_negative": false,
+            "expected_rc": -1
+          },
+          {
+            "hex": "0202007f",
+            "non_negative": false,
+            "expected_rc": -1
+          },
+          {
+            "hex": "0202ff80",
+            "non_negative": false,
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "der_boolean_canonical_vs_noncanonical",
+        "kind": "parse_boolean",
+        "description": "Canonical DER BOOLEAN 0x00/0xFF accepted; non-canonical 0x01/0x42 and short form rejected",
+        "cases": [
+          {
+            "hex": "010100",
+            "expected_rc": 0,
+            "expected_eaten": 3
+          },
+          {
+            "hex": "0101ff",
+            "expected_rc": 0,
+            "expected_eaten": 3
+          },
+          {
+            "hex": "010101",
+            "expected_rc": -1
+          },
+          {
+            "hex": "010142",
+            "expected_rc": -1
+          },
+          {
+            "hex": "0100",
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "der_null_exact_vs_bad",
+        "kind": "parse_null",
+        "description": "Exact DER NULL 0x05 0x00 accepted; non-zero length, trailing byte, and wrong tag rejected",
+        "cases": [
+          {
+            "hex": "0500",
+            "expected_rc": 0,
+            "expected_parsed": 2
+          },
+          {
+            "hex": "050100",
+            "expected_rc": -1
+          },
+          {
+            "hex": "050000",
+            "expected_rc": -1
+          },
+          {
+            "hex": "0400",
+            "expected_rc": -1
+          }
+        ]
+      },
+      {
+        "id": "utils_bufs_differ",
+        "kind": "bufs_differ",
+        "description": "Byte-buffer comparison equal, first-byte diff, mid-byte diff, last-byte diff, zero-len",
+        "cases": [
+          {
+            "b1_hex": "01020304",
+            "b2_hex": "01020304",
+            "n": 4,
+            "expected": 0
+          },
+          {
+            "b1_hex": "01020304",
+            "b2_hex": "09020304",
+            "n": 4,
+            "expected": 1
+          },
+          {
+            "b1_hex": "01020304",
+            "b2_hex": "01020904",
+            "n": 4,
+            "expected": 1
+          },
+          {
+            "b1_hex": "01020304",
+            "b2_hex": "01020309",
+            "n": 4,
+            "expected": 1
+          },
+          {
+            "b1_hex": "01020304",
+            "b2_hex": "09020304",
+            "n": 0,
+            "expected": 0
+          }
+        ]
+      },
+      {
+        "id": "utils_time_comparable_u64",
+        "kind": "time_comparable_u64",
+        "description": "Bit-packed comparable u64 timestamp monotonicity and exact values",
+        "cases": [
+          {
+            "year": 2025,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "min": 0,
+            "sec": 0,
+            "expected_u64": 2226515357990912
+          },
+          {
+            "year": 2025,
+            "month": 1,
+            "day": 1,
+            "hour": 0,
+            "min": 0,
+            "sec": 1,
+            "expected_u64": 2226515357990913
+          },
+          {
+            "year": 2025,
+            "month": 12,
+            "day": 31,
+            "hour": 23,
+            "min": 59,
+            "sec": 59,
+            "expected_u64": 2226563107470139
+          },
+          {
+            "year": 2030,
+            "month": 6,
+            "day": 15,
+            "hour": 12,
+            "min": 30,
+            "sec": 45,
+            "expected_u64": 2232034626641453
+          }
+        ]
+      }
+    ],
+    "x509_certs_valid": [
+      {
+        "id": "cert_valid_ecdsa_p384_sha384_ca",
+        "der_hex": "3082020330820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7",
+        "pub_key_x_hex": "97712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b6",
+        "pub_key_y_hex": "99f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8",
+        "signer_pub_key_x_hex": "97712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b6",
+        "signer_pub_key_y_hex": "99f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8",
+        "sig_r_hex": "f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955",
+        "sig_s_hex": "e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7",
+        "tbs_sha384_hex": "dd3f553ac2a4494ca6bcb7c548cdde96aa432f42ac33a67c492a0833beaca98fd27b2dbb00c455c0c402e77334d8fb3e",
+        "description": "Self-signed X.509v3 Root CA certificate with ECDSA P-384 / SHA-384 (uncompressed SPKI, BasicConstraints CA+pathLen=1, KeyUsage keyCertSign+cRLSign, SKI, genuine ECDSA signature)",
+        "expected_rc": 0,
+        "der_len": 519,
+        "expected_ctx": {
+          "tbs_start": 4,
+          "tbs_len": 396,
+          "version": 2,
+          "serial_start": 15,
+          "serial_len": 8,
+          "tbs_sig_alg_start": 23,
+          "tbs_sig_alg_len": 12,
+          "issuer_start": 35,
+          "issuer_len": 71,
+          "not_before": 2226515357990912,
+          "not_after": 2237510474268672,
+          "subject_start": 138,
+          "subject_len": 71,
+          "subject_issuer_identical": 1,
+          "spki_start": 209,
+          "spki_len": 120,
+          "spki_pub_key_start": 229,
+          "spki_pub_key_len": 100,
+          "spki_alg": 1,
+          "ec_curve": 13,
+          "ec_order_bit_len": 384,
+          "ec_compression": 4,
+          "ecc_raw_x_off": 233,
+          "ecc_raw_x_len": 48,
+          "ecc_raw_y_off": 281,
+          "ecc_raw_y_len": 48,
+          "sig_alg_start": 400,
+          "sig_alg_len": 12,
+          "sig_alg": 12,
+          "hash_alg": 12,
+          "sig_start": 412,
+          "sig_len": 107,
+          "ecdsa_r_raw_off": 419,
+          "ecdsa_r_raw_len": 49,
+          "ecdsa_s_raw_off": 470,
+          "ecdsa_s_raw_len": 49,
+          "bc_critical": 1,
+          "ca_true": 1,
+          "pathLenConstraint_set": 1,
+          "has_keyUsage": 1,
+          "keyCertSign_set": 1,
+          "cRLSign_set": 1,
+          "has_ski": 1,
+          "has_eku": 0,
+          "has_aki": 0
+        },
+        "crypto_verify": "ecdsa_p384_sha384_self"
+      },
+      {
+        "id": "cert_valid_ecdsa_p384_sha384_leaf",
+        "der_hex": "30820233308201baa00302010202081122334455667788300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303630313030303030305a170d3238303630313030303030305a3047310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311d301b06035504031314636e7361322d7365727665722e6578616d706c653076301006072a8648ce3d020106052b8104002203620004147579b015aa75b318aba89ce2780dc127ed09f84c4389d93c01c38170d690ac3759eb810dc1eb4eb6bab974a45c9845bac18ee7ba5bd2b458d37d14fa0dc2b51005bde8d3ca3feebf7ff77e457ac854e559477a7ff699508f2e1a4b47d91d5ba3753073300c0603551d130101ff04023000300e0603551d0f0101ff04040302078030130603551d25040c300a06082b06010505070301301d0603551d0e0416041444b67e5d13867d07e1c82d71d6dff9b53fcab804301f0603551d230418301680146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d040303036700306402300dde03e1bb53a23e42766882fe310ebe68f73d2325027d821536913d79b696520b6612bf63393e165d9c371d71cb163002303c26fb5295f319911138e30a22501109e6da9d1e90875f23799ce6f7abf6b0b3601063184a0a2b70a2110a9e52f1d906",
+        "pub_key_x_hex": "147579b015aa75b318aba89ce2780dc127ed09f84c4389d93c01c38170d690ac3759eb810dc1eb4eb6bab974a45c9845",
+        "pub_key_y_hex": "bac18ee7ba5bd2b458d37d14fa0dc2b51005bde8d3ca3feebf7ff77e457ac854e559477a7ff699508f2e1a4b47d91d5b",
+        "signer_pub_key_x_hex": "97712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b6",
+        "signer_pub_key_y_hex": "99f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8",
+        "sig_r_hex": "0dde03e1bb53a23e42766882fe310ebe68f73d2325027d821536913d79b696520b6612bf63393e165d9c371d71cb1630",
+        "sig_s_hex": "3c26fb5295f319911138e30a22501109e6da9d1e90875f23799ce6f7abf6b0b3601063184a0a2b70a2110a9e52f1d906",
+        "tbs_sha384_hex": "55654b9b187a46576b8cb4a50d423f943e08a4291f058e9c8f4de080d02795cbe3c9fe6bf495251f49bf6ab2c9589515",
+        "description": "End-entity X.509v3 leaf certificate with ECDSA P-384 SPKI, BasicConstraints(cA=FALSE), KeyUsage(digitalSignature), EKU(serverAuth), SKI, AKI, signed by P-384 Root CA with ECDSA-SHA-384",
+        "expected_rc": 0,
+        "der_len": 567,
+        "expected_ctx": {
+          "tbs_start": 4,
+          "tbs_len": 446,
+          "version": 2,
+          "serial_start": 15,
+          "serial_len": 8,
+          "tbs_sig_alg_start": 23,
+          "tbs_sig_alg_len": 12,
+          "issuer_start": 35,
+          "issuer_len": 71,
+          "not_before": 2226536832827392,
+          "not_after": 2229835367710720,
+          "subject_start": 138,
+          "subject_len": 73,
+          "subject_issuer_identical": 0,
+          "spki_start": 211,
+          "spki_len": 120,
+          "spki_pub_key_start": 231,
+          "spki_pub_key_len": 100,
+          "spki_alg": 1,
+          "ec_curve": 13,
+          "ec_order_bit_len": 384,
+          "ec_compression": 4,
+          "ecc_raw_x_off": 235,
+          "ecc_raw_x_len": 48,
+          "ecc_raw_y_off": 283,
+          "ecc_raw_y_len": 48,
+          "sig_alg_start": 450,
+          "sig_alg_len": 12,
+          "sig_alg": 12,
+          "hash_alg": 12,
+          "sig_start": 462,
+          "sig_len": 105,
+          "ecdsa_r_raw_off": 469,
+          "ecdsa_r_raw_len": 48,
+          "ecdsa_s_raw_off": 519,
+          "ecdsa_s_raw_len": 48,
+          "bc_critical": 1,
+          "ca_true": 0,
+          "pathLenConstraint_set": 0,
+          "has_keyUsage": 1,
+          "keyCertSign_set": 0,
+          "cRLSign_set": 0,
+          "has_ski": 1,
+          "has_eku": 1,
+          "has_aki": 1
+        },
+        "crypto_verify": "ecdsa_p384_sha384_by_ca"
+      },
+      {
+        "id": "cert_valid_ecdsa_p256_sha256",
+        "der_hex": "308201413081e8a00302010202042a2b2c2d300a06082a8648ce3d0403023029310b3009060355040613024652311a301806035504031311703235362d6c6561662e6578616d706c65301e170d3235303130313030303030305a170d3237303130313030303030305a3029310b3009060355040613024652311a301806035504031311703235362d6c6561662e6578616d706c653059301306072a8648ce3d020106082a8648ce3d03010703420004d17d301391d8166b287e7a003b3edd7caf46788a59da742d64f63d52163e67527b7163ac1a32eb3bb523b20d35a42eb9172e06b25c31382078b6f1f6028fd337300a06082a8648ce3d040302034800304502205dd09b1deb8a8ee1a228cac173b0f3d36d7833d7eba7899ae2817889956b38b0022100d38a08aa45382472fd49cb10609e3b60340b2eafaa13bbaac73053d9ce34efa1",
+        "pub_key_x_hex": "d17d301391d8166b287e7a003b3edd7caf46788a59da742d64f63d52163e6752",
+        "pub_key_y_hex": "7b7163ac1a32eb3bb523b20d35a42eb9172e06b25c31382078b6f1f6028fd337",
+        "sig_r_hex": "5dd09b1deb8a8ee1a228cac173b0f3d36d7833d7eba7899ae2817889956b38b0",
+        "sig_s_hex": "d38a08aa45382472fd49cb10609e3b60340b2eafaa13bbaac73053d9ce34efa1",
+        "tbs_sha256_hex": "5edf0cfd8f9a6a47f44fc2184644f8ab794aaf1ded06198750f62b3b5707214b",
+        "description": "Self-signed X.509v3 certificate with ECDSA P-256 (secp256r1) SPKI and ecdsa-with-SHA256 signature",
+        "expected_rc": 0,
+        "der_len": 325,
+        "expected_ctx": {
+          "tbs_start": 4,
+          "tbs_len": 235,
+          "version": 2,
+          "serial_start": 14,
+          "serial_len": 4,
+          "tbs_sig_alg_start": 18,
+          "tbs_sig_alg_len": 12,
+          "issuer_start": 30,
+          "issuer_len": 43,
+          "not_before": 2226515357990912,
+          "not_after": 2228714381246464,
+          "subject_start": 105,
+          "subject_len": 43,
+          "subject_issuer_identical": 1,
+          "spki_start": 148,
+          "spki_len": 91,
+          "spki_pub_key_start": 171,
+          "spki_pub_key_len": 68,
+          "spki_alg": 1,
+          "ec_curve": 12,
+          "ec_order_bit_len": 256,
+          "ec_compression": 4,
+          "ecc_raw_x_off": 175,
+          "ecc_raw_x_len": 32,
+          "ecc_raw_y_off": 207,
+          "ecc_raw_y_len": 32,
+          "sig_alg_start": 239,
+          "sig_alg_len": 12,
+          "sig_alg": 12,
+          "hash_alg": 11,
+          "sig_start": 251,
+          "sig_len": 74,
+          "ecdsa_r_raw_off": 258,
+          "ecdsa_r_raw_len": 32,
+          "ecdsa_s_raw_off": 292,
+          "ecdsa_s_raw_len": 33,
+          "bc_critical": 0,
+          "ca_true": 0,
+          "pathLenConstraint_set": 0,
+          "has_keyUsage": 0,
+          "keyCertSign_set": 0,
+          "cRLSign_set": 0,
+          "has_ski": 0,
+          "has_eku": 0,
+          "has_aki": 0
+        },
+        "crypto_verify": "ecdsa_p256_sha256_self"
+      },
+      {
+        "id": "cert_valid_ed25519",
+        "der_hex": "308201073081baa003020102020431323334300506032b6570302c310b3009060355040613024652311d301b06035504031314656432353531392d6c6561662e6578616d706c65301e170d3235303130313030303030305a170d3237303130313030303030305a302c310b3009060355040613024652311d301b06035504031314656432353531392d6c6561662e6578616d706c65302a300506032b6570032100bfb570f238df55c97956f7087e84efc3a36a2dc9e3028cf1d8df094f35ab0945300506032b6570034100602b15d69b8f70613e8a190825fd7e607486587ebd9b7061cad151ecbb3c6d21272089621c3f7234cdadc5314aa4deaef82008db48a227cc200c3660e5499e75",
+        "ed25519_pub_hex": "bfb570f238df55c97956f7087e84efc3a36a2dc9e3028cf1d8df094f35ab0945",
+        "ed25519_sig_hex": "602b15d69b8f70613e8a190825fd7e607486587ebd9b7061cad151ecbb3c6d21272089621c3f7234cdadc5314aa4deaef82008db48a227cc200c3660e5499e75",
+        "description": "Syntactically valid X.509v3 certificate with RFC 8410 Ed25519 SPKI and Ed25519 64-byte signature layout",
+        "expected_rc": 0,
+        "der_len": 267,
+        "expected_ctx": {
+          "tbs_start": 4,
+          "tbs_len": 189,
+          "version": 2,
+          "serial_start": 14,
+          "serial_len": 4,
+          "tbs_sig_alg_start": 18,
+          "tbs_sig_alg_len": 7,
+          "issuer_start": 25,
+          "issuer_len": 46,
+          "not_before": 2226515357990912,
+          "not_after": 2228714381246464,
+          "subject_start": 103,
+          "subject_len": 46,
+          "subject_issuer_identical": 1,
+          "spki_start": 149,
+          "spki_len": 44,
+          "spki_pub_key_start": 158,
+          "spki_pub_key_len": 35,
+          "spki_alg": 2,
+          "ed25519_raw_pub_off": 161,
+          "ed25519_raw_pub_len": 32,
+          "sig_alg_start": 193,
+          "sig_alg_len": 7,
+          "sig_alg": 4,
+          "hash_alg": 13,
+          "sig_start": 200,
+          "sig_len": 67,
+          "ed25519_r_raw_off": 203,
+          "ed25519_r_raw_len": 32,
+          "ed25519_s_raw_off": 235,
+          "ed25519_s_raw_len": 32,
+          "bc_critical": 0,
+          "ca_true": 0,
+          "pathLenConstraint_set": 0,
+          "has_keyUsage": 0,
+          "keyCertSign_set": 0,
+          "cRLSign_set": 0,
+          "has_ski": 0,
+          "has_eku": 0,
+          "has_aki": 0
+        },
+        "crypto_verify": "der_syntax_only"
+      }
+    ],
+    "x509_certs_invalid": [
+      {
+        "id": "cert_invalid_trailing_bytes",
+        "description": "Valid P-384 CA cert with 1 trailing 0x00 byte",
+        "failure_reason": "trailing_bytes",
+        "der_hex": "3082020330820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d700",
+        "der_len": 520,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -207195
+      },
+      {
+        "id": "cert_invalid_version_v2",
+        "description": "X.509 version explicitly set to v2 (1) instead of v3 (2)",
+        "failure_reason": "non_v3_version",
+        "der_hex": "3082020330820188a00302010102080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7",
+        "der_len": 519,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -3
+      },
+      {
+        "id": "cert_invalid_sigalg_mismatch",
+        "description": "Outer signatureAlgorithm (SHA-256) differs from tbsCertificate.signature (SHA-384)",
+        "failure_reason": "sigalg_mismatch",
+        "der_hex": "3082020330820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403020369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7",
+        "der_len": 519,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -207017
+      },
+      {
+        "id": "cert_invalid_indefinite_length",
+        "description": "Outer SEQUENCE encoded with BER indefinite length 0x80",
+        "failure_reason": "indefinite_length",
+        "der_hex": "308030820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d70000",
+        "der_len": 519,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -300719
+      },
+      {
+        "id": "cert_invalid_nonminimal_length",
+        "description": "Non-minimal DER length 0x81 0x03 on version explicit tag [0]",
+        "failure_reason": "nonminimal_length",
+        "der_hex": "3082020430820189a0810302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7",
+        "der_len": 520,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -1
+      },
+      {
+        "id": "cert_invalid_truncated",
+        "description": "Valid P-384 CA cert truncated by 10 bytes",
+        "failure_reason": "truncated",
+        "der_hex": "3082020330820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb",
+        "der_len": 509,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -300825
+      },
+      {
+        "id": "cert_invalid_noncanonical_boolean_ext",
+        "description": "BasicConstraints critical BOOLEAN encoded as non-canonical 0x01",
+        "failure_reason": "noncanonical_boolean",
+        "der_hex": "3082020330820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d13010101040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7",
+        "der_len": 519,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -206375
+      },
+      {
+        "id": "cert_invalid_notbefore_after_notafter",
+        "description": "Certificate validity has notBefore > notAfter",
+        "failure_reason": "validity_inverted",
+        "der_hex": "3082020330820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3335303130313030303030305a170d3235303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7",
+        "der_len": 519,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -203222
+      }
+    ],
+    "x509_crls": [
+      {
+        "id": "crl_valid_v2_p384_with_revoked",
+        "der_hex": "3082013b3081c2020101300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341170d3236303230313030303030305a170d3236303330313030303030305a301b301902081122334455667788170d3236303131353132303030305aa02f302d301f0603551d230418301680146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a0603551d14040302012a300a06082a8648ce3d0403030368003065023100be49aebda2be0cae955fc92a72f708e46f73cca50f7a8ff2903ff0c3a1a613ebfb0ae794ad05ada4df26e6360ed4fe81023053f319fa64d0374113a943a6b982da8af11f1242fbd1058f3cb065197b4e4dc4ea1afd480d448de3d8fe4c90575d58e0",
+        "signer_pub_key_x_hex": "97712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b6",
+        "signer_pub_key_y_hex": "99f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8",
+        "sig_r_hex": "be49aebda2be0cae955fc92a72f708e46f73cca50f7a8ff2903ff0c3a1a613ebfb0ae794ad05ada4df26e6360ed4fe81",
+        "sig_s_hex": "53f319fa64d0374113a943a6b982da8af11f1242fbd1058f3cb065197b4e4dc4ea1afd480d448de3d8fe4c90575d58e0",
+        "tbs_sha384_hex": "95498c08e33b70d6badf89ef15e5fc919324436659a71b550ab553f5ae8870529c6fba8d58f1fe94783681f6df445db2",
+        "valid": true,
+        "description": "Valid X.509v2 CRL signed by P-384 Root CA with 1 revoked certificate entry, AKI, and CRLNumber=42",
+        "expected_rc": 0,
+        "der_len": 319,
+        "expected_ctx": {
+          "tbs_start": 4,
+          "tbs_len": 197,
+          "version": 1,
+          "tbs_sig_alg_start": 10,
+          "tbs_sig_alg_len": 12,
+          "issuer_start": 22,
+          "issuer_len": 71,
+          "has_revoked_certs": 1,
+          "has_aki": 1,
+          "has_crlnumber": 1,
+          "crlnumber_start": 200,
+          "crlnumber_len": 1,
+          "sig_alg_start": 201,
+          "sig_alg_len": 12,
+          "sig_alg": 12,
+          "hash_alg": 12,
+          "sig_start": 213,
+          "sig_len": 106,
+          "ecdsa_r_raw_off": 220,
+          "ecdsa_r_raw_len": 49,
+          "ecdsa_s_raw_off": 271,
+          "ecdsa_s_raw_len": 48
+        },
+        "crypto_verify": "ecdsa_p384_sha384_by_ca"
+      },
+      {
+        "id": "crl_valid_v2_p384_no_revoked",
+        "der_hex": "3082011e3081a5020101300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341170d3236303230313030303030305a170d3236303330313030303030305aa02f302d301f0603551d230418301680146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a0603551d14040302012a300a06082a8648ce3d040303036800306502302388f88c2fac2d105db4c4b075259a09acfc415b53122e5cd774352037d97d3eb5ee7770281ae9630f7d33706d98aa32023100aeb7d5279169a67c6ac7b43911ea4386795bb49e1459eab2ad6b30dba2ef1c6457bdd21e9c9b361ee5506d63c58cfd23",
+        "signer_pub_key_x_hex": "97712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b6",
+        "signer_pub_key_y_hex": "99f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8",
+        "sig_r_hex": "2388f88c2fac2d105db4c4b075259a09acfc415b53122e5cd774352037d97d3eb5ee7770281ae9630f7d33706d98aa32",
+        "sig_s_hex": "aeb7d5279169a67c6ac7b43911ea4386795bb49e1459eab2ad6b30dba2ef1c6457bdd21e9c9b361ee5506d63c58cfd23",
+        "tbs_sha384_hex": "a576c400637fc648f585a027c1ea351b246dd0dfd4a4c32f73b9df3b5bad9cbd5c4df64b64e6f695aea58ee3f9f63193",
+        "valid": true,
+        "description": "Valid X.509v2 CRL signed by P-384 Root CA with absent revokedCertificates list, AKI, and CRLNumber=42",
+        "expected_rc": 0,
+        "der_len": 290,
+        "expected_ctx": {
+          "tbs_start": 4,
+          "tbs_len": 168,
+          "version": 1,
+          "tbs_sig_alg_start": 10,
+          "tbs_sig_alg_len": 12,
+          "issuer_start": 22,
+          "issuer_len": 71,
+          "has_revoked_certs": 0,
+          "has_aki": 1,
+          "has_crlnumber": 1,
+          "crlnumber_start": 171,
+          "crlnumber_len": 1,
+          "sig_alg_start": 172,
+          "sig_alg_len": 12,
+          "sig_alg": 12,
+          "hash_alg": 12,
+          "sig_start": 184,
+          "sig_len": 106,
+          "ecdsa_r_raw_off": 191,
+          "ecdsa_r_raw_len": 48,
+          "ecdsa_s_raw_off": 241,
+          "ecdsa_s_raw_len": 49
+        },
+        "crypto_verify": "ecdsa_p384_sha384_by_ca"
+      },
+      {
+        "id": "crl_invalid_trailing_bytes",
+        "valid": false,
+        "description": "Valid X.509v2 CRL with 1 trailing 0x00 byte",
+        "failure_reason": "trailing_bytes",
+        "der_hex": "3082013b3081c2020101300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341170d3236303230313030303030305a170d3236303330313030303030305a301b301902081122334455667788170d3236303131353132303030305aa02f302d301f0603551d230418301680146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a0603551d14040302012a300a06082a8648ce3d0403030368003065023100be49aebda2be0cae955fc92a72f708e46f73cca50f7a8ff2903ff0c3a1a613ebfb0ae794ad05ada4df26e6360ed4fe81023053f319fa64d0374113a943a6b982da8af11f1242fbd1058f3cb065197b4e4dc4ea1afd480d448de3d8fe4c90575d58e000",
+        "der_len": 320,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -503451
+      },
+      {
+        "id": "crl_invalid_sigalg_mismatch",
+        "valid": false,
+        "description": "CRL outer signatureAlgorithm differs from tbsCertList.signature",
+        "failure_reason": "sigalg_mismatch",
+        "der_hex": "3082013b3081c2020101300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341170d3236303230313030303030305a170d3236303330313030303030305a301b301902081122334455667788170d3236303131353132303030305aa02f302d301f0603551d230418301680146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a0603551d14040302012a300a06082a8648ce3d0403020368003065023100be49aebda2be0cae955fc92a72f708e46f73cca50f7a8ff2903ff0c3a1a613ebfb0ae794ad05ada4df26e6360ed4fe81023053f319fa64d0374113a943a6b982da8af11f1242fbd1058f3cb065197b4e4dc4ea1afd480d448de3d8fe4c90575d58e0",
+        "der_len": 319,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -503274
+      },
+      {
+        "id": "crl_invalid_thisupdate_ge_nextupdate",
+        "valid": false,
+        "description": "CRL has thisUpdate >= nextUpdate",
+        "failure_reason": "validity_inverted",
+        "der_hex": "3082011e3081a5020101300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341170d3236303330313030303030305a170d3236303230313030303030305aa02f302d301f0603551d230418301680146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a0603551d14040302012a300a06082a8648ce3d040303036800306502302388f88c2fac2d105db4c4b075259a09acfc415b53122e5cd774352037d97d3eb5ee7770281ae9630f7d33706d98aa32023100aeb7d5279169a67c6ac7b43911ea4386795bb49e1459eab2ad6b30dba2ef1c6457bdd21e9c9b361ee5506d63c58cfd23",
+        "der_len": 290,
+        "expected_rc_sign": "negative",
+        "anssi_c_rc": -503151
+      }
+    ],
+    "relaxed_stream_and_null": [
+      {
+        "id": "relaxed_cert_with_trailing_bytes",
+        "kind": "parse_x509_cert_relaxed",
+        "description": "parse_x509_cert_relaxed on valid P-384 CA cert + 4 trailing bytes (deadbeef) returns 0 and exact eaten=519",
+        "der_hex": "3082020330820188a00302010202080102030405060708300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341301e170d3235303130313030303030305a170d3335303130313030303030305a3045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f742043413076301006072a8648ce3d020106052b810400220362000497712fce5f3f83074710844006f44e07cb00b98586229375068a26a775abdf775ed9ca95ef45d2a2359bdd5e1d8757b699f5bf0cfb5d2441a2fb4b9236ea1fddecd2c8b17b0de25e18642d71aae096cf9d9fe65435ec49f0255b4dd9ade358b8a345304330120603551d130101ff040830060101ff020101300e0603551d0f0101ff040403020106301d0603551d0e041604146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a06082a8648ce3d0403030369003066023100f50fc86a5ec59be31c675dee62489bf5d0d7c54e66324df9b107b530244f1abdd5839b1abb48dc15c3c83999e3add955023100e7d75f096bdb1b1534eeee9bb79276a8931906f105873201c99217bc8a4be57a8cac4e2708cb58017600d25dc5cd75d7deadbeef",
+        "expected_rc": 0,
+        "expected_eaten": 519,
+        "base_cert_id": "cert_valid_ecdsa_p384_sha384_ca"
+      },
+      {
+        "id": "relaxed_crl_with_trailing_bytes",
+        "kind": "parse_x509_crl_relaxed",
+        "description": "parse_x509_crl_relaxed on valid P-384 CRL + 4 trailing bytes (cafebabe) returns 0 and exact eaten=319",
+        "der_hex": "3082013b3081c2020101300a06082a8648ce3d0403033045310b300906035504061302465231193017060355040a1310414e5353492043617365205374756479311b301906035504031312434e534132205033383420526f6f74204341170d3236303230313030303030305a170d3236303330313030303030305a301b301902081122334455667788170d3236303131353132303030305aa02f302d301f0603551d230418301680146e3e7605b4b2f3e9ec40d5d1d16554980e8c6c2d300a0603551d14040302012a300a06082a8648ce3d0403030368003065023100be49aebda2be0cae955fc92a72f708e46f73cca50f7a8ff2903ff0c3a1a613ebfb0ae794ad05ada4df26e6360ed4fe81023053f319fa64d0374113a943a6b982da8af11f1242fbd1058f3cb065197b4e4dc4ea1afd480d448de3d8fe4c90575d58e0cafebabe",
+        "expected_rc": 0,
+        "expected_eaten": 319,
+        "base_crl_id": "crl_valid_v2_p384_with_revoked"
+      },
+      {
+        "id": "relaxed_non_sequence_returns_1",
+        "kind": "relaxed_non_sequence",
+        "description": "parse_x509_cert_relaxed and parse_x509_crl_relaxed return +1 when buffer does not start with DER SEQUENCE",
+        "der_hex": "020100",
+        "expected_rc": 1
+      },
+      {
+        "id": "null_pointer_defensive_checks",
+        "kind": "null_pointer_defensive",
+        "description": "NULL pointer and zero-length defensive checks across parse_x509_cert, parse_x509_crl, relaxed wrappers, get_length, parse_id_len",
+        "expected_rc_sign": "negative",
+        "checked_apis": [
+          "parse_x509_cert(NULL, buf, 2)",
+          "parse_x509_cert(&ctx, NULL, 2)",
+          "parse_x509_cert(&ctx, buf, 0)",
+          "parse_x509_crl(NULL, buf, 2)",
+          "parse_x509_crl(&ctx, NULL, 2)",
+          "parse_x509_crl(&ctx, buf, 0)",
+          "parse_x509_cert_relaxed(NULL, buf, 2, &eaten)",
+          "parse_x509_cert_relaxed(&ctx, NULL, 2, &eaten)",
+          "parse_x509_cert_relaxed(&ctx, buf, 0, &eaten)",
+          "parse_x509_cert_relaxed(&ctx, buf, 2, NULL)",
+          "parse_x509_crl_relaxed(NULL, buf, 2, &eaten)",
+          "parse_x509_crl_relaxed(&ctx, NULL, 2, &eaten)",
+          "parse_x509_crl_relaxed(&ctx, buf, 0, &eaten)",
+          "parse_x509_crl_relaxed(&ctx, buf, 2, NULL)",
+          "get_length(NULL, 2, &adv, &eaten)",
+          "get_length(buf, 0, &adv, &eaten)",
+          "parse_id_len(NULL, 2, CLASS_UNIVERSAL, ASN1_TYPE_SEQUENCE, &parsed, &clen)"
+        ]
+      }
+    ]
+  }
+}

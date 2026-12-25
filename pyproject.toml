@@ -25,6 +25,7 @@ testpaths = [
     "mldsa87-case-study/tests",
     "ccsds-sdls-ep-case-study/tests",
     "tls13-cnsa2-case-study/tests",
+    "anssi-x509-case-study/tests",
 ]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
@@ -56,6 +57,8 @@ src = [
     "ccsds-sdls-ep-case-study/tests",
     "tls13-cnsa2-case-study/tests",
     "tls13-cnsa2-case-study/scripts",
+    "anssi-x509-case-study/tests",
+    "anssi-x509-case-study/scripts",
 ]
 
 [tool.ruff.lint]
