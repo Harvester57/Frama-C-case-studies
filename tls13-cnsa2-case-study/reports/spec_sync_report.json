@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "eval_only": false,
+  "primitives_selftest": {
+    "sha384_empty": "ok",
+    "hrr_magic_sha256": "ok",
+    "aes256_gcm_tc13": "ok"
+  },
+  "types_header_sync": {
+    "macros_verified": 94,
+    "byte_init_macros_verified": 5,
+    "conn_fields_verified": 33,
+    "macro_collisions": 0
+  },
+  "manifest_evaluation": {
+    "manifest_sha256": "3a7effbc61bddd819d942a2462b8f9e799ec65aee875b4e8ac75eda2cabe6f41",
+    "sibling_manifests_verified": 7,
+    "linked_sibling_files_verified": 69,
+    "vector_counts": {
+      "wire_codecs": 6,
+      "downgrade_and_validation": 7,
+      "finished_and_key_update": 5,
+      "server_auth_handshake": 4,
+      "mtls_handshake": 3,
+      "state_machine_attacks": 6
+    },
+    "vectors_passed": 31
+  },
+  "four_way_sync": {
+    "acsl_spec_headers_checked": 4,
+    "c_files_scanned_for_axioms": 11,
+    "c_sources_checked": 6,
+    "rocq_files_checked": 5,
+    "rocq_constants_matched": 94,
+    "zero_axioms_verified": true,
+    "zero_admitted_verified": true
+  },
+  "sha256sums_verified": {
+    "verified_files": 40,
+    "status": "passed"
+  }
+}

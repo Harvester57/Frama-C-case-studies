@@ -1,0 +1,847 @@
+{
+  "schema_version": "1.0",
+  "case_study": "tls13-cnsa2-case-study",
+  "description": "Offline provenance manifest and 31 curated cross-model test vectors for Case Study #11: Full TLS 1.3 CNSA 2.0 1-RTT Handshake + Record + KeyUpdate Protocol State Machine (RFC 8446 + RFC 10024 SecP384r1MLKEM1024 + draft-ietf-tls-mldsa ML-DSA-87 + custom raw ML-DSA-87 public-key profile inspired by RFC 7250, not RFC 7250 wire-compliant) composing 6 verified read-only sibling case studies.",
+  "standards": {
+    "rfc_8446": "The Transport Layer Security (TLS) Protocol Version 1.3",
+    "rfc_10024": "Hybrid Key Exchange in TLS 1.3 (SecP384r1MLKEM1024, code point 0x11ED)",
+    "draft_ietf_tls_mldsa": "Use of ML-DSA in TLS 1.3 (ML-DSA-87, SignatureScheme 0x0906, pure empty context)",
+    "raw_public_key_profile": "Custom raw 2592-byte ML-DSA-87 public-key Certificate profile inspired by RFC 7250 (omits server_certificate_type/client_certificate_type extensions and RFC 9881 DER SPKI wrapper; not RFC 7250 wire-compliant)",
+    "cnsa_2_0": "NSA Commercial National Security Algorithm Suite 2.0 (AES-256-GCM, SHA-384, ML-KEM-1024, ML-DSA-87)"
+  },
+  "protocol_parameters": {
+    "legacy_version": "0x0303",
+    "tls_version": "0x0304",
+    "cipher_suite": "0x1302",
+    "named_group": "0x11ED",
+    "signature_scheme": "0x0906",
+    "max_key_updates": 16,
+    "max_app_payload_len": 4096,
+    "wire_sizes": {
+      "client_hello": 1745,
+      "server_hello": 1723,
+      "encrypted_extensions": 6,
+      "certificate_request": 15,
+      "certificate_rpk": 2605,
+      "certificate_verify": 4635,
+      "finished": 52,
+      "key_update": 5,
+      "cv_input": 146
+    }
+  },
+  "linked_sibling_manifests": {
+    "p384-case-study/reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "0b9163c7c046798237ed46e15a37838011ae343e32a1fc5381a6d4c9067e8acb",
+      "bytes": 2093
+    },
+    "sha3-kdf-case-study/reference/FOUNDATION_MANIFEST.json": {
+      "sha256": "9f92cfd088680abd71c981f88026dd55cb57a901267e81a9eeaa32d0d62453ff",
+      "bytes": 6748
+    },
+    "sha3-kdf-case-study/reference/NIST_RFC_MANIFEST.json": {
+      "sha256": "affd1f79c05d6072fa49b255655167f55b4a48643467ddd2cd936225e2880c29",
+      "bytes": 15099
+    },
+    "mlkem1024-case-study/reference/NIST_FIPS203_ACVP_MANIFEST.json": {
+      "sha256": "d3c72e161375fdf97128b6023e0375e0859358b43a6e3e76e298de2904fd126d",
+      "bytes": 166848
+    },
+    "secp384r1-mlkem1024-case-study/reference/PROVENANCE_MANIFEST.json": {
+      "sha256": "ef984f794822975422d49c2f034cbfc2e6effd5d5903204a24962eb327ba0290",
+      "bytes": 29564
+    },
+    "aes256-gcm-case-study/reference/NIST_SP800_38D_ACVP_MANIFEST.json": {
+      "sha256": "aae0a3c5164c4aa0b8e3c280372f83ad594408b44337be60280be120304df534",
+      "bytes": 26242
+    },
+    "mldsa87-case-study/reference/NIST_FIPS204_ACVP_MANIFEST.json": {
+      "sha256": "50256e7770d25d96111f0a5c3d52fa255c739188723517880075a5a6b6609521",
+      "bytes": 477978
+    }
+  },
+  "linked_sibling_files_count": 69,
+  "linked_sibling_files": {
+    "p384-case-study/c/p384_types.h": {
+      "sha256": "9d0c5d1406af08097cc136a98e2346cfaebe2fd5cf35f966c2df58413b723a66",
+      "bytes": 8623
+    },
+    "p384-case-study/c/p384_field_spec.h": {
+      "sha256": "000151ae30ea777f0271168cec99d67efa90ac5729f82b263fe939f60d30fec0",
+      "bytes": 15154
+    },
+    "p384-case-study/c/p384_field.c": {
+      "sha256": "1ad2c95009050021d002f15ecc2ecb943b59f39b7871cb5cfea2d40a73f38837",
+      "bytes": 87373
+    },
+    "p384-case-study/c/p384_scalar.c": {
+      "sha256": "55778d167e072b4201dcd525ce241c70f4d10edccbe0ea8f4848097358fd21ad",
+      "bytes": 73104
+    },
+    "p384-case-study/c/p384_curve_spec.h": {
+      "sha256": "e5a900f8075ef75395d35f96f4782f6f9602b4b1d2d3ee3d7023ecb3f7abcb81",
+      "bytes": 22634
+    },
+    "p384-case-study/c/p384_curve.c": {
+      "sha256": "44d237e82376fb4a1dd29d0ec462abfa68a7cc82a669459278cde210af816cab",
+      "bytes": 21282
+    },
+    "p384-case-study/rocq/P384Prime.v": {
+      "sha256": "22e848cfb837428186452ededcd9c99fe841952fb512a759c71f0a35f5277d63",
+      "bytes": 55956
+    },
+    "p384-case-study/rocq/P384Field.v": {
+      "sha256": "5c2974cd05e8abc30689b8b303ddf0066a8ee39e2bd15aea8881659ae9d06fa4",
+      "bytes": 41353
+    },
+    "p384-case-study/rocq/EcGroupLaw.v": {
+      "sha256": "1928de13f7242a79e51e64ca8a95b5f4c1daee7dafb703eee6cd4c963a1a2e3d",
+      "bytes": 80397
+    },
+    "p384-case-study/rocq/EcJacobian.v": {
+      "sha256": "97be62d39fd70c7ea3ba84324a7ba683f102971cd02da4bddf32206888b217e5",
+      "bytes": 87546
+    },
+    "sha3-kdf-case-study/c/sha3_kdf_types.h": {
+      "sha256": "09f5cc7cadd49210e3b0f45935e6b301094288507fd74b842c411eca3cd55b31",
+      "bytes": 2486
+    },
+    "sha3-kdf-case-study/c/sha3_keccak_spec.h": {
+      "sha256": "d0cf39827de61c7ddc463a09e836a126fe71902412ddd6c407f66cd122fab32f",
+      "bytes": 14525
+    },
+    "sha3-kdf-case-study/c/sha3_keccak.c": {
+      "sha256": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+      "bytes": 12275
+    },
+    "sha3-kdf-case-study/c/sha384_spec.h": {
+      "sha256": "becb119ca30e90822d1de3a244cb02d23f07b6cb32338fd6c0c95ac35e8ca205",
+      "bytes": 10082
+    },
+    "sha3-kdf-case-study/c/sha384_core.c": {
+      "sha256": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1",
+      "bytes": 10405
+    },
+    "sha3-kdf-case-study/c/hmac_hkdf_spec.h": {
+      "sha256": "65b3e2d167e8687ddb7a1cd6a510ae085cc7e7365c28fc21062564a70d64d9c1",
+      "bytes": 5246
+    },
+    "sha3-kdf-case-study/c/hmac_hkdf.c": {
+      "sha256": "387f679071185c46fef93c4472fb323b13dcfea76322845946040b9cd5c89f3b",
+      "bytes": 7455
+    },
+    "sha3-kdf-case-study/rocq/KeccakSpec.v": {
+      "sha256": "5f3fee96533e58234f7bf714067b2857ff1571d4e3f0f2c8bfb98563b3c71ca7",
+      "bytes": 45975
+    },
+    "sha3-kdf-case-study/rocq/Sha384Spec.v": {
+      "sha256": "ddf7b18b4dcc1f98483107d4f8ee31cd52bc40eb6a6ea354b1e83d075b4b5b11",
+      "bytes": 18667
+    },
+    "sha3-kdf-case-study/rocq/HmacHkdfSpec.v": {
+      "sha256": "c3c5e2760186926ef7615e8a18d60a3ceadbb2672dd9a40675841506c7196656",
+      "bytes": 19611
+    },
+    "mlkem1024-case-study/c/mlkem1024_types.h": {
+      "sha256": "2bd1c7483763b1fa3c73828dcec7fb037211a12c6df9ec751bcc4e7750e5a318",
+      "bytes": 1917
+    },
+    "mlkem1024-case-study/c/mlkem1024_ntt_spec.h": {
+      "sha256": "37a7a3eb387129bd312fba4e4d073acc29f19e176620a73346526cff15fcd79d",
+      "bytes": 10722
+    },
+    "mlkem1024-case-study/c/mlkem1024_ntt.c": {
+      "sha256": "e1439045eec6b522efaa2377fbdeddecaf5586a0a7b381226c6ce45a00578a0c",
+      "bytes": 13453
+    },
+    "mlkem1024-case-study/c/mlkem1024_codec_spec.h": {
+      "sha256": "e72ba1eea1ce8c6e6b04eb3c74e4deff3eb453152b0dd58dfaf01306819d3c75",
+      "bytes": 10850
+    },
+    "mlkem1024-case-study/c/mlkem1024_codec.c": {
+      "sha256": "e136ce38132f91aa0793857e1d66f90c7713dfbddd91df2761562c7f2dfdde5e",
+      "bytes": 17690
+    },
+    "mlkem1024-case-study/c/mlkem1024_pke_spec.h": {
+      "sha256": "a5d1096ca74b3b96f9ea97af55ae73dd2b3915913eb2953ae7e4f32d04fe28e0",
+      "bytes": 3286
+    },
+    "mlkem1024-case-study/c/mlkem1024_pke.c": {
+      "sha256": "c76f28f4405688a554f507a8983621e5e8084e15f7c4179f4376964a69aaa9a0",
+      "bytes": 11069
+    },
+    "mlkem1024-case-study/c/mlkem1024_kem_spec.h": {
+      "sha256": "f837a9fa56a874924f9849f9f8427b3319459a69310d61eca278fbe230e7bec7",
+      "bytes": 5125
+    },
+    "mlkem1024-case-study/c/mlkem1024_kem.c": {
+      "sha256": "e61890557f7266fb5b9ab9325a987b0423092601b217a6b4a0bd5079c7ae9af1",
+      "bytes": 8243
+    },
+    "mlkem1024-case-study/rocq/MlkemField.v": {
+      "sha256": "be5f9d1005eee2cb3326a05a97b51b54944c86bbc75db48d216229116bca18aa",
+      "bytes": 18582
+    },
+    "mlkem1024-case-study/rocq/MlkemNtt.v": {
+      "sha256": "7e4f2177fabc87d3c5c7e64886ac67fb72da42e96a1b81fc0db6b7b171d516b6",
+      "bytes": 74824
+    },
+    "mlkem1024-case-study/rocq/MlkemCodec.v": {
+      "sha256": "ad4e570b51d14b86bde8e519f8c4a99948ccf6e909b543fa1fac8d4a62199dac",
+      "bytes": 21862
+    },
+    "mlkem1024-case-study/rocq/MlkemSpec.v": {
+      "sha256": "83313dfb35a063535f18a392b6b57a4afe96d298702c8e6dece8db3a48ca2d20",
+      "bytes": 135742
+    },
+    "secp384r1-mlkem1024-case-study/c/secp384r1_mlkem1024_types.h": {
+      "sha256": "a81b31e56d604e57204121a65744d869d76d32cb9d872e22543a9e1d5f4759b8",
+      "bytes": 4674
+    },
+    "secp384r1-mlkem1024-case-study/c/p384_ecdh_spec.h": {
+      "sha256": "b87eeafa86def80a3b4e03c25b96cf8db9a95284578bcd6325ab6a52831f6deb",
+      "bytes": 6240
+    },
+    "secp384r1-mlkem1024-case-study/c/p384_ecdh.c": {
+      "sha256": "3fd326860210f436c3e666d493e723bc8e870b6a53c7fc3f8bb76531efd6ea74",
+      "bytes": 15887
+    },
+    "secp384r1-mlkem1024-case-study/c/secp384r1_mlkem1024_spec.h": {
+      "sha256": "cf5a2bfd82a523e394edf3e0f565f739a045ae306c01d083605762da83654e2d",
+      "bytes": 7485
+    },
+    "secp384r1-mlkem1024-case-study/c/secp384r1_mlkem1024.c": {
+      "sha256": "f6a262318eb2d1f9a29822f0a1232b778eed14e2654ed619b828a59393436f1c",
+      "bytes": 20922
+    },
+    "secp384r1-mlkem1024-case-study/c/tls13_hkdf_sha384_spec.h": {
+      "sha256": "5a7cf69cc9bf3129a9ae18f3480db5448034fa288fafe4234f8f07bd2c3bf511",
+      "bytes": 12325
+    },
+    "secp384r1-mlkem1024-case-study/c/tls13_hkdf_sha384.c": {
+      "sha256": "ce357a1e24d9b62760ad75503ed09144e61258074807d6b66baff306ca8ef98d",
+      "bytes": 12825
+    },
+    "secp384r1-mlkem1024-case-study/rocq/P384EcdhSpec.v": {
+      "sha256": "e723538331d9c506778e47c7a9cefeb226a2bcbfe82ef8e18f2ada1df6a3bd9a",
+      "bytes": 32827
+    },
+    "secp384r1-mlkem1024-case-study/rocq/HybridKemSpec.v": {
+      "sha256": "f4a0b25fbf670cdba3ad8828e36b7950deffff1eba3c25309486d33f17b868d5",
+      "bytes": 45896
+    },
+    "secp384r1-mlkem1024-case-study/rocq/Tls13HkdfSpec.v": {
+      "sha256": "1202060265458fc63244f2af16d83cf030ea5a7cdd84a34519ccd4af0c690c2d",
+      "bytes": 37653
+    },
+    "aes256-gcm-case-study/c/aes256_gcm_types.h": {
+      "sha256": "e3a4dce1d100ef2d672cabd6738efb5b9b4c11405e87d18ca2bfbe11be564647",
+      "bytes": 2432
+    },
+    "aes256-gcm-case-study/c/aes256_block_spec.h": {
+      "sha256": "4fe4bd884c8e56916893221dad45f3f0694dbe52199770f6fbd264e73e782a70",
+      "bytes": 41225
+    },
+    "aes256-gcm-case-study/c/aes256_block.c": {
+      "sha256": "ddcdcb1b4bf219684232db9f4ca687ad26b37817e2c75eac448f18a4d8f97799",
+      "bytes": 42764
+    },
+    "aes256-gcm-case-study/c/ghash_gf128_spec.h": {
+      "sha256": "fa8f7f52dc977f71388334382ccd44e53732fbe887de2366958d1ac87b3d05f6",
+      "bytes": 11865
+    },
+    "aes256-gcm-case-study/c/ghash_gf128.c": {
+      "sha256": "ce82d0ab5b88163d68bfb417b510bea375e5b3f174b6412bc8d9fe4a9dd8633c",
+      "bytes": 9740
+    },
+    "aes256-gcm-case-study/c/aes256_gcm_spec.h": {
+      "sha256": "e7c4f7f068f303281b7f7e3e103176e232c13c6c2c5edca626f788e70593075b",
+      "bytes": 14814
+    },
+    "aes256-gcm-case-study/c/aes256_gcm.c": {
+      "sha256": "dc910c0a52fdaa12dbcdabf9f7840be39c290e28a6479f8673aad3c9301977fe",
+      "bytes": 63639
+    },
+    "aes256-gcm-case-study/c/tls13_record_aead_spec.h": {
+      "sha256": "425ec0e232dc6b11542e1fb2494f218d882edba5a3369c1cb7a626067c0360ea",
+      "bytes": 14764
+    },
+    "aes256-gcm-case-study/c/tls13_record_aead.c": {
+      "sha256": "e47488e496b0699b5f8991477316a61c5bf5341d37e1280daed1ebbbf62dd645",
+      "bytes": 42140
+    },
+    "aes256-gcm-case-study/rocq/Gf256.v": {
+      "sha256": "ead5c111d143315ff00e1034631cdabed7ccce7ed9bd408aad4baca818d83abb",
+      "bytes": 48167
+    },
+    "aes256-gcm-case-study/rocq/Aes256Spec.v": {
+      "sha256": "947e840968594626703ead7f899744b5ac0782372e8f73e7baa2c10ff4d8a1cb",
+      "bytes": 31931
+    },
+    "aes256-gcm-case-study/rocq/Gf128Ghash.v": {
+      "sha256": "f14423ac2d92740cdb28fd308c114a1d922cf7ab1d13b2297006bc96add0986a",
+      "bytes": 52386
+    },
+    "aes256-gcm-case-study/rocq/Aes256GcmSpec.v": {
+      "sha256": "82b837451886a2bdbf818a4b1f895345c1343007ffebd5f21f80f037c12c2cdb",
+      "bytes": 35138
+    },
+    "mldsa87-case-study/c/mldsa87_types.h": {
+      "sha256": "f0b7abd7fb98af437ffa806783c6b048ddd49e042135d70a393615713b63ef9b",
+      "bytes": 3492
+    },
+    "mldsa87-case-study/c/mldsa87_ntt_spec.h": {
+      "sha256": "8e5048ed617b25b773079ff9756cadb0b82a43e2ad362eca0ad181bc13d139ef",
+      "bytes": 20085
+    },
+    "mldsa87-case-study/c/mldsa87_ntt.c": {
+      "sha256": "7cd33f533045e0561e53e0178282cf46303152029a6830236ae7038923b72760",
+      "bytes": 20274
+    },
+    "mldsa87-case-study/c/mldsa87_codec_spec.h": {
+      "sha256": "df6c83af74b0a8adb24e475e1174c2d6ab17dfecb3fca6f73e3c6a0807ec26c5",
+      "bytes": 18317
+    },
+    "mldsa87-case-study/c/mldsa87_codec.c": {
+      "sha256": "cc176c9c6f13d4126fbdee251f20ff247024e1d07299af3203194ff4cd6beea5",
+      "bytes": 39614
+    },
+    "mldsa87-case-study/c/mldsa87_keygen_spec.h": {
+      "sha256": "603cd26bbcdffd2108a4d52dfa3ce5e0dd0892ec9423d53230180be39d733538",
+      "bytes": 15386
+    },
+    "mldsa87-case-study/c/mldsa87_keygen.c": {
+      "sha256": "9e8ccb7a2d0ee930614d16968192ae886b49d83fd98d18c1b255c15b8831310e",
+      "bytes": 36280
+    },
+    "mldsa87-case-study/c/mldsa87_sign_spec.h": {
+      "sha256": "91e509f358d200d624d2d860114bdecf284d94c43e20fe9cdc1cc7080078515c",
+      "bytes": 11969
+    },
+    "mldsa87-case-study/c/mldsa87_sign.c": {
+      "sha256": "95bbc86bf26202165b0749d8b3e4b830bb666ec348aeb8998bbb5ad30cb6c0e2",
+      "bytes": 35432
+    },
+    "mldsa87-case-study/rocq/MldsaField.v": {
+      "sha256": "513221bfb5e08e23add7166cd3351c99730b4974a2fa49eae59fd7e6cd852233",
+      "bytes": 30422
+    },
+    "mldsa87-case-study/rocq/MldsaNtt.v": {
+      "sha256": "7b13822881b920d068909e9237051694500b029f8b6822b23fa305334f4609cb",
+      "bytes": 79418
+    },
+    "mldsa87-case-study/rocq/MldsaCodec.v": {
+      "sha256": "2e8e044e9d41a756f5b729a6e001c7e446553422852ea4ab4b8a3f170ac2190a",
+      "bytes": 55690
+    },
+    "mldsa87-case-study/rocq/MldsaSpec.v": {
+      "sha256": "768f14bfba62bc559212fcd09d09eaa97419540c5fc8e6e948980414f533cd7e",
+      "bytes": 473965
+    }
+  },
+  "vector_counts": {
+    "wire_codecs": 6,
+    "downgrade_and_validation": 7,
+    "finished_and_key_update": 5,
+    "server_auth_handshake": 4,
+    "mtls_handshake": 3,
+    "state_machine_attacks": 6,
+    "total": 31
+  },
+  "vectors": {
+    "wire_codecs": [
+      {
+        "id": "wc_01_client_hello_codec",
+        "kind": "client_hello",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "Canonical 1745B CNSA 2.0 ClientHello using ACVP P-384 + ML-KEM-1024 client_share.",
+        "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+        "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+        "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+        "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+        "msg_bytes": 1745,
+        "msg_prefix_80_hex": "010006cd03030102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f200000021302010006a2002b0003020304000a0004000211ed000d00040002090600330687068511ed0681",
+        "msg_sha256": "f3b7c7b7b50c51d33d6227d97ff3f1ec7351101d4e245995a97f92560ed65a7e"
+      },
+      {
+        "id": "wc_02_server_hello_codec",
+        "kind": "server_hello",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "Canonical 1723B CNSA 2.0 ServerHello using ACVP P-384 + ML-KEM-1024 server_share.",
+        "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+        "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+        "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+        "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+        "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+        "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+        "msg_bytes": 1723,
+        "msg_prefix_58_hex": "020006b70303a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc000130200068f002b000203040033068511ed0681",
+        "msg_sha256": "0767959c38798181425f668dcc535c50459c9c36d6c3fb0128b18bfdde30baea"
+      },
+      {
+        "id": "wc_03_ee_cr_finished_ku_codecs",
+        "kind": "small_messages",
+        "provenance": "self_generated_3way",
+        "description": "Exact wire bytes for EncryptedExtensions (6B), CertificateRequest (15B), Finished (52B), KeyUpdate(0/1) (5B), and Alert(close_notify) (2B).",
+        "finished_verify_data": "1e36c1a8e613dd23ec3afdcc0d604d8bafbbf8afd859c2c068a312480b6d7e509a9b11a47701289638a5e7f8e6616bfc",
+        "ee_hex": "080000020000",
+        "cr_hex": "0d00000b000008000d000400020906",
+        "finished_hex": "140000301e36c1a8e613dd23ec3afdcc0d604d8bafbbf8afd859c2c068a312480b6d7e509a9b11a47701289638a5e7f8e6616bfc",
+        "ku0_hex": "1800000100",
+        "ku1_hex": "1800000101",
+        "alert_close_notify_hex": "0100"
+      },
+      {
+        "id": "wc_04_certificate_rpk_codec",
+        "kind": "certificate_rpk",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "Canonical 2605B RFC 7250 Raw Public Key Certificate wrapping ACVP ML-DSA-87 tc51 2592B public key.",
+        "mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+        "pk_sha256": "50fd0cb1bdcec5db75098c5acfd140cd0cf09ebae89b761fab699e549b81f8ef",
+        "msg_bytes": 2605,
+        "msg_hdr_11_hex": "0b000a2900000a25000a20",
+        "msg_sha256": "4a9a63fe307cc8c0f83b09f984aa665b51ff897673b56a77782c3cdaef907b4f"
+      },
+      {
+        "id": "wc_05_certificate_verify_codec",
+        "kind": "certificate_verify",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "Canonical 4635B CertificateVerify wrapping pure ML-DSA-87 signature (alg 0x0906, len 4627).",
+        "mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+        "transcript_hash": "ab1c7a29030e6086a4c81ff8fd86f1c1149d48d1713ef275f00265a43d5249b4bae32417e8d4f9c5db9b1dd1aefeb8eb",
+        "sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sig_sha256": "d85b245c49afca5319000994922b4d59fca0f40aa6fec546b53bab7114f8bc8e",
+        "msg_bytes": 4635,
+        "msg_hdr_8_hex": "0f00121709061213",
+        "msg_sha256": "7c8a654c4c6e0fa93d9a0e6e980d0b092230071717cdf1830c0861685b844791"
+      },
+      {
+        "id": "wc_06_cv_input_server_vs_client",
+        "kind": "cv_inputs",
+        "provenance": "self_generated_3way",
+        "description": "Exact 146B RFC 8446 Section 4.4.3 server vs client CertificateVerify signing inputs.",
+        "transcript_hash": "ab1c7a29030e6086a4c81ff8fd86f1c1149d48d1713ef275f00265a43d5249b4bae32417e8d4f9c5db9b1dd1aefeb8eb",
+        "server_cv_input_hex": "20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020544c5320312e332c2073657276657220436572746966696361746556657269667900ab1c7a29030e6086a4c81ff8fd86f1c1149d48d1713ef275f00265a43d5249b4bae32417e8d4f9c5db9b1dd1aefeb8eb",
+        "client_cv_input_hex": "20202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020544c5320312e332c20636c69656e7420436572746966696361746556657269667900ab1c7a29030e6086a4c81ff8fd86f1c1149d48d1713ef275f00265a43d5249b4bae32417e8d4f9c5db9b1dd1aefeb8eb"
+      }
+    ],
+    "downgrade_and_validation": [
+      {
+        "id": "dv_01_downgrade_tls12",
+        "kind": "downgrade_tls12",
+        "provenance": "rfc8446_sec4_1_3",
+        "description": "Reject ServerHello whose last 8 random bytes equal DOWNGRD\\x01 (TLS 1.2 downgrade sentinel).",
+        "server_random": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa444f574e47524401",
+        "expected_rc": -8,
+        "expected_alert": 47
+      },
+      {
+        "id": "dv_02_downgrade_tls11",
+        "kind": "downgrade_tls11",
+        "provenance": "rfc8446_sec4_1_3",
+        "description": "Reject ServerHello whose last 8 random bytes equal DOWNGRD\\x00 (TLS 1.1 downgrade sentinel).",
+        "server_random": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb444f574e47524400",
+        "expected_rc": -8,
+        "expected_alert": 47
+      },
+      {
+        "id": "dv_03_hrr_magic_random",
+        "kind": "hrr_magic_random",
+        "provenance": "rfc8446_sec4_1_3",
+        "description": "Reject ServerHello carrying SHA-256('HelloRetryRequest') magic random under strict 1-RTT profile.",
+        "server_random": "cf21ad74e59a6111be1d8c021e65b891c2a211167abb8c5e079e09e2c8a8339c",
+        "expected_rc": -9,
+        "expected_alert": 47
+      },
+      {
+        "id": "dv_04_wrong_cipher_suite",
+        "kind": "wrong_cipher_suite",
+        "provenance": "cnsa2_policy",
+        "description": "Reject non-0x1302 cipher suite (0x1301 TLS_AES_128_GCM_SHA256) in ClientHello and ServerHello.",
+        "bad_cipher_suite": 4865,
+        "expected_rc": -5
+      },
+      {
+        "id": "dv_05_wrong_named_group",
+        "kind": "wrong_named_group",
+        "provenance": "cnsa2_policy",
+        "description": "Reject non-0x11ED named group (0x001D x25519) in supported_groups and key_share.",
+        "bad_group": 29,
+        "expected_rc": -6
+      },
+      {
+        "id": "dv_06_wrong_sig_alg",
+        "kind": "wrong_sig_alg",
+        "provenance": "cnsa2_policy",
+        "description": "Reject non-0x0906 signature algorithm (0x0804 rsa_pss_rsae_sha256) in CH, CR, and CV.",
+        "bad_sig_alg": 2052,
+        "expected_rc": -7
+      },
+      {
+        "id": "dv_07_wrong_tls_version",
+        "kind": "wrong_tls_version",
+        "provenance": "rfc8446_sec4_2_1",
+        "description": "Reject non-0x0304 supported_versions (0x0303 TLS 1.2) in ClientHello and ServerHello.",
+        "bad_version": 771,
+        "expected_rc": -4
+      }
+    ],
+    "finished_and_key_update": [
+      {
+        "id": "fku_01_acvp_sha384_kdf_tg6_tc126",
+        "kind": "acvp_tls13_kdf_and_finished",
+        "provenance": "upstream_nist_acvp_tls13_rfc8446",
+        "upstream_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+        "upstream_vector_id": "acvp_tls13_sha384_tg6_tc126",
+        "description": "Upstream NIST ACVP TLS-v1.3-KDF-RFC8446 SHA2-384 (PSK-DHE) + RFC 8446 Finished key/verify_data.",
+        "psk": "b1b4a59d44151e67ba0bb9db08281c5a02ad54ec804c98a44e2b49b298b07f50",
+        "dhe": "feb1e6339330f5749652410448e3f1598f69b39a464e8fda8680e3d5d0bd2d60",
+        "ch_sh_hash": "af456ba72ff6d20cd099967198a152edc303e4e724fdf403bd7b9b2e5de4a9abb62d41054b650ce980ae4bc4d69ce0b2",
+        "sf_hash": "03520c2a9bd269958e62ccbc155ed63ddb3c4cfd588b121311ba183a7d77fd4779f88b2fd5d004344d9e4979c554188e",
+        "client_hs_traffic_secret": "22551b24d73a9da63e554b4a2d294f435f79a0c34a07b923388b0b83cf09318d6ee7e58a20a2b49962f77ad5871a5bc0",
+        "server_hs_traffic_secret": "27418452c8ab5ab52f132e0a9fc63bdaba50eb8f481827102e45ecb0a517fc83c758a1e58904e356bcdcb0c1fcc46cd0",
+        "client_app_traffic_secret_0": "2f486b564aab67c67bb704c6ce094284465fde38ede645caf982e37def3e5d14bc9ca95a0f18de9371c7e53f358fc748",
+        "server_app_traffic_secret_0": "4054738e270239394e925516a30d4648beb60b42bd1be9e35269192425ca6a624bfd4d5098c684486c96a22eea683576",
+        "server_finished_key": "0245ce412e0535698810405465011b44d7cdfd878cc285502bf6498118db41b0379a6c57125f6d7cc59943788c3192fe",
+        "server_verify_data_on_ch_sh": "6bff7b9a5aabd477c6b1c35a90252b1577b9156887c7a367e4ee8a65c5a77ffa95b28ab27fa0e0ba255c5edb1bef5173",
+        "client_finished_key": "83efcdbc653a9f6d055839dfc8dcadff1a81c86f5a995674a7e9cdd34970dc1e4458c70dea202cf28cff9d2737c6f161",
+        "client_verify_data_on_sf": "266b0720d463abb74971d95796d1a2125e36c43048e52bc5ba0b2383905107abc459274a08f8bbe869fdf0f7f833b3b6"
+      },
+      {
+        "id": "fku_02_acvp_sha384_kdf_tg7_tc151",
+        "kind": "acvp_tls13_kdf_and_finished",
+        "provenance": "upstream_nist_acvp_tls13_rfc8446",
+        "upstream_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+        "upstream_vector_id": "acvp_tls13_sha384_tg7_tc151",
+        "description": "Upstream NIST ACVP TLS-v1.3-KDF-RFC8446 SHA2-384 (DHE) + RFC 8446 Finished key/verify_data.",
+        "psk": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "dhe": "90726f73f09f6e819a385ff1372056eb25f1182399814db302c0318b5a03fed8",
+        "ch_sh_hash": "ff4e8b246758d0678735ebbdef419e4bd5407ac47d7b6f72084bab582d34b93363d582d1e52ba90fced118a99609957f",
+        "sf_hash": "53fe3ea39ba021fdb5ceb4f79f90d212593512d22a5b4076d0a22fb253ec32dcf9767f2768b8fe9914d78d25e734e929",
+        "client_hs_traffic_secret": "994d4b6c4cbfe65bbed765ddd37829aea7359cc9a44aef4bd984b9c0f7c516b1b9a17b78570a44afb2c1e70447961951",
+        "server_hs_traffic_secret": "ac566692327804c5fbaaf4ac880f900bd6b23c9fa1f61b073a50401a5574f80035b721a89c0cecaf4a117895a8be94f6",
+        "client_app_traffic_secret_0": "2f747244c09d8b3056df955595e4da251ec92207a109eeefd0ccf111d0f1ac540e2bd03ab3fb28d8ee24bd33fc6c60c2",
+        "server_app_traffic_secret_0": "1562aed53988067c226c65eb86f0d9c5fa7ba74c17614efabc3bccca2911a6a6378c378c4b5a4058b3c440dcdeca1aa2",
+        "server_finished_key": "3bff09fe90b2118e820eaea5de18ea84cd07693582ddbba99811dbe53ed378e83bf4fb6f9645f60394dc4d7d7b0121af",
+        "server_verify_data_on_ch_sh": "248e17fbe326147fc572e890e6d82f02e405627037287281bd478620eb16e30081e7208c9d55c86bcd2e579e6d791879",
+        "client_finished_key": "95160ed5110ae0ffbe04af6d2923c5b3e8ea75e6ca9cbd9953161eabbe06749dc2e2179a25ace8794edbc8acedbda7ee",
+        "client_verify_data_on_sf": "54ba369c5d5b20539e7b9ccfca69a18d1bb786fb2b0ab7d29e7201361598b286cf52fadc3302f32918b4af513ffa70e6"
+      },
+      {
+        "id": "fku_03_traffic_upd_ratchet_3step",
+        "kind": "traffic_upd_ratchet",
+        "provenance": "self_generated_3way",
+        "description": "3-step RFC 8446 Section 7.2 'traffic upd' key ratchet from Case Study #6 client_app_traffic_secret_0.",
+        "initial_secret": "798077f59ce9985b88f14955b9e849be84c531443caa0fbb8f9e43760fe8923966a42cf4808e292bdefc84e5f9021a92",
+        "steps": [
+          {
+            "gen": 1,
+            "secret": "1b26d661c465132541bc31bd063cd1aaf6668f00e4a936cc8a9840a49aa9b0ccd9bd05ec9a3670781eab3102154564a9",
+            "key": "c8e560a763254fae6e9559e068bd10bc8bbb07aeb3e42c102d6c791e56b53059",
+            "iv": "d2208607656f37dcbaa04af8"
+          },
+          {
+            "gen": 2,
+            "secret": "d7b6d90c027530520bd4c721d670fbe47dfbf6081fa21166bab0eb4753b463e6755cbb76c95d23ceb36e7a4bded7716c",
+            "key": "cd430595ec6895f875985b83f938ad91752525a1aa792d3d5c55a0ccee74abe6",
+            "iv": "4c5daa3d68230d6076f62cf7"
+          },
+          {
+            "gen": 3,
+            "secret": "9c26db96b2916c24e9cc0771aaf95c7026410bf39516a1214a981c5b8387f86d7cb7023857237b53db9ffdbbd1e64bff",
+            "key": "486678c245a7b643aa6a97e03a2959ecc80729efc79cd9add832dfb664a9e51c",
+            "iv": "fa496203bf301d3c575fb6be"
+          }
+        ]
+      },
+      {
+        "id": "fku_04_key_update_bad_request_value",
+        "kind": "bad_key_update_request",
+        "provenance": "self_generated_3way",
+        "description": "Reject KeyUpdate request_update values outside {0, 1} (2 and 255).",
+        "bad_values": [
+          2,
+          255
+        ],
+        "expected_rc": -3,
+        "expected_alert": 47
+      },
+      {
+        "id": "fku_05_key_update_16_cap_exhaustion",
+        "kind": "key_update_cap",
+        "provenance": "self_generated_3way",
+        "description": "16 KeyUpdates succeed with seq=0 reset; 17th fails closed with TLS13_ERR_KEY_UPDATE_LIMIT.",
+        "initial_secret": "1b617fb573f77ff00422e90a501b65abab4327864f2bc042c5cdb8be89cf4d6a5eaf9621b3343c57f9ebb1924cf90aa7",
+        "gen16_secret": "33d3239adcc775e4669de5e1351efd0786603b682814c3dffd2db1a99048d6df9be1c7ad9add08b9f22b35867d4a91b7",
+        "expected_17th_rc": -14
+      }
+    ],
+    "server_auth_handshake": [
+      {
+        "id": "sa_01_full_1rtt_handshake",
+        "kind": "full_1rtt_server_auth",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "End-to-end deterministic 1-RTT CNSA 2.0 server-auth handshake (P-384 + ML-KEM-1024 + ML-DSA-87 + AES-256-GCM + SHA-384).",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "expected": {
+          "ch_sha256": "f3b7c7b7b50c51d33d6227d97ff3f1ec7351101d4e245995a97f92560ed65a7e",
+          "sh_sha256": "0767959c38798181425f668dcc535c50459c9c36d6c3fb0128b18bfdde30baea",
+          "ee_rec_sha256": "4965b42f2323c0a3a381f79bdc9296ecb377ef300a6f2f79d9f60fb865e66a72",
+          "cert_rec_sha256": "ae844634e7362cf0e511d28e88c87ed06184685d99afce2b2298bba1863bbff3",
+          "cv_rec_sha256": "13731cd52be2be0ebfbcbe9a693f4db5293a49e0c58e5fa33842200fa33e9883",
+          "sf_rec_sha256": "a7fb6eafd6768bff60239c8800e8e4778685eb8aeb109286462f0976b0fcbaae",
+          "cf_rec_sha256": "241dd85813330f1c6d9290e92cae38cfce9f55689418f82ce40b22510541b91d",
+          "ch_sh_hash": "ae9ac2a946e0dd62b6629c153792d1b059ebc5f1678042575da04c1bb2c9f89a7a4af15da81855e6e0d3c84136d1b9c2",
+          "sf_transcript_hash": "0e26e07e688b86ba5747dca0f5206883dd4555f001b45bb1feb7eb342893cb5b1ea7f961bd835c7fb41d367adeda9683",
+          "server_verify_data": "52e4d1a7132f853e00dade9acef2658ea0d62f50dd4f4d1813e0d9ff1a581697bb9811c981b4f741ce090b00bcfd3650",
+          "client_verify_data": "1f7157087114e96fe121d3822f675d4d730627230b7a5cf094b7f0ceaaddb176a31aa218624938a7370cbd43de2179d9",
+          "master_secret": "3213abe844171351b6910ec20f4de5e892eb7ca873712e2cc48ecc744c6e2b57c78dd0a4d8245a06c1fdd32c65911006",
+          "client_app_key": "a1a19cdae159c5bb2a74bb02bfd1e89c42d907574c80f989a94a8663a5011a8e",
+          "client_app_iv": "cd5c1bfbc4e250541c7ff386",
+          "server_app_key": "d7e5d8a3c83ba59da7beacac190b94aff74194d927407218c0a4c285e22024d7",
+          "server_app_iv": "e76b15db8e88bc44c6ca393e"
+        }
+      },
+      {
+        "id": "sa_02_bidirectional_app_data",
+        "kind": "bidirectional_app_data",
+        "provenance": "self_generated_3way",
+        "description": "Bidirectional AES-256-GCM application data exchange with sequence progression 0 -> 1 -> 2 after sa_01.",
+        "exchanges": [
+          {
+            "name": "c2s_msg0",
+            "dir": "c2s",
+            "plaintext_hex": "434e5341322d544c5331332d434c49454e542d4150502d30",
+            "aad_hex": "1703030029",
+            "enc_hex": "88fa9f8aa46c8d7136cf2ba3a88e078556274e4cae61e5356361e1da0fecce7f76684ef2324efb9b45",
+            "expected_seq": 1
+          },
+          {
+            "name": "s2c_msg0",
+            "dir": "s2c",
+            "plaintext_hex": "434e5341322d544c5331332d5345525645522d4150502d30",
+            "aad_hex": "1703030029",
+            "enc_hex": "9eac76ad6d1af173c74582abfa970d9fee49a263fb471dfb497af398713df18701eb1a2bfa853c5c64",
+            "expected_seq": 1
+          },
+          {
+            "name": "c2s_msg1",
+            "dir": "c2s",
+            "plaintext_hex": "434e5341322d544c5331332d434c49454e542d4150502d312d54454c454d45545259",
+            "aad_hex": "1703030033",
+            "enc_hex": "db9bdde69c01724d5faba0742029a2d141ef799e738d25fbfce6f6a715270331a504d9864b77b009536d14f57f8e806c361ba1",
+            "expected_seq": 2
+          },
+          {
+            "name": "s2c_msg1",
+            "dir": "s2c",
+            "plaintext_hex": "434e5341322d544c5331332d5345525645522d4150502d312d41434b",
+            "aad_hex": "170303002d",
+            "enc_hex": "aa4b487594e9844155a8654b6e000bacb093ee03bdaaf3af820e2440a64fae36c230480327d097a74ea8b63870",
+            "expected_seq": 2
+          }
+        ]
+      },
+      {
+        "id": "sa_03_key_update_and_post_update_app_data",
+        "kind": "key_update_and_post_app",
+        "provenance": "self_generated_3way",
+        "description": "Mutual RFC 8446 Section 4.6.3 KeyUpdate (request_update=1 then 0) with seq reset and gen-1 app data.",
+        "pre_update_c2s_pt_hex": "5052452d4b45592d5550444154452d5245434f5244",
+        "c2s_ku_aad_hex": "1703030016",
+        "c2s_ku_enc_hex": "80d58ea6af3a7f788a0817467605bff7641f21003596",
+        "s2c_ku_aad_hex": "1703030016",
+        "s2c_ku_enc_hex": "c5e225ed5f21dbe97ff4637632494f068ea7c78baaea",
+        "post_c2s_pt_hex": "504f53542d4b45592d5550444154452d434c49454e542d47454e31",
+        "post_c2s_enc_hex": "2fc567ba2840d17609a8256e294290426b2893e9d5375f7ff3329991d7241f9d62fecc4acae5c50b54763bfe",
+        "post_s2c_pt_hex": "504f53542d4b45592d5550444154452d5345525645522d47454e31",
+        "post_s2c_enc_hex": "fb9f8b1ea1cfcc961ebb00af29fb8f54d1e27825e4f43cce267fb76515afba334c64188fc09882017eb8d9d0"
+      },
+      {
+        "id": "sa_04_close_notify_clean_shutdown",
+        "kind": "close_notify_shutdown",
+        "provenance": "self_generated_3way",
+        "description": "Encrypted CloseNotify alert clean shutdown, app key zeroization, and rejection of post-close app_send.",
+        "close_notify_aad_hex": "1703030013",
+        "close_notify_enc_hex": "cab4d9774814ac50a7d1adb78b63b8e42f772a"
+      }
+    ],
+    "mtls_handshake": [
+      {
+        "id": "mtls_01_full_1rtt_mutual_auth",
+        "kind": "full_1rtt_mtls",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "End-to-end 1-RTT CNSA 2.0 mTLS handshake (CertificateRequest + client Certificate + client CertificateVerify + app data).",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000",
+          "client_mldsa_xi": "d698fa936dab984ba0edf571fb8bb036d6a2752e0f933b2d88e0ef547db30e8d",
+          "client_sig_rnd": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "app_pt_hex": "4d544c532d4d555455414c4c592d41555448454e544943415445442d5041594c4f4144",
+        "expected": {
+          "cr_rec_sha256": "a3ef34404195aaa0adcff0dd069f89c872611aa25d20204058f7309bff1cef9f",
+          "client_cert_rec_sha256": "477826d57aace115c0d3ba7a5af0c36806792186b08cc37da8afecebb7882061",
+          "client_cv_rec_sha256": "b77b4a29987b1dbd0de3b52ebf88986fb42030b886d42225d3817baa2d202a9a",
+          "cf_rec_sha256": "44c08553b8823d05f34747eeed8ea9dc089526bfdf9eb25e7ea461a454a16f8f",
+          "sf_transcript_hash": "343a19c3bc268f3b3cdc31e93203551f28ce0348d65d85d41eb22bd7be795c9e29c33f39a92fce89b6a0d64feead48c6",
+          "server_verify_data": "8b107f77abffc17d6f3ed019e27634204b5e007df66707623575085d708bf929f048d85b1adab0e02e96a8f85011de43",
+          "client_verify_data": "932c9401c92cd82adeb675d174f536291a8e91b77cdcbae59996965c5e0e44f5d6adf8090a5cab47cadd8a081244a8f2",
+          "master_secret": "3213abe844171351b6910ec20f4de5e892eb7ca873712e2cc48ecc744c6e2b57c78dd0a4d8245a06c1fdd32c65911006",
+          "app_enc_hex": "a4b587296b956f014954404d1b2193e8899f9ee217f3b6f013b87bbf571b6bec04d0fa13451abc00fac39cc550dc62a4ce949c24"
+        }
+      },
+      {
+        "id": "mtls_02_cv_context_disjointness",
+        "kind": "cv_context_disjointness",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "Cross-role replay of server CV signature against client CV context (and vice versa) strictly rejected.",
+        "mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+        "transcript_hash": "2efc48ba872192f4241d3a4a8a5693a83f6942c81081bd5ebb4f4b275fdc577946e500c019608aec02c0509649fbd4c0",
+        "sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sig_srv_sha256": "f1c0beb07c396e7fb7d2e4bfe852c67d39f7feee02a8a1a5e865b2b1b3967c7e",
+        "sig_cli_sha256": "77da4ff9038d223b1d4526353ce0de591b4366d7e3b94e032d0d26b5d291bd1e"
+      },
+      {
+        "id": "mtls_03_pinned_client_pk_mismatch",
+        "kind": "pinned_client_pk_mismatch",
+        "provenance": "self_generated_3way_with_acvp_seeds",
+        "description": "mTLS server rejects client presenting unpinned ML-DSA-87 RPK with TLS13_ERR_PEER_PK_MISMATCH.",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000",
+          "expected_client_mldsa_xi": "d698fa936dab984ba0edf571fb8bb036d6a2752e0f933b2d88e0ef547db30e8d",
+          "wrong_client_mldsa_xi": "0b9be8ee4b9d8d41abef5f6ca7382b9929b7c528130590d24770d3dfa85d11b7",
+          "client_sig_rnd": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "expected_rc": -15
+      }
+    ],
+    "state_machine_attacks": [
+      {
+        "id": "atk_01_client_skip_cv_finished_early",
+        "kind": "client_skip_cv_finished_early",
+        "provenance": "self_generated_3way",
+        "description": "Client in C_WAIT_CV rejects early Finished skipping CertificateVerify (TLS13_ERR_UNEXPECTED_MSG).",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "expected_rc": -17
+      },
+      {
+        "id": "atk_02_client_finished_before_cert",
+        "kind": "client_finished_before_cert",
+        "provenance": "self_generated_3way",
+        "description": "Client in C_WAIT_CR_OR_CERT rejects Finished arriving before Certificate (TLS13_ERR_UNEXPECTED_MSG).",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "expected_rc": -17
+      },
+      {
+        "id": "atk_03_forged_server_cv_signature",
+        "kind": "forged_server_cv_sig",
+        "provenance": "self_generated_3way",
+        "description": "Client rejects 1-bit tampered ML-DSA-87 server CertificateVerify signature (TLS13_ERR_BAD_SIGNATURE).",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "expected_rc": -11
+      },
+      {
+        "id": "atk_04_forged_server_finished_mac",
+        "kind": "forged_server_finished_mac",
+        "provenance": "self_generated_3way",
+        "description": "Client rejects 1-bit tampered server Finished verify_data (TLS13_ERR_BAD_FINISHED).",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "expected_rc": -12
+      },
+      {
+        "id": "atk_05_app_io_before_connected",
+        "kind": "app_io_before_connected",
+        "provenance": "self_generated_3way",
+        "description": "app_send and app_recv fail closed with TLS13_ERR_STATE in all pre-CONNECTED states.",
+        "inputs": {},
+        "expected_rc": -2
+      },
+      {
+        "id": "atk_06_mtls_skip_client_cv_and_forged_app_tag",
+        "kind": "mtls_skip_client_cv_and_forged_app_tag",
+        "provenance": "self_generated_3way",
+        "description": "mTLS server rejects client Finished skipping CV (TLS13_ERR_UNEXPECTED_MSG) and rejects 1-bit tampered app record GCM tag (TLS13_ERR_BAD_RECORD_MAC).",
+        "inputs": {
+          "client_random": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+          "server_random": "a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0",
+          "client_ec_sk": "958baeccb7bb953aa92fce3a136a7b8a68001c4ed00cf7da6fcf83c0f552636d0063e7c8a511cc45534f1a7f0f7dd959",
+          "server_ec_sk": "0a77bac0231565a2ca9362a9e0dab6a2f0faa8c2873801de579f5d3dcf4326bb52e95001c4727ac07cb03816fb4ae3b8",
+          "mlkem_d": "7c8871d318c2c067887104c7e51c86d10f91ce1ebbfdc1c05584468e878d1114",
+          "mlkem_z": "ef0634e59c78932b723a17fd4053a08b61ceaa9abef3b2b16e0d4babee33a2a0",
+          "mlkem_m": "0772afc48a26f9f9509eb2a0116e272c9c1d32225e10666c259d0fe3e3b189d4",
+          "server_mldsa_xi": "8998d24ac3c5bc14f7a882db264ad148bda19ca0245b5ff3619c23886eaae8e8",
+          "server_sig_rnd": "0000000000000000000000000000000000000000000000000000000000000000",
+          "client_mldsa_xi": "d698fa936dab984ba0edf571fb8bb036d6a2752e0f933b2d88e0ef547db30e8d",
+          "client_sig_rnd": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "expected_rc": -17,
+        "expected_tag_rc": -13
+      }
+    ]
+  }
+}

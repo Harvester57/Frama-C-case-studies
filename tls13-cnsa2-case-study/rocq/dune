@@ -1,0 +1,4 @@
+(rocq.theory
+ (name Tls13Cnsa2Verified)
+ (theories Stdlib Flocq compcert P384Verified Sha3KdfVerified Mlkem1024Verified SecP384r1Mlkem1024Verified Aes256GcmVerified Mldsa87Verified)
+ (flags :standard -w +deprecated,-deprecated-transitive-library-file))
