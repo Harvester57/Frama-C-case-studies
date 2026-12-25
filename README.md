@@ -28,6 +28,7 @@ Every figure below is relayed from the committed JSON certification reports insi
 | **`mldsa87-case-study`** | NIST FIPS 204 ML-DSA-87 (composing `sha3-kdf-case-study` Keccak sponge; NIST ACVP + Galois Cryptol) | `68` (`0`) | `3,983 / 3,983` (`4,041 / 4,041`) | `3,983 / 3,983` | `8 / 8` (`8 / 8`) | `7 / 7` | `3 / 3` | [README](./mldsa87-case-study/README.md) |
 | **`ccsds-sdls-ep-case-study`** | CCSDS 355.0-B-2 / 355.1-B-1-aligned SDLS-EP profile (TC/TM, OTAR, Key/SA Mgmt, MC) & RS(255,223) CADU link (composing `aes256-gcm` + `ccsds-rs255`; 37 self-generated 3-way vectors + 2 `nasa/CryptoLib` raw AES-256-GCM fixtures) | `74` (`0`) | `6,113 / 6,113` (`6,197 / 6,197`) | `6,113 / 6,113` | `11 / 11` (`11 / 11`) | `7 / 7` | `3 / 3` (`36/48` CertEva harness) | [README](./ccsds-sdls-ep-case-study/README.md) |
 | **`tls13-cnsa2-case-study`** | IETF RFC 8446 + RFC 10024 (`0x11ED`) + `draft-ietf-tls-mldsa` (`0x0906`) + custom pinned raw-key profile (inspired by RFC 7250; not RFC 7250 wire-compliant) CNSA 2.0 1-RTT TLS 1.3 handshake (server-auth & mTLS), record AEAD & bounded `KeyUpdate` (composing all 6 sibling CNSA 2.0 case studies; 31 2-way vectors incl. 2 ACVP KDF fixtures + 23 3-way Rocq witnesses; 0 Z3 `4.13.3` goals) | `57` (`0`) | `8,635 / 8,635` (`8,691 / 8,691`) | `8,635 / 8,635` | `15 / 15` (`15 / 15`) | `7 / 7` | `3 / 3` (`36/55` CertEva harness) | [README](./tls13-cnsa2-case-study/README.md) |
+| **`anssi-x509-case-study`** | Upstream `ANSSI-FR/x509-parser` (`6f3bae3c`, 5 C TUs, 19,953 baseline / 22,013 hardened LOC) re-verified on Frama-C 35.0 (`0` union/memhyp/pedantic-assigns, no Eva-WP chaining, `0` Z3 `4.13.3` goals) + P-384/SHA-384 PKI bridge (composing `p384` + `sha3-kdf`; 33 vectors; 49 Rocq Theorems + 24 Lemmas) | `49` (`0`) | `14,767 / 14,767` (`14,863 / 14,863`) | `14,767 / 14,767` | `10 / 10` (`10 / 10`) | `7 / 7` | `3 / 3` (`16/26` CertEva harness) | [README](./anssi-x509-case-study/README.md) |
 
 ---
 
@@ -48,19 +49,21 @@ Every case study follows the same six-pillar offline verification pipeline (docu
 
 ### 1. Host Verification Suite & Linters
 
-Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all eleven case studies:
+Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-way spec synchronization, Rocq/ACSL hygiene, LF line endings, and relative Markdown links across all twelve case studies:
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
 python -m pytest -n auto
-$lintTargets = @((Resolve-Path "*-case-study/tests").Path) + @((Resolve-Path "tls13-cnsa2-case-study/scripts").Path)
+$lintTargets = @((Resolve-Path "*-case-study/tests").Path) + @((Resolve-Path "tls13-cnsa2-case-study/scripts").Path) + @((Resolve-Path "anssi-x509-case-study/scripts").Path)
 python -m ruff check $lintTargets
 python -m ruff format --check $lintTargets
-python -m mypy tls13-cnsa2-case-study/tests tls13-cnsa2-case-study/scripts
+python -m mypy tls13-cnsa2-case-study/tests anssi-x509-case-study/tests
+python -m mypy tls13-cnsa2-case-study/scripts
+python -m mypy anssi-x509-case-study/scripts
 ```
 
 ### 2. Offline Docker Certification Replay
 
 Full Rocq, WP/RTE, mutant, CompCert `3.18`, and `fc-certc` replays run strictly offline (`--network=none`) inside `framac-certc:local` and `framac-dropin-src:local` via `docker create` + `docker cp` + `docker start -a` + `docker rm -f` (avoiding `-v` bind mounts on OneDrive).
 
-Stage the target case study directory alongside `wp-why3-proofcheck/mlw_sync/canonical_mlw` and `cil-clight-bridge` from a sibling checkout of [Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification) (`sha3-kdf-case-study` when replaying `mlkem1024-case-study` or `mldsa87-case-study`; `p384-case-study`, `sha3-kdf-case-study`, and `mlkem1024-case-study` when replaying `secp384r1-mlkem1024-case-study`; `aes128-case-study` and `secp384r1-mlkem1024-case-study` when replaying `aes256-gcm-case-study`; `aes256-gcm-case-study` and `ccsds-rs255-case-study` when replaying `ccsds-sdls-ep-case-study`; `p384-case-study`, `sha3-kdf-case-study`, `mlkem1024-case-study`, `secp384r1-mlkem1024-case-study`, `aes256-gcm-case-study`, and `mldsa87-case-study` when replaying `tls13-cnsa2-case-study`). See each case study's `README.md` for its exact replay command.
+Stage the target case study directory alongside `wp-why3-proofcheck/mlw_sync/canonical_mlw` and `cil-clight-bridge` from a sibling checkout of [Harvester57/Frama-C-verification](https://github.com/Harvester57/Frama-C-verification) (`sha3-kdf-case-study` when replaying `mlkem1024-case-study` or `mldsa87-case-study`; `p384-case-study`, `sha3-kdf-case-study`, and `mlkem1024-case-study` when replaying `secp384r1-mlkem1024-case-study`; `aes128-case-study` and `secp384r1-mlkem1024-case-study` when replaying `aes256-gcm-case-study`; `aes256-gcm-case-study` and `ccsds-rs255-case-study` when replaying `ccsds-sdls-ep-case-study`; `p384-case-study`, `sha3-kdf-case-study`, `mlkem1024-case-study`, `secp384r1-mlkem1024-case-study`, `aes256-gcm-case-study`, and `mldsa87-case-study` when replaying `tls13-cnsa2-case-study`; `p384-case-study` and `sha3-kdf-case-study` when replaying `anssi-x509-case-study`). See each case study's `README.md` for its exact replay command.

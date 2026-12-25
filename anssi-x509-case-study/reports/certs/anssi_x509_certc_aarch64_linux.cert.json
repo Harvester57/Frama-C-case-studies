@@ -1,0 +1,505 @@
+{
+  "schema_version": "2.0",
+  "fc_certc_version": "3.0",
+  "tool": "fc-certc",
+  "parser_strict_fail_closed": true,
+  "compile_only": false,
+  "certification_mode": "full_executable",
+  "status": "certified",
+  "failed_gate": null,
+  "timestamp_utc": "2026-12-25T19:24:59Z",
+  "target": "aarch64-linux",
+  "machdep": "aarch64",
+  "source": {
+    "path": "anssi_x509_certc_harness.c",
+    "sha256": "7943392f7a6ca7249a64843c2bc90f88f1cba1137379b507cea994f6d984926c",
+    "preprocessed_sha256": "14a6edc527707ecb2763fbecdb7c78f59cc1ca03b68730e01c5e12a33af0049f",
+    "multi_tu": false,
+    "tu_count": 1,
+    "translation_units": [
+      {
+        "path": "anssi_x509_certc_harness.c",
+        "sha256": "7943392f7a6ca7249a64843c2bc90f88f1cba1137379b507cea994f6d984926c",
+        "preprocessed_sha256": "14a6edc527707ecb2763fbecdb7c78f59cc1ca03b68730e01c5e12a33af0049f"
+      }
+    ]
+  },
+  "framac_verification": {
+    "tool": "frama-c-verified",
+    "dropin_version": "50-Core Verified Frama-C Stack",
+    "verified_cores": 50,
+    "version": "35.0~~dev (Bromine)",
+    "wp_enabled": false,
+    "slevel": 256,
+    "eva_domains": "cvalue",
+    "use_heuristics": false,
+    "main_function": null,
+    "eva_analyzed": true,
+    "ub_and_spec_gate": {
+      "gate_passed": true,
+      "properties_checked": 2,
+      "alarms_total": 0,
+      "alarms_valid": 0,
+      "alarms_unproved": 0,
+      "acsl_total": 2,
+      "acsl_valid": 2,
+      "acsl_unproved": 0,
+      "unreached_dead_properties": 0,
+      "wp_mutual_induction_cycles": 0,
+      "wp_proofcheck_ok": true,
+      "failing_properties": []
+    },
+    "wp_proofcheck": null
+  },
+  "rocq_bridge_core": {
+    "module": "CilClightBridge_core",
+    "rocq_report_present": true,
+    "rocq_report_sha256": "5f2120bdf9bc8305df446d7f68b7f8c54b98f8703486558439b30edf54ef68a8",
+    "extracted_sha256": {
+      "extracted/cil_clight_bridge_core_rocq.ml": "4db9d7fa878ec784dfe9d4df7cb1973530ec50cbbc383818461e51433a01f6fa",
+      "extracted/cil_clight_bridge_core_rocq.mli": "dd3c22211ce4da34f5aea3ed01251ec4a4058a9cfc5932feed1866141c36ba25"
+    },
+    "key_theorems": [
+      "MachdepLockstep.check_machdep_x86_64_ok",
+      "MachdepLockstep.check_machdep_aarch64_ok",
+      "MachdepLockstep.check_machdep_riscv64_ok",
+      "MachdepLockstep.check_machdep_char_signed_agree",
+      "MachdepLockstep.check_machdep_aarch64_char_unsigned_agree",
+      "MachdepLockstep.check_machdep_riscv64_char_unsigned_agree",
+      "MachdepLockstep.check_composite_env_sizeof_agree",
+      "MachdepLockstep.check_composite_env_alignof_agree",
+      "MachdepLockstep.check_composite_env_field_offset_agree",
+      "ValidatorSoundness.validate_expr_eval_sound",
+      "ValidatorSoundness.validate_stmt_core_sound",
+      "ValidatorSoundness.validate_function_body_sound",
+      "ValidatorSoundness.full_stack_ub_freedom_handoff",
+      "ValidatorTierBSoundness.validate_indirect_call_sig_sound",
+      "ValidatorTierBSoundness.validate_call_target_eval_sound",
+      "ValidatorTierBSoundness.validate_indirect_call_exec_sound",
+      "ValidatorTierBSoundness.validate_struct_pass_param_sound",
+      "ValidatorTierBSoundness.validate_struct_return_assign_sound",
+      "ValidatorTierBSoundness.validate_sret_call_target_classify_sound",
+      "ValidatorTierBSoundness.validate_wstrlit_global_sound",
+      "ValidatorTierBSoundness.find_label_seq_skip_equiv",
+      "ValidatorTierBSoundness.check_labels_ok_sound",
+      "ValidatorTierBSoundness.validate_fam_struct_complete_sound",
+      "MultiTuLink.validate_multi_tu_checks_each_tu",
+      "MultiTuLink.validate_multi_tu_no_dup_exports",
+      "MultiTuLink.validate_multi_tu_resolves_imports",
+      "MultiTuLink.validate_multi_tu_compcert_link_list_sound",
+      "MultiTuLink.validate_multi_tu_whole_program_ub_freedom",
+      "CertifiedEvaChecker.check_cfg_fixpoint_inductive",
+      "CertifiedEvaChecker.check_cfg_fixpoint_no_bounds_alarm"
+    ],
+    "rocq_version": "The Rocq Prover, version 9.2.1",
+    "ocaml_version": "5.5.2",
+    "status": "passed",
+    "admitted_count": 0,
+    "zero_custom_axioms": true,
+    "theorem_count": 584,
+    "lemma_count": 1460,
+    "total_proved_statements": 2044,
+    "assumptions_checked": 584,
+    "closed_under_global_context_count": 367,
+    "stdlib_reals_only_count": 98,
+    "stdlib_reals_and_compcert_count": 119
+  },
+  "bridge_validation": {
+    "status": "ok",
+    "mode": "single_tu",
+    "target": "aarch64-linux",
+    "machdep_check": "ok",
+    "composite_env_check": "ok",
+    "program_validation": "ok",
+    "composites_checked": 2,
+    "globals_checked": 5,
+    "functions_checked": 26,
+    "functions": [
+      {
+        "function": "x509_tlv_total_bytes",
+        "status": "ok"
+      },
+      {
+        "function": "x509_der_len_header_bytes",
+        "status": "ok"
+      },
+      {
+        "function": "x509_slice_end_offset",
+        "status": "ok"
+      },
+      {
+        "function": "init_zero_bytes",
+        "status": "ok"
+      },
+      {
+        "function": "copy_bytes",
+        "status": "ok"
+      },
+      {
+        "function": "certc_cert_summary_init",
+        "status": "ok"
+      },
+      {
+        "function": "certc_crl_summary_init",
+        "status": "ok"
+      },
+      {
+        "function": "certc_bufs_differ",
+        "status": "ok"
+      },
+      {
+        "function": "certc_time_to_u64",
+        "status": "ok"
+      },
+      {
+        "function": "certc_get_identifier",
+        "status": "ok"
+      },
+      {
+        "function": "certc_get_length",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_id_len",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_integer",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_boolean",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_null",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_2digits",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_utctime",
+        "status": "ok"
+      },
+      {
+        "function": "certc_check_extensions_seq",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_x509_cert_core",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_x509_crl_core",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_x509_cert_relaxed",
+        "status": "ok"
+      },
+      {
+        "function": "certc_parse_x509_crl_relaxed",
+        "status": "ok"
+      },
+      {
+        "function": "fnv1a_u32",
+        "status": "ok"
+      },
+      {
+        "function": "fnv1a_bytes",
+        "status": "ok"
+      },
+      {
+        "function": "emit_digest_line",
+        "status": "ok"
+      },
+      {
+        "function": "main",
+        "status": "ok"
+      }
+    ],
+    "certified_eva_enabled": true,
+    "certified_eva_functions": 16,
+    "certified_eva_results": [
+      {
+        "function": "x509_tlv_total_bytes",
+        "status": "certified",
+        "cfg_nodes": 3,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 3
+      },
+      {
+        "function": "x509_der_len_header_bytes",
+        "status": "certified",
+        "cfg_nodes": 11,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 2
+      },
+      {
+        "function": "x509_slice_end_offset",
+        "status": "certified",
+        "cfg_nodes": 3,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 3
+      },
+      {
+        "function": "init_zero_bytes",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaRelChecker check declined (ControlFlowMismatch code=9 detail=518)",
+        "cfg_nodes": 17,
+        "rocq_lowered": true,
+        "eva_vars_exported": 3
+      },
+      {
+        "function": "copy_bytes",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaRelChecker check declined (ControlFlowMismatch code=9 detail=518)",
+        "cfg_nodes": 22,
+        "rocq_lowered": true,
+        "eva_vars_exported": 4
+      },
+      {
+        "function": "certc_cert_summary_init",
+        "status": "certified",
+        "cfg_nodes": 23,
+        "mem_slots": 0,
+        "flow_sensitive_slots": true,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 1
+      },
+      {
+        "function": "certc_crl_summary_init",
+        "status": "certified",
+        "cfg_nodes": 15,
+        "mem_slots": 0,
+        "flow_sensitive_slots": true,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 1
+      },
+      {
+        "function": "certc_bufs_differ",
+        "status": "certified",
+        "cfg_nodes": 13,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 5
+      },
+      {
+        "function": "certc_time_to_u64",
+        "status": "certified",
+        "cfg_nodes": 8,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 7
+      },
+      {
+        "function": "certc_get_identifier",
+        "status": "certified",
+        "cfg_nodes": 15,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 9
+      },
+      {
+        "function": "certc_get_length",
+        "status": "certified",
+        "cfg_nodes": 57,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 11
+      },
+      {
+        "function": "certc_parse_id_len",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaRelChecker check declined (ControlFlowMismatch code=9 detail=524)",
+        "cfg_nodes": 50,
+        "rocq_lowered": true,
+        "eva_vars_exported": 14
+      },
+      {
+        "function": "certc_parse_integer",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "rocq_lowered": true,
+        "eva_vars_exported": 13
+      },
+      {
+        "function": "certc_parse_boolean",
+        "status": "certified",
+        "cfg_nodes": 21,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 5
+      },
+      {
+        "function": "certc_parse_null",
+        "status": "certified",
+        "cfg_nodes": 14,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 4
+      },
+      {
+        "function": "certc_parse_2digits",
+        "status": "certified",
+        "cfg_nodes": 19,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 5
+      },
+      {
+        "function": "certc_parse_utctime",
+        "status": "certified",
+        "cfg_nodes": 95,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 18
+      },
+      {
+        "function": "certc_check_extensions_seq",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "rocq_lowered": true,
+        "eva_vars_exported": 17
+      },
+      {
+        "function": "certc_parse_x509_cert_core",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "rocq_lowered": true,
+        "eva_vars_exported": 67
+      },
+      {
+        "function": "certc_parse_x509_crl_core",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "rocq_lowered": true,
+        "eva_vars_exported": 43
+      },
+      {
+        "function": "certc_parse_x509_cert_relaxed",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "rocq_lowered": true,
+        "eva_vars_exported": 10
+      },
+      {
+        "function": "certc_parse_x509_crl_relaxed",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "rocq_lowered": true,
+        "eva_vars_exported": 10
+      },
+      {
+        "function": "fnv1a_u32",
+        "status": "certified",
+        "cfg_nodes": 10,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 6
+      },
+      {
+        "function": "fnv1a_bytes",
+        "status": "certified",
+        "cfg_nodes": 10,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 4
+      },
+      {
+        "function": "emit_digest_line",
+        "status": "certified",
+        "cfg_nodes": 22,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
+        "rocq_lowered": true,
+        "module_dag_verified": true,
+        "eva_vars_exported": 5
+      },
+      {
+        "function": "main",
+        "status": "outside_fragment",
+        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=18)",
+        "rocq_lowered": true,
+        "eva_vars_exported": 54
+      }
+    ],
+    "struct_passing_enabled": false
+  },
+  "compcert_compilation": {
+    "compiler": "ccomp-aarch64",
+    "opam_package": "coq-compcert.3.18",
+    "banner_version": "The CompCert C verified compiler, version 3.17",
+    "flags": [
+      "-O2"
+    ],
+    "struct_passing_enabled": false,
+    "compile_only": false,
+    "compiled": true,
+    "output_path": "anssi_x509_certc_aarch64_linux",
+    "binary_sha256": "6c3e9e89f73fbba3bf1c72d703398873140e1999fe6c668aa39ee27a940642a4",
+    "binary_size_bytes": 71776,
+    "elf_machine_expected": "EM_AARCH64",
+    "elf_machine_observed": "AArch64",
+    "elf_arch_verified": true,
+    "elf_type_expected": "ET_EXEC|ET_DYN",
+    "elf_type_observed": "DYN (Position-Independent Executable file)",
+    "elf_type_verified": true,
+    "file_description": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=9b96fabea303e06f6c203c66f32e1b2cabb5a6e4, for GNU/Linux 3.7.0, not stripped",
+    "qemu_execution": {
+      "executed": true,
+      "emulator": "qemu-aarch64",
+      "exit_code": 0,
+      "digest": "CERTC_DIGEST=e94d848c"
+    }
+  }
+}
