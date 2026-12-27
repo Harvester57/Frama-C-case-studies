@@ -1,14 +1,30 @@
 (** * RFC 5280 X.509v3 Certificate & X.509v2 CRL Grammar Specification
  *
  * Purely constructive Rocq 9.2 specification of the strict DER X.509v3
- * certificate parser, X.509v2 CRL parser, and relaxed streaming wrappers
- * from ANSSI-FR/x509-parser (c/x509-cert-parser.c, c/x509-crl-parser.c,
- * c/x509-parser.c).
+ * certificate parser, X.509v2 CRL parser, and 3-way relaxed streaming
+ * wrappers from ANSSI-FR/x509-parser (c/x509-cert-parser.c,
+ * c/x509-crl-parser.c, c/x509-parser.c).
+ *
+ * Modeled profile scope vs ANSSI C:
+ *   - Models the strict RFC 5280 X.509v3 certificate (version = 2) and
+ *     X.509v2 CRL (version = 1) profile for ECDSA over NIST P-384/SHA-384
+ *     and NIST P-256/SHA-256 plus RFC 8410 Ed25519/SHA-512, core extensions
+ *     (BasicConstraints, KeyUsage, SKI, EKU, AKI, CRLNumber), strict DER
+ *     encoding, ordered validity timestamps (notBefore < notAfter and
+ *     thisUpdate < nextUpdate), byte-exact inner/outer signatureAlgorithm
+ *     matching, zero trailing bytes in strict mode, and 3-way RelaxedResult
+ *     status (0 / +1 / <0 with eaten) in relaxed streaming mode.
+ *   - By design, this specification excludes ANSSI C's broader 59-algorithm
+ *     signature/curve table (RSA PKCS#1 v1.5 / PSS, additional curves/hashes),
+ *     auxiliary extension parsers, and the 20 compile-time TEMPORARY_LAXIST_*
+ *     interoperability relaxations in c/x509-config.h.
  *
  * Includes:
- *   - 12 universal theorems covering relaxed eaten bounds, trailing-byte
- *     rejection, non-v3 rejection, inner/outer sigAlg mismatch rejection,
- *     and slice-in-bounds safety for both certificates and CRLs.
+ *   - 7 helper Lemmas + 17 universal Theorems covering 3-way relaxed status
+ *     and eaten bounds, trailing-byte rejection, non-v3/non-v2 enforcement,
+ *     validity ordering (notBefore < notAfter, thisUpdate < nextUpdate),
+ *     inner/outer sigAlg mismatch rejection, and slice-in-bounds safety for
+ *     both certificates and CRLs.
  *   - 8 ground vm_compute KAT theorems anchored directly to the exact DER
  *     bytes and expected offsets in reference/ANSSI_X509_MANIFEST.json.
  *
@@ -765,15 +781,40 @@ Definition parse_x509_cert (cert : list Z) : option CertCtx :=
     | None => None
     end.
 
-Definition parse_x509_cert_relaxed (buf : list Z) : option (CertCtx * nat) :=
+(** ** 3-Way Relaxed Streaming Wrapper Result (synchronized with c/x509-parser.h)
+ *
+ * Matches ANSSI x509-parser.h return contract:
+ *   - RelaxedOk ctx eaten            <-> return 0, eaten = hdr + clen, ctx populated
+ *   - RelaxedNotSeq                  <-> return +1, buffer does not start with SEQUENCE
+ *   - RelaxedInvalidAfterSeq eaten   <-> return <0, outer SEQUENCE valid (eaten set),
+ *                                        inner cert/CRL parsing failed
+ *)
+
+Inductive RelaxedResult (A : Type) : Type :=
+| RelaxedOk (ctx : A) (eaten : nat)
+| RelaxedNotSeq
+| RelaxedInvalidAfterSeq (eaten : nat).
+
+Arguments RelaxedOk {A} _ _.
+Arguments RelaxedNotSeq {A}.
+Arguments RelaxedInvalidAfterSeq {A} _.
+
+Definition parse_x509_cert_relaxed_status (buf : list Z) : RelaxedResult CertCtx :=
   match parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE with
   | Some (hdr, clen) =>
       let eaten := (hdr + clen)%nat in
       match parse_x509_cert (firstn eaten buf) with
-      | Some ctx => Some (ctx, eaten)
-      | None => None
+      | Some ctx => RelaxedOk ctx eaten
+      | None => RelaxedInvalidAfterSeq eaten
       end
-  | None => None
+  | None => RelaxedNotSeq
+  end.
+
+Definition parse_x509_cert_relaxed (buf : list Z) : option (CertCtx * nat) :=
+  match parse_x509_cert_relaxed_status buf with
+  | RelaxedOk ctx eaten => Some (ctx, eaten)
+  | RelaxedNotSeq => None
+  | RelaxedInvalidAfterSeq _ => None
   end.
 
 (** ** X.509v2 CRL Parser & Records *)
@@ -858,6 +899,8 @@ Record CrlCtx : Type := mkCrlCtx {
   r_tbs_sig_alg_len : nat;
   r_issuer_start : nat;
   r_issuer_len : nat;
+  r_this_update : Z;
+  r_next_update : Z;
   r_has_revoked_certs : bool;
   r_has_aki : bool;
   r_has_crlnumber : bool;
@@ -976,9 +1019,10 @@ Definition parse_x509_crl (crl : list Z) : option CrlCtx :=
                                                                 if negb (Nat.eqb sig_eaten rem_len) then None
                                                                 else
                                                                   Some (mkCrlCtx
-                                                                    tbs_start tbs_len 1
+                                                                    tbs_start tbs_len ver
                                                                     tbs_sa_start tbs_sa_len
                                                                     issuer_start issuer_len
+                                                                    tu_u64 nu_u64
                                                                     has_rev (rf_has_aki rf)
                                                                     (rf_has_crlnumber rf) (rf_crlnumber_start rf) (rf_crlnumber_len rf)
                                                                     off_sa tbs_sa_len sig_alg hash_alg
@@ -1006,15 +1050,22 @@ Definition parse_x509_crl (crl : list Z) : option CrlCtx :=
     | None => None
     end.
 
-Definition parse_x509_crl_relaxed (buf : list Z) : option (CrlCtx * nat) :=
+Definition parse_x509_crl_relaxed_status (buf : list Z) : RelaxedResult CrlCtx :=
   match parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE with
   | Some (hdr, clen) =>
       let eaten := (hdr + clen)%nat in
       match parse_x509_crl (firstn eaten buf) with
-      | Some ctx => Some (ctx, eaten)
-      | None => None
+      | Some ctx => RelaxedOk ctx eaten
+      | None => RelaxedInvalidAfterSeq eaten
       end
-  | None => None
+  | None => RelaxedNotSeq
+  end.
+
+Definition parse_x509_crl_relaxed (buf : list Z) : option (CrlCtx * nat) :=
+  match parse_x509_crl_relaxed_status buf with
+  | RelaxedOk ctx eaten => Some (ctx, eaten)
+  | RelaxedNotSeq => None
+  | RelaxedInvalidAfterSeq _ => None
   end.
 
 (** ** Universal X.509v3 Certificate & X.509v2 CRL Grammar Theorems *)
@@ -1024,12 +1075,45 @@ Theorem cert_relaxed_eaten_bounds :
     parse_x509_cert_relaxed buf = Some (ctx, eaten) ->
     (0 < eaten <= length buf)%nat.
 Proof.
-  intros buf ctx eaten H. unfold parse_x509_cert_relaxed in H.
+  intros buf ctx eaten H. unfold parse_x509_cert_relaxed, parse_x509_cert_relaxed_status in H.
   destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[hdr clen] |] eqn:Hid;
     [| discriminate].
   destruct (parse_x509_cert (firstn (hdr + clen) buf)); [| discriminate].
   inversion H; subst.
   apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
+Qed.
+
+Theorem cert_relaxed_status_spec :
+  forall (buf : list Z),
+    (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE = None ->
+     parse_x509_cert_relaxed_status buf = RelaxedNotSeq) /\
+    (forall hdr clen,
+       parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE = Some (hdr, clen) ->
+       parse_x509_cert (firstn (hdr + clen) buf) = None ->
+       parse_x509_cert_relaxed_status buf = RelaxedInvalidAfterSeq (hdr + clen)%nat /\
+       (0 < hdr + clen <= length buf)%nat) /\
+    (forall ctx eaten,
+       parse_x509_cert_relaxed_status buf = RelaxedOk ctx eaten ->
+       (0 < eaten <= length buf)%nat) /\
+    (forall eaten,
+       parse_x509_cert_relaxed_status buf = RelaxedInvalidAfterSeq eaten ->
+       (0 < eaten <= length buf)%nat).
+Proof.
+  intro buf. split; [| split; [| split]].
+  - intro Hnone. unfold parse_x509_cert_relaxed_status. rewrite Hnone. reflexivity.
+  - intros hdr clen Hid Hbad. unfold parse_x509_cert_relaxed_status.
+    rewrite Hid, Hbad. split; [reflexivity |].
+    apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
+  - intros ctx eaten H. unfold parse_x509_cert_relaxed_status in H.
+    destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[hdr clen] |] eqn:Hid;
+      [| discriminate].
+    destruct (parse_x509_cert (firstn (hdr + clen) buf)); [| discriminate].
+    inversion H; subst. apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
+  - intros eaten H. unfold parse_x509_cert_relaxed_status in H.
+    destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[hdr clen] |] eqn:Hid;
+      [| discriminate].
+    destruct (parse_x509_cert (firstn (hdr + clen) buf)); [discriminate |].
+    inversion H; subst. apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
 Qed.
 
 Theorem cert_rejects_trailing_bytes :
@@ -1117,6 +1201,45 @@ Proof.
   end.
   destruct (negb (Nat.eqb _ _)); [discriminate |].
   inversion H; reflexivity.
+Qed.
+
+Theorem cert_valid_implies_validity_ordered :
+  forall (buf : list Z) (ctx : CertCtx),
+    parse_x509_cert buf = Some ctx ->
+    c_not_before ctx < c_not_after ctx.
+Proof.
+  intros buf ctx H. unfold parse_x509_cert in H. cbv zeta in H.
+  destruct (Nat.eqb (length buf) 0); [discriminate |].
+  destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[seq_h seq_d] |]; [| discriminate].
+  destruct (negb (Nat.eqb (seq_h + seq_d) (length buf))); [discriminate |].
+  destruct (parse_id_len (skipn seq_h buf) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[tbs_h tbs_d] |]; [| discriminate].
+  destruct (parse_cert_version (firstn tbs_d (skipn (seq_h + tbs_h) buf))) as [[ver v_eaten] |]; [| discriminate].
+  destruct (negb (ver =? 2)); [discriminate |].
+  destruct (parse_integer _ _ _ _) as [[sh sd] |]; [| discriminate].
+  destruct (parse_sig_alg_id _) as [[[sa_len sig_alg] hash_alg] |]; [| discriminate].
+  destruct (parse_id_len (firstn _ (skipn _ buf)) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[iss_h iss_d] |]; [| discriminate].
+  destruct (Nat.eqb iss_d 0); [discriminate |].
+  destruct (parse_id_len (firstn _ (skipn _ buf)) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[val_h val_d] |]; [| discriminate].
+  destruct (parse_time _) as [[nb_eaten nb_u64] |]; [| discriminate].
+  destruct (parse_time _) as [[na_eaten na_u64] |]; [| discriminate].
+  destruct (negb (Nat.eqb _ _) || (na_u64 <=? nb_u64)) eqn:Hord; [discriminate |].
+  apply Bool.orb_false_iff in Hord as [_ Hord].
+  apply Z.leb_gt in Hord.
+  destruct (parse_id_len (firstn _ (skipn _ buf)) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[sub_h sub_d] |]; [| discriminate].
+  destruct (parse_id_len (firstn _ (skipn _ buf)) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[sp_h sp_d] |]; [| discriminate].
+  destruct (parse_spki_body _ _ _) as [[[pk_off pk_len] sp] |]; [| discriminate].
+  match goal with
+  | H' : match ?m with Some _ => _ | None => None end = Some _ |- _ =>
+      destruct m as [ef |]; [| discriminate]
+  end.
+  destruct (negb (Nat.leb _ _)); [discriminate |].
+  destruct (bufs_differ _ _); [discriminate |].
+  match goal with
+  | H' : match ?m with Some _ => _ | None => None end = Some _ |- _ =>
+      destruct m as [[[[[sig_eaten r_off] r_len] s_off] s_len] |]; [| discriminate]
+  end.
+  destruct (negb (Nat.eqb _ _)); [discriminate |].
+  inversion H; subst; simpl. exact Hord.
 Qed.
 
 Lemma parse_integer_bounds :
@@ -1269,12 +1392,119 @@ Theorem crl_relaxed_eaten_bounds :
     parse_x509_crl_relaxed buf = Some (ctx, eaten) ->
     (0 < eaten <= length buf)%nat.
 Proof.
-  intros buf ctx eaten H. unfold parse_x509_crl_relaxed in H.
+  intros buf ctx eaten H. unfold parse_x509_crl_relaxed, parse_x509_crl_relaxed_status in H.
   destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[hdr clen] |] eqn:Hid;
     [| discriminate].
   destruct (parse_x509_crl (firstn (hdr + clen) buf)); [| discriminate].
   inversion H; subst.
   apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
+Qed.
+
+Theorem crl_relaxed_status_spec :
+  forall (buf : list Z),
+    (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE = None ->
+     parse_x509_crl_relaxed_status buf = RelaxedNotSeq) /\
+    (forall hdr clen,
+       parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE = Some (hdr, clen) ->
+       parse_x509_crl (firstn (hdr + clen) buf) = None ->
+       parse_x509_crl_relaxed_status buf = RelaxedInvalidAfterSeq (hdr + clen)%nat /\
+       (0 < hdr + clen <= length buf)%nat) /\
+    (forall ctx eaten,
+       parse_x509_crl_relaxed_status buf = RelaxedOk ctx eaten ->
+       (0 < eaten <= length buf)%nat) /\
+    (forall eaten,
+       parse_x509_crl_relaxed_status buf = RelaxedInvalidAfterSeq eaten ->
+       (0 < eaten <= length buf)%nat).
+Proof.
+  intro buf. split; [| split; [| split]].
+  - intro Hnone. unfold parse_x509_crl_relaxed_status. rewrite Hnone. reflexivity.
+  - intros hdr clen Hid Hbad. unfold parse_x509_crl_relaxed_status.
+    rewrite Hid, Hbad. split; [reflexivity |].
+    apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
+  - intros ctx eaten H. unfold parse_x509_crl_relaxed_status in H.
+    destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[hdr clen] |] eqn:Hid;
+      [| discriminate].
+    destruct (parse_x509_crl (firstn (hdr + clen) buf)); [| discriminate].
+    inversion H; subst. apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
+  - intros eaten H. unfold parse_x509_crl_relaxed_status in H.
+    destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[hdr clen] |] eqn:Hid;
+      [| discriminate].
+    destruct (parse_x509_crl (firstn (hdr + clen) buf)); [discriminate |].
+    inversion H; subst. apply der_id_len_bounds in Hid as [Hh [Hle _]]. lia.
+Qed.
+
+Theorem crl_valid_implies_v2 :
+  forall (buf : list Z) (ctx : CrlCtx),
+    parse_x509_crl buf = Some ctx ->
+    r_version ctx = 1.
+Proof.
+  intros buf ctx H. unfold parse_x509_crl in H. cbv zeta in H.
+  destruct (Nat.eqb (length buf) 0); [discriminate |].
+  destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[seq_h seq_d] |]; [| discriminate].
+  destruct (negb (Nat.eqb (seq_h + seq_d) (length buf))); [discriminate |].
+  destruct (parse_id_len (skipn seq_h buf) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[tbs_h tbs_d] |]; [| discriminate].
+  destruct (parse_integer _ _ _ _) as [[vh vd] |]; [| discriminate].
+  destruct (negb (Nat.eqb vd 1)); [discriminate |].
+  destruct (skipn _ buf) as [| ver _]; [discriminate |].
+  destruct (ver =? 1) eqn:Hv; simpl negb in H; cbv iota in H; [| discriminate].
+  apply Z.eqb_eq in Hv; subst ver.
+  destruct (parse_sig_alg_id _) as [[[sa_len sig_alg] hash_alg] |]; [| discriminate].
+  destruct (parse_id_len (firstn _ (skipn _ buf)) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[ih idlen] |]; [| discriminate].
+  destruct (Nat.eqb idlen 0); [discriminate |].
+  destruct (parse_time _) as [[tu_eaten tu_u64] |]; [| discriminate].
+  destruct (parse_time _) as [[nu_eaten nu_u64] |]; [| discriminate].
+  destruct (nu_u64 <=? tu_u64); [discriminate |].
+  match goal with
+  | H' : match ?m with Some _ => _ | None => None end = Some _ |- _ =>
+      destruct m as [[has_rev pos6] |]; [| discriminate]
+  end.
+  match goal with
+  | H' : match ?m with Some _ => _ | None => None end = Some _ |- _ =>
+      destruct m as [rf |]; [| discriminate]
+  end.
+  destruct (negb (Nat.leb _ _)); [discriminate |].
+  destruct (bufs_differ _ _); [discriminate |].
+  destruct (negb (sig_alg =? SIG_ALG_ECDSA)); [discriminate |].
+  destruct (parse_ecdsa_sig_value _ _ _) as [[[[[sig_eaten r_off] r_len] s_off] s_len] |]; [| discriminate].
+  destruct (negb (Nat.eqb _ _)); [discriminate |].
+  inversion H; reflexivity.
+Qed.
+
+Theorem crl_valid_implies_validity_ordered :
+  forall (buf : list Z) (ctx : CrlCtx),
+    parse_x509_crl buf = Some ctx ->
+    r_this_update ctx < r_next_update ctx.
+Proof.
+  intros buf ctx H. unfold parse_x509_crl in H. cbv zeta in H.
+  destruct (Nat.eqb (length buf) 0); [discriminate |].
+  destruct (parse_id_len buf CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[seq_h seq_d] |]; [| discriminate].
+  destruct (negb (Nat.eqb (seq_h + seq_d) (length buf))); [discriminate |].
+  destruct (parse_id_len (skipn seq_h buf) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[tbs_h tbs_d] |]; [| discriminate].
+  destruct (parse_integer _ _ _ _) as [[vh vd] |]; [| discriminate].
+  destruct (negb (Nat.eqb vd 1)); [discriminate |].
+  destruct (skipn _ buf) as [| ver _]; [discriminate |].
+  destruct (negb (ver =? 1)); [discriminate |].
+  destruct (parse_sig_alg_id _) as [[[sa_len sig_alg] hash_alg] |]; [| discriminate].
+  destruct (parse_id_len (firstn _ (skipn _ buf)) CLASS_UNIVERSAL ASN1_TYPE_SEQUENCE) as [[ih idlen] |]; [| discriminate].
+  destruct (Nat.eqb idlen 0); [discriminate |].
+  destruct (parse_time _) as [[tu_eaten tu_u64] |]; [| discriminate].
+  destruct (parse_time _) as [[nu_eaten nu_u64] |]; [| discriminate].
+  destruct (nu_u64 <=? tu_u64) eqn:Hord; [discriminate |].
+  apply Z.leb_gt in Hord.
+  match goal with
+  | H' : match ?m with Some _ => _ | None => None end = Some _ |- _ =>
+      destruct m as [[has_rev pos6] |]; [| discriminate]
+  end.
+  match goal with
+  | H' : match ?m with Some _ => _ | None => None end = Some _ |- _ =>
+      destruct m as [rf |]; [| discriminate]
+  end.
+  destruct (negb (Nat.leb _ _)); [discriminate |].
+  destruct (bufs_differ _ _); [discriminate |].
+  destruct (negb (sig_alg =? SIG_ALG_ECDSA)); [discriminate |].
+  destruct (parse_ecdsa_sig_value _ _ _) as [[[[[sig_eaten r_off] r_len] s_off] s_len] |]; [| discriminate].
+  destruct (negb (Nat.eqb _ _)); [discriminate |].
+  inversion H; subst; simpl. exact Hord.
 Qed.
 
 Theorem crl_rejects_trailing_bytes :
@@ -1705,6 +1935,7 @@ Theorem kat_crl_p384_with_revoked :
     4%nat 197%nat 1
     10%nat 12%nat
     22%nat 71%nat
+    2227619164585984 2227623459553280
     true true true 200%nat 1%nat
     201%nat 12%nat SIG_ALG_ECDSA HASH_ALG_SHA384
     213%nat 106%nat 220%nat 49%nat 271%nat 48%nat).
@@ -1718,6 +1949,7 @@ Theorem kat_crl_p384_no_revoked :
     4%nat 168%nat 1
     10%nat 12%nat
     22%nat 71%nat
+    2227619164585984 2227623459553280
     false true true 171%nat 1%nat
     172%nat 12%nat SIG_ALG_ECDSA HASH_ALG_SHA384
     184%nat 106%nat 191%nat 48%nat 241%nat 49%nat).
@@ -1733,7 +1965,15 @@ Theorem kat_relaxed_stream_cert_and_crl :
   match parse_x509_crl_relaxed vec_relaxed_crl_with_trailing_bytes with
   | Some (_, 319%nat) => true
   | _ => false
+  end = true /\
+  match parse_x509_cert_relaxed_status vec_relaxed_cert_with_trailing_bytes with
+  | RelaxedOk _ 519%nat => true
+  | _ => false
+  end = true /\
+  match parse_x509_crl_relaxed_status vec_relaxed_crl_with_trailing_bytes with
+  | RelaxedOk _ 319%nat => true
+  | _ => false
   end = true.
 Proof.
-  vm_compute. split; reflexivity.
+  vm_compute. repeat split; reflexivity.
 Qed.

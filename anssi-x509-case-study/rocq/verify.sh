@@ -4,7 +4,7 @@
 #   - X509GrammarSpec.v: RFC 5280 X.509v3 certificate & X.509v2 CRL universal
 #     theorems plus 8 ground vm_compute KAT theorems anchored to
 #     reference/ANSSI_X509_MANIFEST.json
-#   - NegativeWitnesses.v: 15 concrete vm_compute negative-witness theorems
+#   - NegativeWitnesses.v: 16 concrete vm_compute negative-witness theorems
 #   - Audit.v: exhaustive Print Assumptions audit across EVERY declared
 #     Theorem/Lemma/Corollary/Proposition/Fact (100% "Closed under the global context")
 set -euo pipefail

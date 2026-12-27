@@ -9,7 +9,7 @@
 From AnssiX509Verified Require Import
   DerCodecSpec X509GrammarSpec NegativeWitnesses.
 
-(* DerCodecSpec: 16 Lemmas + 14 universal Theorems *)
+(* DerCodecSpec: 17 Lemmas + 14 universal Theorems *)
 Print Assumptions byte_ok_b_iff.
 Print Assumptions forallb_byte_ok_iff.
 Print Assumptions bufs_differ_iff_neq.
@@ -42,7 +42,7 @@ Print Assumptions der_bool_canonical_only_00_ff.
 Print Assumptions der_null_exact_05_00.
 Print Assumptions time_u64_strictly_monotonic.
 
-(* X509GrammarSpec: 7 Lemmas + 12 universal Theorems + 8 ground vm_compute KATs *)
+(* X509GrammarSpec: 7 Lemmas + 17 universal Theorems + 8 ground vm_compute KATs *)
 Print Assumptions length_slice.
 Print Assumptions length_firstn_skipn_exact.
 Print Assumptions parse_time_bounds.
@@ -51,13 +51,18 @@ Print Assumptions parse_cert_version_bounds.
 Print Assumptions parse_spki_body_bounds.
 Print Assumptions parse_integer_bounds.
 Print Assumptions cert_relaxed_eaten_bounds.
+Print Assumptions cert_relaxed_status_spec.
 Print Assumptions cert_rejects_trailing_bytes.
 Print Assumptions cert_appended_trailing_bytes_rejected.
 Print Assumptions cert_rejects_non_v3.
 Print Assumptions cert_valid_implies_v3.
+Print Assumptions cert_valid_implies_validity_ordered.
 Print Assumptions cert_rejects_sig_alg_mismatch.
 Print Assumptions cert_slices_in_bounds.
 Print Assumptions crl_relaxed_eaten_bounds.
+Print Assumptions crl_relaxed_status_spec.
+Print Assumptions crl_valid_implies_v2.
+Print Assumptions crl_valid_implies_validity_ordered.
 Print Assumptions crl_rejects_trailing_bytes.
 Print Assumptions crl_appended_trailing_bytes_rejected.
 Print Assumptions crl_rejects_sig_alg_mismatch.
@@ -71,7 +76,7 @@ Print Assumptions kat_crl_p384_with_revoked.
 Print Assumptions kat_crl_p384_no_revoked.
 Print Assumptions kat_relaxed_stream_cert_and_crl.
 
-(* NegativeWitnesses: 15 concrete vm_compute negative-witness Theorems *)
+(* NegativeWitnesses: 16 concrete vm_compute negative-witness Theorems *)
 Print Assumptions neg_witness_indefinite_len_0x80.
 Print Assumptions neg_witness_nonminimal_len_1b.
 Print Assumptions neg_witness_nonminimal_len_2b.
@@ -87,3 +92,4 @@ Print Assumptions neg_witness_cert_inverted_validity.
 Print Assumptions neg_witness_crl_trailing_bytes.
 Print Assumptions neg_witness_crl_sig_alg_mismatch.
 Print Assumptions neg_witness_crl_inverted_validity.
+Print Assumptions neg_witness_relaxed_3way_status.

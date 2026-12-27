@@ -3,12 +3,12 @@
 anssi-x509-case-study.
 
 Runs strictly offline inside framac-certc:local (--network=none):
-  1. Compiles all 5 hardened ANSSI x509-parser C99 TUs plus the KAT harness
-     together with the verified read-only sibling C libraries:
+  1. Compiles all 6 verified ANSSI x509-parser + PKI bridge C99 TUs plus the KAT
+     harness together with the verified read-only sibling C libraries (12 C TUs):
        - p384-case-study/c/{p384_field,p384_scalar,p384_curve,p384_ecdsa}.c
        - sha3-kdf-case-study/c/sha384_core.c
        - anssi-x509-case-study/c/{x509-utils,x509-common,x509-crl-parser,
-         x509-cert-parser,x509-parser,anssi_x509_kat_harness}.c
+         x509-cert-parser,x509-parser,x509-pki-bridge,anssi_x509_kat_harness}.c
      7-build 3-architecture parity matrix:
        - x86_64-linux:  ccomp -fstruct-passing -O2, gcc -std=c99 -O0, gcc -std=c99 -O2,
                         clang -std=c99 -O0, clang -std=c99 -O2
@@ -41,8 +41,20 @@ LOCAL_KAT_SOURCES: tuple[str, ...] = (
     "x509-crl-parser.c",
     "x509-cert-parser.c",
     "x509-parser.c",
+    "x509-pki-bridge.c",
     "anssi_x509_kat_harness.c",
 )
+
+REQUIRED_CERTIFIED_PARSER_FUNCTIONS: tuple[str, ...] = (
+    "certc_parse_id_len",
+    "certc_parse_integer",
+    "certc_check_extensions_seq",
+    "certc_parse_x509_cert_core",
+    "certc_parse_x509_crl_core",
+    "certc_parse_x509_cert_relaxed",
+    "certc_parse_x509_crl_relaxed",
+)
+MIN_CERTC_ACSL_TOTAL = 15
 
 SIBLING_SPECS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("p384", "p384-case-study", ("p384_field.c", "p384_scalar.c", "p384_curve.c", "p384_ecdsa.c")),
@@ -364,10 +376,20 @@ def run_fc_certc_certs(
             cert_eva_fns = bridge_val.get("certified_eva_functions")
             checked_fns = bridge_val.get("functions_checked")
             cert_eva_results = bridge_val.get("certified_eva_results") or []
+            certified_fn_set: set[str] = {
+                str(item["function"])
+                for item in cert_eva_results
+                if isinstance(item, dict) and item.get("status") == "certified" and "function" in item
+            }
             outside_fragment_fns: list[str] = [
                 str(item["function"])
                 for item in cert_eva_results
                 if isinstance(item, dict) and item.get("status") != "certified" and "function" in item
+            ]
+            missing_required_parser_fns: list[str] = [
+                fn
+                for fn in REQUIRED_CERTIFIED_PARSER_FUNCTIONS
+                if fn in outside_fragment_fns or fn not in certified_fn_set
             ]
             cert_eva_ratio = (
                 f"{cert_eva_fns}/{checked_fns}"
@@ -378,6 +400,9 @@ def run_fc_certc_certs(
             ub_gate = fv_info.get("ub_and_spec_gate") or {}
             alarms_valid = ub_gate.get("alarms_valid", fv_info.get("alarms_valid"))
             alarms_total = ub_gate.get("alarms_total", fv_info.get("alarms_total"))
+            acsl_total = ub_gate.get("acsl_total")
+            acsl_valid = ub_gate.get("acsl_valid")
+            acsl_unproved = ub_gate.get("acsl_unproved", 0)
             compcert_info = cert_data.get("compcert_compilation") or {}
             elf_arch_verified = compcert_info.get("elf_arch_verified")
             digest_valid = bool(CERTC_DIGEST_RE.match(digest))
@@ -386,12 +411,18 @@ def run_fc_certc_certs(
                 and status == "certified"
                 and bridge_status == "ok"
                 and alarms_total == 0
+                and isinstance(acsl_total, int)
+                and isinstance(acsl_valid, int)
+                and acsl_total >= MIN_CERTC_ACSL_TOTAL
+                and acsl_valid == acsl_total
+                and acsl_unproved == 0
                 and elf_arch_verified is True
                 and isinstance(checked_fns, int)
                 and checked_fns > 0
                 and isinstance(cert_eva_fns, int)
                 and cert_eva_fns > 0
                 and (cert_eva_fns + len(outside_fragment_fns) == checked_fns)
+                and len(missing_required_parser_fns) == 0
                 and digest_valid
                 and cert_json.is_file()
                 and cert_html.is_file()
@@ -406,11 +437,16 @@ def run_fc_certc_certs(
                 "elf_arch_verified": elf_arch_verified,
                 "alarms_valid": alarms_valid,
                 "alarms_total": alarms_total,
+                "acsl_valid": acsl_valid,
+                "acsl_total": acsl_total,
+                "acsl_unproved": acsl_unproved,
                 "bridge_status": bridge_status,
                 "certified_eva_functions": cert_eva_fns,
                 "functions_checked": checked_fns,
                 "certified_eva_ratio": cert_eva_ratio,
                 "outside_fragment_functions": outside_fragment_fns,
+                "required_parser_functions_certified": len(missing_required_parser_fns) == 0,
+                "missing_required_parser_functions": missing_required_parser_fns,
                 "harness_scope": CERTC_HARNESS_SCOPE,
                 "digest": digest,
                 "passed": ok,
@@ -421,7 +457,9 @@ def run_fc_certc_certs(
             print(
                 f"[fc-certc] {target}: status={status} passed={ok} "
                 f"bridge={bridge_status} cert_eva={cert_eva_ratio} "
+                f"acsl={acsl_valid}/{acsl_total} "
                 f"outside_fragment={len(outside_fragment_fns)} "
+                f"missing_core={len(missing_required_parser_fns)} "
                 f"digest={digest} ({rec['elapsed_seconds']}s)"
             )
 

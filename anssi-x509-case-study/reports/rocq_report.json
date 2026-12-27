@@ -11,13 +11,13 @@
   "custom_axiom_count": 0,
   "closed_under_global_context": true,
   "all_closed_under_global_context": true,
-  "declarations_audited": 73,
-  "theorems_audited": 49,
-  "theorems": 49,
+  "declarations_audited": 79,
+  "theorems_audited": 55,
+  "theorems": 55,
   "lemmas": 24,
-  "theorem_count": 49,
+  "theorem_count": 55,
   "lemma_count": 24,
-  "total_proved_declarations": 73,
+  "total_proved_declarations": 79,
   "universal_theorems": [
     "bufs_differ_iff_neq",
     "der_len_encode_decode_id",
@@ -34,13 +34,18 @@
     "der_null_exact_05_00",
     "time_u64_strictly_monotonic",
     "cert_relaxed_eaten_bounds",
+    "cert_relaxed_status_spec",
     "cert_rejects_trailing_bytes",
     "cert_appended_trailing_bytes_rejected",
     "cert_rejects_non_v3",
     "cert_valid_implies_v3",
+    "cert_valid_implies_validity_ordered",
     "cert_rejects_sig_alg_mismatch",
     "cert_slices_in_bounds",
     "crl_relaxed_eaten_bounds",
+    "crl_relaxed_status_spec",
+    "crl_valid_implies_v2",
+    "crl_valid_implies_validity_ordered",
     "crl_rejects_trailing_bytes",
     "crl_appended_trailing_bytes_rejected",
     "crl_rejects_sig_alg_mismatch",
@@ -71,22 +76,23 @@
     "neg_witness_cert_inverted_validity",
     "neg_witness_crl_trailing_bytes",
     "neg_witness_crl_sig_alg_mismatch",
-    "neg_witness_crl_inverted_validity"
+    "neg_witness_crl_inverted_validity",
+    "neg_witness_relaxed_3way_status"
   ],
-  "universal_theorem_count": 26,
+  "universal_theorem_count": 31,
   "ground_kat_count": 8,
-  "negative_witness_count": 15,
+  "negative_witness_count": 16,
   "per_file_counts": {
     "DerCodecSpec.v": {
       "theorems": 14,
       "lemmas": 17
     },
     "X509GrammarSpec.v": {
-      "theorems": 20,
+      "theorems": 25,
       "lemmas": 7
     },
     "NegativeWitnesses.v": {
-      "theorems": 15,
+      "theorems": 16,
       "lemmas": 0
     },
     "Audit.v": {
@@ -110,13 +116,18 @@
     "der_null_exact_05_00",
     "time_u64_strictly_monotonic",
     "cert_relaxed_eaten_bounds",
+    "cert_relaxed_status_spec",
     "cert_rejects_trailing_bytes",
     "cert_appended_trailing_bytes_rejected",
     "cert_rejects_non_v3",
     "cert_valid_implies_v3",
+    "cert_valid_implies_validity_ordered",
     "cert_rejects_sig_alg_mismatch",
     "cert_slices_in_bounds",
     "crl_relaxed_eaten_bounds",
+    "crl_relaxed_status_spec",
+    "crl_valid_implies_v2",
+    "crl_valid_implies_validity_ordered",
     "crl_rejects_trailing_bytes",
     "crl_appended_trailing_bytes_rejected",
     "crl_rejects_sig_alg_mismatch",
@@ -143,7 +154,8 @@
     "neg_witness_cert_inverted_validity",
     "neg_witness_crl_trailing_bytes",
     "neg_witness_crl_sig_alg_mismatch",
-    "neg_witness_crl_inverted_validity"
+    "neg_witness_crl_inverted_validity",
+    "neg_witness_relaxed_3way_status"
   ],
   "lemma_ids": [
     "byte_ok_b_iff",
@@ -211,13 +223,18 @@
     "parse_spki_body_bounds",
     "parse_integer_bounds",
     "cert_relaxed_eaten_bounds",
+    "cert_relaxed_status_spec",
     "cert_rejects_trailing_bytes",
     "cert_appended_trailing_bytes_rejected",
     "cert_rejects_non_v3",
     "cert_valid_implies_v3",
+    "cert_valid_implies_validity_ordered",
     "cert_rejects_sig_alg_mismatch",
     "cert_slices_in_bounds",
     "crl_relaxed_eaten_bounds",
+    "crl_relaxed_status_spec",
+    "crl_valid_implies_v2",
+    "crl_valid_implies_validity_ordered",
     "crl_rejects_trailing_bytes",
     "crl_appended_trailing_bytes_rejected",
     "crl_rejects_sig_alg_mismatch",
@@ -244,7 +261,8 @@
     "neg_witness_cert_inverted_validity",
     "neg_witness_crl_trailing_bytes",
     "neg_witness_crl_sig_alg_mismatch",
-    "neg_witness_crl_inverted_validity"
+    "neg_witness_crl_inverted_validity",
+    "neg_witness_relaxed_3way_status"
   ],
-  "build_seconds": 24.907
+  "build_seconds": 25.594
 }

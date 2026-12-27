@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Adversarial 10-mutant fail-closed rejection suite for anssi-x509-case-study.
+"""Adversarial 15-mutant fail-closed rejection suite for anssi-x509-case-study.
 
 First runs an unmutated WP baseline check per unique (target_file, target_function)
 using the exact same -wp-no-init-const, -wp-prover (alt-ergo,cvc5), and
--wp-timeout across all 5 ANSSI library TUs to ensure slow valid proofs can never
-masquerade as mutant rejections. Then applies 10 isolated single-defect mutations
-to temporary copies of the hardened ANSSI x509-parser ISO C99 sources (never
-modifying the source tree) and asserts that:
+-wp-timeout across all 6 verified ANSSI + PKI bridge library TUs to ensure slow
+valid proofs can never masquerade as mutant rejections. Then applies 15 isolated
+single-defect mutations to temporary copies of the verified ISO C99 sources
+(never modifying the source tree) and asserts that:
   1. Frama-C WP + RTE (with all 12 canonical proved .mlw theories overlaid,
      -wp-no-init-const, alt-ergo,cvc5 only, and -wp-cache none) parses cleanly
-     and rejects the mutated function's semantic contract obligation
-     (wp_goals_total > 0 and wp_non_valid_count > 0).
-  2. The 11-TU production ANSSI x509-parser + P-384/SHA-384 KAT harness
-     compiles cleanly and rejects the mutated binary at runtime (exit_code != 0
-     and "KAT FAILURE:" in stderr).
+     and rejects at least one non-RTE semantic contract obligation
+     (wp_goals_total > 0 and wp_failed_non_rte_count > 0).
+  2. The 12-TU production ANSSI x509-parser + verified PKI bridge + P-384/SHA-384
+     KAT harness compiles cleanly and rejects the mutated binary at runtime
+     (exit_code != 0 and "KAT FAILURE:" in stderr).
 Writes reports/mutants_report.json.
 """
 
@@ -147,10 +147,82 @@ MUTANTS: tuple[MutantSpec, ...] = (
         old_snippet="\t/* Certificate has that exact length */\n\t*eaten = hdr_len + data_len;",
         new_snippet="\t/* MUTANT */\n\t*eaten = hdr_len + data_len - 1;",
     ),
+    MutantSpec(
+        mutant_id="mut_parse_boolean_allow_0x01",
+        description="Accepts non-canonical DER BOOLEAN 0x01 in parse_boolean",
+        target_file="x509-common.c",
+        target_function="parse_boolean",
+        old_snippet="\tswitch (buf[2]) {\n\tcase 0x00: /* FALSE */\n\tcase 0xff: /* TRUE  */\n\t\tbreak;",
+        new_snippet="\tswitch (buf[2]) {\n\tcase 0x00: /* FALSE */\n\tcase 0x01: /* MUTANT */\n\tcase 0xff: /* TRUE  */\n\t\tbreak;",
+    ),
+    MutantSpec(
+        mutant_id="mut_cert_allow_v2_version",
+        description="Accepts X.509 v2 (0x01) certificate version in parse_x509_tbsCertificate",
+        target_file="x509-cert-parser.c",
+        target_function="parse_x509_tbsCertificate",
+        old_snippet=(
+            "\tif (ctx->version != 0x02) {\n"
+            "\t\tret = X509_PARSER_ERROR_VERSION_NOT_3;\n"
+            "\t\tERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);\n"
+            "\t\tgoto out;\n"
+            "\t}"
+        ),
+        new_snippet=(
+            "\tif ((ctx->version != 0x02) && (ctx->version != 0x01)) {\n"
+            "\t\tret = X509_PARSER_ERROR_VERSION_NOT_3;\n"
+            "\t\tERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);\n"
+            "\t\tgoto out;\n"
+            "\t}"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_cert_skip_validity_order",
+        description="Skips notBefore >= notAfter validity ordering check in parse_x509_Validity",
+        target_file="x509-cert-parser.c",
+        target_function="parse_x509_Validity",
+        old_snippet=(
+            "\tif (not_before >= not_after) {\n"
+            "\t\tret = -X509_FILE_LINE_NUM_ERR;\n"
+            "\t\tERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);\n"
+            "\t\tgoto out;\n"
+            "\t}"
+        ),
+        new_snippet=(
+            "\tif (0 && (not_before >= not_after)) {\n"
+            "\t\tret = -X509_FILE_LINE_NUM_ERR;\n"
+            "\t\tERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);\n"
+            "\t\tgoto out;\n"
+            "\t}"
+        ),
+    ),
+    MutantSpec(
+        mutant_id="mut_crl_skip_sig_alg_match",
+        description="Skips outer vs tbsCertList signatureAlgorithm equality check in parse_x509_crl_signatureAlgorithm",
+        target_file="x509-crl-parser.c",
+        target_function="parse_x509_crl_signatureAlgorithm",
+        old_snippet="\tret = bufs_differ(crl + ctx->tbs_sig_alg_start, crl + off, prev_len);",
+        new_snippet="\tret = 0;",
+    ),
+    MutantSpec(
+        mutant_id="mut_pki_bridge_skip_on_curve",
+        description="Skips P-384 affine on-curve validation in x509_p384_extract_spki_point",
+        target_file="x509-pki-bridge.c",
+        target_function="x509_p384_extract_spki_point",
+        old_snippet="if (p384_ec_is_point_affine(aff) != 1U) {",
+        new_snippet="if (0 && (p384_ec_is_point_affine(aff) != 1U)) {",
+    ),
 )
 
 WP_MUTANT_PROVERS = "alt-ergo,cvc5"
 WP_MUTANT_TIMEOUT = "15"
+
+RTE_GOAL_RE = re.compile(
+    r"(?:^|_)rte_|(?:^|_)(?:mem_access|signed_overflow|unsigned_overflow|index_bound|shift"
+    r"|division_by_zero|signed_downcast|unsigned_downcast|pointer_downcast|float_to_int)(?:_|$)",
+    re.IGNORECASE,
+)
+ENSURES_GOAL_RE = re.compile(r"(?:^|_)ensures(?:_|$)", re.IGNORECASE)
+ASSERT_GOAL_RE = re.compile(r"(?:^|_)assert(?:_|$)", re.IGNORECASE)
 
 ANSSI_WP_SOURCES: tuple[str, ...] = (
     "x509-utils.c",
@@ -158,6 +230,7 @@ ANSSI_WP_SOURCES: tuple[str, ...] = (
     "x509-crl-parser.c",
     "x509-cert-parser.c",
     "x509-parser.c",
+    "x509-pki-bridge.c",
 )
 
 LOCAL_KAT_C_SOURCES: tuple[str, ...] = (
@@ -285,15 +358,28 @@ def parse_wp_json(path: pathlib.Path) -> tuple[int, list[dict[str, Any]]]:
     return len(goals), non_valid
 
 
+def is_rte_goal(goal_name: str) -> bool:
+    return bool(RTE_GOAL_RE.search(goal_name))
+
+
+def classify_non_valid_goals(non_valid: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int, int]:
+    non_rte = [g for g in non_valid if not is_rte_goal(str(g.get("goal") or ""))]
+    ensures_cnt = sum(1 for g in non_rte if ENSURES_GOAL_RE.search(str(g.get("goal") or "")))
+    assert_cnt = sum(1 for g in non_rte if ASSERT_GOAL_RE.search(str(g.get("goal") or "")))
+    return non_rte, ensures_cnt, assert_cnt
+
+
 def run_baseline_wp_check(
     target_file: str,
     target_function: str,
     c_dir: pathlib.Path,
+    sibling_dirs: dict[str, pathlib.Path],
     fc_bin: str,
     wp_share: pathlib.Path,
 ) -> dict[str, Any]:
     """Verify the unmutated target function proves 100% cleanly at the exact mutant WP settings."""
     t0 = time.monotonic()
+    cpp_extra = " ".join(f"-I{sibling_dirs[key]}" for key, _, _, _ in SIBLING_SPECS)
     with tempfile.TemporaryDirectory(prefix=f"anssi_x509_base_{target_function}_") as td:
         work = pathlib.Path(td)
         for src in sorted(c_dir.iterdir()):
@@ -309,6 +395,7 @@ def run_baseline_wp_check(
             "exec",
             "--",
             fc_bin,
+            f"-cpp-extra-args={cpp_extra}",
             "-wp",
             "-wp-rte",
             "-wp-no-init-const",
@@ -351,6 +438,7 @@ def run_mutant(
     wp_share: pathlib.Path,
 ) -> dict[str, Any]:
     t0 = time.monotonic()
+    cpp_extra = " ".join(f"-I{sibling_dirs[key]}" for key, _, _, _ in SIBLING_SPECS)
     with tempfile.TemporaryDirectory(prefix=f"anssi_x509_{spec.mutant_id}_") as td:
         work = pathlib.Path(td)
         for src in sorted(c_dir.iterdir()):
@@ -372,6 +460,7 @@ def run_mutant(
             "exec",
             "--",
             fc_bin,
+            f"-cpp-extra-args={cpp_extra}",
             "-wp",
             "-wp-rte",
             "-wp-no-init-const",
@@ -393,10 +482,12 @@ def run_mutant(
         ]
         wp_res = subprocess.run(wp_cmd, cwd=str(work), capture_output=True, text=True, check=False)
         total_goals, non_valid = parse_wp_json(wp_json)
-        # Require semantic contract rejection (actual WP goals generated & >=1 non-valid), not a syntax/parse error
-        wp_rejected = wp_res.returncode == 0 and total_goals > 0 and len(non_valid) > 0
+        non_rte_failed, failed_ensures_count, failed_assert_count = classify_non_valid_goals(non_valid)
+        # Require non-RTE semantic contract rejection (not a syntax error or RTE-only failure)
+        wp_non_rte_rejected = wp_res.returncode == 0 and total_goals > 0 and len(non_rte_failed) > 0
+        wp_rejected = wp_non_rte_rejected
 
-        # Compile and run the 11-TU production KAT harness to confirm runtime rejection
+        # Compile and run the 12-TU production KAT harness to confirm runtime rejection
         kat_bin = work / "kat_mut"
         inc_flags = [f"-I{work}", *(f"-I{sibling_dirs[key]}" for key, _, _, _ in SIBLING_SPECS)]
         sib_srcs = [str(sibling_dirs[key] / s) for key, _, _, sources in SIBLING_SPECS for s in sources]
@@ -431,7 +522,12 @@ def run_mutant(
         "wp_exit_code": wp_res.returncode,
         "wp_goals_total": total_goals,
         "wp_non_valid_count": len(non_valid),
+        "wp_failed_non_rte_count": len(non_rte_failed),
+        "wp_failed_ensures_count": failed_ensures_count,
+        "wp_failed_assert_count": failed_assert_count,
         "wp_non_valid_goals": non_valid[:5],
+        "wp_non_rte_failed_goals": non_rte_failed[:5],
+        "wp_non_rte_rejected": wp_non_rte_rejected,
         "wp_rejected": wp_rejected,
         "kat_compiled": kat_compiled,
         "kat_exit_code": kat_rc,
@@ -443,7 +539,7 @@ def run_mutant(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run 10 adversarial ANSSI x509-parser single-defect mutants against WP + KAT."
+        description="Run 15 adversarial ANSSI x509-parser + PKI bridge single-defect mutants against WP + KAT."
     )
     parser.add_argument("--out", type=pathlib.Path, default=None, help="Output JSON report path")
     parser.add_argument("--mlw-dir", type=pathlib.Path, default=None, help="Canonical proved .mlw directory")
@@ -511,7 +607,7 @@ def main(argv: list[str] | None = None) -> int:
 
         baseline_checks: list[dict[str, Any]] = []
         for tf, fn in seen_targets:
-            bres = run_baseline_wp_check(tf, fn, c_dir, fc_bin, wp_share)
+            bres = run_baseline_wp_check(tf, fn, c_dir, sibling_dirs, fc_bin, wp_share)
             baseline_checks.append(bres)
             print(
                 f"[mutants-baseline] {tf}:{fn}: passed={bres['passed']} "
@@ -525,15 +621,23 @@ def main(argv: list[str] | None = None) -> int:
             results.append(res)
             print(
                 f"[mutants] {spec.mutant_id} ({spec.target_file}:{spec.target_function}): "
-                f"wp_rejected={res['wp_rejected']} (non_valid={res['wp_non_valid_count']}/{res['wp_goals_total']}), "
+                f"wp_rejected={res['wp_rejected']} "
+                f"(non_rte={res['wp_failed_non_rte_count']}, ensures={res['wp_failed_ensures_count']}, "
+                f"assert={res['wp_failed_assert_count']}, non_valid={res['wp_non_valid_count']}/{res['wp_goals_total']}), "
                 f"kat_rejected={res['kat_rejected']} (compiled={res['kat_compiled']}, rc={res['kat_exit_code']}) "
                 f"[{res['elapsed_seconds']}s]"
             )
 
     baseline_all_passed = all(b["passed"] for b in baseline_checks)
     wp_rejected_count = sum(1 for r in results if r["wp_rejected"])
+    wp_non_rte_rejected_count = sum(1 for r in results if r["wp_non_rte_rejected"])
     kat_rejected_count = sum(1 for r in results if r["kat_rejected"])
-    all_passed = baseline_all_passed and wp_rejected_count == len(MUTANTS) and kat_rejected_count == len(MUTANTS)
+    all_passed = (
+        baseline_all_passed
+        and wp_rejected_count == len(MUTANTS)
+        and wp_non_rte_rejected_count == len(MUTANTS)
+        and kat_rejected_count == len(MUTANTS)
+    )
 
     report = {
         "tool": fc_bin,
@@ -545,6 +649,7 @@ def main(argv: list[str] | None = None) -> int:
         "baseline_checks": baseline_checks,
         "mutants_total": len(MUTANTS),
         "wp_rejected_count": wp_rejected_count,
+        "wp_non_rte_rejected_count": wp_non_rte_rejected_count,
         "kat_rejected_count": kat_rejected_count,
         "elapsed_seconds": round(time.monotonic() - t_start, 3),
         "mutants": results,
@@ -553,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"[mutants] Summary: baseline_passed={baseline_all_passed} "
         f"({sum(1 for b in baseline_checks if b['passed'])}/{len(baseline_checks)}), "
-        f"WP rejected {wp_rejected_count}/{len(MUTANTS)}, "
+        f"WP non-RTE rejected {wp_non_rte_rejected_count}/{len(MUTANTS)}, "
         f"KAT rejected {kat_rejected_count}/{len(MUTANTS)}."
     )
     return 0 if all_passed else 1

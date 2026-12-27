@@ -8,12 +8,16 @@
  *   - ZERO 2D arrays (flat 1D buffers for CertifiedEvaLower),
  *   - ZERO short-circuit && / || inside if statements (split for CilClightBridge_core),
  *   - ZERO __uint128_t, ZERO dynamic allocation, ZERO pointer-aliasing casts,
+ *   - Closed zero-axiom ACSL contracts (requires/ensures/assigns) checked by Eva,
+ *   - Signed int32_t buffer lengths with explicit slice-bound guards so Rocq
+ *     CertifiedEvaRelChecker certifies every helper, DER primitive, core X.509
+ *     cert/CRL parser, relaxed wrapper, and main via PRRemGe/PRSubDef invariants,
  *   - Explicitly zero-initialized local scratch buffers for clean Eva (--slevel 256),
  *   - Mirrors strict DER length/tag/integer/boolean/NULL/UTCTime/bufs_differ codecs
  *     plus X.509v3 certificate & X.509v2 CRL outer SEQUENCE, version, trailing-byte,
  *     validity-order, extension-boolean, sigAlg-match, and relaxed-stream checks
  *     over concrete manifest DER vectors from reference/ANSSI_X509_MANIFEST.json,
- *   - Rocq CilClightBridge_core + CertifiedEvaChecker + CompCert 3.18 parity
+ *   - Rocq CilClightBridge_core + CertifiedEvaRelChecker + CompCert 3.18 parity
  *     across x86_64-linux, aarch64-linux, and riscv64-linux.
  *
  * Emits: CERTC_DIGEST=<8-hex>
@@ -23,12 +27,22 @@
 /*@ assigns \nothing; */
 extern int putchar(int c);
 
-/* Pure scalar helpers verified by Rocq CertifiedEvaChecker post-fixpoint check */
+/* Pure scalar helpers verified by Rocq CertifiedEvaRelChecker post-fixpoint check */
+
+/*@
+  requires 0 <= hdr_len <= 1024;
+  requires 0 <= content_len <= 65536;
+  ensures 0 <= \result <= 66560;
+*/
 int32_t x509_tlv_total_bytes(int32_t hdr_len, int32_t content_len) {
   int32_t total = hdr_len + content_len;
   return total;
 }
 
+/*@
+  requires 0 <= content_len <= 16777215;
+  ensures 1 <= \result <= 4;
+*/
 int32_t x509_der_len_header_bytes(int32_t content_len) {
   if (content_len < 128) {
     return 1;
@@ -42,6 +56,11 @@ int32_t x509_der_len_header_bytes(int32_t content_len) {
   return 4;
 }
 
+/*@
+  requires 0 <= start_off <= 65536;
+  requires 0 <= slice_len <= 65536;
+  ensures 0 <= \result <= 131072;
+*/
 int32_t x509_slice_end_offset(int32_t start_off, int32_t slice_len) {
   int32_t end_off = start_off + slice_len;
   return end_off;
@@ -257,36 +276,34 @@ static const uint8_t VEC_CRL_P384_NO_REVOKED[290] = {
   0xFDU, 0x23U
 };
 
-static void init_zero_bytes(uint8_t *buf, uint32_t len) {
-  uint32_t i = 0U;
-  while ((i + 4U) <= len) {
-    buf[i + 0U] = 0U;
-    buf[i + 1U] = 0U;
-    buf[i + 2U] = 0U;
-    buf[i + 3U] = 0U;
-    i = i + 4U;
-  }
-  while (i < len) {
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid(buf + (0 .. len - 1));
+*/
+static void init_zero_bytes(uint8_t *buf, int32_t len) {
+  int32_t i;
+  for (i = 0; i < len; i = i + 1) {
     buf[i] = 0U;
-    i = i + 1U;
   }
 }
 
-static void copy_bytes(uint8_t *dst, const uint8_t *src, uint32_t len) {
-  uint32_t i = 0U;
-  while ((i + 4U) <= len) {
-    dst[i + 0U] = src[i + 0U];
-    dst[i + 1U] = src[i + 1U];
-    dst[i + 2U] = src[i + 2U];
-    dst[i + 3U] = src[i + 3U];
-    i = i + 4U;
-  }
-  while (i < len) {
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid(dst + (0 .. len - 1));
+  requires len == 0 || \valid_read(src + (0 .. len - 1));
+*/
+static void copy_bytes(uint8_t *dst, const uint8_t *src, int32_t len) {
+  int32_t i;
+  for (i = 0; i < len; i = i + 1) {
     dst[i] = src[i];
-    i = i + 1U;
   }
 }
 
+/*@
+  requires \valid(s);
+  ensures s->tbs_start == 0U && s->tbs_len == 0U && s->version == 0U;
+  ensures s->subject_issuer_identical == 0U;
+*/
 static void certc_cert_summary_init(certc_cert_summary_t *s) {
   s->tbs_start = 0U;
   s->tbs_len = 0U;
@@ -312,6 +329,11 @@ static void certc_cert_summary_init(certc_cert_summary_t *s) {
   s->sig_len = 0U;
 }
 
+/*@
+  requires \valid(s);
+  ensures s->tbs_start == 0U && s->tbs_len == 0U && s->version == 0U;
+  ensures s->has_revoked_certs == 0U;
+*/
 static void certc_crl_summary_init(certc_crl_summary_t *s) {
   s->tbs_start = 0U;
   s->tbs_len = 0U;
@@ -333,9 +355,15 @@ static void certc_crl_summary_init(certc_crl_summary_t *s) {
  * Layer 1: Core DER & Utility Primitives (mirroring x509-utils.c / x509-common.c)
  * ========================================================================= */
 
-static int32_t certc_bufs_differ(const uint8_t *b1, const uint8_t *b2, uint32_t n) {
-  uint32_t i;
-  for (i = 0U; i < n; i = i + 1U) {
+/*@
+  requires 0 <= n <= 65536;
+  requires n == 0 || \valid_read(b1 + (0 .. n - 1));
+  requires n == 0 || \valid_read(b2 + (0 .. n - 1));
+  ensures \result == 0 || \result == 1;
+*/
+static int32_t certc_bufs_differ(const uint8_t *b1, const uint8_t *b2, int32_t n) {
+  int32_t i;
+  for (i = 0; i < n; i = i + 1) {
     if (b1[i] != b2[i]) {
       return 1;
     }
@@ -343,6 +371,13 @@ static int32_t certc_bufs_differ(const uint8_t *b1, const uint8_t *b2, uint32_t 
   return 0;
 }
 
+/*@
+  requires 1950 <= year <= 2049;
+  requires 1 <= month <= 12;
+  requires 1 <= day <= 31;
+  requires hour <= 23 && minute <= 59 && sec <= 59;
+  ensures \result > 0ULL;
+*/
 static uint64_t certc_time_to_u64(uint16_t year, uint8_t month, uint8_t day,
                                   uint8_t hour, uint8_t minute, uint8_t sec) {
   uint64_t v = (uint64_t)sec;
@@ -354,14 +389,21 @@ static uint64_t certc_time_to_u64(uint16_t year, uint8_t month, uint8_t day,
   return v;
 }
 
-static int32_t certc_get_identifier(const uint8_t *buf, uint32_t len,
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(cls_out) && \valid(tag_out) && \valid(eaten_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> (*eaten_out == 1 && *cls_out <= 3U && *tag_out < 31U);
+*/
+static int32_t certc_get_identifier(const uint8_t *buf, int32_t len,
                                     uint32_t *cls_out, uint32_t *tag_out,
-                                    uint32_t *eaten_out) {
+                                    int32_t *eaten_out) {
   uint8_t b0;
   uint32_t cls;
   uint32_t tag;
 
-  if (len == 0U) {
+  if (len <= 0) {
     return -1;
   }
   b0 = buf[0];
@@ -372,131 +414,206 @@ static int32_t certc_get_identifier(const uint8_t *buf, uint32_t len,
   }
   *cls_out = cls;
   *tag_out = tag;
-  *eaten_out = 1U;
+  *eaten_out = 1;
   return 0;
 }
 
-static int32_t certc_get_length(const uint8_t *buf, uint32_t len,
-                                uint32_t *adv_len_out, uint32_t *eaten_out) {
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(adv_len_out) && \valid(eaten_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> (1 <= *eaten_out <= 5 && 0 <= *adv_len_out <= 65536);
+*/
+static int32_t certc_get_length(const uint8_t *buf, int32_t len,
+                                int32_t *adv_len_out, int32_t *eaten_out) {
   uint8_t b0;
-  uint32_t len_len;
+  int32_t len_len;
   uint32_t val;
-  uint32_t rbytes;
+  int32_t val_i;
+  int32_t rbytes;
   uint32_t min_allowed;
-  uint32_t i;
+  int32_t i;
 
-  if (len == 0U) {
+  if (len <= 0) {
     return -1;
   }
   b0 = buf[0];
   if ((b0 & 0x80U) == 0U) {
-    val = (uint32_t)(b0 & 0x7FU);
-    if (val > (len - 1U)) {
+    val_i = (int32_t)(b0 & 0x7FU);
+    if (val_i > (len - 1)) {
       return -1;
     }
-    *adv_len_out = val;
-    *eaten_out = 1U;
+    *adv_len_out = val_i;
+    *eaten_out = 1;
     return 0;
   }
   if (b0 == 0x80U) {
     return -1;
   }
-  len_len = (uint32_t)(b0 & 0x7FU);
-  if (len_len == 0U) {
+  len_len = (int32_t)(b0 & 0x7FU);
+  if (len_len <= 0) {
     return -1;
   }
-  if (len_len > 4U) {
+  if (len_len > 4) {
     return -1;
   }
-  rbytes = 1U + len_len;
+  rbytes = 1 + len_len;
   if (rbytes > len) {
     return -1;
   }
   val = 0U;
-  for (i = 0U; i < len_len; i = i + 1U) {
-    val = (val << 8U) | (uint32_t)buf[1U + i];
+  for (i = 1; i < rbytes; i = i + 1) {
+    val = (val << 8U) | (uint32_t)buf[i];
   }
   min_allowed = 0x80U;
-  if (len_len == 2U) {
+  if (len_len == 2) {
     min_allowed = 0x100U;
   }
-  if (len_len == 3U) {
+  if (len_len == 3) {
     min_allowed = 0x10000U;
   }
-  if (len_len == 4U) {
+  if (len_len == 4) {
     min_allowed = 0x1000000U;
   }
   if (val < min_allowed) {
     return -1;
   }
-  if (val > (len - rbytes)) {
+  if (val > 65536U) {
     return -1;
   }
-  *adv_len_out = val;
+  val_i = (int32_t)val;
+  if (val_i > (len - rbytes)) {
+    return -1;
+  }
+  *adv_len_out = val_i;
   *eaten_out = rbytes;
   return 0;
 }
 
-static int32_t certc_parse_id_len(const uint8_t *buf, uint32_t len,
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(parsed_out) && \valid(content_len_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> (2 <= *parsed_out <= 6 && 0 <= *content_len_out <= 65536);
+*/
+static int32_t certc_parse_id_len(const uint8_t *buf, int32_t len,
                                   uint32_t exp_class, uint32_t exp_type,
-                                  uint32_t *parsed_out, uint32_t *content_len_out) {
+                                  int32_t *parsed_out, int32_t *content_len_out) {
+  uint32_t cls_tmp = 0U;
+  uint32_t tag_tmp = 0U;
+  int32_t id_len_tmp = 0;
+  int32_t adv_len_tmp = 0;
+  int32_t l_len_tmp = 0;
   uint32_t cls = 0U;
   uint32_t tag = 0U;
-  uint32_t id_len = 0U;
-  uint32_t adv_len = 0U;
-  uint32_t l_len = 0U;
-  uint32_t hdr = 0U;
+  int32_t id_len = 0;
+  int32_t adv_len = 0;
+  int32_t l_len = 0;
+  int32_t rem = 0;
+  int32_t hdr = 0;
+  const uint8_t *sub;
   int32_t rc;
 
-  if (len == 0U) {
+  if (len <= 0) {
     return -1;
   }
-  rc = certc_get_identifier(buf, len, &cls, &tag, &id_len);
+  rc = certc_get_identifier(buf, len, &cls_tmp, &tag_tmp, &id_len_tmp);
   if (rc != 0) {
     return -1;
   }
+  cls = cls_tmp;
+  tag = tag_tmp;
+  id_len = id_len_tmp;
   if (cls != exp_class) {
     return -1;
   }
   if (tag != exp_type) {
     return -1;
   }
+  if (id_len <= 0) {
+    return -1;
+  }
   if (id_len >= len) {
     return -1;
   }
-  rc = certc_get_length(buf + id_len, len - id_len, &adv_len, &l_len);
+  rem = len - id_len;
+  if (rem <= 0) {
+    return -1;
+  }
+  sub = buf + id_len;
+  rc = certc_get_length(sub, rem, &adv_len_tmp, &l_len_tmp);
   if (rc != 0) {
     return -1;
   }
-  hdr = id_len + l_len;
-  if (adv_len > (len - hdr)) {
+  adv_len = adv_len_tmp;
+  l_len = l_len_tmp;
+  if (l_len <= 0) {
     return -1;
   }
+  if (l_len > rem) {
+    return -1;
+  }
+  if (adv_len < 0) {
+    return -1;
+  }
+  if (adv_len > (rem - l_len)) {
+    return -1;
+  }
+  hdr = id_len + l_len;
   *parsed_out = hdr;
   *content_len_out = adv_len;
   return 0;
 }
 
-static int32_t certc_parse_integer(const uint8_t *buf, uint32_t len,
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(hdr_len_out) && \valid(data_len_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> (2 <= *hdr_len_out <= 6 && 1 <= *data_len_out <= 65536);
+*/
+static int32_t certc_parse_integer(const uint8_t *buf, int32_t len,
                                    uint32_t exp_class, uint32_t exp_type,
                                    uint32_t non_negative,
-                                   uint32_t *hdr_len_out, uint32_t *data_len_out) {
-  uint32_t hlen = 0U;
-  uint32_t dlen = 0U;
+                                   int32_t *hdr_len_out, int32_t *data_len_out) {
+  int32_t hlen_tmp = 0;
+  int32_t dlen_tmp = 0;
+  int32_t hlen = 0;
+  int32_t dlen = 0;
+  int32_t rem = 0;
   int32_t rc;
   uint8_t b0;
   uint8_t b1;
+  const uint8_t *data;
 
-  rc = certc_parse_id_len(buf, len, exp_class, exp_type, &hlen, &dlen);
+  if (len <= 0) {
+    return -1;
+  }
+  rc = certc_parse_id_len(buf, len, exp_class, exp_type, &hlen_tmp, &dlen_tmp);
   if (rc != 0) {
     return -1;
   }
-  if (dlen == 0U) {
+  hlen = hlen_tmp;
+  dlen = dlen_tmp;
+  if (hlen <= 0) {
     return -1;
   }
-  b0 = buf[hlen];
-  if (dlen > 1U) {
-    b1 = buf[hlen + 1U];
+  if (hlen >= len) {
+    return -1;
+  }
+  rem = len - hlen;
+  if (dlen <= 0) {
+    return -1;
+  }
+  if (dlen > rem) {
+    return -1;
+  }
+  data = buf + hlen;
+  b0 = data[0];
+  if (dlen > 1) {
+    b1 = data[1];
     if (b0 == 0x00U) {
       if ((b1 & 0x80U) == 0U) {
         return -1;
@@ -518,9 +635,16 @@ static int32_t certc_parse_integer(const uint8_t *buf, uint32_t len,
   return 0;
 }
 
-static int32_t certc_parse_boolean(const uint8_t *buf, uint32_t len, uint32_t *eaten_out) {
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(eaten_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> *eaten_out == 3;
+*/
+static int32_t certc_parse_boolean(const uint8_t *buf, int32_t len, int32_t *eaten_out) {
   uint8_t v;
-  if (len < 3U) {
+  if (len < 3) {
     return -1;
   }
   if (buf[0] != CERTC_ASN1_BOOLEAN) {
@@ -535,12 +659,19 @@ static int32_t certc_parse_boolean(const uint8_t *buf, uint32_t len, uint32_t *e
       return -1;
     }
   }
-  *eaten_out = 3U;
+  *eaten_out = 3;
   return 0;
 }
 
-static int32_t certc_parse_null(const uint8_t *buf, uint32_t len, uint32_t *parsed_out) {
-  if (len != 2U) {
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(parsed_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> *parsed_out == 2;
+*/
+static int32_t certc_parse_null(const uint8_t *buf, int32_t len, int32_t *parsed_out) {
+  if (len != 2) {
     return -1;
   }
   if (buf[0] != CERTC_ASN1_NULL) {
@@ -549,10 +680,16 @@ static int32_t certc_parse_null(const uint8_t *buf, uint32_t len, uint32_t *pars
   if (buf[1] != 0x00U) {
     return -1;
   }
-  *parsed_out = 2U;
+  *parsed_out = 2;
   return 0;
 }
 
+/*@
+  requires \valid_read(p + (0 .. 1));
+  requires \valid(val_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> *val_out <= 99U;
+*/
 static int32_t certc_parse_2digits(const uint8_t *p, uint32_t *val_out) {
   uint8_t d0 = p[0];
   uint8_t d1 = p[1];
@@ -572,8 +709,15 @@ static int32_t certc_parse_2digits(const uint8_t *p, uint32_t *val_out) {
   return 0;
 }
 
-static int32_t certc_parse_utctime(const uint8_t *buf, uint32_t len,
-                                   uint32_t *eaten_out, uint64_t *ts_out) {
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(eaten_out) && \valid(ts_out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> (*eaten_out == 15 && *ts_out > 0ULL);
+*/
+static int32_t certc_parse_utctime(const uint8_t *buf, int32_t len,
+                                   int32_t *eaten_out, uint64_t *ts_out) {
   uint32_t yy = 0U;
   uint32_t mo = 0U;
   uint32_t dd = 0U;
@@ -582,7 +726,7 @@ static int32_t certc_parse_utctime(const uint8_t *buf, uint32_t len,
   uint32_t ss = 0U;
   uint16_t year;
 
-  if (len < 15U) {
+  if (len < 15) {
     return -1;
   }
   if (buf[0] != CERTC_ASN1_UTCTIME) {
@@ -594,22 +738,22 @@ static int32_t certc_parse_utctime(const uint8_t *buf, uint32_t len,
   if (buf[14] != 0x5AU) {
     return -1;
   }
-  if (certc_parse_2digits(buf + 2U, &yy) != 0) {
+  if (certc_parse_2digits(buf + 2, &yy) != 0) {
     return -1;
   }
-  if (certc_parse_2digits(buf + 4U, &mo) != 0) {
+  if (certc_parse_2digits(buf + 4, &mo) != 0) {
     return -1;
   }
-  if (certc_parse_2digits(buf + 6U, &dd) != 0) {
+  if (certc_parse_2digits(buf + 6, &dd) != 0) {
     return -1;
   }
-  if (certc_parse_2digits(buf + 8U, &hh) != 0) {
+  if (certc_parse_2digits(buf + 8, &hh) != 0) {
     return -1;
   }
-  if (certc_parse_2digits(buf + 10U, &mi) != 0) {
+  if (certc_parse_2digits(buf + 10, &mi) != 0) {
     return -1;
   }
-  if (certc_parse_2digits(buf + 12U, &ss) != 0) {
+  if (certc_parse_2digits(buf + 12, &ss) != 0) {
     return -1;
   }
   if (mo < 1U) {
@@ -640,7 +784,7 @@ static int32_t certc_parse_utctime(const uint8_t *buf, uint32_t len,
   }
   *ts_out = certc_time_to_u64(year, (uint8_t)mo, (uint8_t)dd,
                               (uint8_t)hh, (uint8_t)mi, (uint8_t)ss);
-  *eaten_out = 15U;
+  *eaten_out = 15;
   return 0;
 }
 
@@ -648,49 +792,179 @@ static int32_t certc_parse_utctime(const uint8_t *buf, uint32_t len,
  * Layer 2: X.509v3 Certificate & X.509v2 CRL Structural Core Parsers
  * ========================================================================= */
 
-static int32_t certc_check_extensions_seq(const uint8_t *buf, uint32_t len) {
-  uint32_t pos = 0U;
-  uint32_t eh = 0U;
-  uint32_t ed = 0U;
-  uint32_t oh = 0U;
-  uint32_t od = 0U;
-  uint32_t be = 0U;
-  uint32_t ovh = 0U;
-  uint32_t ovd = 0U;
-  uint32_t epos = 0U;
-  uint32_t eend = 0U;
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  ensures \result == 0 || \result == -1;
+*/
+static int32_t certc_check_extensions_seq(const uint8_t *buf, int32_t len) {
+  int32_t h_tmp = 0;
+  int32_t d_tmp = 0;
+  int32_t pos = 0;
+  int32_t eh = 0;
+  int32_t ed = 0;
+  int32_t oh = 0;
+  int32_t od = 0;
+  int32_t be = 0;
+  int32_t ovh = 0;
+  int32_t ovd = 0;
+  int32_t epos = 0;
+  int32_t eend = 0;
+  int32_t avail = 0;
+  int32_t sub_len = 0;
+  const uint8_t *sub;
 
-  if (len == 0U) {
+  if (len <= 0) {
     return -1;
   }
   while (pos < len) {
-    if (certc_parse_id_len(buf + pos, len - pos, CERTC_CLASS_UNIVERSAL,
-                           CERTC_ASN1_SEQUENCE, &eh, &ed) != 0) {
+    if (pos < 0) {
+      return -1;
+    }
+    avail = len - pos;
+    if (avail <= 0) {
+      return -1;
+    }
+    sub = buf + pos;
+    if (certc_parse_id_len(sub, avail, CERTC_CLASS_UNIVERSAL,
+                           CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+      return -1;
+    }
+    eh = h_tmp;
+    ed = d_tmp;
+    if (eh <= 0) {
+      return -1;
+    }
+    if (eh > avail) {
+      return -1;
+    }
+    if (ed < 0) {
+      return -1;
+    }
+    if (ed > (avail - eh)) {
       return -1;
     }
     epos = pos + eh;
+    if (epos < 0) {
+      return -1;
+    }
+    if (epos >= len) {
+      return -1;
+    }
     eend = epos + ed;
+    if (eend < epos) {
+      return -1;
+    }
     if (eend > len) {
       return -1;
     }
-    if (certc_parse_id_len(buf + epos, eend - epos, CERTC_CLASS_UNIVERSAL,
-                           CERTC_ASN1_OID, &oh, &od) != 0) {
+    avail = len - epos;
+    if (avail <= 0) {
+      return -1;
+    }
+    sub_len = eend - epos;
+    if (sub_len <= 0) {
+      return -1;
+    }
+    if (sub_len > avail) {
+      return -1;
+    }
+    sub = buf + epos;
+    if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                           CERTC_ASN1_OID, &h_tmp, &d_tmp) != 0) {
+      return -1;
+    }
+    oh = h_tmp;
+    od = d_tmp;
+    if (oh <= 0) {
+      return -1;
+    }
+    if (oh > sub_len) {
+      return -1;
+    }
+    if (od < 0) {
+      return -1;
+    }
+    if (od > (sub_len - oh)) {
       return -1;
     }
     epos = epos + oh + od;
+    if (epos < 0) {
+      return -1;
+    }
+    if (epos > eend) {
+      return -1;
+    }
     if (epos < eend) {
-      if (buf[epos] == CERTC_ASN1_BOOLEAN) {
-        if (certc_parse_boolean(buf + epos, eend - epos, &be) != 0) {
+      if (epos >= len) {
+        return -1;
+      }
+      avail = len - epos;
+      if (avail <= 0) {
+        return -1;
+      }
+      sub_len = eend - epos;
+      if (sub_len <= 0) {
+        return -1;
+      }
+      if (sub_len > avail) {
+        return -1;
+      }
+      sub = buf + epos;
+      if (sub[0] == CERTC_ASN1_BOOLEAN) {
+        if (certc_parse_boolean(sub, sub_len, &h_tmp) != 0) {
+          return -1;
+        }
+        be = h_tmp;
+        if (be <= 0) {
+          return -1;
+        }
+        if (be > sub_len) {
           return -1;
         }
         epos = epos + be;
+        if (epos > eend) {
+          return -1;
+        }
       }
     }
-    if (certc_parse_id_len(buf + epos, eend - epos, CERTC_CLASS_UNIVERSAL,
-                           CERTC_ASN1_OCTET_STRING, &ovh, &ovd) != 0) {
+    if (epos < 0) {
       return -1;
     }
-    if ((epos + ovh + ovd) != eend) {
+    if (epos >= len) {
+      return -1;
+    }
+    avail = len - epos;
+    if (avail <= 0) {
+      return -1;
+    }
+    sub_len = eend - epos;
+    if (sub_len <= 0) {
+      return -1;
+    }
+    if (sub_len > avail) {
+      return -1;
+    }
+    sub = buf + epos;
+    if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                           CERTC_ASN1_OCTET_STRING, &h_tmp, &d_tmp) != 0) {
+      return -1;
+    }
+    ovh = h_tmp;
+    ovd = d_tmp;
+    if (ovh <= 0) {
+      return -1;
+    }
+    if (ovh > sub_len) {
+      return -1;
+    }
+    if (ovd < 0) {
+      return -1;
+    }
+    if (ovd > (sub_len - ovh)) {
+      return -1;
+    }
+    if ((ovh + ovd) != sub_len) {
       return -1;
     }
     pos = eend;
@@ -698,60 +972,116 @@ static int32_t certc_check_extensions_seq(const uint8_t *buf, uint32_t len) {
   return 0;
 }
 
-static int32_t certc_parse_x509_cert_core(certc_cert_summary_t *out,
-                                          const uint8_t *buf, uint32_t len) {
-  uint32_t seq_h = 0U;
-  uint32_t seq_d = 0U;
-  uint32_t tbs_h = 0U;
-  uint32_t tbs_d = 0U;
-  uint32_t tbs_pos = 0U;
-  uint32_t tbs_end = 0U;
-  uint32_t vh = 0U;
-  uint32_t vd = 0U;
-  uint32_t ih = 0U;
-  uint32_t id = 0U;
-  uint32_t sh = 0U;
-  uint32_t sd = 0U;
-  uint32_t sah = 0U;
-  uint32_t sad = 0U;
-  uint32_t issh = 0U;
-  uint32_t issd = 0U;
-  uint32_t valh = 0U;
-  uint32_t vald = 0U;
-  uint32_t nb_eaten = 0U;
-  uint32_t na_eaten = 0U;
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(out);
+  ensures \result == 0 || \result == -1 || \result == -3;
+  ensures \result == 0 ==> (out->version == 2U && out->tbs_len > 0U && out->sig_len > 0U);
+*/
+static int32_t certc_parse_x509_cert_core(const uint8_t *buf, int32_t len,
+                                          certc_cert_summary_t *out) {
+  int32_t h_tmp = 0;
+  int32_t d_tmp = 0;
+  uint64_t ts_tmp = 0ULL;
+  int32_t seq_h = 0;
+  int32_t seq_d = 0;
+  int32_t tbs_h = 0;
+  int32_t tbs_d = 0;
+  int32_t tbs_pos = 0;
+  int32_t tbs_end = 0;
+  int32_t vh = 0;
+  int32_t vd = 0;
+  int32_t ih = 0;
+  int32_t id = 0;
+  int32_t sh = 0;
+  int32_t sd = 0;
+  int32_t sah = 0;
+  int32_t sad = 0;
+  int32_t issh = 0;
+  int32_t issd = 0;
+  int32_t valh = 0;
+  int32_t vald = 0;
+  int32_t nb_eaten = 0;
+  int32_t na_eaten = 0;
   uint64_t nb_u64 = 0ULL;
   uint64_t na_u64 = 0ULL;
-  uint32_t subh = 0U;
-  uint32_t subd = 0U;
-  uint32_t sph = 0U;
-  uint32_t spd = 0U;
-  uint32_t algh = 0U;
-  uint32_t algd = 0U;
-  uint32_t pkh = 0U;
-  uint32_t pkd = 0U;
-  uint32_t exh = 0U;
-  uint32_t exd = 0U;
-  uint32_t esh = 0U;
-  uint32_t esd = 0U;
-  uint32_t sigh = 0U;
-  uint32_t sigd = 0U;
-  uint32_t off = 0U;
-  uint32_t vpos = 0U;
-  uint32_t vend = 0U;
-  uint32_t pk_off = 0U;
-  uint32_t sp_end = 0U;
-  uint32_t prev_len = 0U;
+  int32_t subh = 0;
+  int32_t subd = 0;
+  int32_t sph = 0;
+  int32_t spd = 0;
+  int32_t algh = 0;
+  int32_t algd = 0;
+  int32_t pkh = 0;
+  int32_t pkd = 0;
+  int32_t exh = 0;
+  int32_t exd = 0;
+  int32_t esh = 0;
+  int32_t esd = 0;
+  int32_t sigh = 0;
+  int32_t sigd = 0;
+  int32_t off = 0;
+  int32_t vpos = 0;
+  int32_t vend = 0;
+  int32_t pk_off = 0;
+  int32_t sp_end = 0;
+  int32_t iss_start = 0;
+  int32_t iss_len = 0;
+  int32_t subj_start = 0;
+  int32_t subj_len = 0;
+  int32_t tbs_sa_start = 0;
+  int32_t tbs_sa_len = 0;
+  int32_t avail = 0;
+  int32_t avail2 = 0;
+  int32_t sub_len = 0;
+  int32_t tmp_off = 0;
+  const uint8_t *sub;
+  const uint8_t *sub2;
   uint8_t ver = 0U;
 
-  certc_cert_summary_init(out);
-  if (len == 0U) {
+  out->tbs_start = 0U;
+  out->tbs_len = 0U;
+  out->version = 0U;
+  out->serial_start = 0U;
+  out->serial_len = 0U;
+  out->tbs_sig_alg_start = 0U;
+  out->tbs_sig_alg_len = 0U;
+  out->issuer_start = 0U;
+  out->issuer_len = 0U;
+  out->not_before = 0ULL;
+  out->not_after = 0ULL;
+  out->subject_start = 0U;
+  out->subject_len = 0U;
+  out->subject_issuer_identical = 0U;
+  out->spki_start = 0U;
+  out->spki_len = 0U;
+  out->spki_pub_key_start = 0U;
+  out->spki_pub_key_len = 0U;
+  out->sig_alg_start = 0U;
+  out->sig_alg_len = 0U;
+  out->sig_start = 0U;
+  out->sig_len = 0U;
+  if (len <= 0) {
     return -1;
   }
 
   /* 1. Outer SEQUENCE must consume the entire buffer (no trailing bytes) */
   if (certc_parse_id_len(buf, len, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
-                         &seq_h, &seq_d) != 0) {
+                         &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  seq_h = h_tmp;
+  seq_d = d_tmp;
+  if (seq_h <= 0) {
+    return -1;
+  }
+  if (seq_h > len) {
+    return -1;
+  }
+  if (seq_d < 0) {
+    return -1;
+  }
+  if (seq_d > (len - seq_h)) {
     return -1;
   }
   if ((seq_h + seq_d) != len) {
@@ -760,82 +1090,353 @@ static int32_t certc_parse_x509_cert_core(certc_cert_summary_t *out,
   off = seq_h;
 
   /* 2. tbsCertificate SEQUENCE */
-  if (certc_parse_id_len(buf + off, len - off, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &tbs_h, &tbs_d) != 0) {
+  if (off >= len) {
     return -1;
   }
-  out->tbs_start = off;
-  out->tbs_len = tbs_h + tbs_d;
+  avail = len - off;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub = buf + off;
+  if (certc_parse_id_len(sub, avail, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  tbs_h = h_tmp;
+  tbs_d = d_tmp;
+  if (tbs_h <= 0) {
+    return -1;
+  }
+  if (tbs_h > avail) {
+    return -1;
+  }
+  if (tbs_d < 0) {
+    return -1;
+  }
+  if (tbs_d > (avail - tbs_h)) {
+    return -1;
+  }
+  out->tbs_start = (uint32_t)off;
+  out->tbs_len = (uint32_t)(tbs_h + tbs_d);
   tbs_pos = off + tbs_h;
-  tbs_end = off + tbs_h + tbs_d;
+  if (tbs_pos >= len) {
+    return -1;
+  }
+  tbs_end = tbs_pos + tbs_d;
+  if (tbs_end > len) {
+    return -1;
+  }
 
   /* 2a. version [0] EXPLICIT INTEGER (must be v3 == 2) */
-  if (certc_parse_id_len(buf + tbs_pos, tbs_end - tbs_pos,
-                         CERTC_CLASS_CONTEXT_SPECIFIC, 0U, &vh, &vd) != 0) {
+  avail = len - tbs_pos;
+  if (avail <= 0) {
     return -1;
   }
-  if (certc_parse_integer(buf + tbs_pos + vh, vd, CERTC_CLASS_UNIVERSAL,
-                          CERTC_ASN1_INTEGER, 1U, &ih, &id) != 0) {
+  sub_len = tbs_end - tbs_pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tbs_pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_CONTEXT_SPECIFIC, 0U, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  vh = h_tmp;
+  vd = d_tmp;
+  if (vh <= 0) {
+    return -1;
+  }
+  if (vh > sub_len) {
+    return -1;
+  }
+  if (vd <= 0) {
+    return -1;
+  }
+  if (vd > (sub_len - vh)) {
+    return -1;
+  }
+  tmp_off = tbs_pos + vh;
+  if (tmp_off >= len) {
+    return -1;
+  }
+  avail = len - tmp_off;
+  if (avail <= 0) {
+    return -1;
+  }
+  if (vd > avail) {
+    return -1;
+  }
+  sub = buf + tmp_off;
+  if (certc_parse_integer(sub, vd, CERTC_CLASS_UNIVERSAL,
+                          CERTC_ASN1_INTEGER, 1U, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  ih = h_tmp;
+  id = d_tmp;
+  if (ih <= 0) {
+    return -1;
+  }
+  if (ih > vd) {
+    return -1;
+  }
+  if (id != 1) {
     return -1;
   }
   if ((ih + id) != vd) {
     return -1;
   }
-  if (id != 1U) {
+  tmp_off = tmp_off + ih;
+  if (tmp_off >= len) {
     return -1;
   }
-  ver = buf[tbs_pos + vh + ih];
+  avail = len - tmp_off;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub = buf + tmp_off;
+  ver = sub[0];
   if (ver != 2U) {
     return -3;
   }
   out->version = (uint32_t)ver;
   tbs_pos = tbs_pos + vh + vd;
+  if (tbs_pos >= len) {
+    return -1;
+  }
+  if (tbs_pos > tbs_end) {
+    return -1;
+  }
 
   /* 2b. serialNumber INTEGER */
-  if (certc_parse_integer(buf + tbs_pos, tbs_end - tbs_pos, CERTC_CLASS_UNIVERSAL,
-                          CERTC_ASN1_INTEGER, 0U, &sh, &sd) != 0) {
+  avail = len - tbs_pos;
+  if (avail <= 0) {
     return -1;
   }
-  out->serial_start = tbs_pos + sh;
-  out->serial_len = sd;
+  sub_len = tbs_end - tbs_pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tbs_pos;
+  if (certc_parse_integer(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                          CERTC_ASN1_INTEGER, 0U, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  sh = h_tmp;
+  sd = d_tmp;
+  if (sh <= 0) {
+    return -1;
+  }
+  if (sh > sub_len) {
+    return -1;
+  }
+  if (sd <= 0) {
+    return -1;
+  }
+  if (sd > (sub_len - sh)) {
+    return -1;
+  }
+  out->serial_start = (uint32_t)(tbs_pos + sh);
+  out->serial_len = (uint32_t)sd;
   tbs_pos = tbs_pos + sh + sd;
+  if (tbs_pos >= len) {
+    return -1;
+  }
+  if (tbs_pos > tbs_end) {
+    return -1;
+  }
 
   /* 2c. inner signature AlgorithmIdentifier SEQUENCE */
-  if (certc_parse_id_len(buf + tbs_pos, tbs_end - tbs_pos, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &sah, &sad) != 0) {
+  avail = len - tbs_pos;
+  if (avail <= 0) {
     return -1;
   }
-  out->tbs_sig_alg_start = tbs_pos;
-  out->tbs_sig_alg_len = sah + sad;
-  tbs_pos = tbs_pos + sah + sad;
+  sub_len = tbs_end - tbs_pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tbs_pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  sah = h_tmp;
+  sad = d_tmp;
+  if (sah <= 0) {
+    return -1;
+  }
+  if (sah > sub_len) {
+    return -1;
+  }
+  if (sad < 0) {
+    return -1;
+  }
+  if (sad > (sub_len - sah)) {
+    return -1;
+  }
+  tbs_sa_start = tbs_pos;
+  tbs_sa_len = sah + sad;
+  if (tbs_sa_len > sub_len) {
+    return -1;
+  }
+  out->tbs_sig_alg_start = (uint32_t)tbs_sa_start;
+  out->tbs_sig_alg_len = (uint32_t)tbs_sa_len;
+  tbs_pos = tbs_pos + tbs_sa_len;
+  if (tbs_pos >= len) {
+    return -1;
+  }
+  if (tbs_pos > tbs_end) {
+    return -1;
+  }
 
   /* 2d. issuer Name SEQUENCE */
-  if (certc_parse_id_len(buf + tbs_pos, tbs_end - tbs_pos, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &issh, &issd) != 0) {
+  avail = len - tbs_pos;
+  if (avail <= 0) {
     return -1;
   }
-  if (issd == 0U) {
+  sub_len = tbs_end - tbs_pos;
+  if (sub_len <= 0) {
     return -1;
   }
-  out->issuer_start = tbs_pos;
-  out->issuer_len = issh + issd;
-  tbs_pos = tbs_pos + issh + issd;
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tbs_pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  issh = h_tmp;
+  issd = d_tmp;
+  if (issh <= 0) {
+    return -1;
+  }
+  if (issh > sub_len) {
+    return -1;
+  }
+  if (issd <= 0) {
+    return -1;
+  }
+  if (issd > (sub_len - issh)) {
+    return -1;
+  }
+  iss_start = tbs_pos;
+  iss_len = issh + issd;
+  if (iss_len > sub_len) {
+    return -1;
+  }
+  out->issuer_start = (uint32_t)iss_start;
+  out->issuer_len = (uint32_t)iss_len;
+  tbs_pos = tbs_pos + iss_len;
+  if (tbs_pos >= len) {
+    return -1;
+  }
+  if (tbs_pos > tbs_end) {
+    return -1;
+  }
 
   /* 2e. validity SEQUENCE { notBefore, notAfter } with notBefore < notAfter */
-  if (certc_parse_id_len(buf + tbs_pos, tbs_end - tbs_pos, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &valh, &vald) != 0) {
+  avail = len - tbs_pos;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub_len = tbs_end - tbs_pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tbs_pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  valh = h_tmp;
+  vald = d_tmp;
+  if (valh <= 0) {
+    return -1;
+  }
+  if (valh > sub_len) {
+    return -1;
+  }
+  if (vald <= 0) {
+    return -1;
+  }
+  if (vald > (sub_len - valh)) {
     return -1;
   }
   vpos = tbs_pos + valh;
+  if (vpos >= len) {
+    return -1;
+  }
+  if (vpos > tbs_end) {
+    return -1;
+  }
   vend = vpos + vald;
-  if (certc_parse_utctime(buf + vpos, vend - vpos, &nb_eaten, &nb_u64) != 0) {
+  if (vend > tbs_end) {
+    return -1;
+  }
+
+  avail = len - vpos;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub_len = vend - vpos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + vpos;
+  if (certc_parse_utctime(sub, sub_len, &h_tmp, &ts_tmp) != 0) {
+    return -1;
+  }
+  nb_eaten = h_tmp;
+  nb_u64 = ts_tmp;
+  if (nb_eaten <= 0) {
+    return -1;
+  }
+  if (nb_eaten > sub_len) {
     return -1;
   }
   vpos = vpos + nb_eaten;
-  if (certc_parse_utctime(buf + vpos, vend - vpos, &na_eaten, &na_u64) != 0) {
+  if (vpos >= len) {
     return -1;
   }
-  if ((vpos + na_eaten) != vend) {
+  if (vpos > vend) {
+    return -1;
+  }
+
+  avail = len - vpos;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub_len = vend - vpos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + vpos;
+  if (certc_parse_utctime(sub, sub_len, &h_tmp, &ts_tmp) != 0) {
+    return -1;
+  }
+  na_eaten = h_tmp;
+  na_u64 = ts_tmp;
+  if (na_eaten <= 0) {
+    return -1;
+  }
+  if (na_eaten != sub_len) {
     return -1;
   }
   if (nb_u64 >= na_u64) {
@@ -844,131 +1445,433 @@ static int32_t certc_parse_x509_cert_core(certc_cert_summary_t *out,
   out->not_before = nb_u64;
   out->not_after = na_u64;
   tbs_pos = vend;
+  if (tbs_pos >= len) {
+    return -1;
+  }
 
   /* 2f. subject Name SEQUENCE */
-  if (certc_parse_id_len(buf + tbs_pos, tbs_end - tbs_pos, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &subh, &subd) != 0) {
+  avail = len - tbs_pos;
+  if (avail <= 0) {
     return -1;
   }
-  out->subject_start = tbs_pos;
-  out->subject_len = subh + subd;
-  if (out->issuer_len == out->subject_len) {
-    if (certc_bufs_differ(buf + out->issuer_start, buf + out->subject_start,
-                          out->issuer_len) == 0) {
-      out->subject_issuer_identical = 1U;
+  sub_len = tbs_end - tbs_pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tbs_pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  subh = h_tmp;
+  subd = d_tmp;
+  if (subh <= 0) {
+    return -1;
+  }
+  if (subh > sub_len) {
+    return -1;
+  }
+  if (subd < 0) {
+    return -1;
+  }
+  if (subd > (sub_len - subh)) {
+    return -1;
+  }
+  subj_start = tbs_pos;
+  subj_len = subh + subd;
+  if (subj_len > sub_len) {
+    return -1;
+  }
+  out->subject_start = (uint32_t)subj_start;
+  out->subject_len = (uint32_t)subj_len;
+  if (iss_len == subj_len) {
+    if (iss_start < len) {
+      avail = len - iss_start;
+      if (avail > 0) {
+        if (iss_len <= avail) {
+          sub = buf + iss_start;
+          if (subj_start < len) {
+            avail2 = len - subj_start;
+            if (avail2 > 0) {
+              if (iss_len <= avail2) {
+                sub2 = buf + subj_start;
+                if (certc_bufs_differ(sub, sub2, iss_len) == 0) {
+                  out->subject_issuer_identical = 1U;
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
-  tbs_pos = tbs_pos + subh + subd;
+  tbs_pos = tbs_pos + subj_len;
+  if (tbs_pos >= len) {
+    return -1;
+  }
+  if (tbs_pos > tbs_end) {
+    return -1;
+  }
 
   /* 2g. subjectPublicKeyInfo SEQUENCE */
-  if (certc_parse_id_len(buf + tbs_pos, tbs_end - tbs_pos, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &sph, &spd) != 0) {
+  avail = len - tbs_pos;
+  if (avail <= 0) {
     return -1;
   }
-  out->spki_start = tbs_pos;
-  out->spki_len = sph + spd;
+  sub_len = tbs_end - tbs_pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tbs_pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  sph = h_tmp;
+  spd = d_tmp;
+  if (sph <= 0) {
+    return -1;
+  }
+  if (sph > sub_len) {
+    return -1;
+  }
+  if (spd <= 0) {
+    return -1;
+  }
+  if (spd > (sub_len - sph)) {
+    return -1;
+  }
+  out->spki_start = (uint32_t)tbs_pos;
+  out->spki_len = (uint32_t)(sph + spd);
   sp_end = tbs_pos + sph + spd;
-  if (certc_parse_id_len(buf + tbs_pos + sph, sp_end - (tbs_pos + sph),
-                         CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
-                         &algh, &algd) != 0) {
+  if (sp_end > tbs_end) {
     return -1;
   }
-  pk_off = tbs_pos + sph + algh + algd;
-  if (certc_parse_id_len(buf + pk_off, sp_end - pk_off, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_BIT_STRING, &pkh, &pkd) != 0) {
+
+  tmp_off = tbs_pos + sph;
+  if (tmp_off >= len) {
     return -1;
   }
-  if ((pk_off + pkh + pkd) != sp_end) {
+  if (tmp_off > sp_end) {
     return -1;
   }
-  out->spki_pub_key_start = pk_off;
-  out->spki_pub_key_len = pkh + pkd;
+  avail = len - tmp_off;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub_len = sp_end - tmp_off;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + tmp_off;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  algh = h_tmp;
+  algd = d_tmp;
+  if (algh <= 0) {
+    return -1;
+  }
+  if (algh > sub_len) {
+    return -1;
+  }
+  if (algd < 0) {
+    return -1;
+  }
+  if (algd > (sub_len - algh)) {
+    return -1;
+  }
+  pk_off = tmp_off + algh + algd;
+  if (pk_off >= len) {
+    return -1;
+  }
+  if (pk_off > sp_end) {
+    return -1;
+  }
+  avail = len - pk_off;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub_len = sp_end - pk_off;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + pk_off;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_BIT_STRING, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  pkh = h_tmp;
+  pkd = d_tmp;
+  if (pkh <= 0) {
+    return -1;
+  }
+  if (pkh > sub_len) {
+    return -1;
+  }
+  if (pkd < 0) {
+    return -1;
+  }
+  if (pkd > (sub_len - pkh)) {
+    return -1;
+  }
+  if ((pkh + pkd) != sub_len) {
+    return -1;
+  }
+  out->spki_pub_key_start = (uint32_t)pk_off;
+  out->spki_pub_key_len = (uint32_t)(pkh + pkd);
   tbs_pos = sp_end;
 
   /* 2h. optional extensions [3] EXPLICIT SEQUENCE OF Extension */
   if (tbs_pos < tbs_end) {
-    if (certc_parse_id_len(buf + tbs_pos, tbs_end - tbs_pos,
-                           CERTC_CLASS_CONTEXT_SPECIFIC, 3U, &exh, &exd) != 0) {
+    if (tbs_pos >= len) {
       return -1;
     }
-    if ((tbs_pos + exh + exd) != tbs_end) {
+    avail = len - tbs_pos;
+    if (avail <= 0) {
       return -1;
     }
-    if (certc_parse_id_len(buf + tbs_pos + exh, exd, CERTC_CLASS_UNIVERSAL,
-                           CERTC_ASN1_SEQUENCE, &esh, &esd) != 0) {
+    sub_len = tbs_end - tbs_pos;
+    if (sub_len <= 0) {
+      return -1;
+    }
+    if (sub_len > avail) {
+      return -1;
+    }
+    sub = buf + tbs_pos;
+    if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_CONTEXT_SPECIFIC, 3U, &h_tmp, &d_tmp) != 0) {
+      return -1;
+    }
+    exh = h_tmp;
+    exd = d_tmp;
+    if (exh <= 0) {
+      return -1;
+    }
+    if (exh > sub_len) {
+      return -1;
+    }
+    if (exd <= 0) {
+      return -1;
+    }
+    if (exd > (sub_len - exh)) {
+      return -1;
+    }
+    if ((exh + exd) != sub_len) {
+      return -1;
+    }
+    tmp_off = tbs_pos + exh;
+    if (tmp_off >= len) {
+      return -1;
+    }
+    avail = len - tmp_off;
+    if (avail <= 0) {
+      return -1;
+    }
+    if (exd > avail) {
+      return -1;
+    }
+    sub = buf + tmp_off;
+    if (certc_parse_id_len(sub, exd, CERTC_CLASS_UNIVERSAL,
+                           CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+      return -1;
+    }
+    esh = h_tmp;
+    esd = d_tmp;
+    if (esh <= 0) {
+      return -1;
+    }
+    if (esh > exd) {
+      return -1;
+    }
+    if (esd <= 0) {
+      return -1;
+    }
+    if (esd > (exd - esh)) {
       return -1;
     }
     if ((esh + esd) != exd) {
       return -1;
     }
-    if (certc_check_extensions_seq(buf + tbs_pos + exh + esh, esd) != 0) {
+    tmp_off = tmp_off + esh;
+    if (tmp_off >= len) {
+      return -1;
+    }
+    avail = len - tmp_off;
+    if (avail <= 0) {
+      return -1;
+    }
+    if (esd > avail) {
+      return -1;
+    }
+    sub = buf + tmp_off;
+    if (certc_check_extensions_seq(sub, esd) != 0) {
       return -1;
     }
   }
 
   /* 3. outer signatureAlgorithm must match tbsCertificate.signature byte-for-byte */
   off = tbs_end;
-  prev_len = out->tbs_sig_alg_len;
-  if (prev_len > (len - off)) {
+  if (off >= len) {
     return -1;
   }
-  if (certc_bufs_differ(buf + out->tbs_sig_alg_start, buf + off, prev_len) != 0) {
+  avail = len - off;
+  if (avail <= 0) {
     return -1;
   }
-  out->sig_alg_start = off;
-  out->sig_alg_len = prev_len;
-  off = off + prev_len;
+  if (tbs_sa_len <= 0) {
+    return -1;
+  }
+  if (tbs_sa_len > avail) {
+    return -1;
+  }
+  sub2 = buf + off;
+  if (tbs_sa_start >= len) {
+    return -1;
+  }
+  avail2 = len - tbs_sa_start;
+  if (avail2 <= 0) {
+    return -1;
+  }
+  if (tbs_sa_len > avail2) {
+    return -1;
+  }
+  sub = buf + tbs_sa_start;
+  if (certc_bufs_differ(sub, sub2, tbs_sa_len) != 0) {
+    return -1;
+  }
+  out->sig_alg_start = (uint32_t)off;
+  out->sig_alg_len = (uint32_t)tbs_sa_len;
+  off = off + tbs_sa_len;
+  if (off >= len) {
+    return -1;
+  }
 
   /* 4. signatureValue BIT STRING must consume exact remaining bytes */
-  if (certc_parse_id_len(buf + off, len - off, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_BIT_STRING, &sigh, &sigd) != 0) {
+  avail = len - off;
+  if (avail <= 0) {
     return -1;
   }
-  if ((off + sigh + sigd) != len) {
+  sub = buf + off;
+  if (certc_parse_id_len(sub, avail, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_BIT_STRING, &h_tmp, &d_tmp) != 0) {
     return -1;
   }
-  out->sig_start = off;
-  out->sig_len = sigh + sigd;
+  sigh = h_tmp;
+  sigd = d_tmp;
+  if (sigh <= 0) {
+    return -1;
+  }
+  if (sigh > avail) {
+    return -1;
+  }
+  if (sigd < 0) {
+    return -1;
+  }
+  if (sigd > (avail - sigh)) {
+    return -1;
+  }
+  if ((sigh + sigd) != avail) {
+    return -1;
+  }
+  out->sig_start = (uint32_t)off;
+  out->sig_len = (uint32_t)(sigh + sigd);
   return 0;
 }
 
-static int32_t certc_parse_x509_crl_core(certc_crl_summary_t *out,
-                                         const uint8_t *buf, uint32_t len) {
-  uint32_t seq_h = 0U;
-  uint32_t seq_d = 0U;
-  uint32_t tbs_h = 0U;
-  uint32_t tbs_d = 0U;
-  uint32_t pos = 0U;
-  uint32_t tbs_end = 0U;
-  uint32_t vh = 0U;
-  uint32_t vd = 0U;
-  uint32_t sah = 0U;
-  uint32_t sad = 0U;
-  uint32_t issh = 0U;
-  uint32_t issd = 0U;
-  uint32_t tu_eaten = 0U;
-  uint32_t nu_eaten = 0U;
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(out);
+  ensures \result == 0 || \result == -1;
+  ensures \result == 0 ==> (out->version == 1U && out->tbs_len > 0U && out->sig_len > 0U);
+*/
+static int32_t certc_parse_x509_crl_core(const uint8_t *buf, int32_t len,
+                                         certc_crl_summary_t *out) {
+  int32_t h_tmp = 0;
+  int32_t d_tmp = 0;
+  uint64_t ts_tmp = 0ULL;
+  int32_t seq_h = 0;
+  int32_t seq_d = 0;
+  int32_t tbs_h = 0;
+  int32_t tbs_d = 0;
+  int32_t pos = 0;
+  int32_t tbs_end = 0;
+  int32_t vh = 0;
+  int32_t vd = 0;
+  int32_t sah = 0;
+  int32_t sad = 0;
+  int32_t issh = 0;
+  int32_t issd = 0;
+  int32_t tu_eaten = 0;
+  int32_t nu_eaten = 0;
   uint64_t tu_u64 = 0ULL;
   uint64_t nu_u64 = 0ULL;
-  uint32_t rh = 0U;
-  uint32_t rd = 0U;
-  uint32_t exh = 0U;
-  uint32_t exd = 0U;
-  uint32_t esh = 0U;
-  uint32_t esd = 0U;
-  uint32_t sigh = 0U;
-  uint32_t sigd = 0U;
-  uint32_t off = 0U;
-  uint32_t prev_len = 0U;
+  int32_t rh = 0;
+  int32_t rd = 0;
+  int32_t exh = 0;
+  int32_t exd = 0;
+  int32_t esh = 0;
+  int32_t esd = 0;
+  int32_t sigh = 0;
+  int32_t sigd = 0;
+  int32_t off = 0;
+  int32_t tbs_sa_start = 0;
+  int32_t tbs_sa_len = 0;
+  int32_t avail = 0;
+  int32_t avail2 = 0;
+  int32_t sub_len = 0;
+  int32_t tmp_off = 0;
+  const uint8_t *sub;
+  const uint8_t *sub2;
 
-  certc_crl_summary_init(out);
-  if (len == 0U) {
+  out->tbs_start = 0U;
+  out->tbs_len = 0U;
+  out->version = 0U;
+  out->tbs_sig_alg_start = 0U;
+  out->tbs_sig_alg_len = 0U;
+  out->issuer_start = 0U;
+  out->issuer_len = 0U;
+  out->this_update = 0ULL;
+  out->next_update = 0ULL;
+  out->has_revoked_certs = 0U;
+  out->sig_alg_start = 0U;
+  out->sig_alg_len = 0U;
+  out->sig_start = 0U;
+  out->sig_len = 0U;
+  if (len <= 0) {
     return -1;
   }
 
   /* 1. Outer SEQUENCE must consume entire buffer */
   if (certc_parse_id_len(buf, len, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
-                         &seq_h, &seq_d) != 0) {
+                         &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  seq_h = h_tmp;
+  seq_d = d_tmp;
+  if (seq_h <= 0) {
+    return -1;
+  }
+  if (seq_h > len) {
+    return -1;
+  }
+  if (seq_d < 0) {
+    return -1;
+  }
+  if (seq_d > (len - seq_h)) {
     return -1;
   }
   if ((seq_h + seq_d) != len) {
@@ -977,56 +1880,235 @@ static int32_t certc_parse_x509_crl_core(certc_crl_summary_t *out,
   off = seq_h;
 
   /* 2. tbsCertList SEQUENCE */
-  if (certc_parse_id_len(buf + off, len - off, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &tbs_h, &tbs_d) != 0) {
+  if (off >= len) {
     return -1;
   }
-  out->tbs_start = off;
-  out->tbs_len = tbs_h + tbs_d;
+  avail = len - off;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub = buf + off;
+  if (certc_parse_id_len(sub, avail, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  tbs_h = h_tmp;
+  tbs_d = d_tmp;
+  if (tbs_h <= 0) {
+    return -1;
+  }
+  if (tbs_h > avail) {
+    return -1;
+  }
+  if (tbs_d <= 0) {
+    return -1;
+  }
+  if (tbs_d > (avail - tbs_h)) {
+    return -1;
+  }
+  out->tbs_start = (uint32_t)off;
+  out->tbs_len = (uint32_t)(tbs_h + tbs_d);
   pos = off + tbs_h;
-  tbs_end = off + tbs_h + tbs_d;
+  if (pos >= len) {
+    return -1;
+  }
+  tbs_end = pos + tbs_d;
+  if (tbs_end > len) {
+    return -1;
+  }
 
   /* 2a. version INTEGER (v2 == 1) */
-  if (certc_parse_integer(buf + pos, tbs_end - pos, CERTC_CLASS_UNIVERSAL,
-                          CERTC_ASN1_INTEGER, 1U, &vh, &vd) != 0) {
+  avail = len - pos;
+  if (avail <= 0) {
     return -1;
   }
-  if (vd != 1U) {
+  sub_len = tbs_end - pos;
+  if (sub_len <= 0) {
     return -1;
   }
-  if (buf[pos + vh] != 1U) {
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + pos;
+  if (certc_parse_integer(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                          CERTC_ASN1_INTEGER, 1U, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  vh = h_tmp;
+  vd = d_tmp;
+  if (vh <= 0) {
+    return -1;
+  }
+  if (vh > sub_len) {
+    return -1;
+  }
+  if (vd != 1) {
+    return -1;
+  }
+  if (vd > (sub_len - vh)) {
+    return -1;
+  }
+  tmp_off = pos + vh;
+  if (tmp_off >= len) {
+    return -1;
+  }
+  avail = len - tmp_off;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub = buf + tmp_off;
+  if (sub[0] != 1U) {
     return -1;
   }
   out->version = 1U;
   pos = pos + vh + vd;
+  if (pos >= len) {
+    return -1;
+  }
+  if (pos > tbs_end) {
+    return -1;
+  }
 
   /* 2b. inner signature AlgorithmIdentifier SEQUENCE */
-  if (certc_parse_id_len(buf + pos, tbs_end - pos, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &sah, &sad) != 0) {
+  avail = len - pos;
+  if (avail <= 0) {
     return -1;
   }
-  out->tbs_sig_alg_start = pos;
-  out->tbs_sig_alg_len = sah + sad;
-  pos = pos + sah + sad;
+  sub_len = tbs_end - pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  sah = h_tmp;
+  sad = d_tmp;
+  if (sah <= 0) {
+    return -1;
+  }
+  if (sah > sub_len) {
+    return -1;
+  }
+  if (sad < 0) {
+    return -1;
+  }
+  if (sad > (sub_len - sah)) {
+    return -1;
+  }
+  tbs_sa_start = pos;
+  tbs_sa_len = sah + sad;
+  if (tbs_sa_len > sub_len) {
+    return -1;
+  }
+  out->tbs_sig_alg_start = (uint32_t)tbs_sa_start;
+  out->tbs_sig_alg_len = (uint32_t)tbs_sa_len;
+  pos = pos + tbs_sa_len;
+  if (pos >= len) {
+    return -1;
+  }
+  if (pos > tbs_end) {
+    return -1;
+  }
 
   /* 2c. issuer Name SEQUENCE */
-  if (certc_parse_id_len(buf + pos, tbs_end - pos, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_SEQUENCE, &issh, &issd) != 0) {
+  avail = len - pos;
+  if (avail <= 0) {
     return -1;
   }
-  if (issd == 0U) {
+  sub_len = tbs_end - pos;
+  if (sub_len <= 0) {
     return -1;
   }
-  out->issuer_start = pos;
-  out->issuer_len = issh + issd;
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + pos;
+  if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+    return -1;
+  }
+  issh = h_tmp;
+  issd = d_tmp;
+  if (issh <= 0) {
+    return -1;
+  }
+  if (issh > sub_len) {
+    return -1;
+  }
+  if (issd <= 0) {
+    return -1;
+  }
+  if (issd > (sub_len - issh)) {
+    return -1;
+  }
+  out->issuer_start = (uint32_t)pos;
+  out->issuer_len = (uint32_t)(issh + issd);
   pos = pos + issh + issd;
+  if (pos >= len) {
+    return -1;
+  }
+  if (pos > tbs_end) {
+    return -1;
+  }
 
   /* 2d. thisUpdate, nextUpdate with thisUpdate < nextUpdate */
-  if (certc_parse_utctime(buf + pos, tbs_end - pos, &tu_eaten, &tu_u64) != 0) {
+  avail = len - pos;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub_len = tbs_end - pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + pos;
+  if (certc_parse_utctime(sub, sub_len, &h_tmp, &ts_tmp) != 0) {
+    return -1;
+  }
+  tu_eaten = h_tmp;
+  tu_u64 = ts_tmp;
+  if (tu_eaten <= 0) {
+    return -1;
+  }
+  if (tu_eaten > sub_len) {
     return -1;
   }
   pos = pos + tu_eaten;
-  if (certc_parse_utctime(buf + pos, tbs_end - pos, &nu_eaten, &nu_u64) != 0) {
+  if (pos >= len) {
+    return -1;
+  }
+  if (pos > tbs_end) {
+    return -1;
+  }
+
+  avail = len - pos;
+  if (avail <= 0) {
+    return -1;
+  }
+  sub_len = tbs_end - pos;
+  if (sub_len <= 0) {
+    return -1;
+  }
+  if (sub_len > avail) {
+    return -1;
+  }
+  sub = buf + pos;
+  if (certc_parse_utctime(sub, sub_len, &h_tmp, &ts_tmp) != 0) {
+    return -1;
+  }
+  nu_eaten = h_tmp;
+  nu_u64 = ts_tmp;
+  if (nu_eaten <= 0) {
+    return -1;
+  }
+  if (nu_eaten > sub_len) {
     return -1;
   }
   if (tu_u64 >= nu_u64) {
@@ -1035,107 +2117,328 @@ static int32_t certc_parse_x509_crl_core(certc_crl_summary_t *out,
   out->this_update = tu_u64;
   out->next_update = nu_u64;
   pos = pos + nu_eaten;
+  if (pos > tbs_end) {
+    return -1;
+  }
 
   /* 2e. optional revokedCertificates SEQUENCE */
   if (pos < tbs_end) {
-    if (buf[pos] == 0x30U) {
-      if (certc_parse_id_len(buf + pos, tbs_end - pos, CERTC_CLASS_UNIVERSAL,
-                             CERTC_ASN1_SEQUENCE, &rh, &rd) != 0) {
+    if (pos >= len) {
+      return -1;
+    }
+    avail = len - pos;
+    if (avail <= 0) {
+      return -1;
+    }
+    sub_len = tbs_end - pos;
+    if (sub_len <= 0) {
+      return -1;
+    }
+    if (sub_len > avail) {
+      return -1;
+    }
+    sub = buf + pos;
+    if (sub[0] == 0x30U) {
+      if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_UNIVERSAL,
+                             CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
         return -1;
       }
-      if (rd == 0U) {
+      rh = h_tmp;
+      rd = d_tmp;
+      if (rh <= 0) {
+        return -1;
+      }
+      if (rh > sub_len) {
+        return -1;
+      }
+      if (rd <= 0) {
+        return -1;
+      }
+      if (rd > (sub_len - rh)) {
         return -1;
       }
       out->has_revoked_certs = 1U;
       pos = pos + rh + rd;
+      if (pos > tbs_end) {
+        return -1;
+      }
     }
   }
 
   /* 2f. optional crlExtensions [0] EXPLICIT SEQUENCE OF Extension */
   if (pos < tbs_end) {
-    if (certc_parse_id_len(buf + pos, tbs_end - pos,
-                           CERTC_CLASS_CONTEXT_SPECIFIC, 0U, &exh, &exd) != 0) {
+    if (pos >= len) {
       return -1;
     }
-    if ((pos + exh + exd) != tbs_end) {
+    avail = len - pos;
+    if (avail <= 0) {
       return -1;
     }
-    if (certc_parse_id_len(buf + pos + exh, exd, CERTC_CLASS_UNIVERSAL,
-                           CERTC_ASN1_SEQUENCE, &esh, &esd) != 0) {
+    sub_len = tbs_end - pos;
+    if (sub_len <= 0) {
+      return -1;
+    }
+    if (sub_len > avail) {
+      return -1;
+    }
+    sub = buf + pos;
+    if (certc_parse_id_len(sub, sub_len, CERTC_CLASS_CONTEXT_SPECIFIC, 0U, &h_tmp, &d_tmp) != 0) {
+      return -1;
+    }
+    exh = h_tmp;
+    exd = d_tmp;
+    if (exh <= 0) {
+      return -1;
+    }
+    if (exh > sub_len) {
+      return -1;
+    }
+    if (exd <= 0) {
+      return -1;
+    }
+    if (exd > (sub_len - exh)) {
+      return -1;
+    }
+    if ((exh + exd) != sub_len) {
+      return -1;
+    }
+    tmp_off = pos + exh;
+    if (tmp_off >= len) {
+      return -1;
+    }
+    avail = len - tmp_off;
+    if (avail <= 0) {
+      return -1;
+    }
+    if (exd > avail) {
+      return -1;
+    }
+    sub = buf + tmp_off;
+    if (certc_parse_id_len(sub, exd, CERTC_CLASS_UNIVERSAL,
+                           CERTC_ASN1_SEQUENCE, &h_tmp, &d_tmp) != 0) {
+      return -1;
+    }
+    esh = h_tmp;
+    esd = d_tmp;
+    if (esh <= 0) {
+      return -1;
+    }
+    if (esh > exd) {
+      return -1;
+    }
+    if (esd <= 0) {
+      return -1;
+    }
+    if (esd > (exd - esh)) {
       return -1;
     }
     if ((esh + esd) != exd) {
       return -1;
     }
-    if (certc_check_extensions_seq(buf + pos + exh + esh, esd) != 0) {
+    tmp_off = tmp_off + esh;
+    if (tmp_off >= len) {
+      return -1;
+    }
+    avail = len - tmp_off;
+    if (avail <= 0) {
+      return -1;
+    }
+    if (esd > avail) {
+      return -1;
+    }
+    sub = buf + tmp_off;
+    if (certc_check_extensions_seq(sub, esd) != 0) {
       return -1;
     }
   }
 
   /* 3. outer signatureAlgorithm must match tbsCertList.signature byte-for-byte */
   off = tbs_end;
-  prev_len = out->tbs_sig_alg_len;
-  if (prev_len > (len - off)) {
+  if (off >= len) {
     return -1;
   }
-  if (certc_bufs_differ(buf + out->tbs_sig_alg_start, buf + off, prev_len) != 0) {
+  avail = len - off;
+  if (avail <= 0) {
     return -1;
   }
-  out->sig_alg_start = off;
-  out->sig_alg_len = prev_len;
-  off = off + prev_len;
+  if (tbs_sa_len <= 0) {
+    return -1;
+  }
+  if (tbs_sa_len > avail) {
+    return -1;
+  }
+  sub2 = buf + off;
+  if (tbs_sa_start >= len) {
+    return -1;
+  }
+  avail2 = len - tbs_sa_start;
+  if (avail2 <= 0) {
+    return -1;
+  }
+  if (tbs_sa_len > avail2) {
+    return -1;
+  }
+  sub = buf + tbs_sa_start;
+  if (certc_bufs_differ(sub, sub2, tbs_sa_len) != 0) {
+    return -1;
+  }
+  out->sig_alg_start = (uint32_t)off;
+  out->sig_alg_len = (uint32_t)tbs_sa_len;
+  off = off + tbs_sa_len;
+  if (off >= len) {
+    return -1;
+  }
 
   /* 4. signatureValue BIT STRING must consume exact remaining bytes */
-  if (certc_parse_id_len(buf + off, len - off, CERTC_CLASS_UNIVERSAL,
-                         CERTC_ASN1_BIT_STRING, &sigh, &sigd) != 0) {
+  avail = len - off;
+  if (avail <= 0) {
     return -1;
   }
-  if ((off + sigh + sigd) != len) {
+  sub = buf + off;
+  if (certc_parse_id_len(sub, avail, CERTC_CLASS_UNIVERSAL,
+                         CERTC_ASN1_BIT_STRING, &h_tmp, &d_tmp) != 0) {
     return -1;
   }
-  out->sig_start = off;
-  out->sig_len = sigh + sigd;
+  sigh = h_tmp;
+  sigd = d_tmp;
+  if (sigh <= 0) {
+    return -1;
+  }
+  if (sigh > avail) {
+    return -1;
+  }
+  if (sigd < 0) {
+    return -1;
+  }
+  if (sigd > (avail - sigh)) {
+    return -1;
+  }
+  if ((sigh + sigd) != avail) {
+    return -1;
+  }
+  out->sig_start = (uint32_t)off;
+  out->sig_len = (uint32_t)(sigh + sigd);
   return 0;
 }
 
-static int32_t certc_parse_x509_cert_relaxed(certc_cert_summary_t *out,
-                                             const uint8_t *buf, uint32_t len,
-                                             uint32_t *eaten_out) {
-  uint32_t hdr_len = 0U;
-  uint32_t data_len = 0U;
-  uint32_t total = 0U;
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(out) && \valid(eaten_out);
+  ensures \result == 0 || \result == 1 || \result == -1 || \result == -3;
+  ensures \result == 0 ==> (*eaten_out > 0 && out->version == 2U);
+*/
+static int32_t certc_parse_x509_cert_relaxed(const uint8_t *buf, int32_t len,
+                                             certc_cert_summary_t *out,
+                                             int32_t *eaten_out) {
+  int32_t h_tmp = 0;
+  int32_t d_tmp = 0;
+  int32_t hdr_len = 0;
+  int32_t data_len = 0;
+  int32_t total = 0;
+  int32_t z = 0;
+  int32_t avail = 0;
+  const uint8_t *sub;
 
-  *eaten_out = 0U;
-  if (len == 0U) {
+  *eaten_out = 0;
+  if (len <= 0) {
     return -1;
   }
   if (certc_parse_id_len(buf, len, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
-                         &hdr_len, &data_len) != 0) {
+                         &h_tmp, &d_tmp) != 0) {
     return 1;
   }
+  hdr_len = h_tmp;
+  data_len = d_tmp;
+  if (hdr_len <= 0) {
+    return -1;
+  }
+  if (hdr_len > len) {
+    return -1;
+  }
+  if (data_len < 0) {
+    return -1;
+  }
+  if (data_len > (len - hdr_len)) {
+    return -1;
+  }
   total = hdr_len + data_len;
+  if (total <= 0) {
+    return -1;
+  }
+  if (z >= len) {
+    return -1;
+  }
+  avail = len - z;
+  if (avail <= 0) {
+    return -1;
+  }
+  if (total > avail) {
+    return -1;
+  }
+  sub = buf + z;
   *eaten_out = total;
-  return certc_parse_x509_cert_core(out, buf, total);
+  return certc_parse_x509_cert_core(sub, total, out);
 }
 
-static int32_t certc_parse_x509_crl_relaxed(certc_crl_summary_t *out,
-                                            const uint8_t *buf, uint32_t len,
-                                            uint32_t *eaten_out) {
-  uint32_t hdr_len = 0U;
-  uint32_t data_len = 0U;
-  uint32_t total = 0U;
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+  requires \valid(out) && \valid(eaten_out);
+  ensures \result == 0 || \result == 1 || \result == -1;
+  ensures \result == 0 ==> (*eaten_out > 0 && out->version == 1U);
+*/
+static int32_t certc_parse_x509_crl_relaxed(const uint8_t *buf, int32_t len,
+                                            certc_crl_summary_t *out,
+                                            int32_t *eaten_out) {
+  int32_t h_tmp = 0;
+  int32_t d_tmp = 0;
+  int32_t hdr_len = 0;
+  int32_t data_len = 0;
+  int32_t total = 0;
+  int32_t z = 0;
+  int32_t avail = 0;
+  const uint8_t *sub;
 
-  *eaten_out = 0U;
-  if (len == 0U) {
+  *eaten_out = 0;
+  if (len <= 0) {
     return -1;
   }
   if (certc_parse_id_len(buf, len, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
-                         &hdr_len, &data_len) != 0) {
+                         &h_tmp, &d_tmp) != 0) {
     return 1;
   }
+  hdr_len = h_tmp;
+  data_len = d_tmp;
+  if (hdr_len <= 0) {
+    return -1;
+  }
+  if (hdr_len > len) {
+    return -1;
+  }
+  if (data_len < 0) {
+    return -1;
+  }
+  if (data_len > (len - hdr_len)) {
+    return -1;
+  }
   total = hdr_len + data_len;
+  if (total <= 0) {
+    return -1;
+  }
+  if (z >= len) {
+    return -1;
+  }
+  avail = len - z;
+  if (avail <= 0) {
+    return -1;
+  }
+  if (total > avail) {
+    return -1;
+  }
+  sub = buf + z;
   *eaten_out = total;
-  return certc_parse_x509_crl_core(out, buf, total);
+  return certc_parse_x509_crl_core(sub, total, out);
 }
 
 /* =========================================================================
@@ -1154,9 +2457,13 @@ static uint32_t fnv1a_u32(uint32_t h, uint32_t v) {
   return h;
 }
 
-static uint32_t fnv1a_bytes(uint32_t h, const uint8_t *buf, uint32_t len) {
-  uint32_t i;
-  for (i = 0U; i < len; i = i + 1U) {
+/*@
+  requires 0 <= len <= 65536;
+  requires len == 0 || \valid_read(buf + (0 .. len - 1));
+*/
+static uint32_t fnv1a_bytes(uint32_t h, const uint8_t *buf, int32_t len) {
+  int32_t i;
+  for (i = 0; i < len; i = i + 1) {
     h = (h ^ (uint32_t)buf[i]) * 16777619U;
   }
   return h;
@@ -1194,28 +2501,38 @@ int main(void) {
   uint8_t tmp_int[8];
   uint8_t tmp_bool[4];
   uint8_t tmp_null[4];
+  uint8_t tiny1[1];
   uint8_t b1[4];
   uint8_t b2[4];
-  uint32_t adv = 0U;
-  uint32_t eaten = 0U;
-  uint32_t parsed = 0U;
-  uint32_t clen = 0U;
+  int32_t adv = 0;
+  int32_t eaten = 0;
+  int32_t parsed = 0;
+  int32_t clen = 0;
+  int32_t tbs_off = 0;
+  int32_t tbs_sz = 0;
+  uint32_t cls_tmp = 0U;
+  uint32_t tag_tmp = 0U;
   uint64_t t1 = 0ULL;
   uint64_t t2 = 0ULL;
   uint32_t digest = 2166136261U;
 
   certc_cert_summary_init(&cert_s);
   certc_crl_summary_init(&crl_s);
-  init_zero_bytes(work_cert, 524U);
-  init_zero_bytes(work_crl, 324U);
-  init_zero_bytes(tmp_len, 260U);
-  init_zero_bytes(tmp_int, 8U);
-  init_zero_bytes(tmp_bool, 4U);
-  init_zero_bytes(tmp_null, 4U);
-  init_zero_bytes(b1, 4U);
-  init_zero_bytes(b2, 4U);
+  init_zero_bytes(work_cert, 200);
+  init_zero_bytes(work_cert + 200, 200);
+  init_zero_bytes(work_cert + 400, 124);
+  init_zero_bytes(work_crl, 200);
+  init_zero_bytes(work_crl + 200, 124);
+  init_zero_bytes(tmp_len, 200);
+  init_zero_bytes(tmp_len + 200, 60);
+  init_zero_bytes(tmp_int, 8);
+  init_zero_bytes(tmp_bool, 4);
+  init_zero_bytes(tmp_null, 4);
+  init_zero_bytes(tiny1, 1);
+  init_zero_bytes(b1, 4);
+  init_zero_bytes(b2, 4);
 
-  /* 1. Pure scalar helpers verified by Rocq CertifiedEvaChecker */
+  /* 1. Pure scalar helpers verified by Rocq CertifiedEvaRelChecker */
   if (x509_tlv_total_bytes(4, 515) != 519) {
     return 1;
   }
@@ -1232,67 +2549,92 @@ int main(void) {
     return 5;
   }
 
-  /* 2. DER get_length checks (short, long, indefinite, non-minimal, overflow) */
+  /* 2. DER get_length & boundary truncation checks (short, long, indefinite, non-minimal, overflow) */
+  tiny1[0] = 0x81U;
+  if (certc_get_identifier(tiny1, 0, &cls_tmp, &tag_tmp, &eaten) == 0) {
+    return 80;
+  }
+  if (certc_get_length(tiny1, 1, &adv, &eaten) == 0) {
+    return 81;
+  }
+  if (certc_parse_boolean(tiny1, 1, &eaten) == 0) {
+    return 82;
+  }
+  if (certc_parse_null(tiny1, 1, &parsed) == 0) {
+    return 83;
+  }
+  if (certc_parse_utctime(tiny1, 1, &eaten, &t1) == 0) {
+    return 84;
+  }
+  if (certc_parse_id_len(tiny1, 1, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
+                         &parsed, &clen) == 0) {
+    return 85;
+  }
+  if (certc_parse_integer(tiny1, 1, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
+                          0U, &parsed, &clen) == 0) {
+    return 86;
+  }
+
   tmp_len[0] = 0x05U;
-  if (certc_get_length(tmp_len, 6U, &adv, &eaten) != 0) {
+  if (certc_get_length(tmp_len, 6, &adv, &eaten) != 0) {
     return 6;
   }
-  if (adv != 5U) {
+  if (adv != 5) {
     return 7;
   }
-  if (eaten != 1U) {
+  if (eaten != 1) {
     return 8;
   }
   tmp_len[0] = 0x81U;
   tmp_len[1] = 0x80U;
-  if (certc_get_length(tmp_len, 130U, &adv, &eaten) != 0) {
+  if (certc_get_length(tmp_len, 130, &adv, &eaten) != 0) {
     return 9;
   }
-  if (adv != 128U) {
+  if (adv != 128) {
     return 10;
   }
-  if (eaten != 2U) {
+  if (eaten != 2) {
     return 11;
   }
   tmp_len[0] = 0x82U;
   tmp_len[1] = 0x01U;
   tmp_len[2] = 0x00U;
-  if (certc_get_length(tmp_len, 259U, &adv, &eaten) != 0) {
+  if (certc_get_length(tmp_len, 259, &adv, &eaten) != 0) {
     return 12;
   }
-  if (adv != 256U) {
+  if (adv != 256) {
     return 13;
   }
-  if (eaten != 3U) {
+  if (eaten != 3) {
     return 14;
   }
   /* Indefinite 0x80 rejected */
   tmp_len[0] = 0x80U;
-  if (certc_get_length(tmp_len, 3U, &adv, &eaten) == 0) {
+  if (certc_get_length(tmp_len, 3, &adv, &eaten) == 0) {
     return 15;
   }
   /* Non-minimal 1b 81 7f rejected */
   tmp_len[0] = 0x81U;
   tmp_len[1] = 0x7FU;
-  if (certc_get_length(tmp_len, 130U, &adv, &eaten) == 0) {
+  if (certc_get_length(tmp_len, 130, &adv, &eaten) == 0) {
     return 16;
   }
   /* Non-minimal 2b 82 00 ff rejected */
   tmp_len[0] = 0x82U;
   tmp_len[1] = 0x00U;
   tmp_len[2] = 0xFFU;
-  if (certc_get_length(tmp_len, 260U, &adv, &eaten) == 0) {
+  if (certc_get_length(tmp_len, 260, &adv, &eaten) == 0) {
     return 17;
   }
   /* 5-byte length 0x85 and buffer overflow rejected */
   tmp_len[0] = 0x85U;
   tmp_len[1] = 0x01U;
-  if (certc_get_length(tmp_len, 6U, &adv, &eaten) == 0) {
+  if (certc_get_length(tmp_len, 6, &adv, &eaten) == 0) {
     return 18;
   }
   tmp_len[0] = 0x81U;
   tmp_len[1] = 0x80U;
-  if (certc_get_length(tmp_len, 10U, &adv, &eaten) == 0) {
+  if (certc_get_length(tmp_len, 10, &adv, &eaten) == 0) {
     return 19;
   }
 
@@ -1302,17 +2644,17 @@ int main(void) {
   tmp_int[2] = 0x01U;
   tmp_int[3] = 0x01U;
   tmp_int[4] = 0xFFU;
-  if (certc_parse_id_len(tmp_int, 5U, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
+  if (certc_parse_id_len(tmp_int, 5, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_SEQUENCE,
                          &parsed, &clen) != 0) {
     return 20;
   }
-  if (parsed != 2U) {
+  if (parsed != 2) {
     return 21;
   }
-  if (clen != 3U) {
+  if (clen != 3) {
     return 22;
   }
-  if (certc_parse_id_len(tmp_int, 5U, CERTC_CLASS_UNIVERSAL, 17U, &parsed, &clen) == 0) {
+  if (certc_parse_id_len(tmp_int, 5, CERTC_CLASS_UNIVERSAL, 17U, &parsed, &clen) == 0) {
     return 23;
   }
 
@@ -1321,30 +2663,30 @@ int main(void) {
   tmp_int[1] = 0x02U;
   tmp_int[2] = 0x00U;
   tmp_int[3] = 0x80U;
-  if (certc_parse_integer(tmp_int, 4U, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
+  if (certc_parse_integer(tmp_int, 4, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
                           1U, &parsed, &clen) != 0) {
     return 24;
   }
   tmp_int[1] = 0x01U;
   tmp_int[2] = 0x80U;
-  if (certc_parse_integer(tmp_int, 3U, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
+  if (certc_parse_integer(tmp_int, 3, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
                           0U, &parsed, &clen) != 0) {
     return 25;
   }
-  if (certc_parse_integer(tmp_int, 3U, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
+  if (certc_parse_integer(tmp_int, 3, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
                           1U, &parsed, &clen) == 0) {
     return 26;
   }
   tmp_int[1] = 0x02U;
   tmp_int[2] = 0x00U;
   tmp_int[3] = 0x7FU;
-  if (certc_parse_integer(tmp_int, 4U, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
+  if (certc_parse_integer(tmp_int, 4, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
                           0U, &parsed, &clen) == 0) {
     return 27;
   }
   tmp_int[2] = 0xFFU;
   tmp_int[3] = 0x80U;
-  if (certc_parse_integer(tmp_int, 4U, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
+  if (certc_parse_integer(tmp_int, 4, CERTC_CLASS_UNIVERSAL, CERTC_ASN1_INTEGER,
                           0U, &parsed, &clen) == 0) {
     return 28;
   }
@@ -1353,30 +2695,30 @@ int main(void) {
   tmp_bool[0] = 0x01U;
   tmp_bool[1] = 0x01U;
   tmp_bool[2] = 0xFFU;
-  if (certc_parse_boolean(tmp_bool, 3U, &eaten) != 0) {
+  if (certc_parse_boolean(tmp_bool, 3, &eaten) != 0) {
     return 29;
   }
   tmp_bool[2] = 0x01U;
-  if (certc_parse_boolean(tmp_bool, 3U, &eaten) == 0) {
+  if (certc_parse_boolean(tmp_bool, 3, &eaten) == 0) {
     return 30;
   }
   tmp_null[0] = 0x05U;
   tmp_null[1] = 0x00U;
-  if (certc_parse_null(tmp_null, 2U, &parsed) != 0) {
+  if (certc_parse_null(tmp_null, 2, &parsed) != 0) {
     return 31;
   }
-  if (certc_parse_null(tmp_null, 3U, &parsed) == 0) {
+  if (certc_parse_null(tmp_null, 3, &parsed) == 0) {
     return 32;
   }
 
   /* bufs_differ & time monotonicity */
   b1[0] = 1U; b1[1] = 2U; b1[2] = 3U; b1[3] = 4U;
   b2[0] = 1U; b2[1] = 2U; b2[2] = 3U; b2[3] = 4U;
-  if (certc_bufs_differ(b1, b2, 4U) != 0) {
+  if (certc_bufs_differ(b1, b2, 4) != 0) {
     return 33;
   }
   b2[3] = 9U;
-  if (certc_bufs_differ(b1, b2, 4U) != 1) {
+  if (certc_bufs_differ(b1, b2, 4) != 1) {
     return 34;
   }
   t1 = certc_time_to_u64(2025U, 1U, 1U, 0U, 0U, 0U);
@@ -1392,13 +2734,15 @@ int main(void) {
   }
 
   /* 4. Valid X.509v3 P-384 Root CA & Leaf certificates */
-  if (certc_parse_x509_cert_core(&cert_s, VEC_CERT_P384_CA, 519U) != 0) {
+  if (certc_parse_x509_cert_core(VEC_CERT_P384_CA, 519, &cert_s) != 0) {
     return 38;
   }
-  if (cert_s.tbs_start != 4U) {
+  tbs_off = (int32_t)cert_s.tbs_start;
+  tbs_sz = (int32_t)cert_s.tbs_len;
+  if (tbs_off != 4) {
     return 39;
   }
-  if (cert_s.tbs_len != 396U) {
+  if (tbs_sz != 396) {
     return 40;
   }
   if (cert_s.version != 2U) {
@@ -1426,12 +2770,17 @@ int main(void) {
   digest = fnv1a_u32(digest, cert_s.tbs_len);
   digest = fnv1a_u32(digest, cert_s.spki_pub_key_start);
   digest = fnv1a_u32(digest, cert_s.sig_start);
-  digest = fnv1a_bytes(digest, VEC_CERT_P384_CA + cert_s.tbs_start, cert_s.tbs_len);
+  digest = fnv1a_bytes(digest, VEC_CERT_P384_CA + tbs_off, tbs_sz);
 
-  if (certc_parse_x509_cert_core(&cert_s, VEC_CERT_P384_LEAF, 567U) != 0) {
+  if (certc_parse_x509_cert_core(VEC_CERT_P384_LEAF, 567, &cert_s) != 0) {
     return 48;
   }
-  if (cert_s.tbs_len != 446U) {
+  tbs_off = (int32_t)cert_s.tbs_start;
+  tbs_sz = (int32_t)cert_s.tbs_len;
+  if (tbs_off != 4) {
+    return 87;
+  }
+  if (tbs_sz != 446) {
     return 49;
   }
   if (cert_s.subject_issuer_identical != 0U) {
@@ -1445,59 +2794,73 @@ int main(void) {
   }
   digest = fnv1a_u32(digest, cert_s.tbs_len);
   digest = fnv1a_u32(digest, cert_s.sig_len);
-  digest = fnv1a_bytes(digest, VEC_CERT_P384_LEAF + cert_s.tbs_start, cert_s.tbs_len);
+  digest = fnv1a_bytes(digest, VEC_CERT_P384_LEAF + tbs_off, tbs_sz);
 
   /* 5. Invalid X.509v3 certificates (trailing byte, v2, sigAlg mismatch,
    *    indefinite length, non-canonical ext boolean, inverted validity, truncated) */
-  copy_bytes(work_cert, VEC_CERT_P384_CA, 519U);
+  copy_bytes(work_cert, VEC_CERT_P384_CA, 200);
+  copy_bytes(work_cert + 200, VEC_CERT_P384_CA + 200, 200);
+  copy_bytes(work_cert + 400, VEC_CERT_P384_CA + 400, 119);
   work_cert[519] = 0x00U;
-  if (certc_parse_x509_cert_core(&cert_s, work_cert, 520U) == 0) {
+  if (certc_parse_x509_cert_core(work_cert, 520, &cert_s) == 0) {
     return 53;
   }
 
-  copy_bytes(work_cert, VEC_CERT_P384_CA, 519U);
+  copy_bytes(work_cert, VEC_CERT_P384_CA, 200);
+  copy_bytes(work_cert + 200, VEC_CERT_P384_CA + 200, 200);
+  copy_bytes(work_cert + 400, VEC_CERT_P384_CA + 400, 119);
   work_cert[12] = 0x01U;
-  if (certc_parse_x509_cert_core(&cert_s, work_cert, 519U) == 0) {
+  if (certc_parse_x509_cert_core(work_cert, 519, &cert_s) == 0) {
     return 54;
   }
 
-  copy_bytes(work_cert, VEC_CERT_P384_CA, 519U);
+  copy_bytes(work_cert, VEC_CERT_P384_CA, 200);
+  copy_bytes(work_cert + 200, VEC_CERT_P384_CA + 200, 200);
+  copy_bytes(work_cert + 400, VEC_CERT_P384_CA + 400, 119);
   work_cert[411] = 0x02U;
-  if (certc_parse_x509_cert_core(&cert_s, work_cert, 519U) == 0) {
+  if (certc_parse_x509_cert_core(work_cert, 519, &cert_s) == 0) {
     return 55;
   }
 
-  copy_bytes(work_cert, VEC_CERT_P384_CA, 519U);
+  copy_bytes(work_cert, VEC_CERT_P384_CA, 200);
+  copy_bytes(work_cert + 200, VEC_CERT_P384_CA + 200, 200);
+  copy_bytes(work_cert + 400, VEC_CERT_P384_CA + 400, 119);
   work_cert[1] = 0x80U;
-  if (certc_parse_x509_cert_core(&cert_s, work_cert, 519U) == 0) {
+  if (certc_parse_x509_cert_core(work_cert, 519, &cert_s) == 0) {
     return 56;
   }
 
-  copy_bytes(work_cert, VEC_CERT_P384_CA, 519U);
+  copy_bytes(work_cert, VEC_CERT_P384_CA, 200);
+  copy_bytes(work_cert + 200, VEC_CERT_P384_CA + 200, 200);
+  copy_bytes(work_cert + 400, VEC_CERT_P384_CA + 400, 119);
   work_cert[342] = 0x01U;
-  if (certc_parse_x509_cert_core(&cert_s, work_cert, 519U) == 0) {
+  if (certc_parse_x509_cert_core(work_cert, 519, &cert_s) == 0) {
     return 57;
   }
 
-  copy_bytes(work_cert, VEC_CERT_P384_CA, 519U);
+  copy_bytes(work_cert, VEC_CERT_P384_CA, 200);
+  copy_bytes(work_cert + 200, VEC_CERT_P384_CA + 200, 200);
+  copy_bytes(work_cert + 400, VEC_CERT_P384_CA + 400, 119);
   work_cert[110] = 0x33U;
   work_cert[125] = 0x32U;
-  if (certc_parse_x509_cert_core(&cert_s, work_cert, 519U) == 0) {
+  if (certc_parse_x509_cert_core(work_cert, 519, &cert_s) == 0) {
     return 58;
   }
 
-  if (certc_parse_x509_cert_core(&cert_s, VEC_CERT_P384_CA, 509U) == 0) {
+  if (certc_parse_x509_cert_core(VEC_CERT_P384_CA, 509, &cert_s) == 0) {
     return 59;
   }
 
   /* 6. Valid & invalid X.509v2 CRLs */
-  if (certc_parse_x509_crl_core(&crl_s, VEC_CRL_P384_REVOKED, 319U) != 0) {
+  if (certc_parse_x509_crl_core(VEC_CRL_P384_REVOKED, 319, &crl_s) != 0) {
     return 60;
   }
-  if (crl_s.tbs_start != 4U) {
+  tbs_off = (int32_t)crl_s.tbs_start;
+  tbs_sz = (int32_t)crl_s.tbs_len;
+  if (tbs_off != 4) {
     return 61;
   }
-  if (crl_s.tbs_len != 197U) {
+  if (tbs_sz != 197) {
     return 62;
   }
   if (crl_s.has_revoked_certs != 1U) {
@@ -1510,80 +2873,91 @@ int main(void) {
     return 65;
   }
   digest = fnv1a_u32(digest, crl_s.tbs_len);
-  digest = fnv1a_bytes(digest, VEC_CRL_P384_REVOKED + crl_s.tbs_start, crl_s.tbs_len);
+  digest = fnv1a_bytes(digest, VEC_CRL_P384_REVOKED + tbs_off, tbs_sz);
 
-  if (certc_parse_x509_crl_core(&crl_s, VEC_CRL_P384_NO_REVOKED, 290U) != 0) {
+  if (certc_parse_x509_crl_core(VEC_CRL_P384_NO_REVOKED, 290, &crl_s) != 0) {
     return 66;
   }
-  if (crl_s.tbs_len != 168U) {
+  tbs_off = (int32_t)crl_s.tbs_start;
+  tbs_sz = (int32_t)crl_s.tbs_len;
+  if (tbs_off != 4) {
+    return 88;
+  }
+  if (tbs_sz != 168) {
     return 67;
   }
   if (crl_s.has_revoked_certs != 0U) {
     return 68;
   }
   digest = fnv1a_u32(digest, crl_s.tbs_len);
-  digest = fnv1a_bytes(digest, VEC_CRL_P384_NO_REVOKED + crl_s.tbs_start, crl_s.tbs_len);
+  digest = fnv1a_bytes(digest, VEC_CRL_P384_NO_REVOKED + tbs_off, tbs_sz);
 
   /* Invalid CRLs: trailing byte, sigAlg mismatch, thisUpdate >= nextUpdate */
-  copy_bytes(work_crl, VEC_CRL_P384_REVOKED, 319U);
+  copy_bytes(work_crl, VEC_CRL_P384_REVOKED, 200);
+  copy_bytes(work_crl + 200, VEC_CRL_P384_REVOKED + 200, 119);
   work_crl[319] = 0x00U;
-  if (certc_parse_x509_crl_core(&crl_s, work_crl, 320U) == 0) {
+  if (certc_parse_x509_crl_core(work_crl, 320, &crl_s) == 0) {
     return 69;
   }
 
-  copy_bytes(work_crl, VEC_CRL_P384_REVOKED, 319U);
+  copy_bytes(work_crl, VEC_CRL_P384_REVOKED, 200);
+  copy_bytes(work_crl + 200, VEC_CRL_P384_REVOKED + 200, 119);
   work_crl[212] = 0x02U;
-  if (certc_parse_x509_crl_core(&crl_s, work_crl, 319U) == 0) {
+  if (certc_parse_x509_crl_core(work_crl, 319, &crl_s) == 0) {
     return 70;
   }
 
-  copy_bytes(work_crl, VEC_CRL_P384_NO_REVOKED, 290U);
+  copy_bytes(work_crl, VEC_CRL_P384_NO_REVOKED, 200);
+  copy_bytes(work_crl + 200, VEC_CRL_P384_NO_REVOKED + 200, 90);
   work_crl[98] = 0x33U;
   work_crl[113] = 0x32U;
-  if (certc_parse_x509_crl_core(&crl_s, work_crl, 290U) == 0) {
+  if (certc_parse_x509_crl_core(work_crl, 290, &crl_s) == 0) {
     return 71;
   }
 
   /* 7. Relaxed streaming wrappers (exact eaten=519, eaten=319, non-SEQUENCE=+1, zero-len<0) */
-  copy_bytes(work_cert, VEC_CERT_P384_CA, 519U);
+  copy_bytes(work_cert, VEC_CERT_P384_CA, 200);
+  copy_bytes(work_cert + 200, VEC_CERT_P384_CA + 200, 200);
+  copy_bytes(work_cert + 400, VEC_CERT_P384_CA + 400, 119);
   work_cert[519] = 0xDEU;
   work_cert[520] = 0xADU;
   work_cert[521] = 0xBEU;
   work_cert[522] = 0xEFU;
-  if (certc_parse_x509_cert_relaxed(&cert_s, work_cert, 523U, &eaten) != 0) {
+  if (certc_parse_x509_cert_relaxed(work_cert, 523, &cert_s, &eaten) != 0) {
     return 72;
   }
-  if (eaten != 519U) {
+  if (eaten != 519) {
     return 73;
   }
-  digest = fnv1a_u32(digest, eaten);
+  digest = fnv1a_u32(digest, (uint32_t)eaten);
 
-  copy_bytes(work_crl, VEC_CRL_P384_REVOKED, 319U);
+  copy_bytes(work_crl, VEC_CRL_P384_REVOKED, 200);
+  copy_bytes(work_crl + 200, VEC_CRL_P384_REVOKED + 200, 119);
   work_crl[319] = 0xCAU;
   work_crl[320] = 0xFEU;
   work_crl[321] = 0xBAU;
   work_crl[322] = 0xBEU;
-  if (certc_parse_x509_crl_relaxed(&crl_s, work_crl, 323U, &eaten) != 0) {
+  if (certc_parse_x509_crl_relaxed(work_crl, 323, &crl_s, &eaten) != 0) {
     return 74;
   }
-  if (eaten != 319U) {
+  if (eaten != 319) {
     return 75;
   }
-  digest = fnv1a_u32(digest, eaten);
+  digest = fnv1a_u32(digest, (uint32_t)eaten);
 
   tmp_int[0] = 0x02U;
   tmp_int[1] = 0x01U;
   tmp_int[2] = 0x00U;
-  if (certc_parse_x509_cert_relaxed(&cert_s, tmp_int, 3U, &eaten) != 1) {
+  if (certc_parse_x509_cert_relaxed(tmp_int, 3, &cert_s, &eaten) != 1) {
     return 76;
   }
-  if (certc_parse_x509_crl_relaxed(&crl_s, tmp_int, 3U, &eaten) != 1) {
+  if (certc_parse_x509_crl_relaxed(tmp_int, 3, &crl_s, &eaten) != 1) {
     return 77;
   }
-  if (certc_parse_x509_cert_relaxed(&cert_s, tmp_int, 0U, &eaten) >= 0) {
+  if (certc_parse_x509_cert_relaxed(tmp_int, 0, &cert_s, &eaten) >= 0) {
     return 78;
   }
-  if (certc_parse_x509_crl_relaxed(&crl_s, tmp_int, 0U, &eaten) >= 0) {
+  if (certc_parse_x509_crl_relaxed(tmp_int, 0, &crl_s, &eaten) >= 0) {
     return 79;
   }
 

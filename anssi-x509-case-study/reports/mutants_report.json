@@ -14,7 +14,7 @@
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 2.232
+      "elapsed_seconds": 2.411
     },
     {
       "target_file": "c/x509-common.c",
@@ -24,7 +24,7 @@
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 8.818
+      "elapsed_seconds": 9.023
     },
     {
       "target_file": "c/x509-common.c",
@@ -34,7 +34,7 @@
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 5.354
+      "elapsed_seconds": 5.538
     },
     {
       "target_file": "c/x509-common.c",
@@ -44,17 +44,17 @@
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 3.573
+      "elapsed_seconds": 3.815
     },
     {
       "target_file": "c/x509-cert-parser.c",
       "target_function": "parse_x509_cert",
       "wp_exit_code": 0,
-      "wp_goals_total": 97,
+      "wp_goals_total": 110,
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 15.227
+      "elapsed_seconds": 25.515
     },
     {
       "target_file": "c/x509-cert-parser.c",
@@ -64,33 +64,84 @@
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 2.909
+      "elapsed_seconds": 3.096
     },
     {
       "target_file": "c/x509-crl-parser.c",
       "target_function": "parse_x509_crl",
       "wp_exit_code": 0,
-      "wp_goals_total": 97,
+      "wp_goals_total": 105,
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 14.836
+      "elapsed_seconds": 21.699
     },
     {
       "target_file": "c/x509-parser.c",
       "target_function": "parse_x509_cert_relaxed",
       "wp_exit_code": 0,
-      "wp_goals_total": 34,
+      "wp_goals_total": 36,
       "wp_non_valid_count": 0,
       "wp_non_valid_goals": [],
       "passed": true,
-      "elapsed_seconds": 3.807
+      "elapsed_seconds": 4.448
+    },
+    {
+      "target_file": "c/x509-common.c",
+      "target_function": "parse_boolean",
+      "wp_exit_code": 0,
+      "wp_goals_total": 31,
+      "wp_non_valid_count": 0,
+      "wp_non_valid_goals": [],
+      "passed": true,
+      "elapsed_seconds": 2.492
+    },
+    {
+      "target_file": "c/x509-cert-parser.c",
+      "target_function": "parse_x509_tbsCertificate",
+      "wp_exit_code": 0,
+      "wp_goals_total": 234,
+      "wp_non_valid_count": 0,
+      "wp_non_valid_goals": [],
+      "passed": true,
+      "elapsed_seconds": 84.856
+    },
+    {
+      "target_file": "c/x509-cert-parser.c",
+      "target_function": "parse_x509_Validity",
+      "wp_exit_code": 0,
+      "wp_goals_total": 99,
+      "wp_non_valid_count": 0,
+      "wp_non_valid_goals": [],
+      "passed": true,
+      "elapsed_seconds": 7.849
+    },
+    {
+      "target_file": "c/x509-crl-parser.c",
+      "target_function": "parse_x509_crl_signatureAlgorithm",
+      "wp_exit_code": 0,
+      "wp_goals_total": 33,
+      "wp_non_valid_count": 0,
+      "wp_non_valid_goals": [],
+      "passed": true,
+      "elapsed_seconds": 3.081
+    },
+    {
+      "target_file": "c/x509-pki-bridge.c",
+      "target_function": "x509_p384_extract_spki_point",
+      "wp_exit_code": 0,
+      "wp_goals_total": 84,
+      "wp_non_valid_count": 0,
+      "wp_non_valid_goals": [],
+      "passed": true,
+      "elapsed_seconds": 10.238
     }
   ],
-  "mutants_total": 10,
-  "wp_rejected_count": 10,
-  "kat_rejected_count": 10,
-  "elapsed_seconds": 331.175,
+  "mutants_total": 15,
+  "wp_rejected_count": 15,
+  "wp_non_rte_rejected_count": 15,
+  "kat_rejected_count": 15,
+  "elapsed_seconds": 680.103,
   "mutants": [
     {
       "mutant_id": "mut_bufs_differ_skip_last",
@@ -100,6 +151,9 @@
       "wp_exit_code": 0,
       "wp_goals_total": 15,
       "wp_non_valid_count": 2,
+      "wp_failed_non_rte_count": 2,
+      "wp_failed_ensures_count": 2,
+      "wp_failed_assert_count": 0,
       "wp_non_valid_goals": [
         {
           "goal": "typed_bufs_differ_ensures_2",
@@ -110,12 +164,23 @@
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_bufs_differ_ensures_2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_bufs_differ_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: bufs_differ_last",
       "kat_rejected": true,
-      "elapsed_seconds": 18.376
+      "elapsed_seconds": 18.575
     },
     {
       "mutant_id": "mut_get_length_allow_indefinite",
@@ -125,6 +190,9 @@
       "wp_exit_code": 0,
       "wp_goals_total": 197,
       "wp_non_valid_count": 2,
+      "wp_failed_non_rte_count": 2,
+      "wp_failed_ensures_count": 2,
+      "wp_failed_assert_count": 0,
       "wp_non_valid_goals": [
         {
           "goal": "typed_get_length_ensures_5_part1",
@@ -135,12 +203,23 @@
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_get_length_ensures_5_part1",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_get_length_ensures_11_part1",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: der_len_indefinite_rejected",
       "kat_rejected": true,
-      "elapsed_seconds": 22.493
+      "elapsed_seconds": 22.63
     },
     {
       "mutant_id": "mut_get_length_allow_nonminimal_1b",
@@ -150,18 +229,28 @@
       "wp_exit_code": 0,
       "wp_goals_total": 192,
       "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 0,
+      "wp_failed_assert_count": 1,
       "wp_non_valid_goals": [
         {
           "goal": "typed_get_length_assert_6",
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_get_length_assert_6",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: der_len_nonminimal_1b",
       "kat_rejected": true,
-      "elapsed_seconds": 23.051
+      "elapsed_seconds": 23.679
     },
     {
       "mutant_id": "mut_get_length_allow_overflow",
@@ -171,6 +260,9 @@
       "wp_exit_code": 0,
       "wp_goals_total": 189,
       "wp_non_valid_count": 4,
+      "wp_failed_non_rte_count": 4,
+      "wp_failed_ensures_count": 0,
+      "wp_failed_assert_count": 4,
       "wp_non_valid_goals": [
         {
           "goal": "typed_get_length_assert_12_part1",
@@ -189,12 +281,31 @@
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_get_length_assert_12_part1",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_get_length_assert_12_part2",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_get_length_assert_12_part3",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_get_length_assert_12_part4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: der_len_long_overflow_rejected",
       "kat_rejected": true,
-      "elapsed_seconds": 24.75
+      "elapsed_seconds": 24.971
     },
     {
       "mutant_id": "mut_parse_id_len_skip_tag",
@@ -204,6 +315,9 @@
       "wp_exit_code": 0,
       "wp_goals_total": 58,
       "wp_non_valid_count": 8,
+      "wp_failed_non_rte_count": 8,
+      "wp_failed_ensures_count": 8,
+      "wp_failed_assert_count": 0,
       "wp_non_valid_goals": [
         {
           "goal": "typed_parse_id_len_ensures_6",
@@ -226,12 +340,35 @@
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_id_len_ensures_6",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_id_len_ensures_7",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_id_len_ensures_8",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_id_len_ensures_9",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_id_len_ensures_10",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: der_id_len_wrong_type",
       "kat_rejected": true,
-      "elapsed_seconds": 36.13
+      "elapsed_seconds": 36.368
     },
     {
       "mutant_id": "mut_parse_integer_nonminimal",
@@ -241,18 +378,28 @@
       "wp_exit_code": 0,
       "wp_goals_total": 37,
       "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 1,
+      "wp_failed_assert_count": 0,
       "wp_non_valid_goals": [
         {
           "goal": "typed_parse_integer_ensures_4",
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_integer_ensures_4",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: der_int_nonminimal_00_rejected",
       "kat_rejected": true,
-      "elapsed_seconds": 19.096
+      "elapsed_seconds": 19.247
     },
     {
       "mutant_id": "mut_cert_skip_trailing_check",
@@ -260,36 +407,62 @@
       "target_file": "c/x509-cert-parser.c",
       "target_function": "parse_x509_cert",
       "wp_exit_code": 0,
-      "wp_goals_total": 99,
+      "wp_goals_total": 112,
       "wp_non_valid_count": 6,
+      "wp_failed_non_rte_count": 6,
+      "wp_failed_ensures_count": 6,
+      "wp_failed_assert_count": 0,
       "wp_non_valid_goals": [
-        {
-          "goal": "typed_parse_x509_cert_ensures_8",
-          "verdict": "timeout"
-        },
         {
           "goal": "typed_parse_x509_cert_ensures_13",
           "verdict": "timeout"
         },
         {
-          "goal": "typed_parse_x509_cert_ensures_14",
+          "goal": "typed_parse_x509_cert_ensures_18",
           "verdict": "timeout"
         },
         {
-          "goal": "typed_parse_x509_cert_ensures_15",
+          "goal": "typed_parse_x509_cert_ensures_19",
           "verdict": "timeout"
         },
         {
-          "goal": "typed_parse_x509_cert_ensures_16",
+          "goal": "typed_parse_x509_cert_ensures_20",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_ensures_21",
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_x509_cert_ensures_13",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_ensures_18",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_ensures_19",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_ensures_20",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_ensures_21",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: cert_invalid_trailing_bytes",
       "kat_rejected": true,
-      "elapsed_seconds": 38.755
+      "elapsed_seconds": 44.924
     },
     {
       "mutant_id": "mut_cert_skip_sig_alg_match",
@@ -299,18 +472,28 @@
       "wp_exit_code": 0,
       "wp_goals_total": 25,
       "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 0,
+      "wp_failed_assert_count": 1,
       "wp_non_valid_goals": [
         {
           "goal": "typed_parse_x509_signatureAlgorithm_assert",
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_x509_signatureAlgorithm_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: cert_invalid_sigalg_mismatch",
       "kat_rejected": true,
-      "elapsed_seconds": 18.66
+      "elapsed_seconds": 18.866
     },
     {
       "mutant_id": "mut_crl_skip_trailing_check",
@@ -318,36 +501,30 @@
       "target_file": "c/x509-crl-parser.c",
       "target_function": "parse_x509_crl",
       "wp_exit_code": 0,
-      "wp_goals_total": 99,
-      "wp_non_valid_count": 6,
+      "wp_goals_total": 107,
+      "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 0,
+      "wp_failed_assert_count": 1,
       "wp_non_valid_goals": [
         {
-          "goal": "typed_parse_x509_crl_ensures_8",
-          "verdict": "timeout"
-        },
-        {
-          "goal": "typed_parse_x509_crl_ensures_13",
-          "verdict": "timeout"
-        },
-        {
-          "goal": "typed_parse_x509_crl_ensures_14",
-          "verdict": "timeout"
-        },
-        {
-          "goal": "typed_parse_x509_crl_ensures_15",
-          "verdict": "timeout"
-        },
-        {
-          "goal": "typed_parse_x509_crl_ensures_16",
+          "goal": "typed_parse_x509_crl_assert_3",
           "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_x509_crl_assert_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: crl_invalid_trailing_bytes",
       "kat_rejected": true,
-      "elapsed_seconds": 38.602
+      "elapsed_seconds": 36.059
     },
     {
       "mutant_id": "mut_relaxed_bad_eaten",
@@ -355,17 +532,12 @@
       "target_file": "c/x509-parser.c",
       "target_function": "parse_x509_cert_relaxed",
       "wp_exit_code": 0,
-      "wp_goals_total": 34,
+      "wp_goals_total": 36,
       "wp_non_valid_count": 6,
+      "wp_failed_non_rte_count": 6,
+      "wp_failed_ensures_count": 6,
+      "wp_failed_assert_count": 0,
       "wp_non_valid_goals": [
-        {
-          "goal": "typed_parse_x509_cert_relaxed_ensures_7",
-          "verdict": "timeout"
-        },
-        {
-          "goal": "typed_parse_x509_cert_relaxed_ensures_8",
-          "verdict": "timeout"
-        },
         {
           "goal": "typed_parse_x509_cert_relaxed_ensures_9",
           "verdict": "timeout"
@@ -377,14 +549,200 @@
         {
           "goal": "typed_parse_x509_cert_relaxed_ensures_11",
           "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_relaxed_ensures_12",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_relaxed_ensures_13",
+          "verdict": "timeout"
         }
       ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_x509_cert_relaxed_ensures_9",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_relaxed_ensures_10",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_relaxed_ensures_11",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_relaxed_ensures_12",
+          "verdict": "timeout"
+        },
+        {
+          "goal": "typed_parse_x509_cert_relaxed_ensures_13",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
       "wp_rejected": true,
       "kat_compiled": true,
       "kat_exit_code": 1,
       "kat_stderr": "KAT FAILURE: relaxed_cert_eaten_519",
       "kat_rejected": true,
-      "elapsed_seconds": 34.435
+      "elapsed_seconds": 34.863
+    },
+    {
+      "mutant_id": "mut_parse_boolean_allow_0x01",
+      "description": "Accepts non-canonical DER BOOLEAN 0x01 in parse_boolean",
+      "target_file": "c/x509-common.c",
+      "target_function": "parse_boolean",
+      "wp_exit_code": 0,
+      "wp_goals_total": 31,
+      "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 1,
+      "wp_failed_assert_count": 0,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_parse_boolean_ensures_3_part2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_boolean_ensures_3_part2",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 1,
+      "kat_stderr": "KAT FAILURE: der_bool_01_rejected",
+      "kat_rejected": true,
+      "elapsed_seconds": 18.571
+    },
+    {
+      "mutant_id": "mut_cert_allow_v2_version",
+      "description": "Accepts X.509 v2 (0x01) certificate version in parse_x509_tbsCertificate",
+      "target_file": "c/x509-cert-parser.c",
+      "target_function": "parse_x509_tbsCertificate",
+      "wp_exit_code": 0,
+      "wp_goals_total": 235,
+      "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 1,
+      "wp_failed_assert_count": 0,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_parse_x509_tbsCertificate_ensures_12",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_x509_tbsCertificate_ensures_12",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 1,
+      "kat_stderr": "KAT FAILURE: cert_invalid_version_v2",
+      "kat_rejected": true,
+      "elapsed_seconds": 134.712
+    },
+    {
+      "mutant_id": "mut_cert_skip_validity_order",
+      "description": "Skips notBefore >= notAfter validity ordering check in parse_x509_Validity",
+      "target_file": "c/x509-cert-parser.c",
+      "target_function": "parse_x509_Validity",
+      "wp_exit_code": 0,
+      "wp_goals_total": 98,
+      "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 1,
+      "wp_failed_assert_count": 0,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_parse_x509_Validity_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_x509_Validity_ensures_3",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 1,
+      "kat_stderr": "KAT FAILURE: cert_invalid_notbefore_after_notafter",
+      "kat_rejected": true,
+      "elapsed_seconds": 20.725
+    },
+    {
+      "mutant_id": "mut_crl_skip_sig_alg_match",
+      "description": "Skips outer vs tbsCertList signatureAlgorithm equality check in parse_x509_crl_signatureAlgorithm",
+      "target_file": "c/x509-crl-parser.c",
+      "target_function": "parse_x509_crl_signatureAlgorithm",
+      "wp_exit_code": 0,
+      "wp_goals_total": 25,
+      "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 0,
+      "wp_failed_assert_count": 1,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_parse_x509_crl_signatureAlgorithm_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_parse_x509_crl_signatureAlgorithm_assert",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 1,
+      "kat_stderr": "KAT FAILURE: crl_invalid_sigalg_mismatch",
+      "kat_rejected": true,
+      "elapsed_seconds": 18.885
+    },
+    {
+      "mutant_id": "mut_pki_bridge_skip_on_curve",
+      "description": "Skips P-384 affine on-curve validation in x509_p384_extract_spki_point",
+      "target_file": "c/x509-pki-bridge.c",
+      "target_function": "x509_p384_extract_spki_point",
+      "wp_exit_code": 0,
+      "wp_goals_total": 80,
+      "wp_non_valid_count": 1,
+      "wp_failed_non_rte_count": 1,
+      "wp_failed_ensures_count": 1,
+      "wp_failed_assert_count": 0,
+      "wp_non_valid_goals": [
+        {
+          "goal": "typed_x509_p384_extract_spki_point_ensures_14",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_failed_goals": [
+        {
+          "goal": "typed_x509_p384_extract_spki_point_ensures_14",
+          "verdict": "timeout"
+        }
+      ],
+      "wp_non_rte_rejected": true,
+      "wp_rejected": true,
+      "kat_compiled": true,
+      "kat_exit_code": 1,
+      "kat_stderr": "KAT FAILURE: hard_h4_pki_bridge_off_curve_rejected",
+      "kat_rejected": true,
+      "elapsed_seconds": 22.904
     }
   ]
 }

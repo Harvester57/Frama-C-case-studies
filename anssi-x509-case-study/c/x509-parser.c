@@ -28,6 +28,8 @@
   @ ensures (buf == \null) ==> \result < 0;
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (\result == 0) ==> (0 < *eaten <= len);
+  @ ensures (\result == 0) ==> (ctx->version == 2 && ctx->not_before < ctx->not_after);
+  @ ensures (\result == 0) ==> (buf[1] != 0x80 && buf[1] <= 0x84);
   @ ensures (\result == 0) ==> (ctx->sig_start + ctx->sig_len == *eaten);
   @ ensures (\result == 0 && buf[1] < 0x80) ==> (*eaten == 2 + buf[1]);
   @ ensures (\result == 0 && buf[1] == 0x81) ==> (*eaten == 3 + buf[2]);
@@ -91,6 +93,8 @@ out:
   @ ensures (buf == \null) ==> \result < 0;
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (\result == 0) ==> (0 < *eaten <= len);
+  @ ensures (\result == 0) ==> (ctx->this_update < ctx->next_update);
+  @ ensures (\result == 0) ==> (buf[1] != 0x80 && buf[1] <= 0x84);
   @ ensures (\result == 0) ==> (ctx->sig_start + ctx->sig_len == *eaten);
   @ ensures (\result == 0 && buf[1] < 0x80) ==> (*eaten == 2 + buf[1]);
   @ ensures (\result == 0 && buf[1] == 0x81) ==> (*eaten == 3 + buf[2]);

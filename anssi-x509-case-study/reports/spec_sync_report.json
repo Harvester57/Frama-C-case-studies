@@ -12,7 +12,7 @@
     "license_verified": true,
     "upstream_src_files_verified": 11,
     "upstream_baseline_src_lines": 19953,
-    "staged_src_lines_current": 22013,
+    "staged_src_lines_current": 22264,
     "unmodified_upstream_files": [
       "c/x509-cert-parser.h",
       "c/x509-config.h",
@@ -46,15 +46,19 @@
     "temporary_laxist_knobs_verified": 20
   },
   "hygiene_and_rocq_sync": {
-    "c_files_scanned": 13,
+    "c_files_scanned": 15,
     "text_files_checked_lf_no_emoji": 26,
     "markdown_files_checked": 3,
     "rocq_files_checked": 4,
+    "rocq_constants_verified": 23,
+    "rocq_oids_verified": 7,
+    "rocq_vectors_verified": 19,
+    "c_harness_vectors_verified": 23,
     "zero_acsl_axioms_or_lemmas": true,
     "zero_nested_acsl_comments": true
   },
   "sha256sums_verified": {
-    "verified_files": 43,
+    "verified_files": 45,
     "status": "passed"
   }
 }

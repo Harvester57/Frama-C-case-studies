@@ -11,33 +11,37 @@
     "none"
   ],
   "status": "passed",
-  "translation_units_total": 5,
-  "translation_units_passed": 5,
+  "translation_units_total": 6,
+  "translation_units_passed": 6,
   "translation_unit_files": [
     "c/x509-utils.c",
     "c/x509-common.c",
     "c/x509-crl-parser.c",
     "c/x509-cert-parser.c",
-    "c/x509-parser.c"
+    "c/x509-parser.c",
+    "c/x509-pki-bridge.c"
   ],
-  "functions_with_goals_count": 0,
-  "goals_total_json": 14767,
-  "goals_valid_json": 14767,
+  "non_ghost_functions_count": 236,
+  "functions_with_goals_count": 236,
+  "all_non_ghost_functions_have_goals": true,
+  "missing_function_goals": [],
+  "goals_total_json": 15452,
+  "goals_valid_json": 15452,
   "goals_non_valid_json": 0,
-  "log_proved": 14863,
-  "log_total": 14863,
+  "log_proved": 15558,
+  "log_total": 15558,
   "exact_goal_accounting_ok": true,
   "z3_4133_goals": 0,
   "acsl_axiom_hits": [],
   "verdict_counts": {
-    "valid": 14767
+    "valid": 15452
   },
   "prover_counts": {
-    "Terminating": 48,
-    "Unreachable": 48,
-    "Qed": 11686,
-    "Alt-Ergo 2.6.4": 2614,
-    "CVC5 1.1.2": 467
+    "Terminating": 53,
+    "Unreachable": 53,
+    "Qed": 12100,
+    "Alt-Ergo 2.6.4": 2564,
+    "CVC5 1.1.2": 788
   },
   "non_valid_goals": [],
   "unsound_diagnostic_count": 0,
@@ -54,13 +58,58 @@
       "parse_x509_cert",
       "parse_x509_crl",
       "parse_x509_cert_relaxed",
-      "parse_x509_crl_relaxed"
+      "parse_x509_crl_relaxed",
+      "x509_p384_parse_canonical_fe",
+      "x509_p384_parse_der_int_to_sc",
+      "x509_p384_extract_spki_point",
+      "x509_p384_verify_tbs_sig",
+      "x509_p384_verify_cert_sig",
+      "x509_p384_verify_crl_sig"
     ],
-    "smoke_goals_total": 73,
-    "smoke_goals_passed": 73,
+    "smoke_goals_total": 992,
+    "smoke_goals_passed": 992,
     "smoke_goals_failed": 0,
     "failed_goals": [],
-    "elapsed_seconds": 72.247
+    "elapsed_seconds": 973.243,
+    "full_codebase_vacuity": {
+      "status": "passed",
+      "flags": [
+        "-wp-smoke-tests",
+        "-wp-no-smoke-dead-code"
+      ],
+      "functions_checked_count": 228,
+      "smoke_goals_total": 832,
+      "smoke_goals_passed": 832,
+      "smoke_goals_failed": 0,
+      "failed_goals": [],
+      "elapsed_seconds": 794.202
+    },
+    "public_api_full": {
+      "status": "passed",
+      "target_functions": [
+        "bufs_differ",
+        "parse_boolean",
+        "parse_null",
+        "parse_integer",
+        "parse_non_negative_integer",
+        "parse_x509_cert",
+        "parse_x509_crl",
+        "parse_x509_cert_relaxed",
+        "parse_x509_crl_relaxed",
+        "x509_p384_parse_canonical_fe",
+        "x509_p384_parse_der_int_to_sc",
+        "x509_p384_extract_spki_point",
+        "x509_p384_verify_tbs_sig",
+        "x509_p384_verify_cert_sig",
+        "x509_p384_verify_crl_sig"
+      ],
+      "functions_checked_count": 15,
+      "smoke_goals_total": 160,
+      "smoke_goals_passed": 160,
+      "smoke_goals_failed": 0,
+      "failed_goals": [],
+      "elapsed_seconds": 179.041
+    }
   },
   "hardening_audit": {
     "strict_mode": true,
@@ -68,8 +117,9 @@
     "diagnostics_clean": true,
     "smoke_clean": true,
     "zero_z3_4133": true,
-    "zero_acsl_axioms": true
+    "zero_acsl_axioms": true,
+    "all_non_ghost_functions_have_goals": true
   },
-  "main_elapsed_seconds": 1020.488,
-  "elapsed_seconds": 1092.744
+  "main_elapsed_seconds": 1284.016,
+  "elapsed_seconds": 2257.267
 }

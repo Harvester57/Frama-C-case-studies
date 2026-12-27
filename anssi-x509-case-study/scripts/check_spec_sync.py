@@ -6,8 +6,10 @@ evaluator for Case Study #12: ANSSI x509-parser Certification.
 Audits:
   1. Upstream provenance manifest (reference/ANSSI_X509_MANIFEST.json):
      - Exact ANSSI-FR/x509-parser commit pin (6f3bae3c52989180df6af46da1acb0329315b82a)
-     - SHA-256, byte-size, LF-only, and line-count verification of reference/LICENSE
-       and all 11 unmodified upstream c/x509-*.{c,h} files (19,953 total LOC).
+     - Byte-for-byte SHA-256/size/line verification of reference/LICENSE and
+       existence/LF-only/baseline provenance audit of all 11 staged upstream
+       c/x509-*.{c,h} files (19,953 baseline LOC) with Frama-C 35.0 hardening
+       diffs tracked against reference/UPSTREAM_HARDENING_DIFF.md.
      - SHA-256 and byte-size pins for all read-only sibling files in
        p384-case-study/ and sha3-kdf-case-study/ (c/*.[ch] and reference/*MANIFEST*.json).
   2. Independent pure-Python evaluator (stdlib only):
@@ -21,8 +23,10 @@ Audits:
      - Pure-Python NIST P-384 ECDSA / SHA-384 and NIST P-256 ECDSA / SHA-256
        cryptographic signature verification on all signed certs and CRLs
      - Direct evaluation of all 33 curated manifest vectors across 5 groups.
-  3. Constant, OID, and closed ACSL / Rocq / Markdown / LF / emoji hygiene sync
-     across c/x509-*.{c,h} (and rocq/*.v + c/*_spec.h when present).
+  3. 4-way constant, OID, and byte-vector sync across reference/ANSSI_X509_MANIFEST.json,
+     c/x509-*.{c,h}, c/anssi_x509_kat_harness.c, c/anssi_x509_certc_harness.c,
+     and rocq/{DerCodecSpec,X509GrammarSpec,NegativeWitnesses}.v, plus closed
+     ACSL / Rocq / Markdown / LF / emoji hygiene audits.
   4. Computation and verification of reports/SHA256SUMS.json (--write-sums / --verify-sums).
 """
 
@@ -124,6 +128,40 @@ LOCKED_DER_OIDS: dict[str, bytes] = {
     "oid_ecdsa_sha256": bytes([0x06, 0x08, 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x04, 0x03, 0x02]),
     "oid_ed25519": bytes([0x06, 0x03, 0x2B, 0x65, 0x70]),
     "oid_ec_pubkey": bytes([0x06, 0x07, 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x02, 0x01]),
+}
+
+ROCQ_ENUM_NAME_OVERRIDES: dict[str, str] = {
+    "ASN1_TYPE_UTCTime": "ASN1_TYPE_UTCTIME",
+    "ASN1_TYPE_GeneralizedTime": "ASN1_TYPE_GENERALIZEDTIME",
+}
+
+KAT_HEX_TO_MANIFEST_ID: dict[str, str] = {
+    "HEX_CERT_P384_CA": "cert_valid_ecdsa_p384_sha384_ca",
+    "HEX_CERT_P384_LEAF": "cert_valid_ecdsa_p384_sha384_leaf",
+    "HEX_CERT_P256": "cert_valid_ecdsa_p256_sha256",
+    "HEX_CERT_ED25519": "cert_valid_ed25519",
+    "HEX_CERT_INV_TRAILING": "cert_invalid_trailing_bytes",
+    "HEX_CERT_INV_VERSION_V2": "cert_invalid_version_v2",
+    "HEX_CERT_INV_SIGALG_MISMATCH": "cert_invalid_sigalg_mismatch",
+    "HEX_CERT_INV_INDEF_LEN": "cert_invalid_indefinite_length",
+    "HEX_CERT_INV_NONMIN_LEN": "cert_invalid_nonminimal_length",
+    "HEX_CERT_INV_TRUNCATED": "cert_invalid_truncated",
+    "HEX_CERT_INV_NONCANON_BOOL": "cert_invalid_noncanonical_boolean_ext",
+    "HEX_CERT_INV_VALIDITY": "cert_invalid_notbefore_after_notafter",
+    "HEX_CRL_VALID_WITH_REVOKED": "crl_valid_v2_p384_with_revoked",
+    "HEX_CRL_VALID_NO_REVOKED": "crl_valid_v2_p384_no_revoked",
+    "HEX_CRL_INV_TRAILING": "crl_invalid_trailing_bytes",
+    "HEX_CRL_INV_SIGALG": "crl_invalid_sigalg_mismatch",
+    "HEX_CRL_INV_VALIDITY": "crl_invalid_thisupdate_ge_nextupdate",
+    "HEX_RELAXED_CERT": "relaxed_cert_with_trailing_bytes",
+    "HEX_RELAXED_CRL": "relaxed_crl_with_trailing_bytes",
+}
+
+CERTC_VEC_TO_MANIFEST_ID: dict[str, str] = {
+    "VEC_CERT_P384_CA": "cert_valid_ecdsa_p384_sha384_ca",
+    "VEC_CERT_P384_LEAF": "cert_valid_ecdsa_p384_sha384_leaf",
+    "VEC_CRL_P384_REVOKED": "crl_valid_v2_p384_with_revoked",
+    "VEC_CRL_P384_NO_REVOKED": "crl_valid_v2_p384_no_revoked",
 }
 
 REQUIRED_TEMPORARY_LAXIST_MACROS: tuple[str, ...] = (
@@ -1402,6 +1440,183 @@ def verify_c_oid_and_constant_sync(case_dir: pathlib.Path) -> dict[str, Any]:
     }
 
 
+def _load_manifest_der_vectors(case_dir: pathlib.Path) -> dict[str, bytes]:
+    manifest_path = case_dir / "reference" / "ANSSI_X509_MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    vectors = manifest.get("vectors", {})
+    by_id: dict[str, bytes] = {}
+    for group in ("x509_certs_valid", "x509_certs_invalid", "x509_crls", "relaxed_stream_and_null"):
+        for item in vectors.get(group, []):
+            der_hex = item.get("der_hex")
+            if isinstance(der_hex, str) and der_hex:
+                by_id[str(item["id"])] = bytes.fromhex(der_hex)
+    return by_id
+
+
+def _eval_rocq_byte_list_expr(expr: str, env: dict[str, bytes]) -> bytes:
+    """Evaluate a constructive Rocq list Z byte expression using [], ::, ++, firstn, skipn."""
+    expr = expr.strip()
+    if "++" in expr:
+        parts = [p.strip() for p in expr.split("++")]
+        return b"".join(_eval_rocq_byte_list_expr(p, env) for p in parts)
+    if "::" in expr:
+        head_s, tail_s = expr.split("::", 1)
+        b_val = int(head_s.strip(), 0)
+        if not (0 <= b_val <= 255):
+            raise RuntimeError(f"Rocq byte literal out of range: {b_val}")
+        return bytes([b_val]) + _eval_rocq_byte_list_expr(tail_s, env)
+    if expr.startswith("[") and expr.endswith("]"):
+        inner = expr[1:-1].strip()
+        if not inner:
+            return b""
+        vals = [int(tok.strip(), 0) for tok in inner.split(";") if tok.strip()]
+        if any(not (0 <= v <= 255) for v in vals):
+            raise RuntimeError(f"Rocq list byte out of range in {expr[:60]!r}")
+        return bytes(vals)
+    m_fn = re.fullmatch(r"(firstn|skipn)\s+(\d+)\s+([A-Za-z_][A-Za-z0-9_]*)", expr)
+    if m_fn:
+        op, count_s, ref_name = m_fn.group(1), m_fn.group(2), m_fn.group(3)
+        if ref_name not in env:
+            raise RuntimeError(f"Unresolved Rocq vector reference {ref_name!r} in {expr!r}")
+        n = int(count_s)
+        return env[ref_name][:n] if op == "firstn" else env[ref_name][n:]
+    if expr in env:
+        return env[expr]
+    raise RuntimeError(f"Unsupported Rocq byte-list expression: {expr[:80]!r}")
+
+
+def verify_rocq_4way_sync(case_dir: pathlib.Path, manifest_der_by_id: dict[str, bytes]) -> tuple[int, int, int]:
+    """Verify Rocq constants, DER OIDs, and vec_* definitions against C and the manifest."""
+    rocq_dir = case_dir / "rocq"
+    der_v = _strip_rocq_comments((rocq_dir / "DerCodecSpec.v").read_text(encoding="utf-8"))
+    x509_v = _strip_rocq_comments((rocq_dir / "X509GrammarSpec.v").read_text(encoding="utf-8"))
+    neg_v = _strip_rocq_comments((rocq_dir / "NegativeWitnesses.v").read_text(encoding="utf-8"))
+
+    # 1. Verify every constant in LOCKED_C_ENUMS matches DerCodecSpec.v / X509GrammarSpec.v
+    combined_defs = der_v + "\n" + x509_v
+    z_defs: dict[str, int] = {}
+    for m in re.finditer(r"\bDefinition\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*Z\s*:=\s*(-?\d+)\s*\.", combined_defs):
+        z_defs[m.group(1)] = int(m.group(2), 10)
+
+    rocq_constants_verified = 0
+    for c_name, exp_val in LOCKED_C_ENUMS.items():
+        r_name = ROCQ_ENUM_NAME_OVERRIDES.get(c_name, c_name)
+        if r_name not in z_defs:
+            raise RuntimeError(f"Missing Rocq Z constant {r_name} (mapped from C enum {c_name})")
+        if z_defs[r_name] != exp_val:
+            raise RuntimeError(f"Rocq constant {r_name}: got {z_defs[r_name]}, expected {exp_val}")
+        rocq_constants_verified += 1
+
+    # 2. Verify every DER OID in LOCKED_DER_OIDS matches X509GrammarSpec.v
+    list_def_re = re.compile(
+        r"\bDefinition\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*list\s+Z\s*:=\s*(.*?)\.",
+        re.DOTALL,
+    )
+    oid_defs: dict[str, bytes] = {}
+    for m in list_def_re.finditer(x509_v):
+        name, body = m.group(1), m.group(2)
+        if name.startswith("oid_"):
+            oid_defs[name] = _eval_rocq_byte_list_expr(body, oid_defs)
+
+    rocq_oids_verified = 0
+    for oid_name, exp_bytes in LOCKED_DER_OIDS.items():
+        if oid_name not in oid_defs:
+            raise RuntimeError(f"Missing Rocq OID definition {oid_name} in rocq/X509GrammarSpec.v")
+        if oid_defs[oid_name] != exp_bytes:
+            raise RuntimeError(
+                f"Rocq OID {oid_name} mismatch: got {oid_defs[oid_name].hex()}, expected {exp_bytes.hex()}"
+            )
+        rocq_oids_verified += 1
+
+    # 3. Verify every vec_* byte list in X509GrammarSpec.v and NegativeWitnesses.v matches manifest
+    vec_env: dict[str, bytes] = {}
+    verified_manifest_ids: set[str] = set()
+    for src_name, src_text in (("X509GrammarSpec.v", x509_v), ("NegativeWitnesses.v", neg_v)):
+        for m in list_def_re.finditer(src_text):
+            vname, body = m.group(1), m.group(2)
+            if not vname.startswith("vec_"):
+                continue
+            actual_bytes = _eval_rocq_byte_list_expr(body, vec_env)
+            vec_env[vname] = actual_bytes
+            manifest_id = vname[4:]
+            if manifest_id in manifest_der_by_id:
+                expected_bytes = manifest_der_by_id[manifest_id]
+                if actual_bytes != expected_bytes:
+                    raise RuntimeError(
+                        f"Rocq vector {src_name}:{vname} byte mismatch vs manifest {manifest_id} "
+                        f"(len {len(actual_bytes)} vs {len(expected_bytes)})"
+                    )
+                verified_manifest_ids.add(manifest_id)
+
+    expected_rocq_manifest_ids = {k for k in manifest_der_by_id if k != "relaxed_non_sequence_returns_1"}
+    missing_rocq_vecs = sorted(expected_rocq_manifest_ids - verified_manifest_ids)
+    if missing_rocq_vecs:
+        raise RuntimeError(f"Manifest DER vectors missing from Rocq vec_* definitions: {missing_rocq_vecs}")
+
+    return (rocq_constants_verified, rocq_oids_verified, len(verified_manifest_ids))
+
+
+def verify_c_harness_vector_sync(case_dir: pathlib.Path, manifest_der_by_id: dict[str, bytes]) -> int:
+    """Verify every HEX_CERT_*/HEX_CRL_*/HEX_RELAXED_* in kat_harness and VEC_* in certc_harness."""
+    c_dir = case_dir / "c"
+    verified = 0
+
+    # 1. c/anssi_x509_kat_harness.c HEX_{CERT,CRL,RELAXED}_* strings
+    kat_src = _strip_c_comments((c_dir / "anssi_x509_kat_harness.c").read_text(encoding="utf-8"))
+    kat_pat = re.compile(
+        r"static\s+const\s+char\s+(HEX_(?:CERT|CRL|RELAXED)_[A-Z0-9_]+)\s*\[\s*\]\s*=\s*(.*?);",
+        re.DOTALL,
+    )
+    kat_found: dict[str, bytes] = {}
+    for m in kat_pat.finditer(kat_src):
+        sym = m.group(1)
+        literals = re.findall(r'"([^"]*)"', m.group(2))
+        hex_str = "".join(literals)
+        if not hex_str:
+            raise RuntimeError(f"Empty hex string literal for {sym} in anssi_x509_kat_harness.c")
+        kat_found[sym] = bytes.fromhex(hex_str)
+
+    unmapped_kat = sorted(set(kat_found.keys()) - set(KAT_HEX_TO_MANIFEST_ID.keys()))
+    if unmapped_kat:
+        raise RuntimeError(f"Unmapped HEX_* vector constants in anssi_x509_kat_harness.c: {unmapped_kat}")
+    for sym, mid in KAT_HEX_TO_MANIFEST_ID.items():
+        if sym not in kat_found:
+            raise RuntimeError(f"Missing expected constant {sym} in anssi_x509_kat_harness.c")
+        if kat_found[sym] != manifest_der_by_id[mid]:
+            raise RuntimeError(f"KAT harness {sym} byte mismatch vs manifest {mid}")
+        verified += 1
+
+    # 2. c/anssi_x509_certc_harness.c VEC_* byte arrays
+    certc_src = _strip_c_comments((c_dir / "anssi_x509_certc_harness.c").read_text(encoding="utf-8"))
+    certc_pat = re.compile(
+        r"static\s+const\s+uint8_t\s+(VEC_[A-Z0-9_]+)\s*\[\s*(\d+)\s*\]\s*=\s*\{(.*?)\}\s*;",
+        re.DOTALL,
+    )
+    certc_found: dict[str, bytes] = {}
+    for m in certc_pat.finditer(certc_src):
+        sym = m.group(1)
+        declared_len = int(m.group(2))
+        toks = re.findall(r"0x[0-9a-fA-F]+|\d+", m.group(3))
+        vals = [int(t, 0) for t in toks]
+        if len(vals) != declared_len:
+            raise RuntimeError(f"certc harness {sym} length mismatch: declared {declared_len}, parsed {len(vals)}")
+        if any(not (0 <= v <= 255) for v in vals):
+            raise RuntimeError(f"certc harness {sym} contains out-of-range byte")
+        certc_found[sym] = bytes(vals)
+
+    unmapped_certc = sorted(set(certc_found.keys()) - set(CERTC_VEC_TO_MANIFEST_ID.keys()))
+    if unmapped_certc:
+        raise RuntimeError(f"Unmapped VEC_* byte arrays in anssi_x509_certc_harness.c: {unmapped_certc}")
+    for sym, mid in CERTC_VEC_TO_MANIFEST_ID.items():
+        if sym not in certc_found:
+            raise RuntimeError(f"Missing expected byte array {sym} in anssi_x509_certc_harness.c")
+        if certc_found[sym] != manifest_der_by_id[mid]:
+            raise RuntimeError(f"certc harness {sym} byte mismatch vs manifest {mid}")
+        verified += 1
+
+    return verified
+
+
 def audit_hygiene_and_rocq_sync(case_dir: pathlib.Path, eval_only: bool) -> dict[str, Any]:
     c_dir = case_dir / "c"
     rocq_dir = case_dir / "rocq"
@@ -1454,9 +1669,13 @@ def audit_hygiene_and_rocq_sync(case_dir: pathlib.Path, eval_only: bool) -> dict
                     f"Non-relative Markdown link '{link}' in {path.relative_to(case_dir).as_posix()} (must start with ./ or ../)"
                 )
 
-    # 4. Rocq 9.2 hygiene & constant sync (checked whenever rocq/*.v exists)
+    # 4. Rocq 9.2 hygiene & real 4-way constant/OID/vector sync + C harness vector sync
     v_files = sorted(rocq_dir.glob("*.v")) if rocq_dir.is_dir() else []
     rocq_checked = 0
+    rocq_constants_verified = 0
+    rocq_oids_verified = 0
+    rocq_vectors_verified = 0
+    c_harness_vectors_verified = 0
     if v_files and not eval_only:
         always_forbidden_rocq = re.compile(
             r"\b(Admitted|admit|Give_up|Unsafe|Axiom|Axioms|Parameter|Parameters|Conjecture|Conjectures)\b"
@@ -1483,11 +1702,21 @@ def audit_hygiene_and_rocq_sync(case_dir: pathlib.Path, eval_only: bool) -> dict
                 raise RuntimeError(f"Unclosed Section in {vf.name}")
             rocq_checked += 1
 
+        manifest_der_by_id = _load_manifest_der_vectors(case_dir)
+        rocq_constants_verified, rocq_oids_verified, rocq_vectors_verified = verify_rocq_4way_sync(
+            case_dir, manifest_der_by_id
+        )
+        c_harness_vectors_verified = verify_c_harness_vector_sync(case_dir, manifest_der_by_id)
+
     return {
         "c_files_scanned": len(all_c_files),
         "text_files_checked_lf_no_emoji": checked_text_files,
         "markdown_files_checked": md_files_checked,
         "rocq_files_checked": rocq_checked,
+        "rocq_constants_verified": rocq_constants_verified,
+        "rocq_oids_verified": rocq_oids_verified,
+        "rocq_vectors_verified": rocq_vectors_verified,
+        "c_harness_vectors_verified": c_harness_vectors_verified,
         "zero_acsl_axioms_or_lemmas": True,
         "zero_nested_acsl_comments": True,
     }
@@ -1625,6 +1854,8 @@ def main(argv: list[str] | None = None) -> int:
         f"enums={c_sync_info['c_enums_verified']}, "
         f"oids={c_sync_info['der_oids_verified']}, "
         f"knobs={c_sync_info['temporary_laxist_knobs_verified']}, "
+        f"rocq_sync=({hygiene_info['rocq_constants_verified']}c/{hygiene_info['rocq_oids_verified']}o/{hygiene_info['rocq_vectors_verified']}v), "
+        f"c_harness_vecs={hygiene_info['c_harness_vectors_verified']}, "
         f"vectors={manifest_info['vectors_passed']}/{EXPECTED_TOTAL_VECTORS}."
     )
     return 0

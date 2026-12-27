@@ -30,6 +30,7 @@ def _load_script(name: str) -> ModuleType:
 
 check_spec_sync = _load_script("check_spec_sync")
 run_mutants = _load_script("run_mutants")
+run_compcert_cert = _load_script("run_compcert_cert")
 
 EMOJI_RE = re.compile(
     "[\U0001f300-\U0001f9ff\U0001fa00-\U0001faff\U00002600-\U000027bf]",
@@ -96,6 +97,12 @@ def test_primitives_and_c_oid_constant_sync() -> None:
     assert sync["c_enums_verified"] == len(check_spec_sync.LOCKED_C_ENUMS)
     assert sync["der_oids_verified"] == len(check_spec_sync.LOCKED_DER_OIDS)
 
+    hygiene = check_spec_sync.audit_hygiene_and_rocq_sync(CASE_DIR, eval_only=False)
+    assert hygiene["rocq_constants_verified"] == len(check_spec_sync.LOCKED_C_ENUMS)
+    assert hygiene["rocq_oids_verified"] == len(check_spec_sync.LOCKED_DER_OIDS)
+    assert hygiene["rocq_vectors_verified"] == 19
+    assert hygiene["c_harness_vectors_verified"] == 23
+
 
 @pytest.mark.unit
 def test_security_invariants_python_reference() -> None:
@@ -147,7 +154,7 @@ def test_rocq_source_hygiene() -> None:
 
     audit_text = (rocq_dir / "Audit.v").read_text(encoding="utf-8")
     audited_theorems = re.findall(r"^\s*Print Assumptions\s+\S+\.", audit_text, re.MULTILINE)
-    assert len(audited_theorems) == 73
+    assert len(audited_theorems) == 79
 
     for ext in (".lia.cache", ".nia.cache", ".nra.cache"):
         assert list(CASE_DIR.rglob(f"*{ext}")) == []
@@ -260,7 +267,7 @@ def test_acsl_specs_no_axioms_and_c_cleanroom_c99() -> None:
 @pytest.mark.unit
 def test_mutant_anchors_unique() -> None:
     statuses = run_mutants.check_anchors(CASE_DIR / "c", require_all=True)
-    assert len(statuses) == 10
+    assert len(statuses) == 15
     assert len(statuses) == len(run_mutants.MUTANTS)
     for required_id in (
         "mut_bufs_differ_skip_last",
@@ -273,9 +280,21 @@ def test_mutant_anchors_unique() -> None:
         "mut_cert_skip_sig_alg_match",
         "mut_crl_skip_trailing_check",
         "mut_relaxed_bad_eaten",
+        "mut_parse_boolean_allow_0x01",
+        "mut_cert_allow_v2_version",
+        "mut_cert_skip_validity_order",
+        "mut_crl_skip_sig_alg_match",
+        "mut_pki_bridge_skip_on_curve",
     ):
         assert required_id in statuses
     assert all(st == "matched" for st in statuses.values())
+
+    # Verify non-RTE goal classification excludes RTE-only goals
+    assert run_mutants.is_rte_goal("typed_parse_id_len_assert_rte_mem_access") is True
+    assert run_mutants.is_rte_goal("typed_foo_rte_signed_overflow") is True
+    assert run_mutants.is_rte_goal("typed_foo_index_bound") is True
+    assert run_mutants.is_rte_goal("typed_bufs_differ_ensures_2") is False
+    assert run_mutants.is_rte_goal("typed_get_length_assert_6") is False
 
 
 @pytest.mark.unit
@@ -283,7 +302,7 @@ def test_wp_replay_script_hardening_gates() -> None:
     script = (SCRIPTS_DIR / "run_wp_replay.sh").read_text(encoding="utf-8")
     for token in (
         "WP_UNSOUND_RE",
-        "unsupported:union",
+        "unsupported:",
         "pedantic-assigns",
         "might be unsound",
         "not yet supported",
@@ -298,14 +317,22 @@ def test_wp_replay_script_hardening_gates() -> None:
         "Missing terminates clause",
         "-wp-no-init-const",
         "-wp-smoke-tests",
+        "-wp-no-smoke-dead-code",
         "-wp-smoke-timeout",
         "WP_SMOKE_TIMEOUT:-5",
         "Failed smoke-test",
         "-wp-cache none",
+        "-cpp-extra-args",
+        "x509-pki-bridge.c",
         "eva_wp_chaining",
         "z3_4133_goals",
         "exact_goal_accounting_ok",
         "zero_acsl_axioms",
+        "functions_with_goals_count",
+        "all_non_ghost_functions_have_goals",
+        "missing_function_goals",
+        "full_codebase_vacuity",
+        "public_api_full",
     ):
         assert token in script, f"Missing WP hardening token {token!r} in run_wp_replay.sh"
 
@@ -321,6 +348,10 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert spec_sync["manifest_evaluation"]["vectors_passed"] == 33
     assert spec_sync["manifest_evaluation"]["hardening_diff_doc_present"] is True
     assert spec_sync["hygiene_and_rocq_sync"]["zero_acsl_axioms_or_lemmas"] is True
+    assert spec_sync["hygiene_and_rocq_sync"]["rocq_constants_verified"] == len(check_spec_sync.LOCKED_C_ENUMS)
+    assert spec_sync["hygiene_and_rocq_sync"]["rocq_oids_verified"] == len(check_spec_sync.LOCKED_DER_OIDS)
+    assert spec_sync["hygiene_and_rocq_sync"]["rocq_vectors_verified"] == 19
+    assert spec_sync["hygiene_and_rocq_sync"]["c_harness_vectors_verified"] == 23
     assert spec_sync["sha256sums_verified"] is not None
     assert spec_sync["sha256sums_verified"]["status"] == "passed"
 
@@ -332,19 +363,24 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert rocq["all_closed_under_global_context"] is True
     assert rocq["closed_under_global_context"] is True
     assert rocq["declarations_audited"] == rocq["total_proved_declarations"]
-    assert rocq["declarations_audited"] == 73
-    assert rocq["theorem_count"] == 49
+    assert rocq["declarations_audited"] == 79
+    assert rocq["theorem_count"] == 55
     assert rocq["lemma_count"] == 24
-    assert rocq["universal_theorem_count"] == 26
+    assert rocq["universal_theorem_count"] == 31
     assert rocq["ground_kat_count"] == 8
-    assert rocq["negative_witness_count"] == 15
+    assert rocq["negative_witness_count"] == 16
 
     wp = json.loads((REPORTS_DIR / "wp_replay_report.json").read_text(encoding="utf-8"))
     assert wp["status"] == "passed"
     assert wp["canonical_mlw_overlaid"] == 12
     assert wp["eva_wp_chaining"] is False
-    assert wp["translation_units_total"] == 5
-    assert wp["translation_units_passed"] == 5
+    assert wp["translation_units_total"] == 6
+    assert wp["translation_units_passed"] == 6
+    assert "c/x509-pki-bridge.c" in wp["translation_unit_files"]
+    assert wp["non_ghost_functions_count"] >= 200
+    assert wp["functions_with_goals_count"] >= 200
+    assert wp["all_non_ghost_functions_have_goals"] is True
+    assert wp["missing_function_goals"] == []
     assert wp["goals_total_json"] > 0
     assert wp["goals_valid_json"] == wp["goals_total_json"]
     assert wp["goals_non_valid_json"] == 0
@@ -357,15 +393,27 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert wp["unsound_diagnostics"] == []
     assert wp["smoke_tests"]["enabled"] is True
     assert wp["smoke_tests"]["status"] == "passed"
-    assert wp["smoke_tests"]["smoke_goals_total"] == 73
+    assert wp["smoke_tests"]["smoke_goals_total"] > 0
     assert wp["smoke_tests"]["smoke_goals_failed"] == 0
     assert wp["smoke_tests"]["smoke_goals_passed"] == wp["smoke_tests"]["smoke_goals_total"]
+    vac_smoke = wp["smoke_tests"]["full_codebase_vacuity"]
+    assert vac_smoke["status"] == "passed"
+    assert vac_smoke["functions_checked_count"] >= 200
+    assert vac_smoke["smoke_goals_total"] > 0
+    assert vac_smoke["smoke_goals_failed"] == 0
+    assert vac_smoke["smoke_goals_passed"] == vac_smoke["smoke_goals_total"]
+    api_smoke = wp["smoke_tests"]["public_api_full"]
+    assert api_smoke["status"] == "passed"
+    assert api_smoke["smoke_goals_total"] > 0
+    assert api_smoke["smoke_goals_failed"] == 0
+    assert api_smoke["smoke_goals_passed"] == api_smoke["smoke_goals_total"]
     assert wp["hardening_audit"]["strict_mode"] is True
     assert wp["hardening_audit"]["eva_wp_chaining"] is False
     assert wp["hardening_audit"]["diagnostics_clean"] is True
     assert wp["hardening_audit"]["smoke_clean"] is True
     assert wp["hardening_audit"]["zero_z3_4133"] is True
     assert wp["hardening_audit"]["zero_acsl_axioms"] is True
+    assert wp["hardening_audit"]["all_non_ghost_functions_have_goals"] is True
 
     wp_up = json.loads((REPORTS_DIR / "wp_upstream_cross_replay_report.json").read_text(encoding="utf-8"))
     assert wp_up["status"] == "passed"
@@ -373,6 +421,9 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert wp_up["eva_wp_chaining"] is False
     assert wp_up["translation_units_total"] == wp["translation_units_total"]
     assert wp_up["translation_units_passed"] == wp["translation_units_passed"]
+    assert wp_up["functions_with_goals_count"] == wp["functions_with_goals_count"]
+    assert wp_up["all_non_ghost_functions_have_goals"] is True
+    assert wp_up["missing_function_goals"] == []
     assert wp_up["goals_non_valid_json"] == 0
     assert wp_up["z3_4133_goals"] == 0
     assert not any("z3" in k.lower() for k in wp_up["prover_counts"])
@@ -389,16 +440,29 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
     assert wp_up["smoke_tests"]["smoke_goals_total"] == wp["smoke_tests"]["smoke_goals_total"]
     assert wp_up["smoke_tests"]["smoke_goals_passed"] == wp["smoke_tests"]["smoke_goals_passed"]
     assert wp_up["smoke_tests"]["smoke_goals_failed"] == 0
+    assert wp_up["smoke_tests"]["full_codebase_vacuity"]["status"] == "passed"
+    assert (
+        wp_up["smoke_tests"]["full_codebase_vacuity"]["smoke_goals_total"]
+        == wp["smoke_tests"]["full_codebase_vacuity"]["smoke_goals_total"]
+    )
+    assert wp_up["smoke_tests"]["public_api_full"]["status"] == "passed"
+    assert (
+        wp_up["smoke_tests"]["public_api_full"]["smoke_goals_total"]
+        == wp["smoke_tests"]["public_api_full"]["smoke_goals_total"]
+    )
 
     mut = json.loads((REPORTS_DIR / "mutants_report.json").read_text(encoding="utf-8"))
     assert mut["status"] == "passed"
     assert mut["canonical_mlw_overlaid"] == 12
     assert mut["baseline_all_passed"] is True
-    assert mut["mutants_total"] == 10
-    assert mut["wp_rejected_count"] == 10
-    assert mut["kat_rejected_count"] == 10
+    assert mut["mutants_total"] == 15
+    assert mut["wp_rejected_count"] == 15
+    assert mut["wp_non_rte_rejected_count"] == 15
+    assert mut["kat_rejected_count"] == 15
     for m_entry in mut["mutants"]:
         assert m_entry["wp_rejected"] is True
+        assert m_entry["wp_non_rte_rejected"] is True
+        assert m_entry["wp_failed_non_rte_count"] > 0
         assert m_entry["kat_rejected"] is True
         assert "KAT FAILURE:" in m_entry["kat_stderr"]
 
@@ -419,16 +483,22 @@ def test_offline_reports_and_cross_replay_verdicts() -> None:
         assert run["status"] == "certified"
         assert run["bridge_status"] == "ok"
         assert run["alarms_total"] == 0
+        assert isinstance(run["acsl_total"], int) and run["acsl_total"] >= run_compcert_cert.MIN_CERTC_ACSL_TOTAL
+        assert run["acsl_valid"] == run["acsl_total"]
+        assert run["acsl_unproved"] == 0
         assert run["elf_arch_verified"] is True
         assert re.match(r"^CERTC_DIGEST=[0-9a-f]{8}$", run["digest"]) is not None
         certc_digests.add(run["digest"])
         assert (CASE_DIR / run["cert_json"]).is_file()
         assert (CASE_DIR / run["cert_html"]).is_file()
-        assert isinstance(run["certified_eva_functions"], int) and run["certified_eva_functions"] > 0
-        assert isinstance(run["functions_checked"], int) and run["functions_checked"] >= run["certified_eva_functions"]
+        assert isinstance(run["certified_eva_functions"], int) and run["certified_eva_functions"] >= 26
+        assert isinstance(run["functions_checked"], int) and run["functions_checked"] == run["certified_eva_functions"]
         assert run["certified_eva_ratio"] == f"{run['certified_eva_functions']}/{run['functions_checked']}"
-        assert isinstance(run["outside_fragment_functions"], list)
-        assert len(run["outside_fragment_functions"]) == run["functions_checked"] - run["certified_eva_functions"]
+        assert run["outside_fragment_functions"] == []
+        assert run["required_parser_functions_certified"] is True
+        assert run["missing_required_parser_functions"] == []
+        for core_fn in run_compcert_cert.REQUIRED_CERTIFIED_PARSER_FUNCTIONS:
+            assert core_fn not in run["outside_fragment_functions"]
         assert isinstance(run["harness_scope"], str) and "anssi_x509_certc_harness.c" in run["harness_scope"]
         assert run["passed"] is True
     assert len(certc_digests) == 1

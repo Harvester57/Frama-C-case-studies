@@ -1,6 +1,6 @@
 (** * Concrete Single-Defect Negative Witnesses for ANSSI x509-parser
  *
- * 15 concrete vm_compute negative-witness theorems anchored directly to the
+ * 16 concrete vm_compute negative-witness theorems anchored directly to the
  * malformed DER, X.509v3 certificate, and X.509v2 CRL vectors in
  * reference/ANSSI_X509_MANIFEST.json, proving that every malformed input is
  * rejected by the strict specification (and demonstrating how weakened checks
@@ -369,6 +369,17 @@ Theorem neg_witness_crl_inverted_validity :
   parse_x509_crl vec_crl_invalid_thisupdate_ge_nextupdate = None /\
   parse_x509_cert_relaxed [2; 1; 0] = None /\
   parse_x509_crl_relaxed [2; 1; 0] = None.
+Proof.
+  vm_compute. repeat split; reflexivity.
+Qed.
+
+Theorem neg_witness_relaxed_3way_status :
+  parse_x509_cert_relaxed_status (vec_cert_invalid_version_v2 ++ [222; 173]) =
+    RelaxedInvalidAfterSeq 519%nat /\
+  parse_x509_cert_relaxed_status [2; 1; 0] = RelaxedNotSeq /\
+  parse_x509_crl_relaxed_status (vec_crl_invalid_sigalg_mismatch ++ [202; 254]) =
+    RelaxedInvalidAfterSeq 319%nat /\
+  parse_x509_crl_relaxed_status [2; 1; 0] = RelaxedNotSeq.
 Proof.
   vm_compute. repeat split; reflexivity.
 Qed.

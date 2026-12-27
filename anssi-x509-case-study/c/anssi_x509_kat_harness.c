@@ -3,11 +3,11 @@
  * PKI bridge, and cross-architecture parity harness for Case Study #12:
  * ANSSI x509-parser Certification.
  *
- * Links all 5 ANSSI x509-parser library TUs plus read-only sibling
+ * Links all 6 ANSSI x509-parser + PKI bridge library TUs plus read-only sibling
  * cryptographic C99 TUs:
  *   - anssi-x509-case-study/c/:
  *       x509-utils.c, x509-common.c, x509-crl-parser.c,
- *       x509-cert-parser.c, x509-parser.c
+ *       x509-cert-parser.c, x509-parser.c, x509-pki-bridge.c
  *   - p384-case-study/c/:
  *       p384_field.c, p384_scalar.c, p384_curve.c, p384_ecdsa.c
  *   - sha3-kdf-case-study/c/:
@@ -19,10 +19,10 @@
  *   - x509_certs_invalid (8)
  *   - x509_crls (5)
  *   - relaxed_stream_and_null (4)
- * plus end-to-end P-384 / SHA-384 cryptographic signature verification
- * (Root CA self-signed, Leaf CA-signed, both CRLs CA-signed, and negative
- * tamper checks) and mutant-sensitivity assertions covering all 10 planned
- * anti-theater mutants.
+ * plus end-to-end P-384 / SHA-384 cryptographic signature verification via the
+ * verified x509-pki-bridge library (Root CA self-signed, Leaf CA-signed, both
+ * CRLs CA-signed, and negative tamper/off-curve/canonicality checks) and
+ * mutant-sensitivity assertions covering all 15 adversarial mutants.
  *
  * Emits:
  *   KAT_SUMMARY_DIGEST=<64 lowercase hex chars>
@@ -41,9 +41,7 @@
 #include "x509-cert-parser.h"
 #include "x509-crl-parser.h"
 #include "x509-parser.h"
-
-#include "p384_ecdsa_spec.h"
-#include "sha384_spec.h"
+#include "x509-pki-bridge.h"
 
 /* --------------------------------------------------------------------------
  * Canonical Transcript Accumulator & Failure Helper
@@ -156,16 +154,6 @@ static int hex_decode_var(const char *hex, uint8_t *out, uint32_t max_len,
   return 0;
 }
 
-static int bytes_eq(const uint8_t *a, const uint8_t *b, uint32_t len) {
-  uint32_t i;
-  for (i = 0U; i < len; i++) {
-    if (a[i] != b[i]) {
-      return 0;
-    }
-  }
-  return 1;
-}
-
 static int bytes_eq_hex(const uint8_t *buf, uint32_t len, const char *hex) {
   uint32_t i;
   if (strlen(hex) != (size_t)len * 2U) {
@@ -185,161 +173,69 @@ static int bytes_eq_hex(const uint8_t *buf, uint32_t len, const char *hex) {
 }
 
 /* --------------------------------------------------------------------------
- * P-384 / SHA-384 Bridge Helpers
+ * P-384 / SHA-384 Verified PKI Bridge Wrappers
  * -------------------------------------------------------------------------- */
-static p384_bytes48_t make_bytes48(const uint8_t b[48]) {
-  p384_bytes48_t out;
-  uint32_t i;
-  for (i = 0U; i < 48U; i++) {
-    out.b[i] = b[i];
-  }
-  return out;
-}
-
-static int parse_canonical_p384_fe(const uint8_t in[48], p384_fe_t *out) {
-  p384_bytes48_t b = make_bytes48(in);
-  p384_fe_t fe = p384_fe_from_bytes(b);
-  p384_bytes48_t rt = p384_fe_to_bytes(fe);
-  if (!bytes_eq(rt.b, in, 48U)) {
-    return -1;
-  }
-  *out = fe;
-  return 0;
-}
-
-static int parse_der_int_to_p384_sc(const uint8_t *der, uint32_t der_len,
-                                    uint32_t off, uint32_t len,
-                                    p384_sc_t *out_sc, uint8_t out_be48[48]) {
-  const uint8_t *p;
-  uint32_t n;
-  uint32_t i;
-  p384_bytes48_t b;
-  p384_sc_t sc;
-  p384_bytes48_t rt;
-
-  if (off > der_len || len > der_len - off || len == 0U || len > 49U) {
-    return -1;
-  }
-  p = der + off;
-  n = len;
-
-  /* Strip canonical DER positive sign-padding 0x00 if present */
-  if (n == 49U) {
-    if (p[0] != 0x00U || (p[1] & 0x80U) == 0U) {
-      return -1;
-    }
-    p++;
-    n = 48U;
-  } else if (n > 1U && p[0] == 0x00U) {
-    if ((p[1] & 0x80U) == 0U) {
-      return -1;
-    }
-    p++;
-    n--;
-  } else {
-    if ((p[0] & 0x80U) != 0U) {
-      return -1;
-    }
-  }
-
-  if (n == 0U || n > 48U) {
-    return -1;
-  }
-  for (i = 0U; i < 48U; i++) {
-    out_be48[i] = 0U;
-  }
-  for (i = 0U; i < n; i++) {
-    out_be48[48U - n + i] = p[i];
-  }
-
-  b = make_bytes48(out_be48);
-  sc = p384_sc_from_bytes_mod_n(b);
-  rt = p384_sc_to_bytes(sc);
-  /* Enforce strict 0 < scalar < N384 (no silent wraparound) */
-  if (!bytes_eq(rt.b, out_be48, 48U)) {
-    return -1;
-  }
-  if (p384_sc_is_zero(sc) != 0U) {
-    return -1;
-  }
-  *out_sc = sc;
-  return 0;
-}
-
 static int extract_p384_spki_point(const uint8_t *der, uint32_t der_len,
                                    const cert_parsing_ctx *ctx,
                                    const char *expected_x_hex,
                                    const char *expected_y_hex,
                                    p384_point_t *out_Q) {
-  uint32_t x_off = ctx->spki_alg_params.ecpubkey.ecc_raw_x_off;
-  uint32_t x_len = ctx->spki_alg_params.ecpubkey.ecc_raw_x_len;
-  uint32_t y_off = ctx->spki_alg_params.ecpubkey.ecc_raw_y_off;
-  uint32_t y_len = ctx->spki_alg_params.ecpubkey.ecc_raw_y_len;
-  p384_affine_t aff;
-
-  KAT_CHECK(ctx->spki_alg == SPKI_ALG_ECPUBKEY, "spki_alg_ecpubkey");
-  KAT_CHECK(ctx->spki_alg_params.ecpubkey.curve == CURVE_SECP384R1,
-            "spki_curve_p384");
-  KAT_CHECK(ctx->spki_alg_params.ecpubkey.curve_order_bit_len == 384U,
-            "spki_order_384");
-  KAT_CHECK(ctx->spki_alg_params.ecpubkey.compression == 0x04,
-            "spki_uncompressed");
-  KAT_CHECK(x_len == 48U && y_len == 48U, "spki_xy_len_48");
-  KAT_CHECK(x_off > ctx->spki_pub_key_start && x_off <= der_len - 48U,
-            "spki_x_bounds");
-  KAT_CHECK(y_off == x_off + 48U && y_off <= der_len - 48U, "spki_y_bounds");
-  KAT_CHECK(y_off + 48U == ctx->spki_pub_key_start + ctx->spki_pub_key_len,
-            "spki_pubkey_slice_end");
-  KAT_CHECK(der[x_off - 1U] == 0x04U, "spki_0x04_prefix");
-  KAT_CHECK(bytes_eq_hex(der + x_off, 48U, expected_x_hex), "spki_x_hex");
-  KAT_CHECK(bytes_eq_hex(der + y_off, 48U, expected_y_hex), "spki_y_hex");
-
-  KAT_CHECK(parse_canonical_p384_fe(der + x_off, &aff.x) == 0,
-            "spki_x_canonical");
-  KAT_CHECK(parse_canonical_p384_fe(der + y_off, &aff.y) == 0,
-            "spki_y_canonical");
-  KAT_CHECK(p384_ec_is_point_affine(aff) == 1U, "spki_on_curve_p384");
-
-  *out_Q = p384_ec_projectify(aff);
+  KAT_CHECK(x509_p384_extract_spki_point(der, der_len, ctx, out_Q) == 0,
+            "spki_bridge_extract_p384");
+  KAT_CHECK(bytes_eq_hex(der + ctx->spki_alg_params.ecpubkey.ecc_raw_x_off,
+                         48U, expected_x_hex),
+            "spki_x_hex");
+  KAT_CHECK(bytes_eq_hex(der + ctx->spki_alg_params.ecpubkey.ecc_raw_y_off,
+                         48U, expected_y_hex),
+            "spki_y_hex");
   return 0;
 }
 
-static int verify_p384_sha384_sig(const uint8_t *der, uint32_t der_len,
-                                  uint32_t tbs_start, uint32_t tbs_len,
-                                  uint32_t r_off, uint32_t r_len,
-                                  uint32_t s_off, uint32_t s_len,
-                                  p384_point_t Q,
-                                  const char *expected_tbs_sha384_hex,
-                                  const char *expected_r_hex,
-                                  const char *expected_s_hex,
-                                  const char *label) {
+static int verify_p384_cert_sig_kat(const uint8_t *der, uint32_t der_len,
+                                    const cert_parsing_ctx *ctx,
+                                    const p384_point_t *issuer_Q,
+                                    const char *expected_tbs_sha384_hex,
+                                    const char *expected_r_hex,
+                                    const char *expected_s_hex,
+                                    const char *label) {
   uint8_t digest[48];
   uint8_t r_be48[48];
   uint8_t s_be48[48];
-  p384_sig_t sig;
-  p384_bytes48_t d48;
-  uint32_t ok;
+  int rc;
 
-  if (tbs_start > der_len || tbs_len > der_len - tbs_start || tbs_len == 0U) {
-    KAT_FAIL(label);
-  }
-  sha384_hash(der + tbs_start, tbs_len, digest);
+  rc = x509_p384_verify_cert_sig(der, der_len, ctx, issuer_Q,
+                                 digest, r_be48, s_be48);
+  KAT_CHECK(rc == 0, label);
   KAT_CHECK(bytes_eq_hex(digest, 48U, expected_tbs_sha384_hex), label);
-
-  KAT_CHECK(parse_der_int_to_p384_sc(der, der_len, r_off, r_len, &sig.r,
-                                     r_be48) == 0,
-            label);
-  KAT_CHECK(parse_der_int_to_p384_sc(der, der_len, s_off, s_len, &sig.s,
-                                     s_be48) == 0,
-            label);
   KAT_CHECK(bytes_eq_hex(r_be48, 48U, expected_r_hex), label);
   KAT_CHECK(bytes_eq_hex(s_be48, 48U, expected_s_hex), label);
 
-  d48 = make_bytes48(digest);
-  ok = p384_ecdsa_verify_digest(d48, sig, Q);
-  KAT_CHECK(ok == 1U, label);
+  if (tr_append_bytes(digest, 48U) != 0 || tr_append_u32(1U) != 0) {
+    return 1;
+  }
+  return 0;
+}
 
-  if (tr_append_bytes(digest, 48U) != 0 || tr_append_u32(ok) != 0) {
+static int verify_p384_crl_sig_kat(const uint8_t *der, uint32_t der_len,
+                                   const crl_parsing_ctx *ctx,
+                                   const p384_point_t *issuer_Q,
+                                   const char *expected_tbs_sha384_hex,
+                                   const char *expected_r_hex,
+                                   const char *expected_s_hex,
+                                   const char *label) {
+  uint8_t digest[48];
+  uint8_t r_be48[48];
+  uint8_t s_be48[48];
+  int rc;
+
+  rc = x509_p384_verify_crl_sig(der, der_len, ctx, issuer_Q,
+                                digest, r_be48, s_be48);
+  KAT_CHECK(rc == 0, label);
+  KAT_CHECK(bytes_eq_hex(digest, 48U, expected_tbs_sha384_hex), label);
+  KAT_CHECK(bytes_eq_hex(r_be48, 48U, expected_r_hex), label);
+  KAT_CHECK(bytes_eq_hex(s_be48, 48U, expected_s_hex), label);
+
+  if (tr_append_bytes(digest, 48U) != 0 || tr_append_u32(1U) != 0) {
     return 1;
   }
   return 0;
@@ -1208,41 +1104,25 @@ static int test_group2_certs_valid(p384_point_t *out_root_Q) {
                                 &root_Q) != 0) {
       return 1;
     }
-    if (verify_p384_sha384_sig(der, der_len, ctx.tbs_start, ctx.tbs_len,
-                               ctx.sig_alg_params.ecdsa.r_raw_off,
-                               ctx.sig_alg_params.ecdsa.r_raw_len,
-                               ctx.sig_alg_params.ecdsa.s_raw_off,
-                               ctx.sig_alg_params.ecdsa.s_raw_len,
-                               root_Q, HEX_CA_TBS_SHA384, HEX_CA_SIG_R,
-                               HEX_CA_SIG_S, "cert_p384_ca_ecdsa_verify") != 0) {
+    if (verify_p384_cert_sig_kat(der, der_len, &ctx, &root_Q,
+                                 HEX_CA_TBS_SHA384, HEX_CA_SIG_R,
+                                 HEX_CA_SIG_S, "cert_p384_ca_ecdsa_verify") != 0) {
       return 1;
     }
 
-    /* Negative tamper check 1: flip 1 bit in Root CA TBS -> verify must return 0 */
+    /* Negative tamper check 1: flip 1 bit in Root CA TBS -> verify must fail */
     {
       u8 bad_digest[48];
       u8 r_be48[48], s_be48[48];
-      p384_sig_t sig;
-      p384_bytes48_t d48;
-      uint32_t bad_ok;
+      int bad_rc;
 
       der[ctx.tbs_start + 20U] ^= 0x01U;
-      sha384_hash(der + ctx.tbs_start, ctx.tbs_len, bad_digest);
+      bad_rc = x509_p384_verify_cert_sig(der, der_len, &ctx, &root_Q,
+                                         bad_digest, r_be48, s_be48);
       der[ctx.tbs_start + 20U] ^= 0x01U;
 
-      KAT_CHECK(parse_der_int_to_p384_sc(der, der_len,
-                                         ctx.sig_alg_params.ecdsa.r_raw_off,
-                                         ctx.sig_alg_params.ecdsa.r_raw_len,
-                                         &sig.r, r_be48) == 0 &&
-                parse_der_int_to_p384_sc(der, der_len,
-                                         ctx.sig_alg_params.ecdsa.s_raw_off,
-                                         ctx.sig_alg_params.ecdsa.s_raw_len,
-                                         &sig.s, s_be48) == 0,
-                "cert_p384_ca_tamper_rs");
-      d48 = make_bytes48(bad_digest);
-      bad_ok = p384_ecdsa_verify_digest(d48, sig, root_Q);
-      KAT_CHECK(bad_ok == 0U, "cert_p384_ca_tamper_tbs_must_fail");
-      if (tr_append_u32(bad_ok) != 0) {
+      KAT_CHECK(bad_rc < 0, "cert_p384_ca_tamper_tbs_must_fail");
+      if (tr_append_rc(bad_rc) != 0) {
         return 1;
       }
     }
@@ -1309,44 +1189,31 @@ static int test_group2_certs_valid(p384_point_t *out_root_Q) {
       return 1;
     }
     /* Verify Leaf signature against Root CA SPKI */
-    if (verify_p384_sha384_sig(der, der_len, ctx.tbs_start, ctx.tbs_len,
-                               ctx.sig_alg_params.ecdsa.r_raw_off,
-                               ctx.sig_alg_params.ecdsa.r_raw_len,
-                               ctx.sig_alg_params.ecdsa.s_raw_off,
-                               ctx.sig_alg_params.ecdsa.s_raw_len,
-                               root_Q, HEX_LEAF_TBS_SHA384, HEX_LEAF_SIG_R,
-                               HEX_LEAF_SIG_S, "cert_p384_leaf_ecdsa_verify") != 0) {
+    if (verify_p384_cert_sig_kat(der, der_len, &ctx, &root_Q,
+                                 HEX_LEAF_TBS_SHA384, HEX_LEAF_SIG_R,
+                                 HEX_LEAF_SIG_S, "cert_p384_leaf_ecdsa_verify") != 0) {
       return 1;
     }
 
-    /* Negative tamper check 2: flip 1 bit in Leaf sig.s and wrong-key check */
+    /* Negative tamper check 2: wrong-key check and flip 1 bit in Leaf sig.s */
     {
       u8 digest[48];
       u8 r_be48[48], s_be48[48];
-      p384_sig_t sig;
-      p384_bytes48_t d48;
-      uint32_t bad_sig_ok;
-      uint32_t wrong_key_ok;
+      int wrong_key_rc;
+      int bad_sig_rc;
+      u32 s_last = ctx.sig_alg_params.ecdsa.s_raw_off +
+                   ctx.sig_alg_params.ecdsa.s_raw_len - 1U;
 
-      sha384_hash(der + ctx.tbs_start, ctx.tbs_len, digest);
-      d48 = make_bytes48(digest);
-      KAT_CHECK(parse_der_int_to_p384_sc(der, der_len,
-                                         ctx.sig_alg_params.ecdsa.r_raw_off,
-                                         ctx.sig_alg_params.ecdsa.r_raw_len,
-                                         &sig.r, r_be48) == 0 &&
-                parse_der_int_to_p384_sc(der, der_len,
-                                         ctx.sig_alg_params.ecdsa.s_raw_off,
-                                         ctx.sig_alg_params.ecdsa.s_raw_len,
-                                         &sig.s, s_be48) == 0,
-                "cert_p384_leaf_tamper_rs");
+      wrong_key_rc = x509_p384_verify_cert_sig(der, der_len, &ctx, &leaf_Q,
+                                               digest, r_be48, s_be48);
+      KAT_CHECK(wrong_key_rc < 0, "cert_p384_leaf_wrong_key_must_fail");
 
-      wrong_key_ok = p384_ecdsa_verify_digest(d48, sig, leaf_Q);
-      KAT_CHECK(wrong_key_ok == 0U, "cert_p384_leaf_wrong_key_must_fail");
-
-      sig.s = p384_sc_add(sig.s, p384_sc_one());
-      bad_sig_ok = p384_ecdsa_verify_digest(d48, sig, root_Q);
-      KAT_CHECK(bad_sig_ok == 0U, "cert_p384_leaf_tamper_sig_must_fail");
-      if (tr_append_u32(wrong_key_ok) || tr_append_u32(bad_sig_ok)) {
+      der[s_last] ^= 0x01U;
+      bad_sig_rc = x509_p384_verify_cert_sig(der, der_len, &ctx, &root_Q,
+                                             digest, r_be48, s_be48);
+      der[s_last] ^= 0x01U;
+      KAT_CHECK(bad_sig_rc < 0, "cert_p384_leaf_tamper_sig_must_fail");
+      if (tr_append_rc(wrong_key_rc) || tr_append_rc(bad_sig_rc)) {
         return 1;
       }
     }
@@ -1597,13 +1464,9 @@ static int test_group4_crls(p384_point_t root_Q) {
               ctx.sig_alg_params.ecdsa.s_raw_len == 48U,
               "crl1_ctx_fields");
 
-    if (verify_p384_sha384_sig(der, der_len, ctx.tbs_start, ctx.tbs_len,
-                               ctx.sig_alg_params.ecdsa.r_raw_off,
-                               ctx.sig_alg_params.ecdsa.r_raw_len,
-                               ctx.sig_alg_params.ecdsa.s_raw_off,
-                               ctx.sig_alg_params.ecdsa.s_raw_len,
-                               root_Q, HEX_CRL1_TBS_SHA384, HEX_CRL1_SIG_R,
-                               HEX_CRL1_SIG_S, "crl1_p384_verify") != 0) {
+    if (verify_p384_crl_sig_kat(der, der_len, &ctx, &root_Q,
+                                HEX_CRL1_TBS_SHA384, HEX_CRL1_SIG_R,
+                                HEX_CRL1_SIG_S, "crl1_p384_verify") != 0) {
       return 1;
     }
 
@@ -1611,27 +1474,15 @@ static int test_group4_crls(p384_point_t root_Q) {
     {
       u8 bad_digest[48];
       u8 r_be48[48], s_be48[48];
-      p384_sig_t sig;
-      p384_bytes48_t d48;
-      uint32_t bad_ok;
+      int bad_rc;
 
       der[ctx.tbs_start + 10U] ^= 0x80U;
-      sha384_hash(der + ctx.tbs_start, ctx.tbs_len, bad_digest);
+      bad_rc = x509_p384_verify_crl_sig(der, der_len, &ctx, &root_Q,
+                                        bad_digest, r_be48, s_be48);
       der[ctx.tbs_start + 10U] ^= 0x80U;
 
-      KAT_CHECK(parse_der_int_to_p384_sc(der, der_len,
-                                         ctx.sig_alg_params.ecdsa.r_raw_off,
-                                         ctx.sig_alg_params.ecdsa.r_raw_len,
-                                         &sig.r, r_be48) == 0 &&
-                parse_der_int_to_p384_sc(der, der_len,
-                                         ctx.sig_alg_params.ecdsa.s_raw_off,
-                                         ctx.sig_alg_params.ecdsa.s_raw_len,
-                                         &sig.s, s_be48) == 0,
-                "crl1_tamper_rs");
-      d48 = make_bytes48(bad_digest);
-      bad_ok = p384_ecdsa_verify_digest(d48, sig, root_Q);
-      KAT_CHECK(bad_ok == 0U, "crl1_tamper_tbs_must_fail");
-      if (tr_append_u32(bad_ok)) {
+      KAT_CHECK(bad_rc < 0, "crl1_tamper_tbs_must_fail");
+      if (tr_append_rc(bad_rc)) {
         return 1;
       }
     }
@@ -1666,13 +1517,9 @@ static int test_group4_crls(p384_point_t root_Q) {
               ctx.sig_alg_params.ecdsa.s_raw_len == 49U,
               "crl2_ctx_fields");
 
-    if (verify_p384_sha384_sig(der, der_len, ctx.tbs_start, ctx.tbs_len,
-                               ctx.sig_alg_params.ecdsa.r_raw_off,
-                               ctx.sig_alg_params.ecdsa.r_raw_len,
-                               ctx.sig_alg_params.ecdsa.s_raw_off,
-                               ctx.sig_alg_params.ecdsa.s_raw_len,
-                               root_Q, HEX_CRL2_TBS_SHA384, HEX_CRL2_SIG_R,
-                               HEX_CRL2_SIG_S, "crl2_p384_verify") != 0) {
+    if (verify_p384_crl_sig_kat(der, der_len, &ctx, &root_Q,
+                                HEX_CRL2_TBS_SHA384, HEX_CRL2_SIG_R,
+                                HEX_CRL2_SIG_S, "crl2_p384_verify") != 0) {
       return 1;
     }
 
@@ -1858,6 +1705,101 @@ static int test_hardening_invariants(void) {
     u32 adv = 0U, eaten = 0U;
     rc = get_length(nm0, 2U, &adv, &eaten);
     KAT_CHECK(rc < 0, "hard_h3_nonminimal_0x81_0x00");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+  }
+
+  /* (h4) Off-curve P-384 SPKI point rejected (kills mut_pki_bridge_skip_on_curve) */
+  {
+    p384_point_t bad_Q;
+    KAT_CHECK(hex_decode_var(HEX_CERT_P384_CA, der, MAX_DER_BUF, &der_len) == 0 &&
+              der_len == 519U,
+              "hard_h4_decode");
+    memset(&cctx, 0, sizeof(cctx));
+    rc = parse_x509_cert(&cctx, der, der_len);
+    KAT_CHECK(rc == 0, "hard_h4_parse");
+    /* Flip LSB of Y coordinate: still canonical < P384, but no longer on P-384 */
+    der[cctx.spki_alg_params.ecpubkey.ecc_raw_y_off + 47U] ^= 0x01U;
+    rc = x509_p384_extract_spki_point(der, der_len, &cctx, &bad_Q);
+    KAT_CHECK(rc < 0, "hard_h4_pki_bridge_off_curve_rejected");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+  }
+
+  /* (h5) Non-canonical P-384 field element (>= P384) rejected */
+  {
+    u8 ff48[48];
+    p384_fe_t fe;
+    memset(ff48, 0xFF, sizeof(ff48));
+    rc = x509_p384_parse_canonical_fe(ff48, &fe);
+    KAT_CHECK(rc < 0, "hard_h5_pki_bridge_noncanon_fe_rejected");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+  }
+
+  /* (h6) Invalid / non-canonical DER scalars rejected by bridge */
+  {
+    const u8 sc_zero[1]   = { 0x00U };
+    const u8 sc_neg[1]    = { 0x80U };
+    const u8 sc_nonmin[2] = { 0x00U, 0x7FU };
+    u8 sc_ge_n[49];
+    p384_sc_t sc;
+    u8 be48[48];
+
+    rc = x509_p384_parse_der_int_to_sc(sc_zero, 1U, 0U, 1U, &sc, be48);
+    KAT_CHECK(rc < 0, "hard_h6_sc_zero_rejected");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+    rc = x509_p384_parse_der_int_to_sc(sc_neg, 1U, 0U, 1U, &sc, be48);
+    KAT_CHECK(rc < 0, "hard_h6_sc_neg_rejected");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+    rc = x509_p384_parse_der_int_to_sc(sc_nonmin, 2U, 0U, 2U, &sc, be48);
+    KAT_CHECK(rc < 0, "hard_h6_sc_nonmin_rejected");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+    sc_ge_n[0] = 0x00U;
+    memset(sc_ge_n + 1, 0xFF, 48U);
+    rc = x509_p384_parse_der_int_to_sc(sc_ge_n, 49U, 0U, 49U, &sc, be48);
+    KAT_CHECK(rc < 0, "hard_h6_sc_ge_n_rejected");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+  }
+
+  /* (h7) Defensive NULL checks and wrong-curve rejection on PKI bridge */
+  {
+    p384_fe_t fe;
+    p384_point_t bad_Q;
+    u8 d[48], r[48], s[48];
+
+    KAT_CHECK(x509_p384_parse_canonical_fe(NULL, &fe) < 0, "hard_h7_null_fe");
+    KAT_CHECK(x509_p384_extract_spki_point(NULL, 100U, &cctx, &bad_Q) < 0,
+              "hard_h7_null_spki");
+    KAT_CHECK(x509_p384_verify_cert_sig(NULL, 100U, &cctx, &bad_Q, d, r, s) < 0,
+              "hard_h7_null_cert_sig");
+    KAT_CHECK(x509_p384_verify_crl_sig(NULL, 100U, &rctx, &bad_Q, d, r, s) < 0,
+              "hard_h7_null_crl_sig");
+
+    KAT_CHECK(hex_decode_var(HEX_CERT_P256, der, MAX_DER_BUF, &der_len) == 0 &&
+              der_len == 325U,
+              "hard_h7_p256_decode");
+    memset(&cctx, 0, sizeof(cctx));
+    KAT_CHECK(parse_x509_cert(&cctx, der, der_len) == 0, "hard_h7_p256_parse");
+    rc = x509_p384_extract_spki_point(der, der_len, &cctx, &bad_Q);
+    KAT_CHECK(rc < 0, "hard_h7_p256_spki_rejected");
+    if (tr_append_rc(rc)) {
+      return 1;
+    }
+    bad_Q = p384_point_G();
+    rc = x509_p384_verify_cert_sig(der, der_len, &cctx, &bad_Q, d, r, s);
+    KAT_CHECK(rc < 0, "hard_h7_p256_sigalg_rejected");
     if (tr_append_rc(rc)) {
       return 1;
     }

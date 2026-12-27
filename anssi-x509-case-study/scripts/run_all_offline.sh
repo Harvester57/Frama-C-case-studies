@@ -24,10 +24,10 @@ python3 "${SCRIPT_DIR}/check_spec_sync.py" --out "${REPORTS_DIR}/spec_sync_repor
 echo "=== [2/6] Rocq 9.2 DER Codec & X.509v3 / CRLv2 Grammar Proofs ==="
 bash "${CASE_DIR}/rocq/verify.sh" --out "${REPORTS_DIR}/rocq_report.json"
 
-echo "=== [3/6] Verified Frama-C 35.0 WP + RTE Replay (ANSSI C TUs, 12 Canonical .mlw) ==="
+echo "=== [3/6] Verified Frama-C 35.0 WP + RTE Replay (6 ANSSI + PKI Bridge C TUs, 12 Canonical .mlw) ==="
 bash "${SCRIPT_DIR}/run_wp_replay.sh" --out "${REPORTS_DIR}/wp_replay_report.json"
 
-echo "=== [4/6] Adversarial 10-Mutant Fail-Closed Rejection Suite ==="
+echo "=== [4/6] Adversarial 15-Mutant Fail-Closed Rejection Suite ==="
 python3 "${SCRIPT_DIR}/run_mutants.py" --out "${REPORTS_DIR}/mutants_report.json"
 
 echo "=== [5/6] CompCert 3.18 3-Arch Certification & fc-certc Assurance Certificates ==="

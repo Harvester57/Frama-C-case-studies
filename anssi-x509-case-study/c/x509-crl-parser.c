@@ -929,7 +929,7 @@ out:
 /*@
   @ requires ((u64)off + (u64)len) <= MAX_UINT32;
   @ requires ((len > 0) && (crl != \null)) ==> \valid_read(crl + (off .. (off + len - 1)));
-  @ requires \valid(ctx);
+  @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires \separated(ctx, crl+(..));
   @
   @ ensures \result <= 0;
@@ -1224,7 +1224,7 @@ out:
 /*@
   @ requires ((u64)off + (u64)len) <= MAX_UINT32;
   @ requires ((len > 0) && (crl != \null)) ==> \valid_read(crl + (off .. (off + len - 1)));
-  @ requires \valid(ctx);
+  @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires \separated(ctx, crl+(..));
   @
   @ ensures \result < 0 || \result == 0;
@@ -1245,7 +1245,7 @@ static int parse_crl_ext_CRLnum(crl_parsing_ctx *ctx,
 	u32 parsed = 0, hdr_len = 0, data_len = 0;
 	int ret;
 
-	if ((crl == NULL) || (len == 0)) {
+	if ((crl == NULL) || (len == 0) || (ctx == NULL)) {
 		ret = -X509_FILE_LINE_NUM_ERR;
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
@@ -1881,7 +1881,7 @@ out:
 /*@
   @ requires ((u64)off + (u64)len) <= MAX_UINT32;
   @ requires ((len > 0) && (crl != \null)) ==> \valid_read(crl + (off .. (off + len - 1)));
-  @ requires \valid(ctx);
+  @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires \separated(ctx, crl+(..));
   @
   @ ensures \result <= 0;
@@ -1976,7 +1976,7 @@ out:
 /*@
   @ requires ((u64)off + (u64)len) <= MAX_UINT32;
   @ requires ((len > 0) && (crl != \null)) ==> \valid_read(crl + (off .. (off + len - 1)));
-  @ requires \valid(ctx);
+  @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires \separated(ctx, crl+(..));
   @
   @ ensures \result <= 0;
@@ -2865,8 +2865,8 @@ out:
 /*@
   @ requires ((u64)off + (u64)len) <= MAX_UINT32;
   @ requires ((len > 0) && (cert != \null)) ==> \valid_read(cert + (off .. (off + len - 1)));
-  @ requires \valid(eaten);
-  @ requires \valid(version);
+  @ requires (eaten != NULL) ==> \valid(eaten);
+  @ requires (version != NULL) ==> \valid(version);
   @ requires \separated(eaten, cert+(..), version);
   @
   @ ensures \result < 0 || \result == 0;
@@ -2933,7 +2933,8 @@ out:
   @   parse_sig_dsa, parse_sig_rsa_pkcs1_v15, parse_sig_rsa_ssa_pss,
   @   parse_sig_rsa_9796_2_pad, parse_sig_rsa_belgian, parse_sig_gost94,
   @   parse_sig_gost2001, parse_sig_gost2012_512, parse_sig_gost2012_256,
-  @   parse_sig_bign, parse_sig_monkey });
+  @   parse_sig_bign, parse_sig_monkey } &&
+  @   (alg->sig_id == SIG_ALG_ECDSA ==> alg->parse_sig == parse_sig_ecdsa));
   @
   @ terminates \true;
   @ exits \false;
@@ -2943,6 +2944,9 @@ out:
 static int is_valid_sig_alg_parse_sig(const _sig_alg *alg)
 {
 	if (alg == NULL) {
+		return 0;
+	}
+	if ((alg->sig_id == SIG_ALG_ECDSA) && (alg->parse_sig != parse_sig_ecdsa)) {
 		return 0;
 	}
 	if ((alg->parse_sig == parse_sig_ed448) ||
@@ -2996,6 +3000,7 @@ static int is_valid_sig_alg_parse_sig(const _sig_alg *alg)
   @ ensures (\result == 0) ==> \initialized(&(ctx->tbs_sig_alg_len));
 #endif
   @ ensures (\result == 0) ==> ctx->tbs_sig_alg_start == off;
+  @ ensures (\result == 0) ==> ctx->tbs_sig_alg_len == *eaten;
   @ ensures (\result == 0) ==> (*alg != \null && \valid_read(*alg));
   @ ensures (\result == 0) ==> ((*alg)->parse_sig \in {
   @   parse_sig_ed448, parse_sig_ed25519, parse_sig_ecdsa, parse_sig_sm2,
@@ -3003,6 +3008,7 @@ static int is_valid_sig_alg_parse_sig(const _sig_alg *alg)
   @   parse_sig_rsa_9796_2_pad, parse_sig_rsa_belgian, parse_sig_gost94,
   @   parse_sig_gost2001, parse_sig_gost2012_512, parse_sig_gost2012_256,
   @   parse_sig_bign, parse_sig_monkey });
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> ((*alg)->parse_sig == parse_sig_ecdsa);
   @ ensures (\result == 0) ==> (1 < *eaten <= len);
   @
   @ terminates \true;
@@ -3113,6 +3119,11 @@ static int parse_x509_tbsCertList_sig_AlgorithmIdentifier(crl_parsing_ctx *ctx,
 	*eaten = parsed;
 	ctx->tbs_sig_alg_start = saved_off;
 	ctx->tbs_sig_alg_len = parsed;
+	if ((ctx->sig_alg == SIG_ALG_ECDSA) && ((*alg)->parse_sig != parse_sig_ecdsa)) {
+		ret = -X509_FILE_LINE_NUM_ERR;
+		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
+		goto out;
+	}
 
 	ret = 0;
 
@@ -3132,8 +3143,8 @@ out:
 /*@
   @ requires ((u64)off + (u64)len) <= MAX_UINT32;
   @ requires ((len > 0) && (crl != \null)) ==> \valid_read(crl + (off .. (off + len - 1)));
-  @ requires \valid(eaten);
-  @ requires \valid(ctx);
+  @ requires (eaten != NULL) ==> \valid(eaten);
+  @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires \separated(eaten, crl+(..), ctx);
   @
   @ ensures \result <= 0;
@@ -3232,21 +3243,28 @@ out:
 
 /*@
   @ requires ((len > 0) && (buf != \null)) ==> \valid_read(buf + (0 .. (len - 1)));
+  @ requires (this_update_out != NULL) ==> \valid(this_update_out);
+  @ requires (next_update_out != NULL) ==> \valid(next_update_out);
   @ requires (eaten != NULL) ==> \valid(eaten);
-  @ requires \separated(eaten, buf+(..));
+  @ requires \separated(eaten, buf+(..), this_update_out, next_update_out);
   @
   @ ensures \result <= 0;
   @ ensures (\result == 0) ==> (*eaten <= len);
+  @ ensures (\result == 0) ==> (*this_update_out < *next_update_out);
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (buf == \null) ==> \result < 0;
+  @ ensures (this_update_out == \null) ==> \result < 0;
+  @ ensures (next_update_out == \null) ==> \result < 0;
   @ ensures (eaten == \null) ==> \result < 0;
   @
   @ terminates \true;
   @ exits \false;
   @
-  @ assigns *eaten;
+  @ assigns *eaten, *this_update_out, *next_update_out;
   @*/
-static int parse_x509_crl_updates(const u8 *buf, u32 len, u32 *eaten)
+static int parse_x509_crl_updates(const u8 *buf, u32 len,
+				  u64 *this_update_out, u64 *next_update_out,
+				  u32 *eaten)
 {
 	u32 tu_len = 0, nu_len = 0, remain = len, total = 0;
 	u16 nu_year = 0, tu_year = 0;
@@ -3256,7 +3274,8 @@ static int parse_x509_crl_updates(const u8 *buf, u32 len, u32 *eaten)
 	u8 t_type = 0;
 	int ret;
 
-	if ((buf == NULL) || (len == 0) || (eaten == NULL)) {
+	if ((buf == NULL) || (len == 0) || (this_update_out == NULL) ||
+	    (next_update_out == NULL) || (eaten == NULL)) {
 		ret = -X509_FILE_LINE_NUM_ERR;
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
@@ -3333,11 +3352,71 @@ static int parse_x509_crl_updates(const u8 *buf, u32 len, u32 *eaten)
 		goto out;
 	}
 
+	*this_update_out = thisUpdate;
+	*next_update_out = nextUpdate;
 	*eaten = total;
 	ret = 0;
 
 out:
 	return ret;
+}
+
+/*@
+  @ requires (alg != NULL) ==> \valid_read(alg);
+  @
+  @ ensures \result == 0 || \result == 1;
+  @ ensures (\result == 1) ==> (alg != NULL && alg->parse_sig \in {
+  @   parse_sig_ed448, parse_sig_ed25519, parse_sig_ecdsa, parse_sig_sm2,
+  @   parse_sig_dsa, parse_sig_rsa_pkcs1_v15, parse_sig_rsa_ssa_pss,
+  @   parse_sig_rsa_9796_2_pad, parse_sig_rsa_belgian, parse_sig_gost94,
+  @   parse_sig_gost2001, parse_sig_gost2012_512, parse_sig_gost2012_256,
+  @   parse_sig_bign, parse_sig_monkey } &&
+  @   (sig_id == SIG_ALG_ECDSA ==> alg->parse_sig == parse_sig_ecdsa));
+  @
+  @ terminates \true;
+  @ exits \false;
+  @
+  @ assigns \nothing;
+  @*/
+static int is_valid_sig_alg_for_id(const _sig_alg *alg, sig_alg_id sig_id)
+{
+	if (!is_valid_sig_alg_parse_sig(alg)) {
+		return 0;
+	}
+	if ((sig_id == SIG_ALG_ECDSA) && (alg->parse_sig != parse_sig_ecdsa)) {
+		return 0;
+	}
+	return 1;
+}
+
+/*@
+  @ requires \valid(ctx);
+  @ requires \valid(eaten);
+  @ requires \separated(ctx, eaten);
+  @
+  @ ensures ctx->tbs_sig_alg_start == tbs_sa_start;
+  @ ensures ctx->tbs_sig_alg_len == tbs_sa_len;
+  @ ensures ctx->this_update == this_update;
+  @ ensures ctx->next_update == next_update;
+  @ ensures ctx->sig_alg == sig_alg;
+  @ ensures *eaten == tbs_crl_len;
+  @
+  @ terminates \true;
+  @ exits \false;
+  @
+  @ assigns *eaten, *ctx;
+  @*/
+static void finalize_tbs_crl_ctx(crl_parsing_ctx *ctx, u32 *eaten,
+				 u32 tbs_crl_len, u32 tbs_sa_start, u32 tbs_sa_len,
+				 u64 this_update, u64 next_update,
+				 sig_alg_id sig_alg)
+{
+	ctx->tbs_sig_alg_start = tbs_sa_start;
+	ctx->tbs_sig_alg_len = tbs_sa_len;
+	ctx->this_update = this_update;
+	ctx->next_update = next_update;
+	ctx->sig_alg = sig_alg;
+	*eaten = tbs_crl_len;
 }
 
 /*
@@ -3368,8 +3447,8 @@ out:
 /*@
   @ requires ((u64)off + (u64)len) <= MAX_UINT32;
   @ requires ((len > 0) && (crl != \null)) ==> \valid_read(crl + (off .. (off + len - 1)));
-  @ requires \valid(eaten);
-  @ requires \valid(ctx);
+  @ requires (eaten != NULL) ==> \valid(eaten);
+  @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires (sig_alg != NULL) ==> \valid(sig_alg);
   @ requires \separated(sig_alg, eaten, crl+(..), ctx);
   @
@@ -3397,6 +3476,9 @@ out:
   @ ensures (\result == 0) ==> \initialized(&(ctx->sig_alg));
 #endif
   @ ensures (\result == 0) ==> ctx->tbs_sig_alg_start < off + *eaten;
+  @ ensures (\result == 0) ==> (ctx->tbs_sig_alg_start >= off && ctx->tbs_sig_alg_start + ctx->tbs_sig_alg_len <= off + *eaten);
+  @ ensures (\result == 0) ==> (ctx->this_update < ctx->next_update);
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> ((*sig_alg)->parse_sig == parse_sig_ecdsa);
   @
   @ terminates \true;
   @ exits \false;
@@ -3414,6 +3496,9 @@ static int parse_x509_TBSCertList(crl_parsing_ctx *ctx,
 	u32 remain = 0;
 	u32 parsed = 0;
 	u32 cur_off = off;
+	u32 saved_tbs_sa_start = 0, saved_tbs_sa_len = 0;
+	sig_alg_id saved_sig_alg = SIG_ALG_UNKNOWN;
+	u64 this_update = 0, next_update = 0;
 	const u8 *buf = crl + cur_off;
 	const _sig_alg *alg = NULL;
 	int ret, empty_issuer = 1;
@@ -3438,6 +3523,7 @@ static int parse_x509_TBSCertList(crl_parsing_ctx *ctx,
 	}
 
 	tbs_crl_len = tbs_hdr_len + tbs_data_len;
+	/*@ assert 1 < tbs_crl_len <= len; */
 	buf += tbs_hdr_len;
 	cur_off += tbs_hdr_len;
 	remain = tbs_data_len;
@@ -3474,6 +3560,8 @@ static int parse_x509_TBSCertList(crl_parsing_ctx *ctx,
 	}
 
 	/* signature */
+	/*@ assert cur_off >= off; */
+	/*@ assert cur_off + remain == off + tbs_crl_len; */
 	ret = parse_x509_tbsCertList_sig_AlgorithmIdentifier(ctx, crl, cur_off,
 							     remain, &alg,
 							     &parsed);
@@ -3486,6 +3574,11 @@ static int parse_x509_TBSCertList(crl_parsing_ctx *ctx,
 #endif
 	/*@ assert ctx->tbs_sig_alg_start == cur_off; */
 	/*@ assert ctx->tbs_sig_alg_start < off + tbs_crl_len; */
+	saved_tbs_sa_start = ctx->tbs_sig_alg_start;
+	saved_tbs_sa_len = ctx->tbs_sig_alg_len;
+	saved_sig_alg = ctx->sig_alg;
+	/*@ assert saved_tbs_sa_start >= off; */
+	/*@ assert saved_tbs_sa_start + saved_tbs_sa_len <= off + tbs_crl_len; */
 #ifdef X509_EVA_PASS
 	/*@ assert \initialized(&(ctx->tbs_sig_alg_len)); */
 #endif
@@ -3522,7 +3615,7 @@ static int parse_x509_TBSCertList(crl_parsing_ctx *ctx,
 	remain -= parsed;
 
 	/* thisUpdate and optional nextUpdate */
-	ret = parse_x509_crl_updates(buf, remain, &parsed);
+	ret = parse_x509_crl_updates(buf, remain, &this_update, &next_update, &parsed);
 	if (ret) {
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
@@ -3575,20 +3668,17 @@ static int parse_x509_TBSCertList(crl_parsing_ctx *ctx,
 		remain -= parsed;
 	}
 
-	/*@ assert ctx->tbs_sig_alg_start < off + tbs_crl_len; */
-
 	if (remain != 0) {
 		ret = -X509_FILE_LINE_NUM_ERR;
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
 	}
 
-	/*@ assert ctx->tbs_sig_alg_start < off + tbs_crl_len; */
-	/*@ assert 1 < tbs_crl_len <= len; */
-	*eaten = tbs_crl_len;
-	/*@ assert ctx->tbs_sig_alg_start < off + *eaten; */
+	finalize_tbs_crl_ctx(ctx, eaten, tbs_crl_len,
+			     saved_tbs_sa_start, saved_tbs_sa_len,
+			     this_update, next_update, saved_sig_alg);
 	*sig_alg = alg;
-	if (!is_valid_sig_alg_parse_sig(*sig_alg)) {
+	if (!is_valid_sig_alg_for_id(alg, saved_sig_alg)) {
 		ret = -X509_FILE_LINE_NUM_ERR;
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
@@ -3611,12 +3701,12 @@ out:
   @ requires (eaten != NULL) ==> \valid(eaten);
   @ requires (ctx != NULL) ==> \valid(ctx);
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->tbs_sig_alg_start));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->tbs_sig_alg_start));
 #endif
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->tbs_sig_alg_len));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->tbs_sig_alg_len));
 #endif
-  @ requires ctx->tbs_sig_alg_start <= off;
+  @ requires (ctx != NULL) ==> ctx->tbs_sig_alg_start <= off;
   @ requires \separated(eaten, crl+(..), ctx);
   @
   @ ensures \result <= 0;
@@ -3700,15 +3790,21 @@ out:
   @ requires (sig_alg != \null) ==> \valid_function(sig_alg->parse_sig);
 #endif
 #ifdef X509_EVA_PASS
-  @ requires (\initialized(&ctx->sig_alg));
+  @ requires (ctx != NULL) ==> \initialized(&ctx->sig_alg);
 #endif
-  @ requires \valid(eaten);
-  @ requires \valid(ctx);
+  @ requires (eaten != NULL) ==> \valid(eaten);
+  @ requires (ctx != NULL) ==> \valid(ctx);
+  @ requires (sig_alg != \null && ctx != \null && ctx->sig_alg == SIG_ALG_ECDSA) ==> (sig_alg->parse_sig == parse_sig_ecdsa);
   @ requires \separated(ctx, crl+(..), eaten);
   @
   @ ensures \result <= 0;
   @ ensures (\result == 0) ==> (*eaten <= len);
   @ ensures (\result == 0) ==> (ctx->sig_start == off && ctx->sig_len == *eaten);
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> (
+  @   ctx->sig_alg_params.ecdsa.r_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.r_raw_off + ctx->sig_alg_params.ecdsa.r_raw_len <= off + len &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_off + ctx->sig_alg_params.ecdsa.s_raw_len <= off + len);
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (crl == \null) ==> \result < 0;
   @ ensures (ctx == \null) ==> \result < 0;
@@ -3823,6 +3919,14 @@ static crl_parsing_ctx get_zeroized_crl_ctx_val(void)
   @ ensures (ctx == 0) ==> \result < 0;
   @ ensures (crl == \null) ==> \result < 0;
   @ ensures (\result == 0) ==> (ctx->tbs_start >= 2 && ctx->tbs_len > 0);
+  @ ensures (\result == 0) ==> (ctx->this_update < ctx->next_update);
+  @ ensures (\result == 0) ==> (ctx->tbs_sig_alg_start >= ctx->tbs_start && ctx->tbs_sig_alg_start + ctx->tbs_sig_alg_len <= ctx->tbs_start + ctx->tbs_len);
+  @ ensures (\result == 0) ==> (crl[1] != 0x80 && crl[1] <= 0x84);
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> (
+  @   ctx->sig_alg_params.ecdsa.r_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.r_raw_off + ctx->sig_alg_params.ecdsa.r_raw_len <= len &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_off + ctx->sig_alg_params.ecdsa.s_raw_len <= len);
   @ ensures (\result == 0) ==> (ctx->sig_alg_start == ctx->tbs_start + ctx->tbs_len);
   @ ensures (\result == 0) ==> (ctx->sig_start == ctx->sig_alg_start + ctx->sig_alg_len);
   @ ensures (\result == 0) ==> (ctx->sig_start + ctx->sig_len == len);
@@ -3900,6 +4004,8 @@ int parse_x509_crl(crl_parsing_ctx *ctx, const u8 *crl, u32 len)
 	/*@ assert \initialized(&(ctx->sig_alg)); */
 #endif
 	/*@ assert ctx->tbs_sig_alg_start < off + eaten; */
+	/*@ assert off + len == \at(len, Pre); */
+	/*@ assert ctx->tbs_sig_alg_start + ctx->tbs_sig_alg_len <= \at(len, Pre); */
 
 	ctx->tbs_start = off;
 	ctx->tbs_len = eaten;
@@ -3907,6 +4013,7 @@ int parse_x509_crl(crl_parsing_ctx *ctx, const u8 *crl, u32 len)
 	len -= eaten;
 	off += eaten;
 
+	/*@ assert off + len == \at(len, Pre); */
 	/*@ assert ctx->tbs_sig_alg_start <= off; */
 
 	/* Parse second element of the sequence: signatureAlgorithm */

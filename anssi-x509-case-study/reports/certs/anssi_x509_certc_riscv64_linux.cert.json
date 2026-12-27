@@ -7,20 +7,20 @@
   "certification_mode": "full_executable",
   "status": "certified",
   "failed_gate": null,
-  "timestamp_utc": "2026-12-25T19:25:06Z",
+  "timestamp_utc": "2026-12-26T03:37:47Z",
   "target": "riscv64-linux",
   "machdep": "riscv64",
   "source": {
     "path": "anssi_x509_certc_harness.c",
-    "sha256": "7943392f7a6ca7249a64843c2bc90f88f1cba1137379b507cea994f6d984926c",
-    "preprocessed_sha256": "0accfd3a5450048fba4d0bdb6ed347d3ccef18c26ed7eb444d4b51a86db17fd6",
+    "sha256": "269c01f63f215f39d5966362d5c16c0cebaf01d0657e0cc2d32fe1d41e7824f4",
+    "preprocessed_sha256": "ccb088f4531c0d3c2d3f52a91fc024871140861a12b72dd6a6a76e100e76b261",
     "multi_tu": false,
     "tu_count": 1,
     "translation_units": [
       {
         "path": "anssi_x509_certc_harness.c",
-        "sha256": "7943392f7a6ca7249a64843c2bc90f88f1cba1137379b507cea994f6d984926c",
-        "preprocessed_sha256": "0accfd3a5450048fba4d0bdb6ed347d3ccef18c26ed7eb444d4b51a86db17fd6"
+        "sha256": "269c01f63f215f39d5966362d5c16c0cebaf01d0657e0cc2d32fe1d41e7824f4",
+        "preprocessed_sha256": "ccb088f4531c0d3c2d3f52a91fc024871140861a12b72dd6a6a76e100e76b261"
       }
     ]
   },
@@ -37,12 +37,12 @@
     "eva_analyzed": true,
     "ub_and_spec_gate": {
       "gate_passed": true,
-      "properties_checked": 2,
+      "properties_checked": 545,
       "alarms_total": 0,
       "alarms_valid": 0,
       "alarms_unproved": 0,
-      "acsl_total": 2,
-      "acsl_valid": 2,
+      "acsl_total": 117,
+      "acsl_valid": 117,
       "acsl_unproved": 0,
       "unreached_dead_properties": 0,
       "wp_mutual_induction_cycles": 0,
@@ -221,7 +221,7 @@
       }
     ],
     "certified_eva_enabled": true,
-    "certified_eva_functions": 16,
+    "certified_eva_functions": 26,
     "certified_eva_results": [
       {
         "function": "x509_tlv_total_bytes",
@@ -258,18 +258,24 @@
       },
       {
         "function": "init_zero_bytes",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaRelChecker check declined (ControlFlowMismatch code=9 detail=518)",
-        "cfg_nodes": 17,
+        "status": "certified",
+        "cfg_nodes": 8,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
+        "module_dag_verified": true,
         "eva_vars_exported": 3
       },
       {
         "function": "copy_bytes",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaRelChecker check declined (ControlFlowMismatch code=9 detail=518)",
-        "cfg_nodes": 22,
+        "status": "certified",
+        "cfg_nodes": 9,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
+        "module_dag_verified": true,
         "eva_vars_exported": 4
       },
       {
@@ -330,28 +336,35 @@
       {
         "function": "certc_get_length",
         "status": "certified",
-        "cfg_nodes": 57,
+        "cfg_nodes": 61,
         "mem_slots": 0,
         "flow_sensitive_slots": false,
-        "relational_checked": false,
+        "relational_checked": true,
         "rocq_lowered": true,
         "module_dag_verified": true,
-        "eva_vars_exported": 11
+        "eva_vars_exported": 12
       },
       {
         "function": "certc_parse_id_len",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaRelChecker check declined (ControlFlowMismatch code=9 detail=524)",
-        "cfg_nodes": 50,
+        "status": "certified",
+        "cfg_nodes": 74,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
-        "eva_vars_exported": 14
+        "module_dag_verified": true,
+        "eva_vars_exported": 21
       },
       {
         "function": "certc_parse_integer",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "status": "certified",
+        "cfg_nodes": 58,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
-        "eva_vars_exported": 13
+        "module_dag_verified": true,
+        "eva_vars_exported": 17
       },
       {
         "function": "certc_parse_boolean",
@@ -359,7 +372,7 @@
         "cfg_nodes": 21,
         "mem_slots": 0,
         "flow_sensitive_slots": false,
-        "relational_checked": false,
+        "relational_checked": true,
         "rocq_lowered": true,
         "module_dag_verified": true,
         "eva_vars_exported": 5
@@ -370,7 +383,7 @@
         "cfg_nodes": 14,
         "mem_slots": 0,
         "flow_sensitive_slots": false,
-        "relational_checked": false,
+        "relational_checked": true,
         "rocq_lowered": true,
         "module_dag_verified": true,
         "eva_vars_exported": 4
@@ -392,45 +405,65 @@
         "cfg_nodes": 95,
         "mem_slots": 0,
         "flow_sensitive_slots": false,
-        "relational_checked": false,
+        "relational_checked": true,
         "rocq_lowered": true,
         "module_dag_verified": true,
         "eva_vars_exported": 18
       },
       {
         "function": "certc_check_extensions_seq",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "status": "certified",
+        "cfg_nodes": 184,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
-        "eva_vars_exported": 17
+        "module_dag_verified": true,
+        "eva_vars_exported": 22
       },
       {
         "function": "certc_parse_x509_cert_core",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "status": "certified",
+        "cfg_nodes": 824,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
-        "eva_vars_exported": 67
+        "module_dag_verified": true,
+        "eva_vars_exported": 81
       },
       {
         "function": "certc_parse_x509_crl_core",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "status": "certified",
+        "cfg_nodes": 528,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
-        "eva_vars_exported": 43
+        "module_dag_verified": true,
+        "eva_vars_exported": 53
       },
       {
         "function": "certc_parse_x509_cert_relaxed",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "status": "certified",
+        "cfg_nodes": 52,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
-        "eva_vars_exported": 10
+        "module_dag_verified": true,
+        "eva_vars_exported": 15
       },
       {
         "function": "certc_parse_x509_crl_relaxed",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=59)",
+        "status": "certified",
+        "cfg_nodes": 52,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": true,
         "rocq_lowered": true,
-        "eva_vars_exported": 10
+        "module_dag_verified": true,
+        "eva_vars_exported": 15
       },
       {
         "function": "fnv1a_u32",
@@ -467,10 +500,14 @@
       },
       {
         "function": "main",
-        "status": "outside_fragment",
-        "reason": "CertifiedEvaLower declined (UnresolvedExtern code=13 detail=18)",
+        "status": "certified",
+        "cfg_nodes": 547,
+        "mem_slots": 0,
+        "flow_sensitive_slots": false,
+        "relational_checked": false,
         "rocq_lowered": true,
-        "eva_vars_exported": 54
+        "module_dag_verified": true,
+        "eva_vars_exported": 65
       }
     ],
     "struct_passing_enabled": false
@@ -486,15 +523,15 @@
     "compile_only": false,
     "compiled": true,
     "output_path": "anssi_x509_certc_riscv64_linux",
-    "binary_sha256": "5e05c207b85d4de1c829788b234e3834e35a554fabb84b7e64aa4989542566ff",
-    "binary_size_bytes": 22264,
+    "binary_sha256": "decb729a1b7ba245eddc75e1614d06d49edc568988ffe4610d002b7af8f1e84c",
+    "binary_size_bytes": 26312,
     "elf_machine_expected": "EM_RISCV",
     "elf_machine_observed": "RISC-V",
     "elf_arch_verified": true,
     "elf_type_expected": "ET_EXEC|ET_DYN",
     "elf_type_observed": "DYN (Position-Independent Executable file)",
     "elf_type_verified": true,
-    "file_description": "ELF 64-bit LSB pie executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=0d76f6553ad7f934f26ea44145f0cdce624c74f5, for GNU/Linux 4.15.0, not stripped",
+    "file_description": "ELF 64-bit LSB pie executable, UCB RISC-V, RVC, double-float ABI, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=bb9b69327410145ea9cdd1b4e4a11a978e577764, for GNU/Linux 4.15.0, not stripped",
     "qemu_execution": {
       "executed": true,
       "emulator": "qemu-riscv64",

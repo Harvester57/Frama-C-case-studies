@@ -895,7 +895,7 @@ out:
   @ ensures (\result == 0) ==> (((buf[0] >> 6) & 0x03) == exp_class);
   @ ensures (\result == 0 && (buf[0] & 0x1f) < 0x1f) ==> ((buf[0] & 0x1f) == exp_type);
   @ ensures (\result == 0 && (buf[0] & 0x1f) == 0x1f) ==> (exp_type >= 0x1f);
-  @ ensures (\result == 0 && exp_type < 0x1f) ==> ((buf[0] & 0x1f) == exp_type && buf[1] != 0x80);
+  @ ensures (\result == 0 && exp_type < 0x1f) ==> ((buf[0] & 0x1f) == exp_type && buf[1] != 0x80 && buf[1] <= 0x84);
   @ ensures (\result == 0 && exp_type < 0x1f && buf[1] < 0x80) ==> (*parsed == 2 && *content_len == buf[1]);
   @ ensures (\result == 0 && exp_type < 0x1f && buf[1] == 0x81) ==> (*parsed == 3 && *content_len == buf[2] && *content_len >= 128);
   @ ensures (\result == 0 && exp_type < 0x1f && buf[1] == 0x82) ==> (*parsed == 4 && *content_len == buf[2] * 256 + buf[3] && *content_len >= 256);
@@ -1491,8 +1491,11 @@ int parse_non_negative_integer(const u8 *buf, u32 len,
   @
   @ ensures \result < 0 || \result == 0;
   @ ensures (\result == 0) ==> (*eaten <= len);
+  @ ensures (\result == 0) ==> (*eaten == 3 && len >= 3 && buf[0] == ASN1_TYPE_BOOLEAN && buf[1] == 0x01 && (buf[2] == 0x00 || buf[2] == 0xff));
   @ ensures (len == 0) ==> \result < 0;
+  @ ensures (len < 3) ==> \result < 0;
   @ ensures (buf == \null) ==> \result < 0;
+  @ ensures (eaten == \null) ==> \result < 0;
   @
   @ terminates \true;
   @ exits \false;
@@ -4016,6 +4019,7 @@ out:
   @
   @ ensures (\result != NULL) ==> \valid_read(\result);
   @ ensures (\result != NULL) ==> \result->crv_order_bit_len <= 571;
+  @ ensures (\result != NULL && \result->crv_id == CURVE_SECP384R1) ==> \result->crv_order_bit_len == 384;
   @ ensures (len == 0) ==> \result == NULL;
   @ ensures (buf == NULL) ==> \result == NULL;
   @
@@ -4046,7 +4050,8 @@ const _curve * find_curve_by_oid(const u8 *buf, u32 len)
 
 		cur = get_known_curve(k);
 		if ((cur == NULL) || (cur->crv_der_oid_len > MAX_DER_OID_LEN) ||
-		    (cur->crv_order_bit_len > 571) || (cur->crv_der_oid_len != len)) {
+		    (cur->crv_order_bit_len > 571) || (cur->crv_der_oid_len != len) ||
+		    ((cur->crv_id == CURVE_SECP384R1) && (cur->crv_order_bit_len != 384))) {
 			continue;
 		}
 
@@ -6535,6 +6540,7 @@ out:
   @
   @ ensures \result <= 0;
   @ ensures (\result == 0) ==> (*eaten <= len);
+  @ ensures (\result == 0) ==> (*r_len >= 1 && *s_len >= 1);
   @ ensures (\result == 0) ==> ((*r_start_off + *r_len) <= len);
   @ ensures (\result == 0) ==> ((*s_start_off + *s_len) <= len);
   @ ensures (len == 0) ==> \result < 0;
@@ -6731,6 +6737,11 @@ out:
   @
   @ ensures \result <= 0;
   @ ensures (\result == 0) ==> (*eaten <= len);
+  @ ensures (\result == 0) ==> (
+  @   params->ecdsa.r_raw_len >= 1 &&
+  @   params->ecdsa.s_raw_len >= 1 &&
+  @   params->ecdsa.r_raw_off + params->ecdsa.r_raw_len <= off + len &&
+  @   params->ecdsa.s_raw_off + params->ecdsa.s_raw_len <= off + len);
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (cert == \null) ==> \result < 0;
   @ ensures (params == \null) ==> \result < 0;

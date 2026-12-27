@@ -459,7 +459,7 @@ out:
   @ requires \separated(eaten, cert+(..), version);
   @
   @ ensures \result < 0 || \result == 0;
-  @ ensures (\result == 0) ==> (*eaten <= len);
+  @ ensures (\result == 0) ==> (1 <= *eaten <= len && *version == cert[off + *eaten - 1]);
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (cert == \null) ==> \result < 0;
   @ ensures (version == \null) ==> \result < 0;
@@ -586,6 +586,7 @@ out:
   @ ensures (\result == 0) ==> \initialized(&(ctx->spki_alg_params.ecpubkey.curve));
 #endif
   @ ensures (\result == 0) ==> ctx->spki_alg_params.ecpubkey.curve_order_bit_len <= 571;
+  @ ensures (\result == 0 && ctx->spki_alg_params.ecpubkey.curve == CURVE_SECP384R1) ==> ctx->spki_alg_params.ecpubkey.curve_order_bit_len == 384;
   @
   @ terminates \true;
   @ exits \false;
@@ -670,8 +671,13 @@ static int parse_algoid_pubkey_params_ecPublicKey(cert_parsing_ctx *ctx,
 	}
 	/*@ assert curve->crv_order_bit_len <= 571; */
 
-	ctx->spki_alg_params.ecpubkey.curve_order_bit_len = curve->crv_order_bit_len;
-	ctx->spki_alg_params.ecpubkey.curve = curve->crv_id;
+	{
+		u32 crv_bits = curve->crv_order_bit_len;
+		curve_id crv_id = curve->crv_id;
+
+		ctx->spki_alg_params.ecpubkey.curve_order_bit_len = crv_bits;
+		ctx->spki_alg_params.ecpubkey.curve = crv_id;
+	}
 
 	ret = 0;
 
@@ -922,16 +928,27 @@ static int parse_pubkey_x448(cert_parsing_ctx *ctx,
   @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires \separated(cert+(..),ctx);
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->spki_alg_params.ecpubkey.curve_order_bit_len));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->spki_alg_params.ecpubkey.curve_order_bit_len));
 #endif
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->spki_alg_params.ecpubkey.curve));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->spki_alg_params.ecpubkey.curve));
 #endif
-  @ requires ctx->spki_alg_params.ecpubkey.curve_order_bit_len <= 571;
+  @ requires (ctx != NULL) ==> ctx->spki_alg_params.ecpubkey.curve_order_bit_len <= 571;
   @
   @ ensures \result < 0 || \result == 0;
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (cert == \null) ==> \result < 0;
+  @ ensures (ctx == \null) ==> \result < 0;
+  @ ensures (\result == 0 && ctx->spki_alg_params.ecpubkey.compression == 0x04) ==> (
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_x_len == (ctx->spki_alg_params.ecpubkey.curve_order_bit_len + 7) / 8 &&
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_y_len == (ctx->spki_alg_params.ecpubkey.curve_order_bit_len + 7) / 8 &&
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_x_off + ctx->spki_alg_params.ecpubkey.ecc_raw_x_len <= off + len &&
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_y_off + ctx->spki_alg_params.ecpubkey.ecc_raw_y_len <= off + len);
+  @ ensures (\result == 0 && ctx->spki_alg_params.ecpubkey.curve == CURVE_SECP384R1 && ctx->spki_alg_params.ecpubkey.curve_order_bit_len == 384 && ctx->spki_alg_params.ecpubkey.compression == 0x04) ==> (
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_x_len == 48 &&
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_y_len == 48 &&
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_x_off + 48 <= off + len &&
+  @   ctx->spki_alg_params.ecpubkey.ecc_raw_y_off + 48 <= off + len);
   @
   @ terminates \true;
   @ exits \false;
@@ -1422,16 +1439,17 @@ static inline int parse_pubkey_gostr3410_2012_512(cert_parsing_ctx *ctx,
   @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires \separated(cert+(..), ctx);
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->spki_alg_params.bign.curve_order_bit_len));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->spki_alg_params.bign.curve_order_bit_len));
 #endif
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->spki_alg_params.bign.curve));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->spki_alg_params.bign.curve));
 #endif
-  @ requires ctx->spki_alg_params.bign.curve_order_bit_len <= 571;
+  @ requires (ctx != NULL) ==> ctx->spki_alg_params.bign.curve_order_bit_len <= 571;
   @
   @ ensures \result < 0 || \result == 0;
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (cert == \null) ==> \result < 0;
+  @ ensures (ctx == \null) ==> \result < 0;
   @
   @ terminates \true;
   @ exits \false;
@@ -3115,7 +3133,8 @@ out:
   @   parse_sig_dsa, parse_sig_rsa_pkcs1_v15, parse_sig_rsa_ssa_pss,
   @   parse_sig_rsa_9796_2_pad, parse_sig_rsa_belgian, parse_sig_gost94,
   @   parse_sig_gost2001, parse_sig_gost2012_512, parse_sig_gost2012_256,
-  @   parse_sig_bign, parse_sig_monkey });
+  @   parse_sig_bign, parse_sig_monkey } &&
+  @   (alg->sig_id == SIG_ALG_ECDSA ==> alg->parse_sig == parse_sig_ecdsa));
   @
   @ terminates \true;
   @ exits \false;
@@ -3125,6 +3144,9 @@ out:
 static int is_valid_sig_alg_parse_sig(const _sig_alg *alg)
 {
 	if (alg == NULL) {
+		return 0;
+	}
+	if ((alg->sig_id == SIG_ALG_ECDSA) && (alg->parse_sig != parse_sig_ecdsa)) {
 		return 0;
 	}
 	if ((alg->parse_sig == parse_sig_ed448) ||
@@ -3182,6 +3204,7 @@ static int is_valid_sig_alg_parse_sig(const _sig_alg *alg)
   @ ensures (\result == 0) ==> \initialized(&(ctx->tbs_sig_alg_len));
 #endif
   @ ensures (\result == 0) ==> ctx->tbs_sig_alg_start == off;
+  @ ensures (\result == 0) ==> ctx->tbs_sig_alg_len == *eaten;
   @ ensures (\result == 0) ==> (*alg != \null && \valid_read(*alg));
   @ ensures (\result == 0) ==> ((*alg)->parse_sig \in {
   @   parse_sig_ed448, parse_sig_ed25519, parse_sig_ecdsa, parse_sig_sm2,
@@ -3189,6 +3212,7 @@ static int is_valid_sig_alg_parse_sig(const _sig_alg *alg)
   @   parse_sig_rsa_9796_2_pad, parse_sig_rsa_belgian, parse_sig_gost94,
   @   parse_sig_gost2001, parse_sig_gost2012_512, parse_sig_gost2012_256,
   @   parse_sig_bign, parse_sig_monkey });
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> ((*alg)->parse_sig == parse_sig_ecdsa);
   @ ensures (\result == 0) ==> (1 < *eaten <= len);
   @
   @ terminates \true;
@@ -3304,6 +3328,11 @@ static int parse_x509_tbsCert_sig_AlgorithmIdentifier(cert_parsing_ctx *ctx,
 	*eaten = parsed;
 	ctx->tbs_sig_alg_start = saved_off;
 	ctx->tbs_sig_alg_len = parsed;
+	if ((ctx->sig_alg == SIG_ALG_ECDSA) && ((*alg)->parse_sig != parse_sig_ecdsa)) {
+		ret = -X509_FILE_LINE_NUM_ERR;
+		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
+		goto out;
+	}
 
 	ret = 0;
 
@@ -3595,9 +3624,11 @@ out:
   @
   @ ensures \result < 0 || \result == 0;
   @ ensures (\result == 0) ==> (*eaten <= len);
+  @ ensures (\result == 0) ==> (ctx->not_before < ctx->not_after);
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (cert == \null) ==> \result < 0;
   @ ensures (ctx == \null) ==> \result < 0;
+  @ ensures (eaten == \null) ==> \result < 0;
   @
   @ terminates \true;
   @ exits \false;
@@ -6946,7 +6977,7 @@ static int is_valid_cert_ext_handler(const _ext_oid *ext)
   @ requires (ctx != NULL) ==> \valid(ctx);
   @ requires (parsed_oid_list != NULL) ==> \valid(parsed_oid_list + (0 .. (MAX_EXT_NUM_PER_CERT - 1)));
 #ifdef X509_EVA_PASS
-  @ requires \initialized(parsed_oid_list + (0 .. (MAX_EXT_NUM_PER_CERT - 1)));
+  @ requires (parsed_oid_list != NULL) ==> \initialized(parsed_oid_list + (0 .. (MAX_EXT_NUM_PER_CERT - 1)));
 #endif
   @ requires \separated(ctx, cert+(..), parsed_oid_list + (0 .. (MAX_EXT_NUM_PER_CERT - 1)), eaten);
   @
@@ -7118,10 +7149,11 @@ static int parse_x509_cert_Extension(cert_parsing_ctx *ctx,
 #endif
 
 		/*
-		 * We now know the BOOLEAN is present and has
-		 * a value of TRUE. Record that.
+		 * Record the boolean value: under strict DER buf[2] is 0xff
+		 * (TRUE), while under the laxist explicit-FALSE knob buf[2]
+		 * may be 0x00 (FALSE).
 		 */
-		critical = 1;
+		critical = (buf[2] == 0) ? 0 : 1;
 
 		buf += parsed;
 		off += parsed;
@@ -7434,6 +7466,66 @@ out:
 	return ret;
 }
 
+/*@
+  @ requires (alg != NULL) ==> \valid_read(alg);
+  @
+  @ ensures \result == 0 || \result == 1;
+  @ ensures (\result == 1) ==> (alg != NULL && alg->parse_sig \in {
+  @   parse_sig_ed448, parse_sig_ed25519, parse_sig_ecdsa, parse_sig_sm2,
+  @   parse_sig_dsa, parse_sig_rsa_pkcs1_v15, parse_sig_rsa_ssa_pss,
+  @   parse_sig_rsa_9796_2_pad, parse_sig_rsa_belgian, parse_sig_gost94,
+  @   parse_sig_gost2001, parse_sig_gost2012_512, parse_sig_gost2012_256,
+  @   parse_sig_bign, parse_sig_monkey } &&
+  @   (sig_id == SIG_ALG_ECDSA ==> alg->parse_sig == parse_sig_ecdsa));
+  @
+  @ terminates \true;
+  @ exits \false;
+  @
+  @ assigns \nothing;
+  @*/
+static int is_valid_sig_alg_for_id(const _sig_alg *alg, sig_alg_id sig_id)
+{
+	if (!is_valid_sig_alg_parse_sig(alg)) {
+		return 0;
+	}
+	if ((sig_id == SIG_ALG_ECDSA) && (alg->parse_sig != parse_sig_ecdsa)) {
+		return 0;
+	}
+	return 1;
+}
+
+/*@
+  @ requires \valid(ctx);
+  @ requires \valid(eaten);
+  @ requires \separated(ctx, eaten);
+  @
+  @ ensures ctx->tbs_sig_alg_start == tbs_sa_start;
+  @ ensures ctx->tbs_sig_alg_len == tbs_sa_len;
+  @ ensures ctx->version == version;
+  @ ensures ctx->not_before == not_before;
+  @ ensures ctx->not_after == not_after;
+  @ ensures ctx->sig_alg == sig_alg;
+  @ ensures *eaten == tbs_cert_len;
+  @
+  @ terminates \true;
+  @ exits \false;
+  @
+  @ assigns *eaten, *ctx;
+  @*/
+static void finalize_tbs_cert_ctx(cert_parsing_ctx *ctx, u32 *eaten,
+				  u32 tbs_cert_len, u32 tbs_sa_start, u32 tbs_sa_len,
+				  u8 version, u64 not_before, u64 not_after,
+				  sig_alg_id sig_alg)
+{
+	ctx->tbs_sig_alg_start = tbs_sa_start;
+	ctx->tbs_sig_alg_len = tbs_sa_len;
+	ctx->version = version;
+	ctx->not_before = not_before;
+	ctx->not_after = not_after;
+	ctx->sig_alg = sig_alg;
+	*eaten = tbs_cert_len;
+}
+
 /*
  *
  *	TBSCertificate	::=  SEQUENCE  {
@@ -7490,6 +7582,10 @@ out:
   @ ensures (\result == 0) ==> \initialized(&(ctx->sig_alg));
 #endif
   @ ensures (\result == 0) ==> ctx->tbs_sig_alg_start < off + *eaten;
+  @ ensures (\result == 0) ==> (ctx->tbs_sig_alg_start >= off && ctx->tbs_sig_alg_start + ctx->tbs_sig_alg_len <= off + *eaten);
+  @ ensures (\result == 0) ==> (ctx->version == 2);
+  @ ensures (\result == 0) ==> (ctx->not_before < ctx->not_after);
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> ((*sig_alg)->parse_sig == parse_sig_ecdsa);
   @
   @ terminates \true;
   @ exits \false;
@@ -7512,6 +7608,10 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 	u32 subject_len, issuer_len;
 	const _sig_alg *alg = NULL;
 	int ret, empty_issuer = 1;
+	u8 saved_version = 0;
+	u32 saved_tbs_sa_start = 0, saved_tbs_sa_len = 0;
+	u64 saved_not_before = 0, saved_not_after = 0;
+	sig_alg_id saved_sig_alg = SIG_ALG_UNKNOWN;
 
 	if ((ctx == NULL) || (cert == NULL) || (len == 0) || (eaten == NULL) || (sig_alg == NULL)) {
 		ret = -X509_FILE_LINE_NUM_ERR;
@@ -7533,6 +7633,7 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 	}
 
 	tbs_cert_len = tbs_hdr_len + tbs_data_len;
+	/*@ assert 1 < tbs_cert_len <= len; */
 	buf += tbs_hdr_len;
 	cur_off += tbs_hdr_len;
 	remain = tbs_data_len;
@@ -7567,12 +7668,14 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
 	}
+	saved_version = ctx->version;
 
 	buf += parsed;
 	cur_off += parsed;
 	remain -= parsed;
 
 	/* signature */
+	/*@ assert cur_off >= off && cur_off + remain == off + tbs_cert_len; */
 	ret = parse_x509_tbsCert_sig_AlgorithmIdentifier(ctx, cert, cur_off, remain,
 							 &alg, &parsed);
 	if (ret) {
@@ -7584,6 +7687,11 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 #endif
 	/*@ assert ctx->tbs_sig_alg_start == cur_off; */
 	/*@ assert ctx->tbs_sig_alg_start < off + tbs_cert_len; */
+	saved_tbs_sa_start = ctx->tbs_sig_alg_start;
+	saved_tbs_sa_len = ctx->tbs_sig_alg_len;
+	/*@ assert saved_tbs_sa_start >= off; */
+	/*@ assert saved_tbs_sa_start + saved_tbs_sa_len <= off + tbs_cert_len; */
+	saved_sig_alg = ctx->sig_alg;
 #ifdef X509_EVA_PASS
 	/*@ assert \initialized(&(ctx->tbs_sig_alg_len)); */
 #endif
@@ -7628,6 +7736,8 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
 	}
+	saved_not_before = ctx->not_before;
+	saved_not_after = ctx->not_after;
 
 	/*@ assert ctx->tbs_sig_alg_start < off + tbs_cert_len; */
 
@@ -7666,8 +7776,6 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
 	}
-
-	/*@ assert ctx->tbs_sig_alg_start < off + tbs_cert_len; */
 
 	buf += parsed;
 	cur_off += parsed;
@@ -7715,8 +7823,6 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 		remain -= parsed;
 	}
 
-	/*@ assert ctx->tbs_sig_alg_start < off + tbs_cert_len; */
-
 	if (remain != 0) {
 		ret = -X509_FILE_LINE_NUM_ERR;
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
@@ -7729,12 +7835,12 @@ static int parse_x509_tbsCertificate(cert_parsing_ctx *ctx,
 		goto out;
 	}
 
-	/*@ assert ctx->tbs_sig_alg_start < off + tbs_cert_len; */
-	/*@ assert 1 < tbs_cert_len <= len; */
-	*eaten = tbs_cert_len;
-	/*@ assert ctx->tbs_sig_alg_start < off + *eaten; */
+	finalize_tbs_cert_ctx(ctx, eaten, tbs_cert_len,
+			      saved_tbs_sa_start, saved_tbs_sa_len,
+			      saved_version, saved_not_before, saved_not_after,
+			      saved_sig_alg);
 	*sig_alg = alg;
-	if (!is_valid_sig_alg_parse_sig(*sig_alg)) {
+	if (!is_valid_sig_alg_for_id(alg, saved_sig_alg)) {
 		ret = -X509_FILE_LINE_NUM_ERR;
 		ERROR_TRACE_APPEND(X509_FILE_LINE_NUM_ERR);
 		goto out;
@@ -7760,12 +7866,12 @@ out:
   @ requires (eaten != NULL) ==> \valid(eaten);
   @ requires (ctx != NULL) ==> \valid(ctx);
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->tbs_sig_alg_start));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->tbs_sig_alg_start));
 #endif
 #ifdef X509_EVA_PASS
-  @ requires \initialized(&(ctx->tbs_sig_alg_len));
+  @ requires (ctx != NULL) ==> \initialized(&(ctx->tbs_sig_alg_len));
 #endif
-  @ requires ctx->tbs_sig_alg_start <= off;
+  @ requires (ctx != NULL) ==> ctx->tbs_sig_alg_start <= off;
   @ requires \separated(eaten, cert+(..), ctx);
   @
   @ ensures \result <= 0;
@@ -7840,15 +7946,21 @@ out:
   @ requires (sig_alg != \null) ==> \valid_function(sig_alg->parse_sig);
 #endif
 #ifdef X509_EVA_PASS
-  @ requires (\initialized(&ctx->sig_alg));
+  @ requires (ctx != NULL) ==> \initialized(&ctx->sig_alg);
 #endif
   @ requires (eaten != NULL) ==> \valid(eaten);
   @ requires (ctx != NULL) ==> \valid(ctx);
+  @ requires (sig_alg != \null && ctx != \null && ctx->sig_alg == SIG_ALG_ECDSA) ==> (sig_alg->parse_sig == parse_sig_ecdsa);
   @ requires \separated(ctx, cert+(..), eaten);
   @
   @ ensures \result <= 0;
   @ ensures (\result == 0) ==> (*eaten <= len);
   @ ensures (\result == 0) ==> (ctx->sig_start == off && ctx->sig_len == *eaten);
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> (
+  @   ctx->sig_alg_params.ecdsa.r_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.r_raw_off + ctx->sig_alg_params.ecdsa.r_raw_len <= off + len &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_off + ctx->sig_alg_params.ecdsa.s_raw_len <= off + len);
   @ ensures (len == 0) ==> \result < 0;
   @ ensures (cert == \null) ==> \result < 0;
   @ ensures (ctx == \null) ==> \result < 0;
@@ -7967,6 +8079,15 @@ static cert_parsing_ctx get_zeroized_cert_ctx_val(void)
   @ ensures (ctx == 0) ==> \result < 0;
   @ ensures (cert == \null) ==> \result < 0;
   @ ensures (\result == 0) ==> (ctx->tbs_start >= 2 && ctx->tbs_len > 0);
+  @ ensures (\result == 0) ==> (ctx->version == 2);
+  @ ensures (\result == 0) ==> (ctx->not_before < ctx->not_after);
+  @ ensures (\result == 0) ==> (ctx->tbs_sig_alg_start >= ctx->tbs_start && ctx->tbs_sig_alg_start + ctx->tbs_sig_alg_len <= ctx->tbs_start + ctx->tbs_len);
+  @ ensures (\result == 0) ==> (cert[1] != 0x80 && cert[1] <= 0x84);
+  @ ensures (\result == 0 && ctx->sig_alg == SIG_ALG_ECDSA) ==> (
+  @   ctx->sig_alg_params.ecdsa.r_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_len >= 1 &&
+  @   ctx->sig_alg_params.ecdsa.r_raw_off + ctx->sig_alg_params.ecdsa.r_raw_len <= len &&
+  @   ctx->sig_alg_params.ecdsa.s_raw_off + ctx->sig_alg_params.ecdsa.s_raw_len <= len);
   @ ensures (\result == 0) ==> (ctx->sig_alg_start == ctx->tbs_start + ctx->tbs_len);
   @ ensures (\result == 0) ==> (ctx->sig_start == ctx->sig_alg_start + ctx->sig_alg_len);
   @ ensures (\result == 0) ==> (ctx->sig_start + ctx->sig_len == len);
@@ -8041,6 +8162,11 @@ int parse_x509_cert(cert_parsing_ctx *ctx, const u8 *cert, u32 len)
 	ctx->tbs_start = off;
 	ctx->tbs_len = eaten;
 
+	/*@ assert ctx->tbs_sig_alg_start >= ctx->tbs_start && ctx->tbs_sig_alg_start + ctx->tbs_sig_alg_len <= ctx->tbs_start + ctx->tbs_len; */
+	/*@ ghost u32 g_tbs_start = ctx->tbs_start; */
+	/*@ ghost u32 g_tbs_len = ctx->tbs_len; */
+	/*@ ghost u32 g_tbs_sa_len = ctx->tbs_sig_alg_len; */
+
 	len -= eaten;
 	off += eaten;
 
@@ -8077,7 +8203,10 @@ int parse_x509_cert(cert_parsing_ctx *ctx, const u8 *cert, u32 len)
 		goto out;
 	}
 
+	/*@ assert ctx->tbs_start == g_tbs_start; */
+	/*@ assert ctx->tbs_len == g_tbs_len; */
 	/*@ assert ctx->tbs_sig_alg_start == g_tbs_sa_start; */
+	/*@ assert ctx->tbs_sig_alg_len == g_tbs_sa_len; */
 	/*@ assert ctx->sig_alg_start == g_sa_start; */
 	/*@ assert ctx->sig_alg_len == g_sa_len; */
 	/*@ assert \forall integer k; 0 <= k < \at(len, Pre) ==> cert[k] == \at(cert[k], Pre); */
