@@ -1,0 +1,1049 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "generated_utc": "2026-12-27T17:56:34Z",
+  "manifest_verification": {
+    "status": "passed",
+    "manifest_sha256": "518ab6f670454af912d5fd7ef50195afa0ad1362a61c68af4edc98f454c1a566",
+    "verified_acvp_files": 46,
+    "verified_cavp_files": 2
+  },
+  "upstream_provenance": {
+    "acvp_server": {
+      "repo": "usnistgov/ACVP-Server",
+      "url": "https://github.com/usnistgov/ACVP-Server",
+      "tag": "v1.1.0.44",
+      "commit_sha": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+      "base_path": "gen-val/json-files"
+    },
+    "cavp_gcm": {
+      "source": "NIST CSRC Cryptographic Algorithm Validation Program (SP 800-38D GCMVS)",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip",
+      "archive_bytes": 9154174,
+      "archive_sha256": "f9fc479e134cde2980b3bb7cddbcb567b2cd96fd753835243ed067699f26a023",
+      "rationale": "usnistgov/ACVP-Server gen-val/json-files/ACVP-AES-GCM-1.0 registers only keyLen=128 (60 vectors, 0 AES-256-GCM vectors). Official NIST CAVP gcmEncryptExtIV256.rsp and gcmDecrypt256.rsp supply complete authoritative SP 800-38D AES-256-GCM encrypt and decrypt conformance vectors.",
+      "files": {
+        "gcmEncryptExtIV256.rsp": {
+          "archive_member": "gcmEncryptExtIV256.rsp",
+          "bytes": 3182939,
+          "sha256": "4448b4998c3f58cd9f5542ddf7c573189a721ff3d3ac24cd5177bb4910a787f8",
+          "test_groups": 525,
+          "test_cases": 7875
+        },
+        "gcmDecrypt256.rsp": {
+          "archive_member": "gcmDecrypt256.rsp",
+          "bytes": 3001776,
+          "sha256": "ed318735a517d5a85c82d2846c23dcf56e57a352fb0f0a163d9e7617a7bd12ad",
+          "test_groups": 525,
+          "test_cases": 7875
+        }
+      }
+    }
+  },
+  "ldt_policy": {
+    "ldt_max_bytes": 1073741824,
+    "executed_ldt_vectors": 4,
+    "skipped_ldt_vectors": 12,
+    "note": "All four 1 GiB LDT vectors (one each in SHA2-384-1.0, SHA3-256-2.0, SHA3-384-2.0, and SHA3-512-2.0; 4 GiB per toolchain, 8 GiB total) are executed and verified under both GCC-ASan/UBSan and CompCert x86_64. The remaining twelve 2/4/8 GiB LDT vectors (56 GiB per toolchain, 112 GiB total; projected ~140 min across both toolchains based on measured 1 GiB rates) are honestly accounted under skipped_by_reason 'ldt_gt_1gib_impractical'. Pass --ldt-max-bytes 8589934592 (or --include-ldt) for full 60 GiB replay."
+  },
+  "environment": {
+    "platform": "Linux-7.0.14-linuxkit-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python_version": "3.14.10",
+    "toolchains": {
+      "gcc_asan_ubsan": {
+        "id": "gcc_asan_ubsan",
+        "target": "x86_64-linux",
+        "compiler": "gcc",
+        "compiler_version": "gcc (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fsanitize=address,undefined"
+        ],
+        "exec_prefix": [],
+        "env_overrides": {
+          "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1:halt_on_error=1",
+          "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+        },
+        "binaries": {
+          "acvp_runner_aes_gcm": {
+            "binary_sha256": "2539ef99e01d0faf20041c23d4af7a3f9f96936ab1e6ba5c06ad18cce6ad3ae5",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 6.72,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_aes_gcm.c",
+              "aes256-gcm-case-study/c/aes256_block.c",
+              "aes256-gcm-case-study/c/ghash_gf128.c",
+              "aes256-gcm-case-study/c/aes256_gcm.c",
+              "aes128-case-study/c/aes128.c"
+            ]
+          },
+          "acvp_runner_sha3_kdf": {
+            "binary_sha256": "fc07fcc3bf0f80c832702a40bb865c020f639c9124e2321ef597cea3231b0d56",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 2.356,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_sha3_kdf.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c",
+              "sha3-kdf-case-study/c/sha384_core.c",
+              "sha3-kdf-case-study/c/hmac_hkdf.c"
+            ]
+          },
+          "acvp_runner_p384": {
+            "binary_sha256": "6f1a561724102537b9d718ed06fb40b3011bc8633009be06e6aff713415aedd8",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 4.309,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_p384.c",
+              "p384-case-study/c/p384_field.c",
+              "p384-case-study/c/p384_scalar.c",
+              "p384-case-study/c/p384_curve.c",
+              "p384-case-study/c/p384_ecdsa.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c",
+              "sha3-kdf-case-study/c/sha384_core.c"
+            ]
+          },
+          "acvp_runner_mlkem1024": {
+            "binary_sha256": "2227043c33075ae1b031ba058328d817ba89256e43a995461bb2fa50908f8483",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 2.29,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_mlkem1024.c",
+              "mlkem1024-case-study/c/mlkem1024_ntt.c",
+              "mlkem1024-case-study/c/mlkem1024_codec.c",
+              "mlkem1024-case-study/c/mlkem1024_pke.c",
+              "mlkem1024-case-study/c/mlkem1024_kem.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c"
+            ]
+          },
+          "acvp_runner_mldsa87": {
+            "binary_sha256": "2bcd7c40698b0efcdfb40425a74121acbc3ab7d750616b8156ab2c0fa5407cc6",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 2.942,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_mldsa87.c",
+              "mldsa87-case-study/c/mldsa87_ntt.c",
+              "mldsa87-case-study/c/mldsa87_codec.c",
+              "mldsa87-case-study/c/mldsa87_keygen.c",
+              "mldsa87-case-study/c/mldsa87_sign.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c"
+            ]
+          }
+        }
+      },
+      "compcert_x86_64": {
+        "id": "compcert_x86_64",
+        "target": "x86_64-linux",
+        "compiler": "ccomp",
+        "compiler_version": "The CompCert C verified compiler, version 3.17",
+        "flags": [
+          "-fstruct-passing",
+          "-O2"
+        ],
+        "exec_prefix": [],
+        "env_overrides": {},
+        "binaries": {
+          "acvp_runner_aes_gcm": {
+            "binary_sha256": "a310a433cf63a29d4301f75cda7cc88a537fde44d330d9137fa374ca530b5426",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 2.626,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_aes_gcm.c",
+              "aes256-gcm-case-study/c/aes256_block.c",
+              "aes256-gcm-case-study/c/ghash_gf128.c",
+              "aes256-gcm-case-study/c/aes256_gcm.c",
+              "aes128-case-study/c/aes128.c"
+            ]
+          },
+          "acvp_runner_sha3_kdf": {
+            "binary_sha256": "9cda293bf04a793f17c02e30daf0977eeec234dadc82f84022b0c938b6ea1214",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 1.709,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_sha3_kdf.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c",
+              "sha3-kdf-case-study/c/sha384_core.c",
+              "sha3-kdf-case-study/c/hmac_hkdf.c"
+            ]
+          },
+          "acvp_runner_p384": {
+            "binary_sha256": "7d0113dd02d75f4b64d653d29461bb6ade079ad83ea6002f3a18ce36667aca72",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 2.858,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_p384.c",
+              "p384-case-study/c/p384_field.c",
+              "p384-case-study/c/p384_scalar.c",
+              "p384-case-study/c/p384_curve.c",
+              "p384-case-study/c/p384_ecdsa.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c",
+              "sha3-kdf-case-study/c/sha384_core.c"
+            ]
+          },
+          "acvp_runner_mlkem1024": {
+            "binary_sha256": "23c551d1c9569793e38de74ca47b8568bf5b0d29d111fa8a59f324a8e9d95937",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 12.737,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_mlkem1024.c",
+              "mlkem1024-case-study/c/mlkem1024_ntt.c",
+              "mlkem1024-case-study/c/mlkem1024_codec.c",
+              "mlkem1024-case-study/c/mlkem1024_pke.c",
+              "mlkem1024-case-study/c/mlkem1024_kem.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c"
+            ]
+          },
+          "acvp_runner_mldsa87": {
+            "binary_sha256": "fe87c55020d08c9e494280249b8c17ce19c49dacea62f5015ac4e57ae47a5028",
+            "elf_expected": "EM_X86_64",
+            "elf_machine": "Advanced Micro Devices X86-64",
+            "elf_verified": true,
+            "compile_seconds": 1.688,
+            "sources": [
+              "acvp-conformance/c/acvp_runner_mldsa87.c",
+              "mldsa87-case-study/c/mldsa87_ntt.c",
+              "mldsa87-case-study/c/mldsa87_codec.c",
+              "mldsa87-case-study/c/mldsa87_keygen.c",
+              "mldsa87-case-study/c/mldsa87_sign.c",
+              "sha3-kdf-case-study/c/sha3_keccak.c"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_suites": 25,
+    "acvp_suites": 23,
+    "cavp_suites": 2,
+    "total_upstream_groups": 1875,
+    "total_upstream_vectors": 33403,
+    "total_executed": 13168,
+    "total_passed": 13168,
+    "total_failed": 0,
+    "total_skipped": 20235,
+    "total_unaccounted": 0,
+    "skipped_by_reason": {
+      "curve_out_of_scope_B-163": 157,
+      "curve_out_of_scope_B-233": 406,
+      "curve_out_of_scope_B-283": 406,
+      "curve_out_of_scope_B-409": 406,
+      "curve_out_of_scope_B-571": 406,
+      "curve_out_of_scope_K-163": 157,
+      "curve_out_of_scope_K-233": 406,
+      "curve_out_of_scope_K-283": 406,
+      "curve_out_of_scope_K-409": 406,
+      "curve_out_of_scope_K-571": 406,
+      "curve_out_of_scope_P-192": 157,
+      "curve_out_of_scope_P-224": 455,
+      "curve_out_of_scope_P-256": 455,
+      "curve_out_of_scope_P-521": 455,
+      "decrypt_taglen_lt_128_out_of_scope": 6750,
+      "hash_alg_out_of_scope_SHA-1": 7,
+      "hash_alg_out_of_scope_SHA2-224": 17,
+      "hash_alg_out_of_scope_SHA2-256": 24,
+      "hash_alg_out_of_scope_SHA2-512": 24,
+      "hash_alg_out_of_scope_SHA2-512/224": 17,
+      "hash_alg_out_of_scope_SHA2-512/256": 24,
+      "hash_alg_out_of_scope_SHA3-224": 17,
+      "keylen_out_of_scope_128": 60,
+      "keylen_out_of_scope_192": 722,
+      "ldt_gt_1gib_impractical": 12,
+      "non_byte_aligned_msg_len": 5574,
+      "non_byte_aligned_out_len": 1091,
+      "parameter_set_out_of_scope_ML-DSA-44": 205,
+      "parameter_set_out_of_scope_ML-DSA-65": 205,
+      "parameter_set_out_of_scope_ML-KEM-512": 80,
+      "parameter_set_out_of_scope_ML-KEM-768": 80,
+      "prehash_out_of_scope": 45,
+      "sp800_106_randomized_hashing_out_of_scope": 197
+    },
+    "overall_verdict_digest": "20c9a7d6bbfef58ecc448fe6e87887c91135d046671e9aea664a4b7fe76daee7",
+    "primary_toolchain": "gcc_asan_ubsan",
+    "parity_toolchain": "compcert_x86_64",
+    "all_toolchains_bit_exact_parity": true,
+    "cross_arch_spotcheck_status": "passed",
+    "elapsed_seconds": 877.845
+  },
+  "suites": [
+    {
+      "suite_id": "ACVP-AES-GCM-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "aes_gcm",
+      "case_study": "aes256-gcm-case-study",
+      "runner": "acvp_runner_aes_gcm",
+      "total_upstream_groups": 4,
+      "total_upstream_vectors": 60,
+      "executed_total": 0,
+      "executed_passed": 0,
+      "executed_failed": 0,
+      "skipped_total": 60,
+      "skipped_by_reason": {
+        "keylen_out_of_scope_128": 60
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.0001,
+      "vectors_per_second": 0.0,
+      "verdict_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "note": "Upstream usnistgov/ACVP-Server gen-val/json-files/ACVP-AES-GCM-1.0 registers only keyLen=128 (60 vectors, 0 AES-256-GCM vectors). Full AES-256-GCM conformance is executed against NIST CSRC CAVP SP 800-38D gcmEncryptExtIV256.rsp and gcmDecrypt256.rsp.",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "elapsed_seconds": 0.0001,
+        "vectors_per_second": 0.0
+      }
+    },
+    {
+      "suite_id": "ACVP-AES-ECB-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "aes_ecb",
+      "case_study": "aes256-gcm-case-study+aes128-case-study",
+      "runner": "acvp_runner_aes_gcm",
+      "total_upstream_groups": 36,
+      "total_upstream_vectors": 2144,
+      "executed_total": 1422,
+      "executed_passed": 1422,
+      "executed_failed": 0,
+      "skipped_total": 722,
+      "skipped_by_reason": {
+        "keylen_out_of_scope_192": 722
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 8.1886,
+      "vectors_per_second": 173.66,
+      "verdict_digest": "1e6280325067ad31cf608402f4c86f668d3991330da3cf2a400bfbd5ddb66137",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "1e6280325067ad31cf608402f4c86f668d3991330da3cf2a400bfbd5ddb66137",
+        "elapsed_seconds": 31.3223,
+        "vectors_per_second": 45.4
+      }
+    },
+    {
+      "suite_id": "SHA3-256-2.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 1199,
+      "executed_total": 153,
+      "executed_passed": 153,
+      "executed_failed": 0,
+      "skipped_total": 1046,
+      "skipped_by_reason": {
+        "ldt_gt_1gib_impractical": 3,
+        "non_byte_aligned_msg_len": 1043
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 98.3271,
+      "vectors_per_second": 1.56,
+      "verdict_digest": "6900ffe844955a2ce9ec497a8812a5528d1445e1066cf5aeba9b97bccd6c5118",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "6900ffe844955a2ce9ec497a8812a5528d1445e1066cf5aeba9b97bccd6c5118",
+        "elapsed_seconds": 48.8069,
+        "vectors_per_second": 3.13
+      }
+    },
+    {
+      "suite_id": "SHA3-384-2.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 943,
+      "executed_total": 120,
+      "executed_passed": 120,
+      "executed_failed": 0,
+      "skipped_total": 823,
+      "skipped_by_reason": {
+        "ldt_gt_1gib_impractical": 3,
+        "non_byte_aligned_msg_len": 820
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 123.6606,
+      "vectors_per_second": 0.97,
+      "verdict_digest": "39d174dda60afbe2ba779da132507067318363ef8453eb4cd4efe11afb8bbf1b",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "39d174dda60afbe2ba779da132507067318363ef8453eb4cd4efe11afb8bbf1b",
+        "elapsed_seconds": 60.5149,
+        "vectors_per_second": 1.98
+      }
+    },
+    {
+      "suite_id": "SHA3-512-2.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 687,
+      "executed_total": 88,
+      "executed_passed": 88,
+      "executed_failed": 0,
+      "skipped_total": 599,
+      "skipped_by_reason": {
+        "ldt_gt_1gib_impractical": 3,
+        "non_byte_aligned_msg_len": 596
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 177.1612,
+      "vectors_per_second": 0.5,
+      "verdict_digest": "47e517d88aedd0499cc2f80f3b7f5e7783e42d95ffaa1a79533bd43c5c7517a9",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "47e517d88aedd0499cc2f80f3b7f5e7783e42d95ffaa1a79533bd43c5c7517a9",
+        "elapsed_seconds": 91.7142,
+        "vectors_per_second": 0.96
+      }
+    },
+    {
+      "suite_id": "SHAKE-128-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 1905,
+      "executed_total": 237,
+      "executed_passed": 237,
+      "executed_failed": 0,
+      "skipped_total": 1668,
+      "skipped_by_reason": {
+        "non_byte_aligned_msg_len": 1218,
+        "non_byte_aligned_out_len": 450
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 2.5548,
+      "vectors_per_second": 92.77,
+      "verdict_digest": "2206a7d7ac8b77a70f1efde3a5252eb6c2efdcb609d768e206e1e2cf70c123b7",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "2206a7d7ac8b77a70f1efde3a5252eb6c2efdcb609d768e206e1e2cf70c123b7",
+        "elapsed_seconds": 1.4381,
+        "vectors_per_second": 164.8
+      }
+    },
+    {
+      "suite_id": "SHAKE-256-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 1661,
+      "executed_total": 211,
+      "executed_passed": 211,
+      "executed_failed": 0,
+      "skipped_total": 1450,
+      "skipped_by_reason": {
+        "non_byte_aligned_msg_len": 1005,
+        "non_byte_aligned_out_len": 445
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 3.0888,
+      "vectors_per_second": 68.31,
+      "verdict_digest": "1533032256a2a89063b959ebee3f7fe72f2a14274ceebecd952dd3cf5d777202",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "1533032256a2a89063b959ebee3f7fe72f2a14274ceebecd952dd3cf5d777202",
+        "elapsed_seconds": 1.4956,
+        "vectors_per_second": 141.08
+      }
+    },
+    {
+      "suite_id": "SHAKE-128-FIPS202",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 1,
+      "total_upstream_vectors": 269,
+      "executed_total": 269,
+      "executed_passed": 269,
+      "executed_failed": 0,
+      "skipped_total": 0,
+      "skipped_by_reason": {},
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.073,
+      "vectors_per_second": 3687.39,
+      "verdict_digest": "be54a32e9477c543a9fce914b105661bed377f32056160eb123d308ab1747bd9",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "be54a32e9477c543a9fce914b105661bed377f32056160eb123d308ab1747bd9",
+        "elapsed_seconds": 0.0648,
+        "vectors_per_second": 4153.19
+      }
+    },
+    {
+      "suite_id": "SHAKE-256-FIPS202",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 1,
+      "total_upstream_vectors": 237,
+      "executed_total": 41,
+      "executed_passed": 41,
+      "executed_failed": 0,
+      "skipped_total": 196,
+      "skipped_by_reason": {
+        "non_byte_aligned_out_len": 196
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.0228,
+      "vectors_per_second": 1797.91,
+      "verdict_digest": "cc915320e167603f6400642d3b030be15b744bbe3723795937fe4bd86452121e",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "cc915320e167603f6400642d3b030be15b744bbe3723795937fe4bd86452121e",
+        "elapsed_seconds": 0.0189,
+        "vectors_per_second": 2164.51
+      }
+    },
+    {
+      "suite_id": "SHA2-384-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "sha384",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 1029,
+      "executed_total": 134,
+      "executed_passed": 134,
+      "executed_failed": 0,
+      "skipped_total": 895,
+      "skipped_by_reason": {
+        "ldt_gt_1gib_impractical": 3,
+        "non_byte_aligned_msg_len": 892
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 15.3254,
+      "vectors_per_second": 8.74,
+      "verdict_digest": "f032522c10073b4928227206d365c36864ac97f9dee628b48e757b675e7a1e65",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "f032522c10073b4928227206d365c36864ac97f9dee628b48e757b675e7a1e65",
+        "elapsed_seconds": 15.2009,
+        "vectors_per_second": 8.82
+      }
+    },
+    {
+      "suite_id": "HMAC-SHA2-384-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "hmac_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 13,
+      "total_upstream_vectors": 975,
+      "executed_total": 975,
+      "executed_passed": 975,
+      "executed_failed": 0,
+      "skipped_total": 0,
+      "skipped_by_reason": {},
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.0964,
+      "vectors_per_second": 10113.87,
+      "verdict_digest": "0623fe466f3b533f09b4ab364eb54b119ce7026cd031ef4a31be5ecc047871da",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "0623fe466f3b533f09b4ab364eb54b119ce7026cd031ef4a31be5ecc047871da",
+        "elapsed_seconds": 0.0457,
+        "vectors_per_second": 21341.8
+      }
+    },
+    {
+      "suite_id": "HMAC-SHA2-384-2.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "hmac_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "runner": "acvp_runner_sha3_kdf",
+      "total_upstream_groups": 1,
+      "total_upstream_vectors": 150,
+      "executed_total": 150,
+      "executed_passed": 150,
+      "executed_failed": 0,
+      "skipped_total": 0,
+      "skipped_by_reason": {},
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.0319,
+      "vectors_per_second": 4704.08,
+      "verdict_digest": "421a00c2b50db78ebfcfd8fc2ac29a21bb7fb9e51790cbedd30fffc53231db31",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "421a00c2b50db78ebfcfd8fc2ac29a21bb7fb9e51790cbedd30fffc53231db31",
+        "elapsed_seconds": 0.0078,
+        "vectors_per_second": 19290.62
+      }
+    },
+    {
+      "suite_id": "ML-KEM-keyGen-FIPS203",
+      "source": "usnistgov/ACVP-Server",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "runner": "acvp_runner_mlkem1024",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 75,
+      "executed_total": 25,
+      "executed_passed": 25,
+      "executed_failed": 0,
+      "skipped_total": 50,
+      "skipped_by_reason": {
+        "parameter_set_out_of_scope_ML-KEM-512": 25,
+        "parameter_set_out_of_scope_ML-KEM-768": 25
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.6102,
+      "vectors_per_second": 40.97,
+      "verdict_digest": "252e135755b471cb0e28d006571136a312aa3697a47625f8942d16d8302d2fbe",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "252e135755b471cb0e28d006571136a312aa3697a47625f8942d16d8302d2fbe",
+        "elapsed_seconds": 1.3806,
+        "vectors_per_second": 18.11
+      }
+    },
+    {
+      "suite_id": "ML-KEM-encapDecap-FIPS203",
+      "source": "usnistgov/ACVP-Server",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "runner": "acvp_runner_mlkem1024",
+      "total_upstream_groups": 12,
+      "total_upstream_vectors": 165,
+      "executed_total": 55,
+      "executed_passed": 55,
+      "executed_failed": 0,
+      "skipped_total": 110,
+      "skipped_by_reason": {
+        "parameter_set_out_of_scope_ML-KEM-512": 55,
+        "parameter_set_out_of_scope_ML-KEM-768": 55
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.0506,
+      "vectors_per_second": 1086.7,
+      "verdict_digest": "73fc9489335d393608b5a3dcb25860bdf1728f3d1b9b8fcc6060c159ad10bf03",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "73fc9489335d393608b5a3dcb25860bdf1728f3d1b9b8fcc6060c159ad10bf03",
+        "elapsed_seconds": 0.0735,
+        "vectors_per_second": 748.05
+      }
+    },
+    {
+      "suite_id": "ML-DSA-keyGen-FIPS204",
+      "source": "usnistgov/ACVP-Server",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "runner": "acvp_runner_mldsa87",
+      "total_upstream_groups": 3,
+      "total_upstream_vectors": 75,
+      "executed_total": 25,
+      "executed_passed": 25,
+      "executed_failed": 0,
+      "skipped_total": 50,
+      "skipped_by_reason": {
+        "parameter_set_out_of_scope_ML-DSA-44": 25,
+        "parameter_set_out_of_scope_ML-DSA-65": 25
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.5667,
+      "vectors_per_second": 44.11,
+      "verdict_digest": "531a04f475510f22eb1f99cefdd5a319b58e655fc1278e829ad49126c6e8a222",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "531a04f475510f22eb1f99cefdd5a319b58e655fc1278e829ad49126c6e8a222",
+        "elapsed_seconds": 5.6374,
+        "vectors_per_second": 4.43
+      }
+    },
+    {
+      "suite_id": "ML-DSA-sigGen-FIPS204",
+      "source": "usnistgov/ACVP-Server",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "runner": "acvp_runner_mldsa87",
+      "total_upstream_groups": 24,
+      "total_upstream_vectors": 360,
+      "executed_total": 90,
+      "executed_passed": 90,
+      "executed_failed": 0,
+      "skipped_total": 270,
+      "skipped_by_reason": {
+        "parameter_set_out_of_scope_ML-DSA-44": 120,
+        "parameter_set_out_of_scope_ML-DSA-65": 120,
+        "prehash_out_of_scope": 30
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 1.1589,
+      "vectors_per_second": 77.66,
+      "verdict_digest": "73b2382d07f0621ce567319182545f67bb744dcef164f1726d274e443fa8fd2e",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "73b2382d07f0621ce567319182545f67bb744dcef164f1726d274e443fa8fd2e",
+        "elapsed_seconds": 0.7706,
+        "vectors_per_second": 116.79
+      }
+    },
+    {
+      "suite_id": "ML-DSA-sigVer-FIPS204",
+      "source": "usnistgov/ACVP-Server",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "runner": "acvp_runner_mldsa87",
+      "total_upstream_groups": 12,
+      "total_upstream_vectors": 180,
+      "executed_total": 45,
+      "executed_passed": 45,
+      "executed_failed": 0,
+      "skipped_total": 135,
+      "skipped_by_reason": {
+        "parameter_set_out_of_scope_ML-DSA-44": 60,
+        "parameter_set_out_of_scope_ML-DSA-65": 60,
+        "prehash_out_of_scope": 15
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.3778,
+      "vectors_per_second": 119.11,
+      "verdict_digest": "91c66603c7a9fed3e880f9ebfe4d26354be51c2881d93b5400ef4abfa7e83f12",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "91c66603c7a9fed3e880f9ebfe4d26354be51c2881d93b5400ef4abfa7e83f12",
+        "elapsed_seconds": 0.2121,
+        "vectors_per_second": 212.21
+      }
+    },
+    {
+      "suite_id": "ECDSA-KeyGen-FIPS186-5",
+      "source": "usnistgov/ACVP-Server",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study",
+      "runner": "acvp_runner_p384",
+      "total_upstream_groups": 24,
+      "total_upstream_vectors": 72,
+      "executed_total": 6,
+      "executed_passed": 6,
+      "executed_failed": 0,
+      "skipped_total": 66,
+      "skipped_by_reason": {
+        "curve_out_of_scope_B-233": 6,
+        "curve_out_of_scope_B-283": 6,
+        "curve_out_of_scope_B-409": 6,
+        "curve_out_of_scope_B-571": 6,
+        "curve_out_of_scope_K-233": 6,
+        "curve_out_of_scope_K-283": 6,
+        "curve_out_of_scope_K-409": 6,
+        "curve_out_of_scope_K-571": 6,
+        "curve_out_of_scope_P-224": 6,
+        "curve_out_of_scope_P-256": 6,
+        "curve_out_of_scope_P-521": 6
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.9344,
+      "vectors_per_second": 6.42,
+      "verdict_digest": "03166ae3fc5a228257ef26ac537dc3ea984a60ffd40addee470e389025a09438",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "03166ae3fc5a228257ef26ac537dc3ea984a60ffd40addee470e389025a09438",
+        "elapsed_seconds": 0.6226,
+        "vectors_per_second": 9.64
+      }
+    },
+    {
+      "suite_id": "ECDSA-KeyVer-FIPS186-5",
+      "source": "usnistgov/ACVP-Server",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study",
+      "runner": "acvp_runner_p384",
+      "total_upstream_groups": 12,
+      "total_upstream_vectors": 36,
+      "executed_total": 3,
+      "executed_passed": 3,
+      "executed_failed": 0,
+      "skipped_total": 33,
+      "skipped_by_reason": {
+        "curve_out_of_scope_B-233": 3,
+        "curve_out_of_scope_B-283": 3,
+        "curve_out_of_scope_B-409": 3,
+        "curve_out_of_scope_B-571": 3,
+        "curve_out_of_scope_K-233": 3,
+        "curve_out_of_scope_K-283": 3,
+        "curve_out_of_scope_K-409": 3,
+        "curve_out_of_scope_K-571": 3,
+        "curve_out_of_scope_P-224": 3,
+        "curve_out_of_scope_P-256": 3,
+        "curve_out_of_scope_P-521": 3
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.0045,
+      "vectors_per_second": 673.11,
+      "verdict_digest": "da6933897df2dd0638f9b18eb5516e56a1e8e7a4e473121c7e48eba4a68ce08d",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "da6933897df2dd0638f9b18eb5516e56a1e8e7a4e473121c7e48eba4a68ce08d",
+        "elapsed_seconds": 0.0003,
+        "vectors_per_second": 9088.15
+      }
+    },
+    {
+      "suite_id": "ECDSA-KeyVer-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study",
+      "runner": "acvp_runner_p384",
+      "total_upstream_groups": 15,
+      "total_upstream_vectors": 45,
+      "executed_total": 3,
+      "executed_passed": 3,
+      "executed_failed": 0,
+      "skipped_total": 42,
+      "skipped_by_reason": {
+        "curve_out_of_scope_B-163": 3,
+        "curve_out_of_scope_B-233": 3,
+        "curve_out_of_scope_B-283": 3,
+        "curve_out_of_scope_B-409": 3,
+        "curve_out_of_scope_B-571": 3,
+        "curve_out_of_scope_K-163": 3,
+        "curve_out_of_scope_K-233": 3,
+        "curve_out_of_scope_K-283": 3,
+        "curve_out_of_scope_K-409": 3,
+        "curve_out_of_scope_K-571": 3,
+        "curve_out_of_scope_P-192": 3,
+        "curve_out_of_scope_P-224": 3,
+        "curve_out_of_scope_P-256": 3,
+        "curve_out_of_scope_P-521": 3
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.0008,
+      "vectors_per_second": 3793.63,
+      "verdict_digest": "ea959c5ba2bfdfe123f1f2f29644cf10bc717486ef752c961896c17704781af0",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "ea959c5ba2bfdfe123f1f2f29644cf10bc717486ef752c961896c17704781af0",
+        "elapsed_seconds": 0.0082,
+        "vectors_per_second": 367.9
+      }
+    },
+    {
+      "suite_id": "ECDSA-SigGen-FIPS186-5",
+      "source": "usnistgov/ACVP-Server",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "runner": "acvp_runner_p384",
+      "total_upstream_groups": 288,
+      "total_upstream_vectors": 2880,
+      "executed_total": 60,
+      "executed_passed": 60,
+      "executed_failed": 0,
+      "skipped_total": 2820,
+      "skipped_by_reason": {
+        "curve_out_of_scope_B-233": 240,
+        "curve_out_of_scope_B-283": 240,
+        "curve_out_of_scope_B-409": 240,
+        "curve_out_of_scope_B-571": 240,
+        "curve_out_of_scope_K-233": 240,
+        "curve_out_of_scope_K-283": 240,
+        "curve_out_of_scope_K-409": 240,
+        "curve_out_of_scope_K-571": 240,
+        "curve_out_of_scope_P-224": 240,
+        "curve_out_of_scope_P-256": 240,
+        "curve_out_of_scope_P-521": 240,
+        "hash_alg_out_of_scope_SHA2-224": 10,
+        "hash_alg_out_of_scope_SHA2-256": 10,
+        "hash_alg_out_of_scope_SHA2-512": 10,
+        "hash_alg_out_of_scope_SHA2-512/224": 10,
+        "hash_alg_out_of_scope_SHA2-512/256": 10,
+        "hash_alg_out_of_scope_SHA3-224": 10,
+        "sp800_106_randomized_hashing_out_of_scope": 120
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 17.807,
+      "vectors_per_second": 3.37,
+      "verdict_digest": "b6a07eb45dcb211dde4f9bd929d5c466ad044cd91a9d445b6a2ab437fd14d035",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "b6a07eb45dcb211dde4f9bd929d5c466ad044cd91a9d445b6a2ab437fd14d035",
+        "elapsed_seconds": 10.543,
+        "vectors_per_second": 5.69
+      }
+    },
+    {
+      "suite_id": "ECDSA-SigVer-FIPS186-5",
+      "source": "usnistgov/ACVP-Server",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "runner": "acvp_runner_p384",
+      "total_upstream_groups": 28,
+      "total_upstream_vectors": 196,
+      "executed_total": 28,
+      "executed_passed": 28,
+      "executed_failed": 0,
+      "skipped_total": 168,
+      "skipped_by_reason": {
+        "curve_out_of_scope_P-224": 49,
+        "curve_out_of_scope_P-256": 49,
+        "curve_out_of_scope_P-521": 49,
+        "hash_alg_out_of_scope_SHA2-256": 7,
+        "hash_alg_out_of_scope_SHA2-512": 7,
+        "hash_alg_out_of_scope_SHA2-512/256": 7
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 1.0985,
+      "vectors_per_second": 25.49,
+      "verdict_digest": "c81470e0088b28ed35f5c0cc4560ac2b9387f81c87b2acca39e2bfe0ba827a34",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "c81470e0088b28ed35f5c0cc4560ac2b9387f81c87b2acca39e2bfe0ba827a34",
+        "elapsed_seconds": 0.5558,
+        "vectors_per_second": 50.38
+      }
+    },
+    {
+      "suite_id": "ECDSA-SigVer-1.0",
+      "source": "usnistgov/ACVP-Server",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "runner": "acvp_runner_p384",
+      "total_upstream_groups": 330,
+      "total_upstream_vectors": 2310,
+      "executed_total": 28,
+      "executed_passed": 28,
+      "executed_failed": 0,
+      "skipped_total": 2282,
+      "skipped_by_reason": {
+        "curve_out_of_scope_B-163": 154,
+        "curve_out_of_scope_B-233": 154,
+        "curve_out_of_scope_B-283": 154,
+        "curve_out_of_scope_B-409": 154,
+        "curve_out_of_scope_B-571": 154,
+        "curve_out_of_scope_K-163": 154,
+        "curve_out_of_scope_K-233": 154,
+        "curve_out_of_scope_K-283": 154,
+        "curve_out_of_scope_K-409": 154,
+        "curve_out_of_scope_K-571": 154,
+        "curve_out_of_scope_P-192": 154,
+        "curve_out_of_scope_P-224": 154,
+        "curve_out_of_scope_P-256": 154,
+        "curve_out_of_scope_P-521": 154,
+        "hash_alg_out_of_scope_SHA-1": 7,
+        "hash_alg_out_of_scope_SHA2-224": 7,
+        "hash_alg_out_of_scope_SHA2-256": 7,
+        "hash_alg_out_of_scope_SHA2-512": 7,
+        "hash_alg_out_of_scope_SHA2-512/224": 7,
+        "hash_alg_out_of_scope_SHA2-512/256": 7,
+        "hash_alg_out_of_scope_SHA3-224": 7,
+        "sp800_106_randomized_hashing_out_of_scope": 77
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 1.0742,
+      "vectors_per_second": 26.06,
+      "verdict_digest": "43b1d9250f5a96159ff4e3463bc5f8230fd3117784658f688f637a5a11aa3c00",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "43b1d9250f5a96159ff4e3463bc5f8230fd3117784658f688f637a5a11aa3c00",
+        "elapsed_seconds": 0.627,
+        "vectors_per_second": 44.66
+      }
+    },
+    {
+      "suite_id": "CAVP-AES-256-GCM-Encrypt",
+      "source": "NIST-CSRC-CAVP-SP800-38D",
+      "family": "aes_gcm",
+      "case_study": "aes256-gcm-case-study",
+      "runner": "acvp_runner_aes_gcm",
+      "total_upstream_groups": 525,
+      "total_upstream_vectors": 7875,
+      "executed_total": 7875,
+      "executed_passed": 7875,
+      "executed_failed": 0,
+      "skipped_total": 0,
+      "skipped_by_reason": {},
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 1.7429,
+      "vectors_per_second": 4518.41,
+      "verdict_digest": "c578ea7019f31c1a8f5aa1443f77327370b0f57b895749bbcf91ae53c66fe426",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "c578ea7019f31c1a8f5aa1443f77327370b0f57b895749bbcf91ae53c66fe426",
+        "elapsed_seconds": 3.4074,
+        "vectors_per_second": 2311.12
+      }
+    },
+    {
+      "suite_id": "CAVP-AES-256-GCM-Decrypt",
+      "source": "NIST-CSRC-CAVP-SP800-38D",
+      "family": "aes_gcm",
+      "case_study": "aes256-gcm-case-study",
+      "runner": "acvp_runner_aes_gcm",
+      "total_upstream_groups": 525,
+      "total_upstream_vectors": 7875,
+      "executed_total": 1125,
+      "executed_passed": 1125,
+      "executed_failed": 0,
+      "skipped_total": 6750,
+      "skipped_by_reason": {
+        "decrypt_taglen_lt_128_out_of_scope": 6750
+      },
+      "unaccounted_vectors": 0,
+      "failures": [],
+      "elapsed_seconds": 0.1158,
+      "vectors_per_second": 9717.37,
+      "verdict_digest": "69063c851303ef44461f7ced1a02fcebfc9555c7626990735a5320c160fd24a3",
+      "compcert_x86_64_parity": {
+        "bit_exact": true,
+        "verdict_digest": "69063c851303ef44461f7ced1a02fcebfc9555c7626990735a5320c160fd24a3",
+        "elapsed_seconds": 0.3854,
+        "vectors_per_second": 2918.78
+      }
+    }
+  ]
+}

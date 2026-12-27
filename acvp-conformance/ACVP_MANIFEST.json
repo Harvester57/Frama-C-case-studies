@@ -1,0 +1,611 @@
+{
+  "schema_version": "1.0",
+  "description": "Pinned upstream NIST ACVP-Server JSON corpus and NIST CSRC CAVP SP 800-38D AES-256-GCM corpus for full C99 conformance validation.",
+  "upstream_acvp_server": {
+    "repo": "usnistgov/ACVP-Server",
+    "url": "https://github.com/usnistgov/ACVP-Server",
+    "tag": "v1.1.0.44",
+    "commit_sha": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+    "base_path": "gen-val/json-files"
+  },
+  "upstream_cavp_gcm": {
+    "source": "NIST CSRC Cryptographic Algorithm Validation Program (SP 800-38D GCMVS)",
+    "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/mac/gcmtestvectors.zip",
+    "archive_bytes": 9154174,
+    "archive_sha256": "f9fc479e134cde2980b3bb7cddbcb567b2cd96fd753835243ed067699f26a023",
+    "rationale": "usnistgov/ACVP-Server gen-val/json-files/ACVP-AES-GCM-1.0 registers only keyLen=128 (60 vectors, 0 AES-256-GCM vectors). Official NIST CAVP gcmEncryptExtIV256.rsp and gcmDecrypt256.rsp supply complete authoritative SP 800-38D AES-256-GCM encrypt and decrypt conformance vectors.",
+    "files": {
+      "gcmEncryptExtIV256.rsp": {
+        "archive_member": "gcmEncryptExtIV256.rsp",
+        "bytes": 3182939,
+        "sha256": "4448b4998c3f58cd9f5542ddf7c573189a721ff3d3ac24cd5177bb4910a787f8",
+        "test_groups": 525,
+        "test_cases": 7875
+      },
+      "gcmDecrypt256.rsp": {
+        "archive_member": "gcmDecrypt256.rsp",
+        "bytes": 3001776,
+        "sha256": "ed318735a517d5a85c82d2846c23dcf56e57a352fb0f0a163d9e7617a7bd12ad",
+        "test_groups": 525,
+        "test_cases": 7875
+      }
+    }
+  },
+  "acvp_suites": [
+    {
+      "suite_id": "ACVP-AES-GCM-1.0",
+      "family": "aes_gcm",
+      "case_study": "aes256-gcm-case-study",
+      "test_groups": 4,
+      "test_cases": 60,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ACVP-AES-GCM-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-GCM-1.0/prompt.json",
+          "bytes": 15187,
+          "sha256": "78114cb01d1f436a1f6d0b47bf2fdb9a78f805fbae59c31a813c32edb4e00821",
+          "test_groups": 4,
+          "test_cases": 60
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ACVP-AES-GCM-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-GCM-1.0/expectedResults.json",
+          "bytes": 6067,
+          "sha256": "5d4f4bfff5af3284548296f3637ed75bb92f7eb94e6fa04524d1546353e4cff8",
+          "test_groups": 4,
+          "test_cases": 60
+        }
+      }
+    },
+    {
+      "suite_id": "ACVP-AES-ECB-1.0",
+      "family": "aes_ecb",
+      "case_study": "aes256-gcm-case-study+aes128-case-study",
+      "test_groups": 36,
+      "test_cases": 2144,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ACVP-AES-ECB-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-ECB-1.0/prompt.json",
+          "bytes": 369982,
+          "sha256": "b4ec2a6e7011a9d7fb453aef52b32872cc7509dda07b13b28237d9b8f56076e9",
+          "test_groups": 36,
+          "test_cases": 2144
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ACVP-AES-ECB-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ACVP-AES-ECB-1.0/expectedResults.json",
+          "bytes": 343166,
+          "sha256": "4893c2718529d4af5a10f10335118e5a462808a0857005440c52b1083d71da18",
+          "test_groups": 36,
+          "test_cases": 2144
+        }
+      }
+    },
+    {
+      "suite_id": "SHA3-256-2.0",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 3,
+      "test_cases": 1199,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHA3-256-2.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA3-256-2.0/prompt.json",
+          "bytes": 1102048,
+          "sha256": "1dd47c747b93dfdef583d62074a2097f207753d94969766a84ce3e917a1e1446",
+          "test_groups": 3,
+          "test_cases": 1199
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHA3-256-2.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA3-256-2.0/expectedResults.json",
+          "bytes": 164189,
+          "sha256": "f3d600d1cd031bb339f8d32ff94e19a6ab5f4e82d3f6115e564ebbf521d22e70",
+          "test_groups": 3,
+          "test_cases": 1199
+        }
+      }
+    },
+    {
+      "suite_id": "SHA3-384-2.0",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 3,
+      "test_cases": 943,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHA3-384-2.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA3-384-2.0/prompt.json",
+          "bytes": 1043666,
+          "sha256": "7b4814a836ed6374c7a550b05527308ca9992624162c4eb7aff6f5d4054d8f36",
+          "test_groups": 3,
+          "test_cases": 943
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHA3-384-2.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA3-384-2.0/expectedResults.json",
+          "bytes": 164821,
+          "sha256": "ff8b8b6f5180db234581746d76cc71892a4735670233316bfb78381b95dfaa54",
+          "test_groups": 3,
+          "test_cases": 943
+        }
+      }
+    },
+    {
+      "suite_id": "SHA3-512-2.0",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 3,
+      "test_cases": 687,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHA3-512-2.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA3-512-2.0/prompt.json",
+          "bytes": 1025895,
+          "sha256": "670801995987d9f80ec2a124477020242bbfee51d02d799b60fd05fc9147c2df",
+          "test_groups": 3,
+          "test_cases": 687
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHA3-512-2.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA3-512-2.0/expectedResults.json",
+          "bytes": 149269,
+          "sha256": "a6bd247f6d0b45b0c41c11d6284fe8ac833c2bcfc8c9375361ee8493c2b56d82",
+          "test_groups": 3,
+          "test_cases": 687
+        }
+      }
+    },
+    {
+      "suite_id": "SHAKE-128-1.0",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 3,
+      "test_cases": 1905,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHAKE-128-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-128-1.0/prompt.json",
+          "bytes": 868193,
+          "sha256": "086819330ec02ce5ab0b39e90c26426b6ed0c95e4108377d8c3e017eeee8402a",
+          "test_groups": 3,
+          "test_cases": 1905
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHAKE-128-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-128-1.0/expectedResults.json",
+          "bytes": 545119,
+          "sha256": "bf62e319f056a9c543fdd09994e4469d6a388c1738a7681fc6ea3f4622d6620e",
+          "test_groups": 3,
+          "test_cases": 1905
+        }
+      }
+    },
+    {
+      "suite_id": "SHAKE-256-1.0",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 3,
+      "test_cases": 1661,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHAKE-256-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-256-1.0/prompt.json",
+          "bytes": 881990,
+          "sha256": "77bb830ac3583616af1cb099aecd3ea173ad850b41370811aa2822623e43c218",
+          "test_groups": 3,
+          "test_cases": 1661
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHAKE-256-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-256-1.0/expectedResults.json",
+          "bytes": 551074,
+          "sha256": "811f412df1c834a9d0e4eaf537ba2aafc177e0756cb7661081cbee698a682915",
+          "test_groups": 3,
+          "test_cases": 1661
+        }
+      }
+    },
+    {
+      "suite_id": "SHAKE-128-FIPS202",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 1,
+      "test_cases": 269,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHAKE-128-FIPS202/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-128-FIPS202/prompt.json",
+          "bytes": 840204,
+          "sha256": "afebc2a6b0366ff77d87d6824af64c5ff44a7dc50300af3e0fed417d85eedaa1",
+          "test_groups": 1,
+          "test_cases": 269
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHAKE-128-FIPS202/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-128-FIPS202/expectedResults.json",
+          "bytes": 42855,
+          "sha256": "aa71446ad7a6f700b1f47a585d49b49ffbdca476c18a0f9a2dd37dbceeae1e9d",
+          "test_groups": 1,
+          "test_cases": 269
+        }
+      }
+    },
+    {
+      "suite_id": "SHAKE-256-FIPS202",
+      "family": "sha3_shake",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 1,
+      "test_cases": 237,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHAKE-256-FIPS202/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-256-FIPS202/prompt.json",
+          "bytes": 868965,
+          "sha256": "b9d6e0e74cbfe485e7f3c0ccec98d21f3e68216678b1486d0ac49e821310d662",
+          "test_groups": 1,
+          "test_cases": 237
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHAKE-256-FIPS202/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHAKE-256-FIPS202/expectedResults.json",
+          "bytes": 94813,
+          "sha256": "7a346ad391c2e945d099eb8ad8fbb3d9d7f9526a3a2d094927c0055df8c0e068",
+          "test_groups": 1,
+          "test_cases": 237
+        }
+      }
+    },
+    {
+      "suite_id": "SHA2-384-1.0",
+      "family": "sha384",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 3,
+      "test_cases": 1029,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "SHA2-384-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA2-384-1.0/prompt.json",
+          "bytes": 5699424,
+          "sha256": "5c3c70d38030a295960b424d758af4189560eb28bc566eff981ee21bfe563368",
+          "test_groups": 3,
+          "test_cases": 1029
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "SHA2-384-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/SHA2-384-1.0/expectedResults.json",
+          "bytes": 178525,
+          "sha256": "97fdff09736d25e264bf14e0f83109db173296115d3231e2181928daea44522f",
+          "test_groups": 3,
+          "test_cases": 1029
+        }
+      }
+    },
+    {
+      "suite_id": "HMAC-SHA2-384-1.0",
+      "family": "hmac_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 13,
+      "test_cases": 975,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "HMAC-SHA2-384-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/HMAC-SHA2-384-1.0/prompt.json",
+          "bytes": 386974,
+          "sha256": "6eca0b059800d60e6d8f68cbf36c4bc36ae312cc014e93199613b89e4a1e08ac",
+          "test_groups": 13,
+          "test_cases": 975
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "HMAC-SHA2-384-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/HMAC-SHA2-384-1.0/expectedResults.json",
+          "bytes": 88609,
+          "sha256": "fb7562e60ae3d7baa070dbf69c726c8b6be1fbc4ea963b21d5e5c7764beb4cac",
+          "test_groups": 13,
+          "test_cases": 975
+        }
+      }
+    },
+    {
+      "suite_id": "HMAC-SHA2-384-2.0",
+      "family": "hmac_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 1,
+      "test_cases": 150,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "HMAC-SHA2-384-2.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/HMAC-SHA2-384-2.0/prompt.json",
+          "bytes": 80880,
+          "sha256": "cf1c34db3973949a2f53d9971472eba2b85fcaba43ca958ab527a4d62ef885cc",
+          "test_groups": 1,
+          "test_cases": 150
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "HMAC-SHA2-384-2.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/HMAC-SHA2-384-2.0/expectedResults.json",
+          "bytes": 14153,
+          "sha256": "86e208b8c7644c55b8c14028fb1a100ae2e5711f9db680623e0f6a511758aab8",
+          "test_groups": 1,
+          "test_cases": 150
+        }
+      }
+    },
+    {
+      "suite_id": "ML-KEM-keyGen-FIPS203",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "test_groups": 3,
+      "test_cases": 75,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ML-KEM-keyGen-FIPS203/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-KEM-keyGen-FIPS203/prompt.json",
+          "bytes": 16066,
+          "sha256": "41fba17a98bd1f1964b0aadc5ea0c719a25c2a147a953a8671e55a5008363fec",
+          "test_groups": 3,
+          "test_cases": 75
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ML-KEM-keyGen-FIPS203/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-KEM-keyGen-FIPS203/expectedResults.json",
+          "bytes": 544032,
+          "sha256": "f88e02c023e01202529f4701fcfd81426ba6a074c0d2a64df044fbadf01e170f",
+          "test_groups": 3,
+          "test_cases": 75
+        }
+      }
+    },
+    {
+      "suite_id": "ML-KEM-encapDecap-FIPS203",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "test_groups": 12,
+      "test_cases": 165,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ML-KEM-encapDecap-FIPS203/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-KEM-encapDecap-FIPS203/prompt.json",
+          "bytes": 624189,
+          "sha256": "ace9bd00814c71c9b1043438533c28c81f57b880d795ff1ab0d0b5a5edc2f29d",
+          "test_groups": 12,
+          "test_cases": 165
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ML-KEM-encapDecap-FIPS203/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-KEM-encapDecap-FIPS203/expectedResults.json",
+          "bytes": 190940,
+          "sha256": "47709884b4d8b462f5fa7de8b5f88a06b9a774e223c55f32c004351c65fcf122",
+          "test_groups": 12,
+          "test_cases": 165
+        }
+      }
+    },
+    {
+      "suite_id": "ML-DSA-keyGen-FIPS204",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "test_groups": 3,
+      "test_cases": 75,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ML-DSA-keyGen-FIPS204/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-DSA-keyGen-FIPS204/prompt.json",
+          "bytes": 10062,
+          "sha256": "e452891e6849605ece0dedaf0d4cd216cda283abd950d7503921e7b46a3f7953",
+          "test_groups": 3,
+          "test_cases": 75
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ML-DSA-keyGen-FIPS204/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-DSA-keyGen-FIPS204/expectedResults.json",
+          "bytes": 873632,
+          "sha256": "2de20e48f07d0e3895b84197917f564504670f17c368a36eae1eed4bc20dbf85",
+          "test_groups": 3,
+          "test_cases": 75
+        }
+      }
+    },
+    {
+      "suite_id": "ML-DSA-sigGen-FIPS204",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "test_groups": 24,
+      "test_cases": 360,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ML-DSA-sigGen-FIPS204/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-DSA-sigGen-FIPS204/prompt.json",
+          "bytes": 5032196,
+          "sha256": "ac916a58f4db15d30684686deaec4426b8d713932f0389ff2728e93abd7f62d6",
+          "test_groups": 24,
+          "test_cases": 360
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ML-DSA-sigGen-FIPS204/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-DSA-sigGen-FIPS204/expectedResults.json",
+          "bytes": 2511972,
+          "sha256": "17bf0355c6e30c58bf2947d01c1018c0290cb675faf1801a480ab2887e435261",
+          "test_groups": 24,
+          "test_cases": 360
+        }
+      }
+    },
+    {
+      "suite_id": "ML-DSA-sigVer-FIPS204",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "test_groups": 12,
+      "test_cases": 180,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ML-DSA-sigVer-FIPS204/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-DSA-sigVer-FIPS204/prompt.json",
+          "bytes": 3233913,
+          "sha256": "c079f98addbde09bb8a577fa37683fa592a32e82ea116f1de21c91eda8c8c9bb",
+          "test_groups": 12,
+          "test_cases": 180
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ML-DSA-sigVer-FIPS204/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ML-DSA-sigVer-FIPS204/expectedResults.json",
+          "bytes": 13956,
+          "sha256": "09404115e6ae01df4d7da39d26923f5e7d0f4f4aa8337968e06151ec322e4013",
+          "test_groups": 12,
+          "test_cases": 180
+        }
+      }
+    },
+    {
+      "suite_id": "ECDSA-KeyGen-FIPS186-5",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study",
+      "test_groups": 24,
+      "test_cases": 72,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ECDSA-KeyGen-FIPS186-5/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/prompt.json",
+          "bytes": 6782,
+          "sha256": "16b2f9e9414f5d9735796790beebba6a2be24b7b0bc4004f65a8e05fa2072222",
+          "test_groups": 24,
+          "test_cases": 72
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ECDSA-KeyGen-FIPS186-5/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyGen-FIPS186-5/expectedResults.json",
+          "bytes": 28646,
+          "sha256": "af854273d20b17db141217061b52ce4ca9dd11eba1a17e48634eda0fdcff8c08",
+          "test_groups": 24,
+          "test_cases": 72
+        }
+      }
+    },
+    {
+      "suite_id": "ECDSA-KeyVer-FIPS186-5",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study",
+      "test_groups": 12,
+      "test_cases": 36,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ECDSA-KeyVer-FIPS186-5/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/prompt.json",
+          "bytes": 10964,
+          "sha256": "066e3aef9fc8de4c4788d25759e5160fd59d70c1abc8ffcc766f1532cd2e32ab",
+          "test_groups": 12,
+          "test_cases": 36
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ECDSA-KeyVer-FIPS186-5/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-FIPS186-5/expectedResults.json",
+          "bytes": 3386,
+          "sha256": "4f989d4daa195550adff96b1d06585b81947b3eb5f06bfa46f2764197faa8d82",
+          "test_groups": 12,
+          "test_cases": 36
+        }
+      }
+    },
+    {
+      "suite_id": "ECDSA-KeyVer-1.0",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study",
+      "test_groups": 15,
+      "test_cases": 45,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ECDSA-KeyVer-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-1.0/prompt.json",
+          "bytes": 12802,
+          "sha256": "2eefeafb1dc1efd6f518b30a642e24930c71a3c5e460fffe1cdfcb4cfe8b3d2a",
+          "test_groups": 15,
+          "test_cases": 45
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ECDSA-KeyVer-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-KeyVer-1.0/expectedResults.json",
+          "bytes": 4199,
+          "sha256": "eee4add051053d28d33a3953d2ea5a86e0d463b782b31422640af4e438c8bbe6",
+          "test_groups": 15,
+          "test_cases": 45
+        }
+      }
+    },
+    {
+      "suite_id": "ECDSA-SigGen-FIPS186-5",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "test_groups": 288,
+      "test_cases": 2880,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ECDSA-SigGen-FIPS186-5/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-SigGen-FIPS186-5/prompt.json",
+          "bytes": 987281,
+          "sha256": "a07cfcf2e3bdbda1cbf82cefc6f38a2d0559ee8852b2f0276a200e0747b46744",
+          "test_groups": 288,
+          "test_cases": 2880
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ECDSA-SigGen-FIPS186-5/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-SigGen-FIPS186-5/expectedResults.json",
+          "bytes": 1057697,
+          "sha256": "64ddfc8cdf1e4d693e888e40bab5d898aa4a6684812ed94371e90bb040559c6d",
+          "test_groups": 288,
+          "test_cases": 2880
+        }
+      }
+    },
+    {
+      "suite_id": "ECDSA-SigVer-FIPS186-5",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "test_groups": 28,
+      "test_cases": 196,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ECDSA-SigVer-FIPS186-5/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-SigVer-FIPS186-5/prompt.json",
+          "bytes": 150759,
+          "sha256": "2547cabd9a6006943ff611d4990fad18162b51a614cd2d7986769a3e94dee7e3",
+          "test_groups": 28,
+          "test_cases": 196
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ECDSA-SigVer-FIPS186-5/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-SigVer-FIPS186-5/expectedResults.json",
+          "bytes": 16027,
+          "sha256": "c4f2e21e9c6391a5349a81237b5c508466ce05f0d6eb6dbcecb17b458a6c5171",
+          "test_groups": 28,
+          "test_cases": 196
+        }
+      }
+    },
+    {
+      "suite_id": "ECDSA-SigVer-1.0",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "test_groups": 330,
+      "test_cases": 2310,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "ECDSA-SigVer-1.0/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-SigVer-1.0/prompt.json",
+          "bytes": 1903075,
+          "sha256": "eb41243f151f14ecb8e906d5d20a2809262fa9d8442a48cb4299ced5e6f30f8b",
+          "test_groups": 330,
+          "test_cases": 2310
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "ECDSA-SigVer-1.0/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/ECDSA-SigVer-1.0/expectedResults.json",
+          "bytes": 190307,
+          "sha256": "8a2b5e18f08cfa4846dcbc64c5f38bde94127c9549feeb42130acc4fcfa5f97e",
+          "test_groups": 330,
+          "test_cases": 2310
+        }
+      }
+    }
+  ]
+}

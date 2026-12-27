@@ -1,0 +1,1246 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "generated_utc": "2026-12-27T19:12:06Z",
+  "campaign": {
+    "scale": 1.0,
+    "seeds": {
+      "diff_fuzz_sym_hash": "0x5a3c9e71b2d4f019",
+      "diff_fuzz_asym_pqc": "0x7c41d82e9f05a3b1"
+    },
+    "openssl_version": "OpenSSL 3.5.7 9 Jun 2026",
+    "openssl_versions_consistent": true,
+    "reference_toolchain": "gcc_asan_ubsan",
+    "toolchains_executed": [
+      "gcc_asan_ubsan",
+      "clang_ubsan_trap",
+      "compcert_x86_64"
+    ]
+  },
+  "environment": {
+    "platform": "Linux-7.0.14-linuxkit-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python_version": "3.14.10",
+    "libcrypto_path": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+    "libcrypto_sha256": "8ae56f0a9481280a68c19f59809cd242a07a91ad7142944d21a878221992244b"
+  },
+  "toolchains": {
+    "gcc_asan_ubsan": {
+      "id": "gcc_asan_ubsan",
+      "target": "x86_64-linux",
+      "compiler": "gcc",
+      "compiler_version": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined"
+      ],
+      "link_flags": [
+        "-ldl"
+      ],
+      "env_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      },
+      "sanitizer_note": "Full GCC AddressSanitizer + LeakSanitizer + UndefinedBehaviorSanitizer.",
+      "compile_ok": true,
+      "binaries": {
+        "diff_fuzz_sym_hash": {
+          "compile_ok": true,
+          "binary_sha256": "7ccd5868667e08cc0030dfe2674ea880b1e2bb004c14ed097acefb12959bb30c",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 3.661,
+          "sources": [
+            "acvp-conformance/fuzz/diff_fuzz_sym_hash.c",
+            "aes256-gcm-case-study/c/aes256_block.c",
+            "aes256-gcm-case-study/c/ghash_gf128.c",
+            "aes256-gcm-case-study/c/aes256_gcm.c",
+            "aes128-case-study/c/aes128.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c",
+            "sha3-kdf-case-study/c/hmac_hkdf.c"
+          ],
+          "source_sha256s": {
+            "acvp-conformance/fuzz/diff_fuzz_sym_hash.c": "41227d960fed6bfbbb1d88f30ce6faf4672e607ba09ac889050d7de5f2eaf3e9",
+            "aes256-gcm-case-study/c/aes256_block.c": "ddcdcb1b4bf219684232db9f4ca687ad26b37817e2c75eac448f18a4d8f97799",
+            "aes256-gcm-case-study/c/ghash_gf128.c": "ce82d0ab5b88163d68bfb417b510bea375e5b3f174b6412bc8d9fe4a9dd8633c",
+            "aes256-gcm-case-study/c/aes256_gcm.c": "dc910c0a52fdaa12dbcdabf9f7840be39c290e28a6479f8673aad3c9301977fe",
+            "aes128-case-study/c/aes128.c": "cf56f5b5a3cdab3c5a404bc0d042c45fbe5fbdddacb274935e4b8c0144143a4d",
+            "sha3-kdf-case-study/c/sha3_keccak.c": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+            "sha3-kdf-case-study/c/sha384_core.c": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1",
+            "sha3-kdf-case-study/c/hmac_hkdf.c": "387f679071185c46fef93c4472fb323b13dcfea76322845946040b9cd5c89f3b"
+          }
+        },
+        "diff_fuzz_asym_pqc": {
+          "compile_ok": true,
+          "binary_sha256": "a6f974b483358b9605669cedbea0e8c985f546a138d476e281eedd1ad3373635",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 4.969,
+          "sources": [
+            "acvp-conformance/fuzz/diff_fuzz_asym_pqc.c",
+            "p384-case-study/c/p384_field.c",
+            "p384-case-study/c/p384_scalar.c",
+            "p384-case-study/c/p384_curve.c",
+            "p384-case-study/c/p384_ecdsa.c",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c",
+            "mlkem1024-case-study/c/mlkem1024_pke.c",
+            "mlkem1024-case-study/c/mlkem1024_kem.c",
+            "mldsa87-case-study/c/mldsa87_ntt.c",
+            "mldsa87-case-study/c/mldsa87_codec.c",
+            "mldsa87-case-study/c/mldsa87_keygen.c",
+            "mldsa87-case-study/c/mldsa87_sign.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c"
+          ],
+          "source_sha256s": {
+            "acvp-conformance/fuzz/diff_fuzz_asym_pqc.c": "a08f902df29b5e8772f4d178b3d50aa0404bb325a155605e3aeb616366468734",
+            "p384-case-study/c/p384_field.c": "1ad2c95009050021d002f15ecc2ecb943b59f39b7871cb5cfea2d40a73f38837",
+            "p384-case-study/c/p384_scalar.c": "55778d167e072b4201dcd525ce241c70f4d10edccbe0ea8f4848097358fd21ad",
+            "p384-case-study/c/p384_curve.c": "44d237e82376fb4a1dd29d0ec462abfa68a7cc82a669459278cde210af816cab",
+            "p384-case-study/c/p384_ecdsa.c": "14ead5011451d16fc954ef07a7be0d27d9836a8bc16bf3f7bfd2c478f0b8e8b8",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c": "e1439045eec6b522efaa2377fbdeddecaf5586a0a7b381226c6ce45a00578a0c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c": "e136ce38132f91aa0793857e1d66f90c7713dfbddd91df2761562c7f2dfdde5e",
+            "mlkem1024-case-study/c/mlkem1024_pke.c": "c76f28f4405688a554f507a8983621e5e8084e15f7c4179f4376964a69aaa9a0",
+            "mlkem1024-case-study/c/mlkem1024_kem.c": "e61890557f7266fb5b9ab9325a987b0423092601b217a6b4a0bd5079c7ae9af1",
+            "mldsa87-case-study/c/mldsa87_ntt.c": "7cd33f533045e0561e53e0178282cf46303152029a6830236ae7038923b72760",
+            "mldsa87-case-study/c/mldsa87_codec.c": "cc176c9c6f13d4126fbdee251f20ff247024e1d07299af3203194ff4cd6beea5",
+            "mldsa87-case-study/c/mldsa87_keygen.c": "9e8ccb7a2d0ee930614d16968192ae886b49d83fd98d18c1b255c15b8831310e",
+            "mldsa87-case-study/c/mldsa87_sign.c": "95bbc86bf26202165b0749d8b3e4b830bb666ec348aeb8998bbb5ad30cb6c0e2",
+            "sha3-kdf-case-study/c/sha3_keccak.c": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+            "sha3-kdf-case-study/c/sha384_core.c": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1"
+          }
+        }
+      }
+    },
+    "clang_ubsan_trap": {
+      "id": "clang_ubsan_trap",
+      "target": "x86_64-linux",
+      "compiler": "clang",
+      "compiler_version": "Debian clang version 19.1.7 (3+b1)",
+      "flags": [
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=undefined",
+        "-fsanitize-trap=undefined"
+      ],
+      "link_flags": [
+        "-ldl"
+      ],
+      "env_overrides": {},
+      "sanitizer_note": "framac-certc:local ships clang-19 without libclang-rt-19-dev (libclang_rt.asan_static.a unavailable); Clang therefore runs with trapping UndefinedBehaviorSanitizer (-fsanitize=undefined -fsanitize-trap=undefined, zero runtime library dependency) while GCC provides full ASan+UBSan+LSan.",
+      "compile_ok": true,
+      "binaries": {
+        "diff_fuzz_sym_hash": {
+          "compile_ok": true,
+          "binary_sha256": "1556e331236560c97ecc89ec198b774f85bbd08532c9ea13ea47778498e43fa0",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 1.983,
+          "sources": [
+            "acvp-conformance/fuzz/diff_fuzz_sym_hash.c",
+            "aes256-gcm-case-study/c/aes256_block.c",
+            "aes256-gcm-case-study/c/ghash_gf128.c",
+            "aes256-gcm-case-study/c/aes256_gcm.c",
+            "aes128-case-study/c/aes128.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c",
+            "sha3-kdf-case-study/c/hmac_hkdf.c"
+          ],
+          "source_sha256s": {
+            "acvp-conformance/fuzz/diff_fuzz_sym_hash.c": "41227d960fed6bfbbb1d88f30ce6faf4672e607ba09ac889050d7de5f2eaf3e9",
+            "aes256-gcm-case-study/c/aes256_block.c": "ddcdcb1b4bf219684232db9f4ca687ad26b37817e2c75eac448f18a4d8f97799",
+            "aes256-gcm-case-study/c/ghash_gf128.c": "ce82d0ab5b88163d68bfb417b510bea375e5b3f174b6412bc8d9fe4a9dd8633c",
+            "aes256-gcm-case-study/c/aes256_gcm.c": "dc910c0a52fdaa12dbcdabf9f7840be39c290e28a6479f8673aad3c9301977fe",
+            "aes128-case-study/c/aes128.c": "cf56f5b5a3cdab3c5a404bc0d042c45fbe5fbdddacb274935e4b8c0144143a4d",
+            "sha3-kdf-case-study/c/sha3_keccak.c": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+            "sha3-kdf-case-study/c/sha384_core.c": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1",
+            "sha3-kdf-case-study/c/hmac_hkdf.c": "387f679071185c46fef93c4472fb323b13dcfea76322845946040b9cd5c89f3b"
+          }
+        },
+        "diff_fuzz_asym_pqc": {
+          "compile_ok": true,
+          "binary_sha256": "23e2be2e70035ec37531c9803ccc2c88f04f63bb3aeee4fbb22bf46251c8c891",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 3.102,
+          "sources": [
+            "acvp-conformance/fuzz/diff_fuzz_asym_pqc.c",
+            "p384-case-study/c/p384_field.c",
+            "p384-case-study/c/p384_scalar.c",
+            "p384-case-study/c/p384_curve.c",
+            "p384-case-study/c/p384_ecdsa.c",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c",
+            "mlkem1024-case-study/c/mlkem1024_pke.c",
+            "mlkem1024-case-study/c/mlkem1024_kem.c",
+            "mldsa87-case-study/c/mldsa87_ntt.c",
+            "mldsa87-case-study/c/mldsa87_codec.c",
+            "mldsa87-case-study/c/mldsa87_keygen.c",
+            "mldsa87-case-study/c/mldsa87_sign.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c"
+          ],
+          "source_sha256s": {
+            "acvp-conformance/fuzz/diff_fuzz_asym_pqc.c": "a08f902df29b5e8772f4d178b3d50aa0404bb325a155605e3aeb616366468734",
+            "p384-case-study/c/p384_field.c": "1ad2c95009050021d002f15ecc2ecb943b59f39b7871cb5cfea2d40a73f38837",
+            "p384-case-study/c/p384_scalar.c": "55778d167e072b4201dcd525ce241c70f4d10edccbe0ea8f4848097358fd21ad",
+            "p384-case-study/c/p384_curve.c": "44d237e82376fb4a1dd29d0ec462abfa68a7cc82a669459278cde210af816cab",
+            "p384-case-study/c/p384_ecdsa.c": "14ead5011451d16fc954ef07a7be0d27d9836a8bc16bf3f7bfd2c478f0b8e8b8",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c": "e1439045eec6b522efaa2377fbdeddecaf5586a0a7b381226c6ce45a00578a0c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c": "e136ce38132f91aa0793857e1d66f90c7713dfbddd91df2761562c7f2dfdde5e",
+            "mlkem1024-case-study/c/mlkem1024_pke.c": "c76f28f4405688a554f507a8983621e5e8084e15f7c4179f4376964a69aaa9a0",
+            "mlkem1024-case-study/c/mlkem1024_kem.c": "e61890557f7266fb5b9ab9325a987b0423092601b217a6b4a0bd5079c7ae9af1",
+            "mldsa87-case-study/c/mldsa87_ntt.c": "7cd33f533045e0561e53e0178282cf46303152029a6830236ae7038923b72760",
+            "mldsa87-case-study/c/mldsa87_codec.c": "cc176c9c6f13d4126fbdee251f20ff247024e1d07299af3203194ff4cd6beea5",
+            "mldsa87-case-study/c/mldsa87_keygen.c": "9e8ccb7a2d0ee930614d16968192ae886b49d83fd98d18c1b255c15b8831310e",
+            "mldsa87-case-study/c/mldsa87_sign.c": "95bbc86bf26202165b0749d8b3e4b830bb666ec348aeb8998bbb5ad30cb6c0e2",
+            "sha3-kdf-case-study/c/sha3_keccak.c": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+            "sha3-kdf-case-study/c/sha384_core.c": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1"
+          }
+        }
+      }
+    },
+    "compcert_x86_64": {
+      "id": "compcert_x86_64",
+      "target": "x86_64-linux",
+      "compiler": "ccomp",
+      "compiler_version": "The CompCert C verified compiler, version 3.17",
+      "flags": [
+        "-fstruct-passing",
+        "-O2"
+      ],
+      "link_flags": [
+        "-ldl"
+      ],
+      "env_overrides": {},
+      "sanitizer_note": "Formally verified CompCert C compiler x86_64 backend (-fstruct-passing -O2).",
+      "compile_ok": true,
+      "binaries": {
+        "diff_fuzz_sym_hash": {
+          "compile_ok": true,
+          "binary_sha256": "2a189297fe3cd8b4ccf844a2641ca8d15a30b3760a8f6cb73c9aa05034f65319",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 1.244,
+          "sources": [
+            "acvp-conformance/fuzz/diff_fuzz_sym_hash.c",
+            "aes256-gcm-case-study/c/aes256_block.c",
+            "aes256-gcm-case-study/c/ghash_gf128.c",
+            "aes256-gcm-case-study/c/aes256_gcm.c",
+            "aes128-case-study/c/aes128.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c",
+            "sha3-kdf-case-study/c/hmac_hkdf.c"
+          ],
+          "source_sha256s": {
+            "acvp-conformance/fuzz/diff_fuzz_sym_hash.c": "41227d960fed6bfbbb1d88f30ce6faf4672e607ba09ac889050d7de5f2eaf3e9",
+            "aes256-gcm-case-study/c/aes256_block.c": "ddcdcb1b4bf219684232db9f4ca687ad26b37817e2c75eac448f18a4d8f97799",
+            "aes256-gcm-case-study/c/ghash_gf128.c": "ce82d0ab5b88163d68bfb417b510bea375e5b3f174b6412bc8d9fe4a9dd8633c",
+            "aes256-gcm-case-study/c/aes256_gcm.c": "dc910c0a52fdaa12dbcdabf9f7840be39c290e28a6479f8673aad3c9301977fe",
+            "aes128-case-study/c/aes128.c": "cf56f5b5a3cdab3c5a404bc0d042c45fbe5fbdddacb274935e4b8c0144143a4d",
+            "sha3-kdf-case-study/c/sha3_keccak.c": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+            "sha3-kdf-case-study/c/sha384_core.c": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1",
+            "sha3-kdf-case-study/c/hmac_hkdf.c": "387f679071185c46fef93c4472fb323b13dcfea76322845946040b9cd5c89f3b"
+          }
+        },
+        "diff_fuzz_asym_pqc": {
+          "compile_ok": true,
+          "binary_sha256": "af9a8ea4ddb2daa9ed33fcf1a6bf9494998dcb176e3b3fab813747e26a4531de",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 5.447,
+          "sources": [
+            "acvp-conformance/fuzz/diff_fuzz_asym_pqc.c",
+            "p384-case-study/c/p384_field.c",
+            "p384-case-study/c/p384_scalar.c",
+            "p384-case-study/c/p384_curve.c",
+            "p384-case-study/c/p384_ecdsa.c",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c",
+            "mlkem1024-case-study/c/mlkem1024_pke.c",
+            "mlkem1024-case-study/c/mlkem1024_kem.c",
+            "mldsa87-case-study/c/mldsa87_ntt.c",
+            "mldsa87-case-study/c/mldsa87_codec.c",
+            "mldsa87-case-study/c/mldsa87_keygen.c",
+            "mldsa87-case-study/c/mldsa87_sign.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c"
+          ],
+          "source_sha256s": {
+            "acvp-conformance/fuzz/diff_fuzz_asym_pqc.c": "a08f902df29b5e8772f4d178b3d50aa0404bb325a155605e3aeb616366468734",
+            "p384-case-study/c/p384_field.c": "1ad2c95009050021d002f15ecc2ecb943b59f39b7871cb5cfea2d40a73f38837",
+            "p384-case-study/c/p384_scalar.c": "55778d167e072b4201dcd525ce241c70f4d10edccbe0ea8f4848097358fd21ad",
+            "p384-case-study/c/p384_curve.c": "44d237e82376fb4a1dd29d0ec462abfa68a7cc82a669459278cde210af816cab",
+            "p384-case-study/c/p384_ecdsa.c": "14ead5011451d16fc954ef07a7be0d27d9836a8bc16bf3f7bfd2c478f0b8e8b8",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c": "e1439045eec6b522efaa2377fbdeddecaf5586a0a7b381226c6ce45a00578a0c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c": "e136ce38132f91aa0793857e1d66f90c7713dfbddd91df2761562c7f2dfdde5e",
+            "mlkem1024-case-study/c/mlkem1024_pke.c": "c76f28f4405688a554f507a8983621e5e8084e15f7c4179f4376964a69aaa9a0",
+            "mlkem1024-case-study/c/mlkem1024_kem.c": "e61890557f7266fb5b9ab9325a987b0423092601b217a6b4a0bd5079c7ae9af1",
+            "mldsa87-case-study/c/mldsa87_ntt.c": "7cd33f533045e0561e53e0178282cf46303152029a6830236ae7038923b72760",
+            "mldsa87-case-study/c/mldsa87_codec.c": "cc176c9c6f13d4126fbdee251f20ff247024e1d07299af3203194ff4cd6beea5",
+            "mldsa87-case-study/c/mldsa87_keygen.c": "9e8ccb7a2d0ee930614d16968192ae886b49d83fd98d18c1b255c15b8831310e",
+            "mldsa87-case-study/c/mldsa87_sign.c": "95bbc86bf26202165b0749d8b3e4b830bb666ec348aeb8998bbb5ad30cb6c0e2",
+            "sha3-kdf-case-study/c/sha3_keccak.c": "808ee38f5f0d0732f17d3cc3c7f06cc1f898bf4ba3c60c21ae7f5ad7105d4194",
+            "sha3-kdf-case-study/c/sha384_core.c": "3c77dded9f1e72d94b19aabe7b327bdfed0a0a79547f24f27235025f30156bc1"
+          }
+        }
+      }
+    }
+  },
+  "summary": {
+    "reference_toolchain": "gcc_asan_ubsan",
+    "toolchains_count": 3,
+    "binaries_count": 2,
+    "targets_count": 9,
+    "total_iterations": 205500,
+    "total_checks": 494176,
+    "total_valid_checks": 436168,
+    "total_adversarial_checks": 58008,
+    "total_mismatches": 0,
+    "total_failures": 0,
+    "cumulative_toolchain_iterations": 616500,
+    "cumulative_toolchain_checks": 1482528,
+    "all_compiles_ok": true,
+    "all_exit_codes_zero": true,
+    "all_sanitizers_clean": true,
+    "all_toolchains_bit_exact_parity": true,
+    "overall_verdict_digest": "65c0900661399eb797ee6eb53e3312fa0a43d5b1fd0a0945b9bdb820afc0a953",
+    "elapsed_seconds": 271.633
+  },
+  "targets": [
+    {
+      "name": "aes256_gcm",
+      "binary": "diff_fuzz_sym_hash",
+      "iterations": 25000,
+      "valid_checks": 50000,
+      "adversarial_checks": 25008,
+      "mismatches": 0,
+      "elapsed_seconds": 46.140023,
+      "ops_per_second": 541.83,
+      "target_digest": "9cced2eeeb5e7bb3f1e2b1e73df878cc888b24131e5f7a730f1df191079817be",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 50000,
+          "adversarial_checks": 25008,
+          "mismatches": 0,
+          "elapsed_seconds": 46.140023,
+          "ops_per_second": 541.83,
+          "target_digest": "9cced2eeeb5e7bb3f1e2b1e73df878cc888b24131e5f7a730f1df191079817be"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 50000,
+          "adversarial_checks": 25008,
+          "mismatches": 0,
+          "elapsed_seconds": 33.914843,
+          "ops_per_second": 737.14,
+          "target_digest": "9cced2eeeb5e7bb3f1e2b1e73df878cc888b24131e5f7a730f1df191079817be"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 50000,
+          "adversarial_checks": 25008,
+          "mismatches": 0,
+          "elapsed_seconds": 174.517357,
+          "ops_per_second": 143.25,
+          "target_digest": "9cced2eeeb5e7bb3f1e2b1e73df878cc888b24131e5f7a730f1df191079817be"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "aes_ecb",
+      "binary": "diff_fuzz_sym_hash",
+      "iterations": 50000,
+      "valid_checks": 100000,
+      "adversarial_checks": 0,
+      "mismatches": 0,
+      "elapsed_seconds": 2.85644,
+      "ops_per_second": 17504.3,
+      "target_digest": "a0c1e2b354e21e3d0659520bbd2746c1488f6b2a43747ef4e5cb9a6d8ecc8e2d",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 50000,
+          "valid_checks": 100000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 2.85644,
+          "ops_per_second": 17504.3,
+          "target_digest": "a0c1e2b354e21e3d0659520bbd2746c1488f6b2a43747ef4e5cb9a6d8ecc8e2d"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 50000,
+          "valid_checks": 100000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 2.169511,
+          "ops_per_second": 23046.67,
+          "target_digest": "a0c1e2b354e21e3d0659520bbd2746c1488f6b2a43747ef4e5cb9a6d8ecc8e2d"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 50000,
+          "valid_checks": 100000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 9.60591,
+          "ops_per_second": 5205.13,
+          "target_digest": "a0c1e2b354e21e3d0659520bbd2746c1488f6b2a43747ef4e5cb9a6d8ecc8e2d"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "sha3_shake",
+      "binary": "diff_fuzz_sym_hash",
+      "iterations": 50000,
+      "valid_checks": 100000,
+      "adversarial_checks": 0,
+      "mismatches": 0,
+      "elapsed_seconds": 15.206015,
+      "ops_per_second": 3288.17,
+      "target_digest": "4fad911a6f7593cc091a3fc48961ab719dac54d7a812fa11b8ab5ba29c9aaa39",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 50000,
+          "valid_checks": 100000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 15.206015,
+          "ops_per_second": 3288.17,
+          "target_digest": "4fad911a6f7593cc091a3fc48961ab719dac54d7a812fa11b8ab5ba29c9aaa39"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 50000,
+          "valid_checks": 100000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 2.289931,
+          "ops_per_second": 21834.72,
+          "target_digest": "4fad911a6f7593cc091a3fc48961ab719dac54d7a812fa11b8ab5ba29c9aaa39"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 50000,
+          "valid_checks": 100000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 8.166453,
+          "ops_per_second": 6122.61,
+          "target_digest": "4fad911a6f7593cc091a3fc48961ab719dac54d7a812fa11b8ab5ba29c9aaa39"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "sha384",
+      "binary": "diff_fuzz_sym_hash",
+      "iterations": 25000,
+      "valid_checks": 50000,
+      "adversarial_checks": 0,
+      "mismatches": 0,
+      "elapsed_seconds": 0.956469,
+      "ops_per_second": 26137.81,
+      "target_digest": "7dfc10b4ccaee917d91ba98066f8af5790f89db014fb642ddfeb0de47e0686c0",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 50000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 0.956469,
+          "ops_per_second": 26137.81,
+          "target_digest": "7dfc10b4ccaee917d91ba98066f8af5790f89db014fb642ddfeb0de47e0686c0"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 50000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 0.446942,
+          "ops_per_second": 55935.62,
+          "target_digest": "7dfc10b4ccaee917d91ba98066f8af5790f89db014fb642ddfeb0de47e0686c0"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 50000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 1.119081,
+          "ops_per_second": 22339.77,
+          "target_digest": "7dfc10b4ccaee917d91ba98066f8af5790f89db014fb642ddfeb0de47e0686c0"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "hmac_sha384",
+      "binary": "diff_fuzz_sym_hash",
+      "iterations": 25000,
+      "valid_checks": 25000,
+      "adversarial_checks": 0,
+      "mismatches": 0,
+      "elapsed_seconds": 0.889411,
+      "ops_per_second": 28108.47,
+      "target_digest": "e21c9d224494a15e1a15145da25f686479829ca96a00d4d0a9f0c0542f17d137",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 25000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 0.889411,
+          "ops_per_second": 28108.47,
+          "target_digest": "e21c9d224494a15e1a15145da25f686479829ca96a00d4d0a9f0c0542f17d137"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 25000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 0.392219,
+          "ops_per_second": 63739.82,
+          "target_digest": "e21c9d224494a15e1a15145da25f686479829ca96a00d4d0a9f0c0542f17d137"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 25000,
+          "adversarial_checks": 0,
+          "mismatches": 0,
+          "elapsed_seconds": 0.907593,
+          "ops_per_second": 27545.39,
+          "target_digest": "e21c9d224494a15e1a15145da25f686479829ca96a00d4d0a9f0c0542f17d137"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "hkdf_sha384",
+      "binary": "diff_fuzz_sym_hash",
+      "iterations": 25000,
+      "valid_checks": 75000,
+      "adversarial_checks": 25000,
+      "mismatches": 0,
+      "elapsed_seconds": 9.870498,
+      "ops_per_second": 2532.8,
+      "target_digest": "02990b3166a41a1c75539d22f08adb6ce95adad5b20031a8af0ee103adda91d6",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 75000,
+          "adversarial_checks": 25000,
+          "mismatches": 0,
+          "elapsed_seconds": 9.870498,
+          "ops_per_second": 2532.8,
+          "target_digest": "02990b3166a41a1c75539d22f08adb6ce95adad5b20031a8af0ee103adda91d6"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 75000,
+          "adversarial_checks": 25000,
+          "mismatches": 0,
+          "elapsed_seconds": 4.100691,
+          "ops_per_second": 6096.53,
+          "target_digest": "02990b3166a41a1c75539d22f08adb6ce95adad5b20031a8af0ee103adda91d6"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 25000,
+          "valid_checks": 75000,
+          "adversarial_checks": 25000,
+          "mismatches": 0,
+          "elapsed_seconds": 10.131283,
+          "ops_per_second": 2467.6,
+          "target_digest": "02990b3166a41a1c75539d22f08adb6ce95adad5b20031a8af0ee103adda91d6"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "ecdsa_p384",
+      "binary": "diff_fuzz_asym_pqc",
+      "iterations": 2000,
+      "valid_checks": 12918,
+      "adversarial_checks": 2000,
+      "mismatches": 0,
+      "elapsed_seconds": 211.486296,
+      "ops_per_second": 9.46,
+      "target_digest": "0bad433f48c78765bc9f0081657c9cc08d2e56aa95f326e1529aa2657aa2af80",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 2000,
+          "valid_checks": 12918,
+          "adversarial_checks": 2000,
+          "mismatches": 0,
+          "elapsed_seconds": 211.486296,
+          "ops_per_second": 9.46,
+          "target_digest": "0bad433f48c78765bc9f0081657c9cc08d2e56aa95f326e1529aa2657aa2af80"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 2000,
+          "valid_checks": 12918,
+          "adversarial_checks": 2000,
+          "mismatches": 0,
+          "elapsed_seconds": 26.858268,
+          "ops_per_second": 74.46,
+          "target_digest": "0bad433f48c78765bc9f0081657c9cc08d2e56aa95f326e1529aa2657aa2af80"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 2000,
+          "valid_checks": 12918,
+          "adversarial_checks": 2000,
+          "mismatches": 0,
+          "elapsed_seconds": 225.231199,
+          "ops_per_second": 8.88,
+          "target_digest": "0bad433f48c78765bc9f0081657c9cc08d2e56aa95f326e1529aa2657aa2af80"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "mlkem1024",
+      "binary": "diff_fuzz_asym_pqc",
+      "iterations": 2500,
+      "valid_checks": 15000,
+      "adversarial_checks": 5000,
+      "mismatches": 0,
+      "elapsed_seconds": 10.900231,
+      "ops_per_second": 229.35,
+      "target_digest": "508287c6854c7054ffe4f1381eb1bbeecd75cc0861bfa6eb6c70bfd8ec08375b",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 2500,
+          "valid_checks": 15000,
+          "adversarial_checks": 5000,
+          "mismatches": 0,
+          "elapsed_seconds": 10.900231,
+          "ops_per_second": 229.35,
+          "target_digest": "508287c6854c7054ffe4f1381eb1bbeecd75cc0861bfa6eb6c70bfd8ec08375b"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 2500,
+          "valid_checks": 15000,
+          "adversarial_checks": 5000,
+          "mismatches": 0,
+          "elapsed_seconds": 2.936475,
+          "ops_per_second": 851.36,
+          "target_digest": "508287c6854c7054ffe4f1381eb1bbeecd75cc0861bfa6eb6c70bfd8ec08375b"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 2500,
+          "valid_checks": 15000,
+          "adversarial_checks": 5000,
+          "mismatches": 0,
+          "elapsed_seconds": 6.720293,
+          "ops_per_second": 372.01,
+          "target_digest": "508287c6854c7054ffe4f1381eb1bbeecd75cc0861bfa6eb6c70bfd8ec08375b"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    },
+    {
+      "name": "mldsa87",
+      "binary": "diff_fuzz_asym_pqc",
+      "iterations": 1000,
+      "valid_checks": 8250,
+      "adversarial_checks": 1000,
+      "mismatches": 0,
+      "elapsed_seconds": 40.470232,
+      "ops_per_second": 24.71,
+      "target_digest": "cee6459ade728056a25d000e8fa33186de704fa894ad696e8fcc4a95e00c2fb2",
+      "toolchain_parity": {
+        "gcc_asan_ubsan": {
+          "present": true,
+          "iterations": 1000,
+          "valid_checks": 8250,
+          "adversarial_checks": 1000,
+          "mismatches": 0,
+          "elapsed_seconds": 40.470232,
+          "ops_per_second": 24.71,
+          "target_digest": "cee6459ade728056a25d000e8fa33186de704fa894ad696e8fcc4a95e00c2fb2"
+        },
+        "clang_ubsan_trap": {
+          "present": true,
+          "iterations": 1000,
+          "valid_checks": 8250,
+          "adversarial_checks": 1000,
+          "mismatches": 0,
+          "elapsed_seconds": 14.367191,
+          "ops_per_second": 69.6,
+          "target_digest": "cee6459ade728056a25d000e8fa33186de704fa894ad696e8fcc4a95e00c2fb2"
+        },
+        "compcert_x86_64": {
+          "present": true,
+          "iterations": 1000,
+          "valid_checks": 8250,
+          "adversarial_checks": 1000,
+          "mismatches": 0,
+          "elapsed_seconds": 26.42104,
+          "ops_per_second": 37.85,
+          "target_digest": "cee6459ade728056a25d000e8fa33186de704fa894ad696e8fcc4a95e00c2fb2"
+        }
+      },
+      "all_toolchains_bit_exact": true
+    }
+  ],
+  "compiler_parity": {
+    "reference_toolchain": "gcc_asan_ubsan",
+    "compared_toolchains": [
+      "gcc_asan_ubsan",
+      "clang_ubsan_trap",
+      "compcert_x86_64"
+    ],
+    "all_bit_exact": true,
+    "per_binary": {
+      "diff_fuzz_sym_hash": {
+        "reference_verdict_digest": "8ffe26bbcfe7919e76d41c3d181f18d5bb27f155cd3aa6494780dc7c684748ae",
+        "all_bit_exact": true,
+        "toolchains": {
+          "gcc_asan_ubsan": {
+            "exit_code": 0,
+            "sanitizer_clean": true,
+            "total_iterations": 200000,
+            "total_checks": 450008,
+            "total_mismatches": 0,
+            "verdict_digest": "8ffe26bbcfe7919e76d41c3d181f18d5bb27f155cd3aa6494780dc7c684748ae",
+            "verdict_digest_match": true,
+            "targets_digest_match": true,
+            "elapsed_seconds": 75.925961
+          },
+          "clang_ubsan_trap": {
+            "exit_code": 0,
+            "sanitizer_clean": true,
+            "total_iterations": 200000,
+            "total_checks": 450008,
+            "total_mismatches": 0,
+            "verdict_digest": "8ffe26bbcfe7919e76d41c3d181f18d5bb27f155cd3aa6494780dc7c684748ae",
+            "verdict_digest_match": true,
+            "targets_digest_match": true,
+            "elapsed_seconds": 43.315726
+          },
+          "compcert_x86_64": {
+            "exit_code": 0,
+            "sanitizer_clean": true,
+            "total_iterations": 200000,
+            "total_checks": 450008,
+            "total_mismatches": 0,
+            "verdict_digest": "8ffe26bbcfe7919e76d41c3d181f18d5bb27f155cd3aa6494780dc7c684748ae",
+            "verdict_digest_match": true,
+            "targets_digest_match": true,
+            "elapsed_seconds": 204.44908
+          }
+        }
+      },
+      "diff_fuzz_asym_pqc": {
+        "reference_verdict_digest": "83c5d251aad3459397ce239f19f84c58b9bbb48cdc7bc67c9e923862b8334ce4",
+        "all_bit_exact": true,
+        "toolchains": {
+          "gcc_asan_ubsan": {
+            "exit_code": 0,
+            "sanitizer_clean": true,
+            "total_iterations": 5500,
+            "total_checks": 44168,
+            "total_mismatches": 0,
+            "verdict_digest": "83c5d251aad3459397ce239f19f84c58b9bbb48cdc7bc67c9e923862b8334ce4",
+            "verdict_digest_match": true,
+            "targets_digest_match": true,
+            "elapsed_seconds": 262.860604
+          },
+          "clang_ubsan_trap": {
+            "exit_code": 0,
+            "sanitizer_clean": true,
+            "total_iterations": 5500,
+            "total_checks": 44168,
+            "total_mismatches": 0,
+            "verdict_digest": "83c5d251aad3459397ce239f19f84c58b9bbb48cdc7bc67c9e923862b8334ce4",
+            "verdict_digest_match": true,
+            "targets_digest_match": true,
+            "elapsed_seconds": 44.161934
+          },
+          "compcert_x86_64": {
+            "exit_code": 0,
+            "sanitizer_clean": true,
+            "total_iterations": 5500,
+            "total_checks": 44168,
+            "total_mismatches": 0,
+            "verdict_digest": "83c5d251aad3459397ce239f19f84c58b9bbb48cdc7bc67c9e923862b8334ce4",
+            "verdict_digest_match": true,
+            "targets_digest_match": true,
+            "elapsed_seconds": 258.372532
+          }
+        }
+      }
+    },
+    "overall_verdict_digests": {
+      "gcc_asan_ubsan": "65c0900661399eb797ee6eb53e3312fa0a43d5b1fd0a0945b9bdb820afc0a953",
+      "clang_ubsan_trap": "65c0900661399eb797ee6eb53e3312fa0a43d5b1fd0a0945b9bdb820afc0a953",
+      "compcert_x86_64": "65c0900661399eb797ee6eb53e3312fa0a43d5b1fd0a0945b9bdb820afc0a953"
+    }
+  },
+  "runs": {
+    "gcc_asan_ubsan": {
+      "diff_fuzz_sym_hash": {
+        "binary": "diff_fuzz_sym_hash",
+        "toolchain": "gcc_asan_ubsan",
+        "seed": "0x5a3c9e71b2d4f019",
+        "scale": 1.0,
+        "exit_code": 0,
+        "timed_out": false,
+        "sanitizer_clean": true,
+        "wall_seconds": 76.0504,
+        "stderr_bytes": 0,
+        "result": {
+          "binary": "diff_fuzz_sym_hash",
+          "seed": "0x5a3c9e71b2d4f019",
+          "scale": 1.0,
+          "openssl_version": "OpenSSL 3.5.7 9 Jun 2026",
+          "total_iterations": 200000,
+          "total_checks": 450008,
+          "total_mismatches": 0,
+          "elapsed_seconds": 75.925961,
+          "verdict_digest": "8ffe26bbcfe7919e76d41c3d181f18d5bb27f155cd3aa6494780dc7c684748ae",
+          "targets": [
+            {
+              "name": "aes256_gcm",
+              "iterations": 25000,
+              "valid_checks": 50000,
+              "adversarial_checks": 25008,
+              "mismatches": 0,
+              "elapsed_seconds": 46.140023,
+              "ops_per_second": 541.83,
+              "target_digest": "9cced2eeeb5e7bb3f1e2b1e73df878cc888b24131e5f7a730f1df191079817be"
+            },
+            {
+              "name": "aes_ecb",
+              "iterations": 50000,
+              "valid_checks": 100000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 2.85644,
+              "ops_per_second": 17504.3,
+              "target_digest": "a0c1e2b354e21e3d0659520bbd2746c1488f6b2a43747ef4e5cb9a6d8ecc8e2d"
+            },
+            {
+              "name": "sha3_shake",
+              "iterations": 50000,
+              "valid_checks": 100000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 15.206015,
+              "ops_per_second": 3288.17,
+              "target_digest": "4fad911a6f7593cc091a3fc48961ab719dac54d7a812fa11b8ab5ba29c9aaa39"
+            },
+            {
+              "name": "sha384",
+              "iterations": 25000,
+              "valid_checks": 50000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 0.956469,
+              "ops_per_second": 26137.81,
+              "target_digest": "7dfc10b4ccaee917d91ba98066f8af5790f89db014fb642ddfeb0de47e0686c0"
+            },
+            {
+              "name": "hmac_sha384",
+              "iterations": 25000,
+              "valid_checks": 25000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 0.889411,
+              "ops_per_second": 28108.47,
+              "target_digest": "e21c9d224494a15e1a15145da25f686479829ca96a00d4d0a9f0c0542f17d137"
+            },
+            {
+              "name": "hkdf_sha384",
+              "iterations": 25000,
+              "valid_checks": 75000,
+              "adversarial_checks": 25000,
+              "mismatches": 0,
+              "elapsed_seconds": 9.870498,
+              "ops_per_second": 2532.8,
+              "target_digest": "02990b3166a41a1c75539d22f08adb6ce95adad5b20031a8af0ee103adda91d6"
+            }
+          ],
+          "failures": []
+        }
+      },
+      "diff_fuzz_asym_pqc": {
+        "binary": "diff_fuzz_asym_pqc",
+        "toolchain": "gcc_asan_ubsan",
+        "seed": "0x7c41d82e9f05a3b1",
+        "scale": 1.0,
+        "exit_code": 0,
+        "timed_out": false,
+        "sanitizer_clean": true,
+        "wall_seconds": 262.9752,
+        "stderr_bytes": 0,
+        "result": {
+          "binary": "diff_fuzz_asym_pqc",
+          "seed": "0x7c41d82e9f05a3b1",
+          "scale": 1,
+          "openssl_version": "OpenSSL 3.5.7 9 Jun 2026",
+          "total_iterations": 5500,
+          "total_checks": 44168,
+          "total_mismatches": 0,
+          "elapsed_seconds": 262.860604,
+          "verdict_digest": "83c5d251aad3459397ce239f19f84c58b9bbb48cdc7bc67c9e923862b8334ce4",
+          "targets": [
+            {
+              "name": "ecdsa_p384",
+              "iterations": 2000,
+              "valid_checks": 12918,
+              "adversarial_checks": 2000,
+              "mismatches": 0,
+              "elapsed_seconds": 211.486296,
+              "ops_per_second": 9.46,
+              "target_digest": "0bad433f48c78765bc9f0081657c9cc08d2e56aa95f326e1529aa2657aa2af80"
+            },
+            {
+              "name": "mlkem1024",
+              "iterations": 2500,
+              "valid_checks": 15000,
+              "adversarial_checks": 5000,
+              "mismatches": 0,
+              "elapsed_seconds": 10.900231,
+              "ops_per_second": 229.35,
+              "target_digest": "508287c6854c7054ffe4f1381eb1bbeecd75cc0861bfa6eb6c70bfd8ec08375b"
+            },
+            {
+              "name": "mldsa87",
+              "iterations": 1000,
+              "valid_checks": 8250,
+              "adversarial_checks": 1000,
+              "mismatches": 0,
+              "elapsed_seconds": 40.470232,
+              "ops_per_second": 24.71,
+              "target_digest": "cee6459ade728056a25d000e8fa33186de704fa894ad696e8fcc4a95e00c2fb2"
+            }
+          ],
+          "failures": []
+        }
+      }
+    },
+    "clang_ubsan_trap": {
+      "diff_fuzz_sym_hash": {
+        "binary": "diff_fuzz_sym_hash",
+        "toolchain": "clang_ubsan_trap",
+        "seed": "0x5a3c9e71b2d4f019",
+        "scale": 1.0,
+        "exit_code": 0,
+        "timed_out": false,
+        "sanitizer_clean": true,
+        "wall_seconds": 43.3201,
+        "stderr_bytes": 0,
+        "result": {
+          "binary": "diff_fuzz_sym_hash",
+          "seed": "0x5a3c9e71b2d4f019",
+          "scale": 1.0,
+          "openssl_version": "OpenSSL 3.5.7 9 Jun 2026",
+          "total_iterations": 200000,
+          "total_checks": 450008,
+          "total_mismatches": 0,
+          "elapsed_seconds": 43.315726,
+          "verdict_digest": "8ffe26bbcfe7919e76d41c3d181f18d5bb27f155cd3aa6494780dc7c684748ae",
+          "targets": [
+            {
+              "name": "aes256_gcm",
+              "iterations": 25000,
+              "valid_checks": 50000,
+              "adversarial_checks": 25008,
+              "mismatches": 0,
+              "elapsed_seconds": 33.914843,
+              "ops_per_second": 737.14,
+              "target_digest": "9cced2eeeb5e7bb3f1e2b1e73df878cc888b24131e5f7a730f1df191079817be"
+            },
+            {
+              "name": "aes_ecb",
+              "iterations": 50000,
+              "valid_checks": 100000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 2.169511,
+              "ops_per_second": 23046.67,
+              "target_digest": "a0c1e2b354e21e3d0659520bbd2746c1488f6b2a43747ef4e5cb9a6d8ecc8e2d"
+            },
+            {
+              "name": "sha3_shake",
+              "iterations": 50000,
+              "valid_checks": 100000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 2.289931,
+              "ops_per_second": 21834.72,
+              "target_digest": "4fad911a6f7593cc091a3fc48961ab719dac54d7a812fa11b8ab5ba29c9aaa39"
+            },
+            {
+              "name": "sha384",
+              "iterations": 25000,
+              "valid_checks": 50000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 0.446942,
+              "ops_per_second": 55935.62,
+              "target_digest": "7dfc10b4ccaee917d91ba98066f8af5790f89db014fb642ddfeb0de47e0686c0"
+            },
+            {
+              "name": "hmac_sha384",
+              "iterations": 25000,
+              "valid_checks": 25000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 0.392219,
+              "ops_per_second": 63739.82,
+              "target_digest": "e21c9d224494a15e1a15145da25f686479829ca96a00d4d0a9f0c0542f17d137"
+            },
+            {
+              "name": "hkdf_sha384",
+              "iterations": 25000,
+              "valid_checks": 75000,
+              "adversarial_checks": 25000,
+              "mismatches": 0,
+              "elapsed_seconds": 4.100691,
+              "ops_per_second": 6096.53,
+              "target_digest": "02990b3166a41a1c75539d22f08adb6ce95adad5b20031a8af0ee103adda91d6"
+            }
+          ],
+          "failures": []
+        }
+      },
+      "diff_fuzz_asym_pqc": {
+        "binary": "diff_fuzz_asym_pqc",
+        "toolchain": "clang_ubsan_trap",
+        "seed": "0x7c41d82e9f05a3b1",
+        "scale": 1.0,
+        "exit_code": 0,
+        "timed_out": false,
+        "sanitizer_clean": true,
+        "wall_seconds": 44.1654,
+        "stderr_bytes": 0,
+        "result": {
+          "binary": "diff_fuzz_asym_pqc",
+          "seed": "0x7c41d82e9f05a3b1",
+          "scale": 1,
+          "openssl_version": "OpenSSL 3.5.7 9 Jun 2026",
+          "total_iterations": 5500,
+          "total_checks": 44168,
+          "total_mismatches": 0,
+          "elapsed_seconds": 44.161934,
+          "verdict_digest": "83c5d251aad3459397ce239f19f84c58b9bbb48cdc7bc67c9e923862b8334ce4",
+          "targets": [
+            {
+              "name": "ecdsa_p384",
+              "iterations": 2000,
+              "valid_checks": 12918,
+              "adversarial_checks": 2000,
+              "mismatches": 0,
+              "elapsed_seconds": 26.858268,
+              "ops_per_second": 74.46,
+              "target_digest": "0bad433f48c78765bc9f0081657c9cc08d2e56aa95f326e1529aa2657aa2af80"
+            },
+            {
+              "name": "mlkem1024",
+              "iterations": 2500,
+              "valid_checks": 15000,
+              "adversarial_checks": 5000,
+              "mismatches": 0,
+              "elapsed_seconds": 2.936475,
+              "ops_per_second": 851.36,
+              "target_digest": "508287c6854c7054ffe4f1381eb1bbeecd75cc0861bfa6eb6c70bfd8ec08375b"
+            },
+            {
+              "name": "mldsa87",
+              "iterations": 1000,
+              "valid_checks": 8250,
+              "adversarial_checks": 1000,
+              "mismatches": 0,
+              "elapsed_seconds": 14.367191,
+              "ops_per_second": 69.6,
+              "target_digest": "cee6459ade728056a25d000e8fa33186de704fa894ad696e8fcc4a95e00c2fb2"
+            }
+          ],
+          "failures": []
+        }
+      }
+    },
+    "compcert_x86_64": {
+      "diff_fuzz_sym_hash": {
+        "binary": "diff_fuzz_sym_hash",
+        "toolchain": "compcert_x86_64",
+        "seed": "0x5a3c9e71b2d4f019",
+        "scale": 1.0,
+        "exit_code": 0,
+        "timed_out": false,
+        "sanitizer_clean": true,
+        "wall_seconds": 204.4525,
+        "stderr_bytes": 0,
+        "result": {
+          "binary": "diff_fuzz_sym_hash",
+          "seed": "0x5a3c9e71b2d4f019",
+          "scale": 1.0,
+          "openssl_version": "OpenSSL 3.5.7 9 Jun 2026",
+          "total_iterations": 200000,
+          "total_checks": 450008,
+          "total_mismatches": 0,
+          "elapsed_seconds": 204.44908,
+          "verdict_digest": "8ffe26bbcfe7919e76d41c3d181f18d5bb27f155cd3aa6494780dc7c684748ae",
+          "targets": [
+            {
+              "name": "aes256_gcm",
+              "iterations": 25000,
+              "valid_checks": 50000,
+              "adversarial_checks": 25008,
+              "mismatches": 0,
+              "elapsed_seconds": 174.517357,
+              "ops_per_second": 143.25,
+              "target_digest": "9cced2eeeb5e7bb3f1e2b1e73df878cc888b24131e5f7a730f1df191079817be"
+            },
+            {
+              "name": "aes_ecb",
+              "iterations": 50000,
+              "valid_checks": 100000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 9.60591,
+              "ops_per_second": 5205.13,
+              "target_digest": "a0c1e2b354e21e3d0659520bbd2746c1488f6b2a43747ef4e5cb9a6d8ecc8e2d"
+            },
+            {
+              "name": "sha3_shake",
+              "iterations": 50000,
+              "valid_checks": 100000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 8.166453,
+              "ops_per_second": 6122.61,
+              "target_digest": "4fad911a6f7593cc091a3fc48961ab719dac54d7a812fa11b8ab5ba29c9aaa39"
+            },
+            {
+              "name": "sha384",
+              "iterations": 25000,
+              "valid_checks": 50000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 1.119081,
+              "ops_per_second": 22339.77,
+              "target_digest": "7dfc10b4ccaee917d91ba98066f8af5790f89db014fb642ddfeb0de47e0686c0"
+            },
+            {
+              "name": "hmac_sha384",
+              "iterations": 25000,
+              "valid_checks": 25000,
+              "adversarial_checks": 0,
+              "mismatches": 0,
+              "elapsed_seconds": 0.907593,
+              "ops_per_second": 27545.39,
+              "target_digest": "e21c9d224494a15e1a15145da25f686479829ca96a00d4d0a9f0c0542f17d137"
+            },
+            {
+              "name": "hkdf_sha384",
+              "iterations": 25000,
+              "valid_checks": 75000,
+              "adversarial_checks": 25000,
+              "mismatches": 0,
+              "elapsed_seconds": 10.131283,
+              "ops_per_second": 2467.6,
+              "target_digest": "02990b3166a41a1c75539d22f08adb6ce95adad5b20031a8af0ee103adda91d6"
+            }
+          ],
+          "failures": []
+        }
+      },
+      "diff_fuzz_asym_pqc": {
+        "binary": "diff_fuzz_asym_pqc",
+        "toolchain": "compcert_x86_64",
+        "seed": "0x7c41d82e9f05a3b1",
+        "scale": 1.0,
+        "exit_code": 0,
+        "timed_out": false,
+        "sanitizer_clean": true,
+        "wall_seconds": 258.3753,
+        "stderr_bytes": 0,
+        "result": {
+          "binary": "diff_fuzz_asym_pqc",
+          "seed": "0x7c41d82e9f05a3b1",
+          "scale": 1,
+          "openssl_version": "OpenSSL 3.5.7 9 Jun 2026",
+          "total_iterations": 5500,
+          "total_checks": 44168,
+          "total_mismatches": 0,
+          "elapsed_seconds": 258.372532,
+          "verdict_digest": "83c5d251aad3459397ce239f19f84c58b9bbb48cdc7bc67c9e923862b8334ce4",
+          "targets": [
+            {
+              "name": "ecdsa_p384",
+              "iterations": 2000,
+              "valid_checks": 12918,
+              "adversarial_checks": 2000,
+              "mismatches": 0,
+              "elapsed_seconds": 225.231199,
+              "ops_per_second": 8.88,
+              "target_digest": "0bad433f48c78765bc9f0081657c9cc08d2e56aa95f326e1529aa2657aa2af80"
+            },
+            {
+              "name": "mlkem1024",
+              "iterations": 2500,
+              "valid_checks": 15000,
+              "adversarial_checks": 5000,
+              "mismatches": 0,
+              "elapsed_seconds": 6.720293,
+              "ops_per_second": 372.01,
+              "target_digest": "508287c6854c7054ffe4f1381eb1bbeecd75cc0861bfa6eb6c70bfd8ec08375b"
+            },
+            {
+              "name": "mldsa87",
+              "iterations": 1000,
+              "valid_checks": 8250,
+              "adversarial_checks": 1000,
+              "mismatches": 0,
+              "elapsed_seconds": 26.42104,
+              "ops_per_second": 37.85,
+              "target_digest": "cee6459ade728056a25d000e8fa33186de704fa894ad696e8fcc4a95e00c2fb2"
+            }
+          ],
+          "failures": []
+        }
+      }
+    }
+  },
+  "failures": []
+}
