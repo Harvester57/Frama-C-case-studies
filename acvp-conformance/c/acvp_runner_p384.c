@@ -8,6 +8,7 @@
  *   P384_KEYGEN_PUB <d_hex>
  *   P384_KEYVER <qx_hex> <qy_hex>
  *   P384_SIGVER <hash_alg> <qx_hex> <qy_hex> <r_hex> <s_hex> <msg_hex>
+ *   P384_SIGVER_P1363 <hash_alg> <qx_hex> <qy_hex> <sig_hex> <msg_hex>
  *   P384_SIGGEN_CHECK <hash_alg> <qx_hex> <qy_hex> <r_hex> <s_hex> <msg_hex> <d_rt_hex> <k_rt_hex>
  */
 #include "acvp_hex_io.h"
@@ -377,6 +378,69 @@ static void handle_sigver(const char *hash_alg,
   printf("OK %u\n", (unsigned int)ok);
 }
 
+static void handle_sigver_p1363(const char *hash_alg,
+                                const char *qx_hex,
+                                const char *qy_hex,
+                                const char *sig_hex,
+                                const char *msg_hex) {
+  p384_fe_t qx;
+  p384_fe_t qy;
+  p384_bytes48_t digest;
+  uint8_t *sig_bytes = NULL;
+  size_t sig_len = 0U;
+  uint8_t *msg = NULL;
+  size_t msg_len = 0U;
+  int rx;
+  int ry;
+  uint32_t ok = 0U;
+
+  rx = p384_parse_fe_strict(qx_hex, &qx);
+  if (rx < 0) {
+    printf("ERR invalid_qx_hex\n");
+    return;
+  }
+  ry = p384_parse_fe_strict(qy_hex, &qy);
+  if (ry < 0) {
+    printf("ERR invalid_qy_hex\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(sig_hex, &sig_bytes, &sig_len) != 0) {
+    printf("ERR invalid_sig_hex\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(msg_hex, &msg, &msg_len) != 0) {
+    free(sig_bytes);
+    printf("ERR invalid_msg_hex\n");
+    return;
+  }
+  if (p384_hash_to_digest(hash_alg, acvp_nonnull_read(msg, msg_len), msg_len, &digest) != 0) {
+    free(sig_bytes);
+    free(msg);
+    printf("ERR unsupported_hash_alg\n");
+    return;
+  }
+  free(msg);
+
+  if (rx == 1 && ry == 1 && sig_len == 96U) {
+    p384_affine_t q_aff;
+    q_aff.x = qx;
+    q_aff.y = qy;
+    if (p384_ec_is_point_affine(q_aff) == 1U) {
+      p384_bytes48_t r_raw;
+      p384_bytes48_t s_raw;
+      p384_sig_t sig;
+      memcpy(r_raw.b, sig_bytes, 48U);
+      memcpy(s_raw.b, sig_bytes + 48U, 48U);
+      sig.r = p384_bytes48_to_sc_raw(r_raw);
+      sig.s = p384_bytes48_to_sc_raw(s_raw);
+      ok = (p384_ecdsa_verify_digest(digest, sig, p384_ec_projectify(q_aff)) == 1U) ? 1U : 0U;
+    }
+  }
+
+  free(sig_bytes);
+  printf("OK %u\n", (unsigned int)ok);
+}
+
 static void handle_siggen_check(const char *hash_alg,
                                 const char *qx_hex,
                                 const char *qy_hex,
@@ -507,6 +571,12 @@ int main(void) {
         printf("ERR bad_arity\n");
       } else {
         handle_sigver(tokens[1], tokens[2], tokens[3], tokens[4], tokens[5], tokens[6]);
+      }
+    } else if (strcmp(tokens[0], "P384_SIGVER_P1363") == 0) {
+      if (ntok != 6U) {
+        printf("ERR bad_arity\n");
+      } else {
+        handle_sigver_p1363(tokens[1], tokens[2], tokens[3], tokens[4], tokens[5]);
       }
     } else if (strcmp(tokens[0], "P384_SIGGEN_CHECK") == 0) {
       if (ntok != 9U) {

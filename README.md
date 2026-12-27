@@ -32,13 +32,14 @@ Every figure below is relayed from the committed JSON certification reports insi
 
 ---
 
-## NIST ACVP & CAVP Full Conformance Suite (`acvp-conformance`)
+## NIST ACVP, Wycheproof & OpenSSL 3.5.7 Differential Validation (`acvp-conformance`)
 
-In addition to per-case-study KATs, [acvp-conformance](./acvp-conformance/README.md) validates all six unmodified verified C99 cryptographic case studies (`aes256-gcm`, `aes128`, `sha3-kdf`, `p384`, `mlkem1024`, `mldsa87`) against **23 pinned official `usnistgov/ACVP-Server` (`v1.1.0.44`) JSON test suites** plus **2 official NIST CSRC CAVP SP 800-38D AES-256-GCM `.rsp` test suites** (covering AES-256-GCM, AES-128/256-ECB, SHA3-256/384/512, SHAKE-128/256, SHA-384, HMAC-SHA-384, ML-KEM-1024, ML-DSA-87, and ECDSA P-384):
+In addition to per-case-study KATs, [acvp-conformance](./acvp-conformance/README.md) validates all six unmodified verified C99 cryptographic case studies (`aes256-gcm`, `aes128`, `sha3-kdf`, `p384`, `mlkem1024`, `mldsa87`) against external authoritative oracles:
 
-- **Total upstream vectors audited:** `33,403` across `1,875` groups (`25` suites) — **`13,168 / 13,168` executed passed, `0` failed, `20,235` explicitly skipped by scope/alignment, `0` unaccounted** (including all AFT/VOT/MCT loops and four 1 GiB streaming LDT vectors per toolchain).
-- **Compiler & 3-arch parity:** `25 / 25` suites bit-exact between `gcc` (`-std=c99 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined` with LeakSanitizer) and CompCert `ccomp` (`-fstruct-passing -O2`), plus `48 / 48` cross-architecture spot-check vectors bit-exact across `x86_64-linux`, `aarch64-linux` (QEMU), and `riscv64-linux` (QEMU).
-- **Reports & provenance:** [ACVP_MANIFEST.json](./acvp-conformance/ACVP_MANIFEST.json), [acvp_conformance_report.json](./acvp-conformance/reports/acvp_conformance_report.json), [acvp_compcert_parity_report.json](./acvp-conformance/reports/acvp_compcert_parity_report.json), and [SHA256SUMS.json](./acvp-conformance/reports/SHA256SUMS.json).
+- **NIST ACVP & CAVP (`25` suites, `33,403` upstream vectors):** **`13,168 / 13,168` executed passed, `0` failed, `20,235` explicitly skipped by scope/alignment, `0` unaccounted** (all AFT/VOT/MCT loops + four 1 GiB streaming LDT vectors per toolchain), **`25 / 25` bit-exact** between `gcc` ASan/UBSan/LSan and CompCert (`ccomp`), plus **`48 / 48` 3-arch spot-check vectors bit-exact** across `x86_64`, `aarch64` (QEMU), and `riscv64` (QEMU).
+- **C2SP Project Wycheproof + NIST ACVP HKDF / TLS 1.3 KDF (`15` suites, `5,403` upstream vectors):** **`2,367 / 2,367` executed passed, `0` failed, `3,036` skipped, `0` unaccounted** across all 12 adversarial Wycheproof suites (AES-GCM, HKDF-SHA-384, HMAC-SHA-384, ECDSA P-384 P1363, ML-KEM-1024, ML-DSA-87) plus `KDA-HKDF-Sp800-56Cr1/r2` and `TLS-v1.3-KDF-RFC8446`, **`15 / 15` bit-exact** between `gcc` ASan/UBSan/LSan and CompCert.
+- **OpenSSL 3.5.7 Native Differential Fuzzing (`9` targets, `3` compilers):** **`205,500` iterations / `494,176` checks (`436,168` valid + `58,008` adversarial) per compiler (`616,500` cumulative iterations / `1,482,528` checks across `gcc` ASan/UBSan/LSan, `clang` UBSan-trap, and CompCert)** directly against OpenSSL 3.5.7 `libcrypto.so.3` with **`0` mismatches, `0` sanitizer findings, and 3-way bit-exact verdict digests**.
+- **Manifests & reports:** [ACVP_MANIFEST.json](./acvp-conformance/ACVP_MANIFEST.json), [WYCHEPROOF_HKDF_MANIFEST.json](./acvp-conformance/WYCHEPROOF_HKDF_MANIFEST.json), [acvp_conformance_report.json](./acvp-conformance/reports/acvp_conformance_report.json), [acvp_compcert_parity_report.json](./acvp-conformance/reports/acvp_compcert_parity_report.json), [wycheproof_hkdf_report.json](./acvp-conformance/reports/wycheproof_hkdf_report.json), [openssl_diff_fuzz_report.json](./acvp-conformance/reports/openssl_diff_fuzz_report.json), and [SHA256SUMS.json](./acvp-conformance/reports/SHA256SUMS.json).
 
 ---
 

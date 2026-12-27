@@ -22,12 +22,22 @@ static uint8_t g_sk[MLDSA_SK_BYTES];
 static uint8_t g_sig[MLDSA_SIG_BYTES];
 
 static void handle_keygen(const char *xi_hex) {
+  uint8_t *xi_buf = NULL;
+  size_t xi_len = 0U;
   uint8_t xi[MLDSA_SEED_BYTES];
 
-  if (acvp_hex_decode_exact(xi_hex, xi, MLDSA_SEED_BYTES) != 0) {
+  if (acvp_hex_decode_alloc(xi_hex, &xi_buf, &xi_len) != 0) {
     printf("ERR invalid_args\n");
     return;
   }
+  if (xi_len != MLDSA_SEED_BYTES) {
+    free(xi_buf);
+    printf("ERR bad_seed_len\n");
+    return;
+  }
+  memcpy(xi, xi_buf, MLDSA_SEED_BYTES);
+  free(xi_buf);
+
   if (mldsa87_keygen_internal(g_pk, g_sk, xi) != 0) {
     printf("ERR keygen_failed\n");
     return;
@@ -45,14 +55,27 @@ static void handle_sign_ext(const char *sk_hex,
                             const char *ctx_hex,
                             const char *rnd_hex) {
   uint8_t rnd[MLDSA_RNDBYTES];
+  uint8_t *sk_buf = NULL;
   uint8_t *msg = NULL;
   uint8_t *ctx = NULL;
+  size_t sk_len = 0U;
   size_t msg_len = 0U;
   size_t ctx_len = 0U;
   int rc;
 
-  if (acvp_hex_decode_exact(sk_hex, g_sk, MLDSA_SK_BYTES) != 0 ||
-      acvp_hex_decode_exact(rnd_hex, rnd, MLDSA_RNDBYTES) != 0 ||
+  if (acvp_hex_decode_alloc(sk_hex, &sk_buf, &sk_len) != 0) {
+    printf("ERR invalid_args\n");
+    return;
+  }
+  if (sk_len != MLDSA_SK_BYTES) {
+    free(sk_buf);
+    printf("ERR bad_sk_len\n");
+    return;
+  }
+  memcpy(g_sk, sk_buf, MLDSA_SK_BYTES);
+  free(sk_buf);
+
+  if (acvp_hex_decode_exact(rnd_hex, rnd, MLDSA_RNDBYTES) != 0 ||
       acvp_hex_decode_alloc(msg_hex, &msg, &msg_len) != 0 ||
       acvp_hex_decode_alloc(ctx_hex, &ctx, &ctx_len) != 0) {
     free(msg);
@@ -85,12 +108,25 @@ static void handle_sign_int(const char *sk_hex,
                             const char *msg_hex,
                             const char *rnd_hex) {
   uint8_t rnd[MLDSA_RNDBYTES];
+  uint8_t *sk_buf = NULL;
   uint8_t *msg = NULL;
+  size_t sk_len = 0U;
   size_t msg_len = 0U;
   int rc;
 
-  if (acvp_hex_decode_exact(sk_hex, g_sk, MLDSA_SK_BYTES) != 0 ||
-      acvp_hex_decode_exact(rnd_hex, rnd, MLDSA_RNDBYTES) != 0 ||
+  if (acvp_hex_decode_alloc(sk_hex, &sk_buf, &sk_len) != 0) {
+    printf("ERR invalid_args\n");
+    return;
+  }
+  if (sk_len != MLDSA_SK_BYTES) {
+    free(sk_buf);
+    printf("ERR bad_sk_len\n");
+    return;
+  }
+  memcpy(g_sk, sk_buf, MLDSA_SK_BYTES);
+  free(sk_buf);
+
+  if (acvp_hex_decode_exact(rnd_hex, rnd, MLDSA_RNDBYTES) != 0 ||
       acvp_hex_decode_alloc(msg_hex, &msg, &msg_len) != 0) {
     free(msg);
     printf("ERR invalid_args\n");
@@ -119,9 +155,22 @@ static void handle_sign_mu(const char *sk_hex,
                            const char *rnd_hex) {
   uint8_t mu[MLDSA_CRH_BYTES];
   uint8_t rnd[MLDSA_RNDBYTES];
+  uint8_t *sk_buf = NULL;
+  size_t sk_len = 0U;
 
-  if (acvp_hex_decode_exact(sk_hex, g_sk, MLDSA_SK_BYTES) != 0 ||
-      acvp_hex_decode_exact(mu_hex, mu, MLDSA_CRH_BYTES) != 0 ||
+  if (acvp_hex_decode_alloc(sk_hex, &sk_buf, &sk_len) != 0) {
+    printf("ERR invalid_args\n");
+    return;
+  }
+  if (sk_len != MLDSA_SK_BYTES) {
+    free(sk_buf);
+    printf("ERR bad_sk_len\n");
+    return;
+  }
+  memcpy(g_sk, sk_buf, MLDSA_SK_BYTES);
+  free(sk_buf);
+
+  if (acvp_hex_decode_exact(mu_hex, mu, MLDSA_CRH_BYTES) != 0 ||
       acvp_hex_decode_exact(rnd_hex, rnd, MLDSA_RNDBYTES) != 0) {
     printf("ERR invalid_args\n");
     return;

@@ -20,6 +20,13 @@ All results below are taken verbatim from [acvp_conformance_report.json](./repor
 | 3-arch CompCert cross-arch spot-check (`x86_64` / `aarch64` / `riscv64`) | **48 / 48 vectors bit-exact** across all 4 builds (digest `a54f5a1154395eb8...`) |
 | Total offline container wall time | `877.845s` (`14m 38s`, including 4 x 1 GiB LDT streaming per toolchain = 8 GiB total) |
 
+### Extended External Oracles: Wycheproof + ACVP HKDF/TLS 1.3 KDF & OpenSSL 3.5.7 Differential Fuzzing
+
+| Validation Track | Report | Scope | Executed / Checks | Failures / Mismatches | Compiler Parity |
+| :--- | :--- | :--- | ---: | ---: | :--- |
+| **C2SP Wycheproof + NIST ACVP HKDF / TLS 1.3 KDF** | [wycheproof_hkdf_report.json](./reports/wycheproof_hkdf_report.json) | 12 Wycheproof suites (`cb2308fa`) + 3 ACVP HKDF/TLS 1.3 KDF suites (`v1.1.0.44`), `5,403` upstream vectors | **2,367 / 2,367** passed (`3,036` skipped, `0` unaccounted) | **`0`** | **15 / 15 bit-exact** (`gcc_asan_ubsan` vs `compcert_x86_64`, digest `0e6da5482711...`) |
+| **OpenSSL 3.5.7 Native Differential Fuzzing** | [openssl_diff_fuzz_report.json](./reports/openssl_diff_fuzz_report.json) | 9 targets across all 6 case studies vs `/usr/lib/x86_64-linux-gnu/libcrypto.so.3` (`OpenSSL 3.5.7`) | **205,500** iters / **494,176** checks per compiler (**616,500** iters / **1,482,528** checks across 3 compilers) | **`0`** | **3-way bit-exact** (`gcc_asan_ubsan`, `clang_ubsan_trap`, `compcert_x86_64`, digest `65c090066139...`) |
+
 ## Anti-Gaming & Scope Guarantees
 
 1. **Unmodified verified C99 targets**: Every C conformance runner in [c/](./c/) links directly against the unmodified verified C99 sources under [aes256-gcm-case-study](../aes256-gcm-case-study/c/), [aes128-case-study](../aes128-case-study/c/), [sha3-kdf-case-study](../sha3-kdf-case-study/c/), [p384-case-study](../p384-case-study/c/), [mlkem1024-case-study](../mlkem1024-case-study/c/), and [mldsa87-case-study](../mldsa87-case-study/c/).
@@ -100,29 +107,44 @@ Every single skipped vector (`20,235` total) is accounted under a specific scope
 ## Directory Structure
 
 - [ACVP_MANIFEST.json](./ACVP_MANIFEST.json): Pinned SHA-256 manifest for all 46 ACVP JSON files and 2 CAVP RSP files.
+- [WYCHEPROOF_HKDF_MANIFEST.json](./WYCHEPROOF_HKDF_MANIFEST.json): Pinned SHA-256 manifest for all 12 C2SP Wycheproof JSON suites and 3 NIST ACVP HKDF / TLS 1.3 KDF suites.
 - [c/acvp_hex_io.h](./c/acvp_hex_io.h): Shared pure ISO C99 hex codec and line-protocol I/O helpers.
 - [c/acvp_runner_aes_gcm.c](./c/acvp_runner_aes_gcm.c): AES-256-GCM (seal + fail-closed open) and AES-128/256-ECB (AFT + MCT) runner.
-- [c/acvp_runner_sha3_kdf.c](./c/acvp_runner_sha3_kdf.c): SHA3-256/384/512, SHAKE-128/256, SHA-384, HMAC-SHA-384 (AFT/VOT/MCT/LDT) runner.
-- [c/acvp_runner_p384.c](./c/acvp_runner_p384.c): ECDSA P-384 KeyGen, KeyVer, SigVer, and SigGen (upstream verify + CT/non-CT sign-verify round-trip) runner.
+- [c/acvp_runner_sha3_kdf.c](./c/acvp_runner_sha3_kdf.c): SHA3-256/384/512, SHAKE-128/256, SHA-384, HMAC-SHA-384, and HKDF-SHA-384 (AFT/VOT/MCT/LDT/extract/expand) runner.
+- [c/acvp_runner_p384.c](./c/acvp_runner_p384.c): ECDSA P-384 KeyGen, KeyVer, SigVer (raw & P1363), and SigGen (upstream verify + CT/non-CT sign-verify round-trip) runner.
 - [c/acvp_runner_mlkem1024.c](./c/acvp_runner_mlkem1024.c): FIPS 203 ML-KEM-1024 keyGen, encaps, decaps, ek/dk check runner.
 - [c/acvp_runner_mldsa87.c](./c/acvp_runner_mldsa87.c): FIPS 204 ML-DSA-87 keyGen, sign/verify (external pure, internal, externalMu) runner.
-- [scripts/fetch_acvp_corpus.py](./scripts/fetch_acvp_corpus.py): Upstream corpus fetcher and fail-closed SHA-256 verifier.
-- [scripts/run_acvp_conformance.py](./scripts/run_acvp_conformance.py): Multi-toolchain conformance, CompCert parity, and cross-arch spot-check driver.
-- [scripts/run_docker_conformance.py](./scripts/run_docker_conformance.py): Offline `--network=none` ephemeral Docker orchestrator (zero `-v` bind mounts).
-- [tests/test_acvp_conformance.py](./tests/test_acvp_conformance.py): Pytest verification suite covering manifest integrity, parsers, hygiene, and generated JSON reports.
-- [reports/acvp_conformance_report.json](./reports/acvp_conformance_report.json): Full conformance report with per-suite vector accounting and verdict digests.
+- [fuzz/diff_fuzz_sym_hash.c](./fuzz/diff_fuzz_sym_hash.c): Native C99 OpenSSL 3.5.7 `dlopen` differential fuzzer (`200,000` iters / `450,008` checks across AES-256-GCM, AES-128/256-ECB, SHA-3/SHAKE, SHA-384, HMAC-SHA-384, HKDF-SHA-384).
+- [fuzz/diff_fuzz_asym_pqc.c](./fuzz/diff_fuzz_asym_pqc.c): Native C99 OpenSSL 3.5.7 `dlopen` differential fuzzer (`5,500` iters / `44,168` checks across ECDSA P-384, ML-KEM-1024 incl. implicit rejection, and ML-DSA-87 incl. deterministic/internal/externalMu).
+- [scripts/fetch_acvp_corpus.py](./scripts/fetch_acvp_corpus.py): Upstream ACVP/CAVP corpus fetcher and fail-closed SHA-256 verifier.
+- [scripts/fetch_wycheproof_hkdf_corpus.py](./scripts/fetch_wycheproof_hkdf_corpus.py): Upstream Wycheproof + ACVP HKDF/TLS 1.3 KDF corpus fetcher and verifier.
+- [scripts/run_acvp_conformance.py](./scripts/run_acvp_conformance.py): Multi-toolchain ACVP/CAVP conformance, CompCert parity, and cross-arch spot-check driver.
+- [scripts/run_docker_conformance.py](./scripts/run_docker_conformance.py): Offline `--network=none` ephemeral Docker orchestrator for ACVP/CAVP (zero `-v` bind mounts).
+- [scripts/run_wycheproof_hkdf.py](./scripts/run_wycheproof_hkdf.py): Multi-toolchain Wycheproof + ACVP HKDF/TLS 1.3 KDF conformance and parity driver.
+- [scripts/run_docker_wycheproof_hkdf.py](./scripts/run_docker_wycheproof_hkdf.py): Offline `--network=none` ephemeral Docker orchestrator for Wycheproof + ACVP HKDF/TLS 1.3 KDF.
+- [scripts/run_openssl_diff_fuzz.py](./scripts/run_openssl_diff_fuzz.py): 3-compiler (`gcc` ASan/UBSan/LSan, `clang` UBSan-trap, CompCert) OpenSSL 3.5.7 differential fuzzing driver.
+- [scripts/run_docker_openssl_diff_fuzz.py](./scripts/run_docker_openssl_diff_fuzz.py): Offline `--network=none` ephemeral Docker orchestrator for OpenSSL 3.5.7 differential fuzzing.
+- [tests/test_acvp_conformance.py](./tests/test_acvp_conformance.py): Pytest verification suite for ACVP/CAVP manifests, reports, hygiene, and `SHA256SUMS.json`.
+- [tests/test_wycheproof_hkdf.py](./tests/test_wycheproof_hkdf.py): Pytest verification suite for Wycheproof + ACVP HKDF/TLS 1.3 KDF manifests and report.
+- [tests/test_openssl_diff_fuzz.py](./tests/test_openssl_diff_fuzz.py): Pytest verification suite for the 3-compiler OpenSSL 3.5.7 differential fuzzing report and hygiene.
+- [reports/acvp_conformance_report.json](./reports/acvp_conformance_report.json): Full ACVP/CAVP conformance report with per-suite vector accounting and verdict digests.
 - [reports/acvp_compcert_parity_report.json](./reports/acvp_compcert_parity_report.json): GCC-ASan/UBSan vs CompCert x86_64/aarch64/riscv64 parity report.
-- [reports/SHA256SUMS.json](./reports/SHA256SUMS.json): SHA-256 integrity manifest covering all committed conformance sources, scripts, tests, documentation, and reports.
+- [reports/wycheproof_hkdf_report.json](./reports/wycheproof_hkdf_report.json): Full 15-suite Wycheproof + ACVP HKDF/TLS 1.3 KDF conformance and parity report.
+- [reports/openssl_diff_fuzz_report.json](./reports/openssl_diff_fuzz_report.json): Full 3-compiler OpenSSL 3.5.7 differential fuzzing campaign report.
+- [reports/SHA256SUMS.json](./reports/SHA256SUMS.json): SHA-256 integrity manifest covering all committed conformance sources, fuzzers, scripts, tests, documentation, and reports.
 
 ## Reproducing Offline
 
 1. Verify pinned corpus integrity offline:
    ```bash
    python acvp-conformance/scripts/fetch_acvp_corpus.py --verify-only
+   python acvp-conformance/scripts/fetch_wycheproof_hkdf_corpus.py --verify-only
    ```
-2. Run the full offline Docker certification (default `--ldt-max-bytes 1073741824` executes all four 1 GiB LDT vectors under both toolchains plus the aarch64/riscv64 QEMU cross-arch spot-check; pass `--include-ldt` or `--ldt-max-bytes 8589934592` for all 16 multi-GiB LDT vectors):
+2. Run the offline Docker conformance & differential fuzzing campaigns (`--network=none`, zero `-v` bind mounts):
    ```bash
    python acvp-conformance/scripts/run_docker_conformance.py --timeout 1800
+   python acvp-conformance/scripts/run_docker_wycheproof_hkdf.py --timeout 600
+   python acvp-conformance/scripts/run_docker_openssl_diff_fuzz.py --timeout 1200
    ```
 3. Run host QA tests, linter, formatter check, and static type check:
    ```bash

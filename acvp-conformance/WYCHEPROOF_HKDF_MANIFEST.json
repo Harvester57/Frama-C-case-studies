@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "description": "Pinned C2SP/wycheproof adversarial test corpus and NIST ACVP-Server HKDF / TLS 1.3 KDF corpus for full verified C99 conformance validation.",
+  "upstream_wycheproof": {
+    "repo": "C2SP/wycheproof",
+    "url": "https://github.com/C2SP/wycheproof",
+    "commit_sha": "cb2308fa39a7451e03405ef4796d62dc9924d82d",
+    "base_path": "testvectors_v1"
+  },
+  "upstream_acvp_server": {
+    "repo": "usnistgov/ACVP-Server",
+    "url": "https://github.com/usnistgov/ACVP-Server",
+    "tag": "v1.1.0.44",
+    "commit_sha": "c719d09ba78c58c8a2083f0967c23fafb2e088bc",
+    "base_path": "gen-val/json-files"
+  },
+  "wycheproof_suites": [
+    {
+      "suite_id": "Wycheproof-AES-GCM",
+      "filename": "aes_gcm_test.json",
+      "family": "aes_gcm",
+      "case_study": "aes256-gcm-case-study",
+      "upstream_relpath": "testvectors_v1/aes_gcm_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/aes_gcm_test.json",
+      "algorithm": "AES-GCM",
+      "schema": "aead_test_schema_v1.json",
+      "bytes": 213177,
+      "sha256": "985e5ecc172e181eaf49e89508b9470dcf478002eb7e8559c707eb42dc97dfe7",
+      "test_groups": 45,
+      "test_cases": 316
+    },
+    {
+      "suite_id": "Wycheproof-HKDF-SHA-384",
+      "filename": "hkdf_sha384_test.json",
+      "family": "hkdf_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "upstream_relpath": "testvectors_v1/hkdf_sha384_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/hkdf_sha384_test.json",
+      "algorithm": "HKDF-SHA-384",
+      "schema": "hkdf_test_schema_v1.json",
+      "bytes": 116155,
+      "sha256": "69ff6ea3657bb9c1b8cdffbbb4e7832353d08fd15c0d9997b03f7a6b180e3678",
+      "test_groups": 4,
+      "test_cases": 83
+    },
+    {
+      "suite_id": "Wycheproof-HMAC-SHA-384",
+      "filename": "hmac_sha384_test.json",
+      "family": "hmac_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "upstream_relpath": "testvectors_v1/hmac_sha384_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/hmac_sha384_test.json",
+      "algorithm": "HMACSHA384",
+      "schema": "mac_test_schema_v1.json",
+      "bytes": 78567,
+      "sha256": "28b9776e979dd755d852ca471043ea6cedce8b15f7a28abdf6ea9efd982b43c0",
+      "test_groups": 6,
+      "test_cases": 174
+    },
+    {
+      "suite_id": "Wycheproof-ECDSA-P384-SHA384-P1363",
+      "filename": "ecdsa_secp384r1_sha384_p1363_test.json",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "upstream_relpath": "testvectors_v1/ecdsa_secp384r1_sha384_p1363_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/ecdsa_secp384r1_sha384_p1363_test.json",
+      "algorithm": "ECDSA",
+      "schema": "ecdsa_p1363_verify_schema_v1.json",
+      "bytes": 283550,
+      "sha256": "e27344bf6daae75fa19663620883809f91c79fc4b4420eff9eae8036b34476be",
+      "test_groups": 104,
+      "test_cases": 280
+    },
+    {
+      "suite_id": "Wycheproof-ECDSA-P384-SHAKE256-P1363",
+      "filename": "ecdsa_secp384r1_shake256_p1363_test.json",
+      "family": "ecdsa_p384",
+      "case_study": "p384-case-study+sha3-kdf-case-study",
+      "upstream_relpath": "testvectors_v1/ecdsa_secp384r1_shake256_p1363_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/ecdsa_secp384r1_shake256_p1363_test.json",
+      "algorithm": "ECDSA",
+      "schema": "ecdsa_p1363_verify_schema_v1.json",
+      "bytes": 286685,
+      "sha256": "66633b7cd2aeb865c3ba46f46fdea6531c2d404c96329ef563c190dc096648d6",
+      "test_groups": 95,
+      "test_cases": 314
+    },
+    {
+      "suite_id": "Wycheproof-ML-KEM-1024",
+      "filename": "mlkem_1024_test.json",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "upstream_relpath": "testvectors_v1/mlkem_1024_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mlkem_1024_test.json",
+      "algorithm": "ML-KEM",
+      "schema": "mlkem_test_schema.json",
+      "bytes": 1269556,
+      "sha256": "17c5b764d78c05522f1980fcb41d82add573f11de5d13004ae0b83bf46d9c43a",
+      "test_groups": 3,
+      "test_cases": 202
+    },
+    {
+      "suite_id": "Wycheproof-ML-KEM-1024-KeyGen-Seed",
+      "filename": "mlkem_1024_keygen_seed_test.json",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "upstream_relpath": "testvectors_v1/mlkem_1024_keygen_seed_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mlkem_1024_keygen_seed_test.json",
+      "algorithm": "ML-KEM",
+      "schema": "mlkem_keygen_seed_test_schema.json",
+      "bytes": 980689,
+      "sha256": "cd9241bf5d65a78e005866ea2c660615c17f50caa9afc2b96fd1573cc65617b5",
+      "test_groups": 1,
+      "test_cases": 100
+    },
+    {
+      "suite_id": "Wycheproof-ML-KEM-1024-Encaps",
+      "filename": "mlkem_1024_encaps_test.json",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "upstream_relpath": "testvectors_v1/mlkem_1024_encaps_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mlkem_1024_encaps_test.json",
+      "algorithm": "ML-KEM",
+      "schema": "mlkem_encaps_test_schema.json",
+      "bytes": 1323251,
+      "sha256": "da41e8daf57e40a6b334a722e3f56067817352f5583fdb2434da1a2cd611358e",
+      "test_groups": 2,
+      "test_cases": 269
+    },
+    {
+      "suite_id": "Wycheproof-ML-KEM-1024-SemiExpanded-Decaps",
+      "filename": "mlkem_1024_semi_expanded_decaps_test.json",
+      "family": "mlkem1024",
+      "case_study": "mlkem1024-case-study",
+      "upstream_relpath": "testvectors_v1/mlkem_1024_semi_expanded_decaps_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mlkem_1024_semi_expanded_decaps_test.json",
+      "algorithm": "ML-KEM",
+      "schema": "mlkem_semi_expanded_decaps_test_schema.json",
+      "bytes": 117386,
+      "sha256": "a4a7c88152df3d8d4b3f33aad584167dfaff67195cfde08aac4b981030b4d05c",
+      "test_groups": 2,
+      "test_cases": 9
+    },
+    {
+      "suite_id": "Wycheproof-ML-DSA-87-Verify",
+      "filename": "mldsa_87_verify_test.json",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "upstream_relpath": "testvectors_v1/mldsa_87_verify_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mldsa_87_verify_test.json",
+      "algorithm": "ML-DSA-87",
+      "schema": "mldsa_verify_schema.json",
+      "bytes": 2590324,
+      "sha256": "54adffe10f6dad7941ffd97f77ad4e5c85cb3a54d44cf5ce1c95cb1757b9ba14",
+      "test_groups": 26,
+      "test_cases": 241
+    },
+    {
+      "suite_id": "Wycheproof-ML-DSA-87-Sign-Seed",
+      "filename": "mldsa_87_sign_seed_test.json",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "upstream_relpath": "testvectors_v1/mldsa_87_sign_seed_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mldsa_87_sign_seed_test.json",
+      "algorithm": "ML-DSA-87",
+      "schema": "mldsa_sign_seed_schema.json",
+      "bytes": 1114925,
+      "sha256": "6e801c2916fee64e71cd845928513726cdbfe688ef41be4544e472e4d8742c8e",
+      "test_groups": 42,
+      "test_cases": 96
+    },
+    {
+      "suite_id": "Wycheproof-ML-DSA-87-Sign-NoSeed",
+      "filename": "mldsa_87_sign_noseed_test.json",
+      "family": "mldsa87",
+      "case_study": "mldsa87-case-study",
+      "upstream_relpath": "testvectors_v1/mldsa_87_sign_noseed_test.json",
+      "url": "https://raw.githubusercontent.com/C2SP/wycheproof/cb2308fa39a7451e03405ef4796d62dc9924d82d/testvectors_v1/mldsa_87_sign_noseed_test.json",
+      "algorithm": "ML-DSA-87",
+      "schema": "mldsa_sign_noseed_schema.json",
+      "bytes": 964790,
+      "sha256": "911e90bfc5a40e1ebed21580c079bb5e7233e6bd87a35fa285af5870ecfb79ad",
+      "test_groups": 23,
+      "test_cases": 69
+    }
+  ],
+  "acvp_hkdf_suites": [
+    {
+      "suite_id": "KDA-HKDF-Sp800-56Cr1",
+      "family": "hkdf_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 200,
+      "test_cases": 1000,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "KDA-HKDF-Sp800-56Cr1/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KDA-HKDF-Sp800-56Cr1/prompt.json",
+          "bytes": 8299735,
+          "sha256": "d85c7175ec3dcb69fef730b2666db6c2c4d16d36770a9ce4b0832c700a06b8ef",
+          "test_groups": 200,
+          "test_cases": 1000
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "KDA-HKDF-Sp800-56Cr1/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KDA-HKDF-Sp800-56Cr1/expectedResults.json",
+          "bytes": 207711,
+          "sha256": "9aaf0ba46f7a307d08075ce97a2b39598451824699155d097e7e123fdba0aad6",
+          "test_groups": 200,
+          "test_cases": 1000
+        }
+      }
+    },
+    {
+      "suite_id": "KDA-HKDF-Sp800-56Cr2",
+      "family": "hkdf_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 400,
+      "test_cases": 2000,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "KDA-HKDF-Sp800-56Cr2/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KDA-HKDF-Sp800-56Cr2/prompt.json",
+          "bytes": 21522978,
+          "sha256": "2d27b1b69549f383b7583700f7e0622b33debb254db37bf83eb524102a1e3d9c",
+          "test_groups": 400,
+          "test_cases": 2000
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "KDA-HKDF-Sp800-56Cr2/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/KDA-HKDF-Sp800-56Cr2/expectedResults.json",
+          "bytes": 704731,
+          "sha256": "de35a4b7b3bc795b9c1b7bba4a28407bcfe2941568d097eadf9de57ff2e76395",
+          "test_groups": 400,
+          "test_cases": 2000
+        }
+      }
+    },
+    {
+      "suite_id": "TLS-v1.3-KDF-RFC8446",
+      "family": "tls13_hkdf_sha384",
+      "case_study": "sha3-kdf-case-study",
+      "test_groups": 10,
+      "test_cases": 250,
+      "files": {
+        "prompt.json": {
+          "upstream_relpath": "TLS-v1.3-KDF-RFC8446/prompt.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/TLS-v1.3-KDF-RFC8446/prompt.json",
+          "bytes": 143417,
+          "sha256": "f880968bb69ec830b07c3e7434039ebd7b4201a8e9794e644618e755462fb1f5",
+          "test_groups": 10,
+          "test_cases": 250
+        },
+        "expectedResults.json": {
+          "upstream_relpath": "TLS-v1.3-KDF-RFC8446/expectedResults.json",
+          "url": "https://raw.githubusercontent.com/usnistgov/ACVP-Server/c719d09ba78c58c8a2083f0967c23fafb2e088bc/gen-val/json-files/TLS-v1.3-KDF-RFC8446/expectedResults.json",
+          "bytes": 259060,
+          "sha256": "d87c8889a4d4151ddc5f4048f46c53e3c11d8f69378a29b44b4f6fd875f2cdc9",
+          "test_groups": 10,
+          "test_cases": 250
+        }
+      }
+    }
+  ]
+}

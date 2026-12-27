@@ -3,6 +3,7 @@
  *   - SHAKE128 / SHAKE256 (AFT, VOT, MCT)
  *   - SHA-384 (AFT, MCT, LDT)
  *   - HMAC-SHA-384 (AFT)
+ *   - HKDF-SHA-384 (Extract, Expand, One-Shot; RFC 5869 / SP 800-56C / TLS 1.3)
  *
  * Line protocol (stdin -> stdout, flushed per line, exit 0 on EOF):
  *   SHA3_256 <msg> -> OK <md32_hex>
@@ -12,6 +13,9 @@
  *   SHAKE256 <out_bytes> <msg> -> OK <md_hex>
  *   SHA384 <msg> -> OK <md48_hex>
  *   HMAC_SHA384 <key> <msg> -> OK <mac48_hex>
+ *   HKDF_EXTRACT <salt> <ikm> -> OK <prk48_hex> | ERR <reason>
+ *   HKDF_EXPAND <prk48> <info> <okm_len> -> OK <okm_hex> | ERR <reason>
+ *   HKDF_SHA384 <salt> <ikm> <info> <okm_len> -> OK <okm_hex> | ERR <reason>
  *   SHA3_MCT <256|384|512> <seed> -> OK <md0> ... <md99>
  *   SHAKE_MCT <128|256> <min_out_bytes> <max_out_bytes> <seed>
  *     -> OK <bits0>:<md0> ... <bits99>:<md99>
@@ -209,6 +213,189 @@ static void handle_hmac_sha384(char **tokens, size_t ntok) {
 
   free(key);
   free(msg);
+}
+
+static void handle_hkdf_extract(char **tokens, size_t ntok) {
+  uint8_t *salt = NULL;
+  uint8_t *ikm = NULL;
+  size_t salt_len = 0U;
+  size_t ikm_len = 0U;
+  uint8_t prk[SHA384_DIGEST_LEN];
+
+  if (ntok != 3U) {
+    printf("ERR bad_arity\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(tokens[1], &salt, &salt_len) != 0) {
+    printf("ERR bad_salt\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(tokens[2], &ikm, &ikm_len) != 0) {
+    free(salt);
+    printf("ERR bad_ikm\n");
+    return;
+  }
+  if (salt_len > (size_t)UINT32_MAX || ikm_len > (size_t)UINT32_MAX) {
+    free(salt);
+    free(ikm);
+    printf("ERR len_overflow\n");
+    return;
+  }
+
+  hkdf_sha384_extract(acvp_nonnull_read(salt, salt_len), (uint32_t)salt_len,
+                      acvp_nonnull_read(ikm, ikm_len), (uint32_t)ikm_len,
+                      prk);
+
+  printf("OK ");
+  acvp_print_hex(prk, (size_t)SHA384_DIGEST_LEN);
+  putchar('\n');
+
+  free(salt);
+  free(ikm);
+}
+
+static void handle_hkdf_expand(char **tokens, size_t ntok) {
+  uint8_t prk[SHA384_DIGEST_LEN];
+  uint8_t *info = NULL;
+  uint8_t *okm = NULL;
+  size_t info_len = 0U;
+  uint64_t okm_len_u64 = 0ULL;
+  size_t alloc_len = 0U;
+  int rc;
+
+  if (ntok != 4U) {
+    printf("ERR bad_arity\n");
+    return;
+  }
+  if (acvp_hex_decode_exact(tokens[1], prk, (size_t)SHA384_DIGEST_LEN) != 0) {
+    printf("ERR bad_prk\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(tokens[2], &info, &info_len) != 0) {
+    printf("ERR bad_info\n");
+    return;
+  }
+  if (acvp_parse_u64(tokens[3], &okm_len_u64) != 0) {
+    free(info);
+    printf("ERR bad_okm_len\n");
+    return;
+  }
+  if (info_len > (size_t)UINT32_MAX) {
+    free(info);
+    printf("ERR len_overflow\n");
+    return;
+  }
+  if (okm_len_u64 > (uint64_t)UINT32_MAX) {
+    free(info);
+    printf("ERR okm_too_large\n");
+    return;
+  }
+  if (okm_len_u64 > 0ULL && okm_len_u64 <= (uint64_t)HKDF_MAX_OKM_LEN) {
+    alloc_len = (size_t)okm_len_u64;
+    okm = (uint8_t *)malloc(alloc_len);
+    if (okm == NULL) {
+      free(info);
+      printf("ERR oom\n");
+      return;
+    }
+  }
+
+  rc = hkdf_sha384_expand(prk,
+                          acvp_nonnull_read(info, info_len), (uint32_t)info_len,
+                          acvp_nonnull_write(okm, alloc_len), (uint32_t)okm_len_u64);
+  if (rc != 0) {
+    printf("ERR okm_too_large\n");
+  } else {
+    printf("OK ");
+    acvp_print_hex(okm, alloc_len);
+    putchar('\n');
+  }
+
+  free(info);
+  free(okm);
+}
+
+static void handle_hkdf_sha384(char **tokens, size_t ntok) {
+  uint8_t *salt = NULL;
+  uint8_t *ikm = NULL;
+  uint8_t *info = NULL;
+  uint8_t *okm = NULL;
+  size_t salt_len = 0U;
+  size_t ikm_len = 0U;
+  size_t info_len = 0U;
+  uint64_t okm_len_u64 = 0ULL;
+  size_t alloc_len = 0U;
+  int rc;
+
+  if (ntok != 5U) {
+    printf("ERR bad_arity\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(tokens[1], &salt, &salt_len) != 0) {
+    printf("ERR bad_salt\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(tokens[2], &ikm, &ikm_len) != 0) {
+    free(salt);
+    printf("ERR bad_ikm\n");
+    return;
+  }
+  if (acvp_hex_decode_alloc(tokens[3], &info, &info_len) != 0) {
+    free(salt);
+    free(ikm);
+    printf("ERR bad_info\n");
+    return;
+  }
+  if (acvp_parse_u64(tokens[4], &okm_len_u64) != 0) {
+    free(salt);
+    free(ikm);
+    free(info);
+    printf("ERR bad_okm_len\n");
+    return;
+  }
+  if (salt_len > (size_t)UINT32_MAX || ikm_len > (size_t)UINT32_MAX ||
+      info_len > (size_t)UINT32_MAX) {
+    free(salt);
+    free(ikm);
+    free(info);
+    printf("ERR len_overflow\n");
+    return;
+  }
+  if (okm_len_u64 > (uint64_t)UINT32_MAX) {
+    free(salt);
+    free(ikm);
+    free(info);
+    printf("ERR okm_too_large\n");
+    return;
+  }
+  if (okm_len_u64 > 0ULL && okm_len_u64 <= (uint64_t)HKDF_MAX_OKM_LEN) {
+    alloc_len = (size_t)okm_len_u64;
+    okm = (uint8_t *)malloc(alloc_len);
+    if (okm == NULL) {
+      free(salt);
+      free(ikm);
+      free(info);
+      printf("ERR oom\n");
+      return;
+    }
+  }
+
+  rc = hkdf_sha384(acvp_nonnull_read(salt, salt_len), (uint32_t)salt_len,
+                   acvp_nonnull_read(ikm, ikm_len), (uint32_t)ikm_len,
+                   acvp_nonnull_read(info, info_len), (uint32_t)info_len,
+                   acvp_nonnull_write(okm, alloc_len), (uint32_t)okm_len_u64);
+  if (rc != 0) {
+    printf("ERR okm_too_large\n");
+  } else {
+    printf("OK ");
+    acvp_print_hex(okm, alloc_len);
+    putchar('\n');
+  }
+
+  free(salt);
+  free(ikm);
+  free(info);
+  free(okm);
 }
 
 static void handle_sha3_mct(char **tokens, size_t ntok) {
@@ -512,8 +699,6 @@ int main(void) {
   char *tokens[16];
   long nread;
 
-  (void)acvp_nonnull_write;
-
   while ((nread = acvp_read_line(stdin, &line_buf, &line_cap)) >= 0L) {
     size_t ntok = acvp_split_tokens(line_buf, tokens, 16U);
     if (ntok == 0U) {
@@ -534,6 +719,12 @@ int main(void) {
       handle_sha384(tokens, ntok);
     } else if (strcmp(tokens[0], "HMAC_SHA384") == 0) {
       handle_hmac_sha384(tokens, ntok);
+    } else if (strcmp(tokens[0], "HKDF_EXTRACT") == 0) {
+      handle_hkdf_extract(tokens, ntok);
+    } else if (strcmp(tokens[0], "HKDF_EXPAND") == 0) {
+      handle_hkdf_expand(tokens, ntok);
+    } else if (strcmp(tokens[0], "HKDF_SHA384") == 0) {
+      handle_hkdf_sha384(tokens, ntok);
     } else if (strcmp(tokens[0], "SHA3_MCT") == 0) {
       handle_sha3_mct(tokens, ntok);
     } else if (strcmp(tokens[0], "SHAKE_MCT") == 0) {
