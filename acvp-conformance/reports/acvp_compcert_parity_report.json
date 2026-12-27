@@ -1,0 +1,1061 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "generated_utc": "2026-12-27T17:56:34Z",
+  "manifest_sha256": "518ab6f670454af912d5fd7ef50195afa0ad1362a61c68af4edc98f454c1a566",
+  "environment": {
+    "platform": "Linux-7.0.14-linuxkit-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python_version": "3.14.10"
+  },
+  "toolchains": {
+    "gcc_asan_ubsan": {
+      "id": "gcc_asan_ubsan",
+      "target": "x86_64-linux",
+      "compiler": "gcc",
+      "compiler_version": "gcc (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined"
+      ],
+      "exec_prefix": [],
+      "env_overrides": {
+        "ASAN_OPTIONS": "detect_leaks=1:abort_on_error=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"
+      },
+      "binaries": {
+        "acvp_runner_aes_gcm": {
+          "binary_sha256": "2539ef99e01d0faf20041c23d4af7a3f9f96936ab1e6ba5c06ad18cce6ad3ae5",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 6.72,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_aes_gcm.c",
+            "aes256-gcm-case-study/c/aes256_block.c",
+            "aes256-gcm-case-study/c/ghash_gf128.c",
+            "aes256-gcm-case-study/c/aes256_gcm.c",
+            "aes128-case-study/c/aes128.c"
+          ]
+        },
+        "acvp_runner_sha3_kdf": {
+          "binary_sha256": "fc07fcc3bf0f80c832702a40bb865c020f639c9124e2321ef597cea3231b0d56",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 2.356,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_sha3_kdf.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c",
+            "sha3-kdf-case-study/c/hmac_hkdf.c"
+          ]
+        },
+        "acvp_runner_p384": {
+          "binary_sha256": "6f1a561724102537b9d718ed06fb40b3011bc8633009be06e6aff713415aedd8",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 4.309,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_p384.c",
+            "p384-case-study/c/p384_field.c",
+            "p384-case-study/c/p384_scalar.c",
+            "p384-case-study/c/p384_curve.c",
+            "p384-case-study/c/p384_ecdsa.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c"
+          ]
+        },
+        "acvp_runner_mlkem1024": {
+          "binary_sha256": "2227043c33075ae1b031ba058328d817ba89256e43a995461bb2fa50908f8483",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 2.29,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mlkem1024.c",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c",
+            "mlkem1024-case-study/c/mlkem1024_pke.c",
+            "mlkem1024-case-study/c/mlkem1024_kem.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        },
+        "acvp_runner_mldsa87": {
+          "binary_sha256": "2bcd7c40698b0efcdfb40425a74121acbc3ab7d750616b8156ab2c0fa5407cc6",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 2.942,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mldsa87.c",
+            "mldsa87-case-study/c/mldsa87_ntt.c",
+            "mldsa87-case-study/c/mldsa87_codec.c",
+            "mldsa87-case-study/c/mldsa87_keygen.c",
+            "mldsa87-case-study/c/mldsa87_sign.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        }
+      }
+    },
+    "compcert_x86_64": {
+      "id": "compcert_x86_64",
+      "target": "x86_64-linux",
+      "compiler": "ccomp",
+      "compiler_version": "The CompCert C verified compiler, version 3.17",
+      "flags": [
+        "-fstruct-passing",
+        "-O2"
+      ],
+      "exec_prefix": [],
+      "env_overrides": {},
+      "binaries": {
+        "acvp_runner_aes_gcm": {
+          "binary_sha256": "a310a433cf63a29d4301f75cda7cc88a537fde44d330d9137fa374ca530b5426",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 2.626,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_aes_gcm.c",
+            "aes256-gcm-case-study/c/aes256_block.c",
+            "aes256-gcm-case-study/c/ghash_gf128.c",
+            "aes256-gcm-case-study/c/aes256_gcm.c",
+            "aes128-case-study/c/aes128.c"
+          ]
+        },
+        "acvp_runner_sha3_kdf": {
+          "binary_sha256": "9cda293bf04a793f17c02e30daf0977eeec234dadc82f84022b0c938b6ea1214",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 1.709,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_sha3_kdf.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c",
+            "sha3-kdf-case-study/c/hmac_hkdf.c"
+          ]
+        },
+        "acvp_runner_p384": {
+          "binary_sha256": "7d0113dd02d75f4b64d653d29461bb6ade079ad83ea6002f3a18ce36667aca72",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 2.858,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_p384.c",
+            "p384-case-study/c/p384_field.c",
+            "p384-case-study/c/p384_scalar.c",
+            "p384-case-study/c/p384_curve.c",
+            "p384-case-study/c/p384_ecdsa.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c"
+          ]
+        },
+        "acvp_runner_mlkem1024": {
+          "binary_sha256": "23c551d1c9569793e38de74ca47b8568bf5b0d29d111fa8a59f324a8e9d95937",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 12.737,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mlkem1024.c",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c",
+            "mlkem1024-case-study/c/mlkem1024_pke.c",
+            "mlkem1024-case-study/c/mlkem1024_kem.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        },
+        "acvp_runner_mldsa87": {
+          "binary_sha256": "fe87c55020d08c9e494280249b8c17ce19c49dacea62f5015ac4e57ae47a5028",
+          "elf_expected": "EM_X86_64",
+          "elf_machine": "Advanced Micro Devices X86-64",
+          "elf_verified": true,
+          "compile_seconds": 1.688,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mldsa87.c",
+            "mldsa87-case-study/c/mldsa87_ntt.c",
+            "mldsa87-case-study/c/mldsa87_codec.c",
+            "mldsa87-case-study/c/mldsa87_keygen.c",
+            "mldsa87-case-study/c/mldsa87_sign.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        }
+      }
+    },
+    "compcert_aarch64": {
+      "id": "compcert_aarch64",
+      "target": "aarch64-linux",
+      "compiler": "ccomp-aarch64",
+      "compiler_version": "The CompCert C verified compiler, version 3.17",
+      "flags": [
+        "-fstruct-passing",
+        "-O2"
+      ],
+      "exec_prefix": [
+        "qemu-aarch64",
+        "-L",
+        "/usr/aarch64-linux-gnu"
+      ],
+      "env_overrides": {},
+      "binaries": {
+        "acvp_runner_aes_gcm": {
+          "binary_sha256": "4f37071a770d1792e5f985cfe7d08f1d09110014add5ba2064990948d2790d68",
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "compile_seconds": 3.139,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_aes_gcm.c",
+            "aes256-gcm-case-study/c/aes256_block.c",
+            "aes256-gcm-case-study/c/ghash_gf128.c",
+            "aes256-gcm-case-study/c/aes256_gcm.c",
+            "aes128-case-study/c/aes128.c"
+          ]
+        },
+        "acvp_runner_sha3_kdf": {
+          "binary_sha256": "a100f962e981d54de09b5490a5568531867ae786a1c6b6d76bcd22cdd46fbe11",
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "compile_seconds": 1.384,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_sha3_kdf.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c",
+            "sha3-kdf-case-study/c/hmac_hkdf.c"
+          ]
+        },
+        "acvp_runner_p384": {
+          "binary_sha256": "ebbd51959a2f71df5f370b955079dbf0b79e68d5b07ca1689bdf15deb949192f",
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "compile_seconds": 7.625,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_p384.c",
+            "p384-case-study/c/p384_field.c",
+            "p384-case-study/c/p384_scalar.c",
+            "p384-case-study/c/p384_curve.c",
+            "p384-case-study/c/p384_ecdsa.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c"
+          ]
+        },
+        "acvp_runner_mlkem1024": {
+          "binary_sha256": "f7ff5d3107c84784c670686c6fa3d080bbd31af97740a5f609d40e242bb609ef",
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "compile_seconds": 18.506,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mlkem1024.c",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c",
+            "mlkem1024-case-study/c/mlkem1024_pke.c",
+            "mlkem1024-case-study/c/mlkem1024_kem.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        },
+        "acvp_runner_mldsa87": {
+          "binary_sha256": "1a237f6a3190c5b83939a7ba128fc30b94550f14d056c62a4e24afbbfa88a03a",
+          "elf_expected": "EM_AARCH64",
+          "elf_machine": "AArch64",
+          "elf_verified": true,
+          "compile_seconds": 2.053,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mldsa87.c",
+            "mldsa87-case-study/c/mldsa87_ntt.c",
+            "mldsa87-case-study/c/mldsa87_codec.c",
+            "mldsa87-case-study/c/mldsa87_keygen.c",
+            "mldsa87-case-study/c/mldsa87_sign.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        }
+      }
+    },
+    "compcert_riscv64": {
+      "id": "compcert_riscv64",
+      "target": "riscv64-linux",
+      "compiler": "ccomp-riscv64",
+      "compiler_version": "The CompCert C verified compiler, version 3.17",
+      "flags": [
+        "-fstruct-passing",
+        "-O2"
+      ],
+      "exec_prefix": [
+        "qemu-riscv64",
+        "-L",
+        "/usr/riscv64-linux-gnu"
+      ],
+      "env_overrides": {},
+      "binaries": {
+        "acvp_runner_aes_gcm": {
+          "binary_sha256": "42440ba7e0ae55b3cbc33a298d4362d5bedb5cd3ccb439093ba7fcc5e26b1575",
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "compile_seconds": 1.343,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_aes_gcm.c",
+            "aes256-gcm-case-study/c/aes256_block.c",
+            "aes256-gcm-case-study/c/ghash_gf128.c",
+            "aes256-gcm-case-study/c/aes256_gcm.c",
+            "aes128-case-study/c/aes128.c"
+          ]
+        },
+        "acvp_runner_sha3_kdf": {
+          "binary_sha256": "9ebab5e5c850888e1303ae2274a8a66b1db4b6fc943c9ec84cc5096c8159ec42",
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "compile_seconds": 0.796,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_sha3_kdf.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c",
+            "sha3-kdf-case-study/c/hmac_hkdf.c"
+          ]
+        },
+        "acvp_runner_p384": {
+          "binary_sha256": "893a3352edf83ef9d71110d8ef4e7e29a676db8a0c7a7689a52d776ac6ea1594",
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "compile_seconds": 0.918,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_p384.c",
+            "p384-case-study/c/p384_field.c",
+            "p384-case-study/c/p384_scalar.c",
+            "p384-case-study/c/p384_curve.c",
+            "p384-case-study/c/p384_ecdsa.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c",
+            "sha3-kdf-case-study/c/sha384_core.c"
+          ]
+        },
+        "acvp_runner_mlkem1024": {
+          "binary_sha256": "d6988f60b4c8a305025cc22553b340300e5f904628d7e88183576649df447801",
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "compile_seconds": 8.631,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mlkem1024.c",
+            "mlkem1024-case-study/c/mlkem1024_ntt.c",
+            "mlkem1024-case-study/c/mlkem1024_codec.c",
+            "mlkem1024-case-study/c/mlkem1024_pke.c",
+            "mlkem1024-case-study/c/mlkem1024_kem.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        },
+        "acvp_runner_mldsa87": {
+          "binary_sha256": "8e59eed638d2ed99ba85dec6717f520652961984ba9f8022969904ba8607f735",
+          "elf_expected": "EM_RISCV",
+          "elf_machine": "RISC-V",
+          "elf_verified": true,
+          "compile_seconds": 1.318,
+          "sources": [
+            "acvp-conformance/c/acvp_runner_mldsa87.c",
+            "mldsa87-case-study/c/mldsa87_ntt.c",
+            "mldsa87-case-study/c/mldsa87_codec.c",
+            "mldsa87-case-study/c/mldsa87_keygen.c",
+            "mldsa87-case-study/c/mldsa87_sign.c",
+            "sha3-kdf-case-study/c/sha3_keccak.c"
+          ]
+        }
+      }
+    }
+  },
+  "full_corpus_parity": {
+    "reference_toolchain": "gcc_asan_ubsan",
+    "target_toolchain": "compcert_x86_64",
+    "suites_compared": 25,
+    "suites_bit_exact": 25,
+    "all_bit_exact": true,
+    "reference_overall_verdict_digest": "20c9a7d6bbfef58ecc448fe6e87887c91135d046671e9aea664a4b7fe76daee7",
+    "target_overall_verdict_digest": "20c9a7d6bbfef58ecc448fe6e87887c91135d046671e9aea664a4b7fe76daee7",
+    "per_suite": [
+      {
+        "suite_id": "ACVP-AES-GCM-1.0",
+        "runner": "acvp_runner_aes_gcm",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 0,
+          "executed_failed": 0,
+          "skipped_total": 60,
+          "verdict_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.0001,
+          "vectors_per_second": 0.0
+        },
+        "compcert_x86_64": {
+          "executed_passed": 0,
+          "executed_failed": 0,
+          "skipped_total": 60,
+          "verdict_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "elapsed_seconds": 0.0001,
+          "vectors_per_second": 0.0
+        }
+      },
+      {
+        "suite_id": "ACVP-AES-ECB-1.0",
+        "runner": "acvp_runner_aes_gcm",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 1422,
+          "executed_failed": 0,
+          "skipped_total": 722,
+          "verdict_digest": "1e6280325067ad31cf608402f4c86f668d3991330da3cf2a400bfbd5ddb66137",
+          "elapsed_seconds": 8.1886,
+          "vectors_per_second": 173.66
+        },
+        "compcert_x86_64": {
+          "executed_passed": 1422,
+          "executed_failed": 0,
+          "skipped_total": 722,
+          "verdict_digest": "1e6280325067ad31cf608402f4c86f668d3991330da3cf2a400bfbd5ddb66137",
+          "elapsed_seconds": 31.3223,
+          "vectors_per_second": 45.4
+        }
+      },
+      {
+        "suite_id": "SHA3-256-2.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 153,
+          "executed_failed": 0,
+          "skipped_total": 1046,
+          "verdict_digest": "6900ffe844955a2ce9ec497a8812a5528d1445e1066cf5aeba9b97bccd6c5118",
+          "elapsed_seconds": 98.3271,
+          "vectors_per_second": 1.56
+        },
+        "compcert_x86_64": {
+          "executed_passed": 153,
+          "executed_failed": 0,
+          "skipped_total": 1046,
+          "verdict_digest": "6900ffe844955a2ce9ec497a8812a5528d1445e1066cf5aeba9b97bccd6c5118",
+          "elapsed_seconds": 48.8069,
+          "vectors_per_second": 3.13
+        }
+      },
+      {
+        "suite_id": "SHA3-384-2.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 120,
+          "executed_failed": 0,
+          "skipped_total": 823,
+          "verdict_digest": "39d174dda60afbe2ba779da132507067318363ef8453eb4cd4efe11afb8bbf1b",
+          "elapsed_seconds": 123.6606,
+          "vectors_per_second": 0.97
+        },
+        "compcert_x86_64": {
+          "executed_passed": 120,
+          "executed_failed": 0,
+          "skipped_total": 823,
+          "verdict_digest": "39d174dda60afbe2ba779da132507067318363ef8453eb4cd4efe11afb8bbf1b",
+          "elapsed_seconds": 60.5149,
+          "vectors_per_second": 1.98
+        }
+      },
+      {
+        "suite_id": "SHA3-512-2.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 88,
+          "executed_failed": 0,
+          "skipped_total": 599,
+          "verdict_digest": "47e517d88aedd0499cc2f80f3b7f5e7783e42d95ffaa1a79533bd43c5c7517a9",
+          "elapsed_seconds": 177.1612,
+          "vectors_per_second": 0.5
+        },
+        "compcert_x86_64": {
+          "executed_passed": 88,
+          "executed_failed": 0,
+          "skipped_total": 599,
+          "verdict_digest": "47e517d88aedd0499cc2f80f3b7f5e7783e42d95ffaa1a79533bd43c5c7517a9",
+          "elapsed_seconds": 91.7142,
+          "vectors_per_second": 0.96
+        }
+      },
+      {
+        "suite_id": "SHAKE-128-1.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 237,
+          "executed_failed": 0,
+          "skipped_total": 1668,
+          "verdict_digest": "2206a7d7ac8b77a70f1efde3a5252eb6c2efdcb609d768e206e1e2cf70c123b7",
+          "elapsed_seconds": 2.5548,
+          "vectors_per_second": 92.77
+        },
+        "compcert_x86_64": {
+          "executed_passed": 237,
+          "executed_failed": 0,
+          "skipped_total": 1668,
+          "verdict_digest": "2206a7d7ac8b77a70f1efde3a5252eb6c2efdcb609d768e206e1e2cf70c123b7",
+          "elapsed_seconds": 1.4381,
+          "vectors_per_second": 164.8
+        }
+      },
+      {
+        "suite_id": "SHAKE-256-1.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 211,
+          "executed_failed": 0,
+          "skipped_total": 1450,
+          "verdict_digest": "1533032256a2a89063b959ebee3f7fe72f2a14274ceebecd952dd3cf5d777202",
+          "elapsed_seconds": 3.0888,
+          "vectors_per_second": 68.31
+        },
+        "compcert_x86_64": {
+          "executed_passed": 211,
+          "executed_failed": 0,
+          "skipped_total": 1450,
+          "verdict_digest": "1533032256a2a89063b959ebee3f7fe72f2a14274ceebecd952dd3cf5d777202",
+          "elapsed_seconds": 1.4956,
+          "vectors_per_second": 141.08
+        }
+      },
+      {
+        "suite_id": "SHAKE-128-FIPS202",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 269,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "be54a32e9477c543a9fce914b105661bed377f32056160eb123d308ab1747bd9",
+          "elapsed_seconds": 0.073,
+          "vectors_per_second": 3687.39
+        },
+        "compcert_x86_64": {
+          "executed_passed": 269,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "be54a32e9477c543a9fce914b105661bed377f32056160eb123d308ab1747bd9",
+          "elapsed_seconds": 0.0648,
+          "vectors_per_second": 4153.19
+        }
+      },
+      {
+        "suite_id": "SHAKE-256-FIPS202",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 41,
+          "executed_failed": 0,
+          "skipped_total": 196,
+          "verdict_digest": "cc915320e167603f6400642d3b030be15b744bbe3723795937fe4bd86452121e",
+          "elapsed_seconds": 0.0228,
+          "vectors_per_second": 1797.91
+        },
+        "compcert_x86_64": {
+          "executed_passed": 41,
+          "executed_failed": 0,
+          "skipped_total": 196,
+          "verdict_digest": "cc915320e167603f6400642d3b030be15b744bbe3723795937fe4bd86452121e",
+          "elapsed_seconds": 0.0189,
+          "vectors_per_second": 2164.51
+        }
+      },
+      {
+        "suite_id": "SHA2-384-1.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 134,
+          "executed_failed": 0,
+          "skipped_total": 895,
+          "verdict_digest": "f032522c10073b4928227206d365c36864ac97f9dee628b48e757b675e7a1e65",
+          "elapsed_seconds": 15.3254,
+          "vectors_per_second": 8.74
+        },
+        "compcert_x86_64": {
+          "executed_passed": 134,
+          "executed_failed": 0,
+          "skipped_total": 895,
+          "verdict_digest": "f032522c10073b4928227206d365c36864ac97f9dee628b48e757b675e7a1e65",
+          "elapsed_seconds": 15.2009,
+          "vectors_per_second": 8.82
+        }
+      },
+      {
+        "suite_id": "HMAC-SHA2-384-1.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 975,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "0623fe466f3b533f09b4ab364eb54b119ce7026cd031ef4a31be5ecc047871da",
+          "elapsed_seconds": 0.0964,
+          "vectors_per_second": 10113.87
+        },
+        "compcert_x86_64": {
+          "executed_passed": 975,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "0623fe466f3b533f09b4ab364eb54b119ce7026cd031ef4a31be5ecc047871da",
+          "elapsed_seconds": 0.0457,
+          "vectors_per_second": 21341.8
+        }
+      },
+      {
+        "suite_id": "HMAC-SHA2-384-2.0",
+        "runner": "acvp_runner_sha3_kdf",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 150,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "421a00c2b50db78ebfcfd8fc2ac29a21bb7fb9e51790cbedd30fffc53231db31",
+          "elapsed_seconds": 0.0319,
+          "vectors_per_second": 4704.08
+        },
+        "compcert_x86_64": {
+          "executed_passed": 150,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "421a00c2b50db78ebfcfd8fc2ac29a21bb7fb9e51790cbedd30fffc53231db31",
+          "elapsed_seconds": 0.0078,
+          "vectors_per_second": 19290.62
+        }
+      },
+      {
+        "suite_id": "ML-KEM-keyGen-FIPS203",
+        "runner": "acvp_runner_mlkem1024",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 25,
+          "executed_failed": 0,
+          "skipped_total": 50,
+          "verdict_digest": "252e135755b471cb0e28d006571136a312aa3697a47625f8942d16d8302d2fbe",
+          "elapsed_seconds": 0.6102,
+          "vectors_per_second": 40.97
+        },
+        "compcert_x86_64": {
+          "executed_passed": 25,
+          "executed_failed": 0,
+          "skipped_total": 50,
+          "verdict_digest": "252e135755b471cb0e28d006571136a312aa3697a47625f8942d16d8302d2fbe",
+          "elapsed_seconds": 1.3806,
+          "vectors_per_second": 18.11
+        }
+      },
+      {
+        "suite_id": "ML-KEM-encapDecap-FIPS203",
+        "runner": "acvp_runner_mlkem1024",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 55,
+          "executed_failed": 0,
+          "skipped_total": 110,
+          "verdict_digest": "73fc9489335d393608b5a3dcb25860bdf1728f3d1b9b8fcc6060c159ad10bf03",
+          "elapsed_seconds": 0.0506,
+          "vectors_per_second": 1086.7
+        },
+        "compcert_x86_64": {
+          "executed_passed": 55,
+          "executed_failed": 0,
+          "skipped_total": 110,
+          "verdict_digest": "73fc9489335d393608b5a3dcb25860bdf1728f3d1b9b8fcc6060c159ad10bf03",
+          "elapsed_seconds": 0.0735,
+          "vectors_per_second": 748.05
+        }
+      },
+      {
+        "suite_id": "ML-DSA-keyGen-FIPS204",
+        "runner": "acvp_runner_mldsa87",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 25,
+          "executed_failed": 0,
+          "skipped_total": 50,
+          "verdict_digest": "531a04f475510f22eb1f99cefdd5a319b58e655fc1278e829ad49126c6e8a222",
+          "elapsed_seconds": 0.5667,
+          "vectors_per_second": 44.11
+        },
+        "compcert_x86_64": {
+          "executed_passed": 25,
+          "executed_failed": 0,
+          "skipped_total": 50,
+          "verdict_digest": "531a04f475510f22eb1f99cefdd5a319b58e655fc1278e829ad49126c6e8a222",
+          "elapsed_seconds": 5.6374,
+          "vectors_per_second": 4.43
+        }
+      },
+      {
+        "suite_id": "ML-DSA-sigGen-FIPS204",
+        "runner": "acvp_runner_mldsa87",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 90,
+          "executed_failed": 0,
+          "skipped_total": 270,
+          "verdict_digest": "73b2382d07f0621ce567319182545f67bb744dcef164f1726d274e443fa8fd2e",
+          "elapsed_seconds": 1.1589,
+          "vectors_per_second": 77.66
+        },
+        "compcert_x86_64": {
+          "executed_passed": 90,
+          "executed_failed": 0,
+          "skipped_total": 270,
+          "verdict_digest": "73b2382d07f0621ce567319182545f67bb744dcef164f1726d274e443fa8fd2e",
+          "elapsed_seconds": 0.7706,
+          "vectors_per_second": 116.79
+        }
+      },
+      {
+        "suite_id": "ML-DSA-sigVer-FIPS204",
+        "runner": "acvp_runner_mldsa87",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 45,
+          "executed_failed": 0,
+          "skipped_total": 135,
+          "verdict_digest": "91c66603c7a9fed3e880f9ebfe4d26354be51c2881d93b5400ef4abfa7e83f12",
+          "elapsed_seconds": 0.3778,
+          "vectors_per_second": 119.11
+        },
+        "compcert_x86_64": {
+          "executed_passed": 45,
+          "executed_failed": 0,
+          "skipped_total": 135,
+          "verdict_digest": "91c66603c7a9fed3e880f9ebfe4d26354be51c2881d93b5400ef4abfa7e83f12",
+          "elapsed_seconds": 0.2121,
+          "vectors_per_second": 212.21
+        }
+      },
+      {
+        "suite_id": "ECDSA-KeyGen-FIPS186-5",
+        "runner": "acvp_runner_p384",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 6,
+          "executed_failed": 0,
+          "skipped_total": 66,
+          "verdict_digest": "03166ae3fc5a228257ef26ac537dc3ea984a60ffd40addee470e389025a09438",
+          "elapsed_seconds": 0.9344,
+          "vectors_per_second": 6.42
+        },
+        "compcert_x86_64": {
+          "executed_passed": 6,
+          "executed_failed": 0,
+          "skipped_total": 66,
+          "verdict_digest": "03166ae3fc5a228257ef26ac537dc3ea984a60ffd40addee470e389025a09438",
+          "elapsed_seconds": 0.6226,
+          "vectors_per_second": 9.64
+        }
+      },
+      {
+        "suite_id": "ECDSA-KeyVer-FIPS186-5",
+        "runner": "acvp_runner_p384",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 3,
+          "executed_failed": 0,
+          "skipped_total": 33,
+          "verdict_digest": "da6933897df2dd0638f9b18eb5516e56a1e8e7a4e473121c7e48eba4a68ce08d",
+          "elapsed_seconds": 0.0045,
+          "vectors_per_second": 673.11
+        },
+        "compcert_x86_64": {
+          "executed_passed": 3,
+          "executed_failed": 0,
+          "skipped_total": 33,
+          "verdict_digest": "da6933897df2dd0638f9b18eb5516e56a1e8e7a4e473121c7e48eba4a68ce08d",
+          "elapsed_seconds": 0.0003,
+          "vectors_per_second": 9088.15
+        }
+      },
+      {
+        "suite_id": "ECDSA-KeyVer-1.0",
+        "runner": "acvp_runner_p384",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 3,
+          "executed_failed": 0,
+          "skipped_total": 42,
+          "verdict_digest": "ea959c5ba2bfdfe123f1f2f29644cf10bc717486ef752c961896c17704781af0",
+          "elapsed_seconds": 0.0008,
+          "vectors_per_second": 3793.63
+        },
+        "compcert_x86_64": {
+          "executed_passed": 3,
+          "executed_failed": 0,
+          "skipped_total": 42,
+          "verdict_digest": "ea959c5ba2bfdfe123f1f2f29644cf10bc717486ef752c961896c17704781af0",
+          "elapsed_seconds": 0.0082,
+          "vectors_per_second": 367.9
+        }
+      },
+      {
+        "suite_id": "ECDSA-SigGen-FIPS186-5",
+        "runner": "acvp_runner_p384",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 60,
+          "executed_failed": 0,
+          "skipped_total": 2820,
+          "verdict_digest": "b6a07eb45dcb211dde4f9bd929d5c466ad044cd91a9d445b6a2ab437fd14d035",
+          "elapsed_seconds": 17.807,
+          "vectors_per_second": 3.37
+        },
+        "compcert_x86_64": {
+          "executed_passed": 60,
+          "executed_failed": 0,
+          "skipped_total": 2820,
+          "verdict_digest": "b6a07eb45dcb211dde4f9bd929d5c466ad044cd91a9d445b6a2ab437fd14d035",
+          "elapsed_seconds": 10.543,
+          "vectors_per_second": 5.69
+        }
+      },
+      {
+        "suite_id": "ECDSA-SigVer-FIPS186-5",
+        "runner": "acvp_runner_p384",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 28,
+          "executed_failed": 0,
+          "skipped_total": 168,
+          "verdict_digest": "c81470e0088b28ed35f5c0cc4560ac2b9387f81c87b2acca39e2bfe0ba827a34",
+          "elapsed_seconds": 1.0985,
+          "vectors_per_second": 25.49
+        },
+        "compcert_x86_64": {
+          "executed_passed": 28,
+          "executed_failed": 0,
+          "skipped_total": 168,
+          "verdict_digest": "c81470e0088b28ed35f5c0cc4560ac2b9387f81c87b2acca39e2bfe0ba827a34",
+          "elapsed_seconds": 0.5558,
+          "vectors_per_second": 50.38
+        }
+      },
+      {
+        "suite_id": "ECDSA-SigVer-1.0",
+        "runner": "acvp_runner_p384",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 28,
+          "executed_failed": 0,
+          "skipped_total": 2282,
+          "verdict_digest": "43b1d9250f5a96159ff4e3463bc5f8230fd3117784658f688f637a5a11aa3c00",
+          "elapsed_seconds": 1.0742,
+          "vectors_per_second": 26.06
+        },
+        "compcert_x86_64": {
+          "executed_passed": 28,
+          "executed_failed": 0,
+          "skipped_total": 2282,
+          "verdict_digest": "43b1d9250f5a96159ff4e3463bc5f8230fd3117784658f688f637a5a11aa3c00",
+          "elapsed_seconds": 0.627,
+          "vectors_per_second": 44.66
+        }
+      },
+      {
+        "suite_id": "CAVP-AES-256-GCM-Encrypt",
+        "runner": "acvp_runner_aes_gcm",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 7875,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "c578ea7019f31c1a8f5aa1443f77327370b0f57b895749bbcf91ae53c66fe426",
+          "elapsed_seconds": 1.7429,
+          "vectors_per_second": 4518.41
+        },
+        "compcert_x86_64": {
+          "executed_passed": 7875,
+          "executed_failed": 0,
+          "skipped_total": 0,
+          "verdict_digest": "c578ea7019f31c1a8f5aa1443f77327370b0f57b895749bbcf91ae53c66fe426",
+          "elapsed_seconds": 3.4074,
+          "vectors_per_second": 2311.12
+        }
+      },
+      {
+        "suite_id": "CAVP-AES-256-GCM-Decrypt",
+        "runner": "acvp_runner_aes_gcm",
+        "executed_passed_match": true,
+        "executed_failed_match": true,
+        "skipped_by_reason_match": true,
+        "verdict_digest_match": true,
+        "bit_exact": true,
+        "gcc_asan_ubsan": {
+          "executed_passed": 1125,
+          "executed_failed": 0,
+          "skipped_total": 6750,
+          "verdict_digest": "69063c851303ef44461f7ced1a02fcebfc9555c7626990735a5320c160fd24a3",
+          "elapsed_seconds": 0.1158,
+          "vectors_per_second": 9717.37
+        },
+        "compcert_x86_64": {
+          "executed_passed": 1125,
+          "executed_failed": 0,
+          "skipped_total": 6750,
+          "verdict_digest": "69063c851303ef44461f7ced1a02fcebfc9555c7626990735a5320c160fd24a3",
+          "elapsed_seconds": 0.3854,
+          "vectors_per_second": 2918.78
+        }
+      }
+    ]
+  },
+  "cross_arch_spotcheck": {
+    "status": "passed",
+    "total_spotcheck_vectors": 48,
+    "all_bit_exact": true,
+    "reference_spotcheck_digest": "a54f5a1154395eb8bdfcf19128d6d693c86a9faac1b9622a28947d1abbddea1a",
+    "runs": [
+      {
+        "toolchain_id": "gcc_asan_ubsan",
+        "target": "x86_64-linux",
+        "vectors_executed": 48,
+        "passed": 48,
+        "failed": 0,
+        "failures": [],
+        "spotcheck_digest": "a54f5a1154395eb8bdfcf19128d6d693c86a9faac1b9622a28947d1abbddea1a",
+        "elapsed_seconds": 10.321
+      },
+      {
+        "toolchain_id": "compcert_x86_64",
+        "target": "x86_64-linux",
+        "vectors_executed": 48,
+        "passed": 48,
+        "failed": 0,
+        "failures": [],
+        "spotcheck_digest": "a54f5a1154395eb8bdfcf19128d6d693c86a9faac1b9622a28947d1abbddea1a",
+        "elapsed_seconds": 0.558
+      },
+      {
+        "toolchain_id": "compcert_aarch64",
+        "target": "aarch64-linux",
+        "vectors_executed": 48,
+        "passed": 48,
+        "failed": 0,
+        "failures": [],
+        "spotcheck_digest": "a54f5a1154395eb8bdfcf19128d6d693c86a9faac1b9622a28947d1abbddea1a",
+        "elapsed_seconds": 1.81
+      },
+      {
+        "toolchain_id": "compcert_riscv64",
+        "target": "riscv64-linux",
+        "vectors_executed": 48,
+        "passed": 48,
+        "failed": 0,
+        "failures": [],
+        "spotcheck_digest": "a54f5a1154395eb8bdfcf19128d6d693c86a9faac1b9622a28947d1abbddea1a",
+        "elapsed_seconds": 1.8
+      }
+    ]
+  },
+  "elapsed_seconds": 877.845
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "file_count": 14,
+  "files": {
+    "ACVP_MANIFEST.json": {
+      "sha256": "518ab6f670454af912d5fd7ef50195afa0ad1362a61c68af4edc98f454c1a566",
+      "bytes": 27016
+    },
+    "c/acvp_hex_io.h": {
+      "sha256": "ebaba2f67df032e8ca137a4953ae7d0e3b3945ccda1796224cb9b6746e7a00ba",
+      "bytes": 5511
+    },
+    "c/acvp_runner_aes_gcm.c": {
+      "sha256": "44bde3cd7299c7f23b3545920aeb65b2a6539a27faa8b1596908481ae32b45ab",
+      "bytes": 12080
+    },
+    "c/acvp_runner_mldsa87.c": {
+      "sha256": "0299a52bb9a0369641ead7540eab6fac56895dfcf4025281b9b8dee617974ec0",
+      "bytes": 8732
+    },
+    "c/acvp_runner_mlkem1024.c": {
+      "sha256": "6c37f458850f8efd8ae0c122f297f4a4f9c896d69181a8fa76c673734b7f774e",
+      "bytes": 4333
+    },
+    "c/acvp_runner_p384.c": {
+      "sha256": "1c131527609269a97a48b522001d5c439c312e655ccb692af4bd76b1a7c63520",
+      "bytes": 14419
+    },
+    "c/acvp_runner_sha3_kdf.c": {
+      "sha256": "b95371832711be00375b0c493a6482e90fe6ec2ba62c1b82d2c118a7c2b43b95",
+      "bytes": 14208
+    },
+    "README.md": {
+      "sha256": "744a53a5acfef1939cbce67b1283ac74b886c289bc0313a46e24bae8d73256e2",
+      "bytes": 15796
+    },
+    "reports/acvp_compcert_parity_report.json": {
+      "sha256": "708561b948a0014129afd50d9e440820f9d9d5e186c5f720e59538b6089f4bae",
+      "bytes": 38917
+    },
+    "reports/acvp_conformance_report.json": {
+      "sha256": "325bd46eaadef917518eb40deed914dd3ad9e3bc78f9b56ee5fbb316559a3914",
+      "bytes": 39101
+    },
+    "scripts/fetch_acvp_corpus.py": {
+      "sha256": "a5d29e560b943f58ab21e813082087c28128d8d0f4556798bee02325d48c2590",
+      "bytes": 13753
+    },
+    "scripts/run_acvp_conformance.py": {
+      "sha256": "2911fc7f0b1dfd662e970d1acb1baa512fdfbea3c2804fe030e997aae620df74",
+      "bytes": 103311
+    },
+    "scripts/run_docker_conformance.py": {
+      "sha256": "9a03daaea0791a4cac18fbbebfabe3ad3d5b4d46a7c8b3a1e1f70d1a5a1819aa",
+      "bytes": 10004
+    },
+    "tests/test_acvp_conformance.py": {
+      "sha256": "13a76b616addda94ef98870d570fb9ebc79d6053a1dc97dae8d7b43781d0827b",
+      "bytes": 19012
+    }
+  }
+}

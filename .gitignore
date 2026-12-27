@@ -19,3 +19,5 @@ _build/
 *.a
 *.out
 msg.txt
+acvp-conformance/corpus_cache/
+acvp-conformance/build/

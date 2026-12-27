@@ -28,14 +28,15 @@ jobs:
         run: python -m pip install --disable-pip-version-check "pytest>=8.0,<10.0" pytest-xdist ruff==0.17.6 mypy==2.4.1
       - name: Ruff
         run: |
-          paths="aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests aes256-gcm-case-study/tests mldsa87-case-study/tests ccsds-sdls-ep-case-study/tests tls13-cnsa2-case-study/tests tls13-cnsa2-case-study/scripts anssi-x509-case-study/tests anssi-x509-case-study/scripts"
+          paths="aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests aes256-gcm-case-study/tests mldsa87-case-study/tests ccsds-sdls-ep-case-study/tests tls13-cnsa2-case-study/tests tls13-cnsa2-case-study/scripts anssi-x509-case-study/tests anssi-x509-case-study/scripts acvp-conformance/tests acvp-conformance/scripts"
           python -m ruff check $paths
           python -m ruff format --check $paths
       - name: Mypy
         run: |
-          python -m mypy aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests aes256-gcm-case-study/tests mldsa87-case-study/tests ccsds-sdls-ep-case-study/tests tls13-cnsa2-case-study/tests anssi-x509-case-study/tests
+          python -m mypy aes128-case-study/tests p384-case-study/tests sha3-kdf-case-study/tests mlkem1024-case-study/tests ecgdsa-case-study/tests secp384r1-mlkem1024-case-study/tests ccsds-rs255-case-study/tests aes256-gcm-case-study/tests mldsa87-case-study/tests ccsds-sdls-ep-case-study/tests tls13-cnsa2-case-study/tests anssi-x509-case-study/tests acvp-conformance/tests
           python -m mypy tls13-cnsa2-case-study/scripts
           python -m mypy anssi-x509-case-study/scripts
+          python -m mypy acvp-conformance/scripts
       - name: Host test suite
         env:
           PYTHONIOENCODING: utf-8

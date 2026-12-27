@@ -32,6 +32,16 @@ Every figure below is relayed from the committed JSON certification reports insi
 
 ---
 
+## NIST ACVP & CAVP Full Conformance Suite (`acvp-conformance`)
+
+In addition to per-case-study KATs, [acvp-conformance](./acvp-conformance/README.md) validates all six unmodified verified C99 cryptographic case studies (`aes256-gcm`, `aes128`, `sha3-kdf`, `p384`, `mlkem1024`, `mldsa87`) against **23 pinned official `usnistgov/ACVP-Server` (`v1.1.0.44`) JSON test suites** plus **2 official NIST CSRC CAVP SP 800-38D AES-256-GCM `.rsp` test suites** (covering AES-256-GCM, AES-128/256-ECB, SHA3-256/384/512, SHAKE-128/256, SHA-384, HMAC-SHA-384, ML-KEM-1024, ML-DSA-87, and ECDSA P-384):
+
+- **Total upstream vectors audited:** `33,403` across `1,875` groups (`25` suites) — **`13,168 / 13,168` executed passed, `0` failed, `20,235` explicitly skipped by scope/alignment, `0` unaccounted** (including all AFT/VOT/MCT loops and four 1 GiB streaming LDT vectors per toolchain).
+- **Compiler & 3-arch parity:** `25 / 25` suites bit-exact between `gcc` (`-std=c99 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined` with LeakSanitizer) and CompCert `ccomp` (`-fstruct-passing -O2`), plus `48 / 48` cross-architecture spot-check vectors bit-exact across `x86_64-linux`, `aarch64-linux` (QEMU), and `riscv64-linux` (QEMU).
+- **Reports & provenance:** [ACVP_MANIFEST.json](./acvp-conformance/ACVP_MANIFEST.json), [acvp_conformance_report.json](./acvp-conformance/reports/acvp_conformance_report.json), [acvp_compcert_parity_report.json](./acvp-conformance/reports/acvp_compcert_parity_report.json), and [SHA256SUMS.json](./acvp-conformance/reports/SHA256SUMS.json).
+
+---
+
 ## Six-Pillar Certification Architecture
 
 Every case study follows the same six-pillar offline verification pipeline (documented in [`./.agents/skills/framac-wp-case-study/SKILL.md`](./.agents/skills/framac-wp-case-study/SKILL.md)):
@@ -54,12 +64,13 @@ Validates all committed certification reports, `SHA256SUMS.json` manifests, 4-wa
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
 python -m pytest -n auto
-$lintTargets = @((Resolve-Path "*-case-study/tests").Path) + @((Resolve-Path "tls13-cnsa2-case-study/scripts").Path) + @((Resolve-Path "anssi-x509-case-study/scripts").Path)
+$lintTargets = @((Resolve-Path "*-case-study/tests").Path) + @((Resolve-Path "tls13-cnsa2-case-study/scripts").Path) + @((Resolve-Path "anssi-x509-case-study/scripts").Path) + @((Resolve-Path "acvp-conformance/tests").Path) + @((Resolve-Path "acvp-conformance/scripts").Path)
 python -m ruff check $lintTargets
 python -m ruff format --check $lintTargets
-python -m mypy tls13-cnsa2-case-study/tests anssi-x509-case-study/tests
+python -m mypy tls13-cnsa2-case-study/tests anssi-x509-case-study/tests acvp-conformance/tests
 python -m mypy tls13-cnsa2-case-study/scripts
 python -m mypy anssi-x509-case-study/scripts
+python -m mypy acvp-conformance/scripts
 ```
 
 ### 2. Offline Docker Certification Replay

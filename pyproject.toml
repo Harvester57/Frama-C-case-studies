@@ -26,6 +26,7 @@ testpaths = [
     "ccsds-sdls-ep-case-study/tests",
     "tls13-cnsa2-case-study/tests",
     "anssi-x509-case-study/tests",
+    "acvp-conformance/tests",
 ]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
@@ -59,6 +60,8 @@ src = [
     "tls13-cnsa2-case-study/scripts",
     "anssi-x509-case-study/tests",
     "anssi-x509-case-study/scripts",
+    "acvp-conformance/tests",
+    "acvp-conformance/scripts",
 ]
 
 [tool.ruff.lint]
