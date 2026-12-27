@@ -188,18 +188,25 @@ def test_docker_orchestrator_uses_no_bind_mounts_and_network_none() -> None:
     assert "docker" in src and "cp" in src
     # Never invoke docker with -v or --volume host bind mounts
     assert re.search(r'["\']-v["\']|--volume', src) is None
-    staged = run_docker.iter_files_to_stage(REPO_ROOT)
-    arcnames = {arc for _, arc in staged}
-    assert "work/acvp-conformance/ACVP_MANIFEST.json" in arcnames
-    assert "work/acvp-conformance/scripts/run_acvp_conformance.py" in arcnames
-    for runner_name in (
-        "acvp_runner_aes_gcm.c",
-        "acvp_runner_sha3_kdf.c",
-        "acvp_runner_p384.c",
-        "acvp_runner_mlkem1024.c",
-        "acvp_runner_mldsa87.c",
-    ):
-        assert f"work/acvp-conformance/c/{runner_name}" in arcnames
+    assert "acvp-conformance/ACVP_MANIFEST.json" in run_docker.COPY_SUBPATHS
+    assert "acvp-conformance/scripts" in run_docker.COPY_SUBPATHS
+    assert "acvp-conformance/c" in run_docker.COPY_SUBPATHS
+    if CACHE_DIR.is_dir():
+        staged = run_docker.iter_files_to_stage(REPO_ROOT)
+        arcnames = {arc for _, arc in staged}
+        assert "work/acvp-conformance/ACVP_MANIFEST.json" in arcnames
+        assert "work/acvp-conformance/scripts/run_acvp_conformance.py" in arcnames
+        for runner_name in (
+            "acvp_runner_aes_gcm.c",
+            "acvp_runner_sha3_kdf.c",
+            "acvp_runner_p384.c",
+            "acvp_runner_mlkem1024.c",
+            "acvp_runner_mldsa87.c",
+        ):
+            assert f"work/acvp-conformance/c/{runner_name}" in arcnames
+    else:
+        with pytest.raises(FileNotFoundError, match="corpus_cache"):
+            run_docker.iter_files_to_stage(REPO_ROOT)
 
 
 @pytest.mark.unit

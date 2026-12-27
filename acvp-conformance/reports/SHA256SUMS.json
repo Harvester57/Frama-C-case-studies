@@ -91,8 +91,8 @@
       "bytes": 87651
     },
     "tests/test_acvp_conformance.py": {
-      "sha256": "13a76b616addda94ef98870d570fb9ebc79d6053a1dc97dae8d7b43781d0827b",
-      "bytes": 19012
+      "sha256": "2f73500a65afd6d6e02acbdcdc3a7f927b379d40f28d22979ee0091449f949e5",
+      "bytes": 19423
     },
     "tests/test_openssl_diff_fuzz.py": {
       "sha256": "3acd689de1fe5f5df6c4619c7bdff8c555f351cdc51964c0826840451b776810",
